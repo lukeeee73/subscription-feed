@@ -91,8 +91,37 @@ main { display: grid; gap: 36px; min-width: 0; }
 .para p { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
 .para.same .who .name { visibility: hidden; }
 .para { border-left: 3px solid transparent; margin-left: -11px; padding-left: 8px; border-radius: 2px; transition: background-color .2s; }
-.para.now { border-left-color: var(--spk, var(--accent)); background: var(--surface); }
-.para.now p { font-weight: 700; }
+.para.cur { border-left-color: var(--spk, var(--accent)); background: var(--surface); }
+.s.now { font-weight: 700; }
+
+/* 내 생각 패널: 오른쪽 가장자리에 고정, 숨기기 가능 */
+.notes { position: fixed; z-index: 20; right: 16px; top: 12px; bottom: 12px; width: 340px; display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.14); }
+.nhead { display: flex; align-items: baseline; gap: 8px; }
+.nhead b { font-size: 15px; }
+.nhead .grow { flex: 1; }
+.nmeta { font-size: 12px; color: var(--muted); }
+.notes textarea { flex: 1; min-height: 120px; resize: none; width: 100%; border: 1px solid var(--note-rule); border-radius: 8px; background: var(--note); color: var(--ink);
+  font: inherit; font-size: 15px; line-height: 1.7; padding: 10px 12px; }
+.notes textarea:focus { outline: none; border-color: var(--accent); }
+.notes .read { flex: 1; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; background: var(--note); border-radius: 8px; padding: 10px 12px; margin: 0; }
+.ntools { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn.small { font-size: 13px; padding: 3px 10px; }
+.nfoot { display: grid; gap: 8px; }
+.nfoot .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.status { font-size: 12px; color: var(--muted); }
+.status.dirty { color: var(--warn); }
+.status.err { color: var(--bad); }
+.status.ok { color: var(--ok); }
+.notes-tab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
+  border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+@media (min-width: 1500px) {
+  body.notes-on .page { max-width: calc(1240px + 356px); padding-right: 356px; }
+  .notes { box-shadow: none; }
+}
+@media (max-width: 1079px) {
+  .notes { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; height: 45vh; }
+}
 
 .note { background: var(--note); border: 1px solid var(--note-rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; }
 .note label, .note .label { font-size: 12px; font-weight: 600; color: var(--warn); }
@@ -102,14 +131,6 @@ main { display: grid; gap: 36px; min-width: 0; }
 .note:focus-within { border-color: var(--accent); }
 .note .read { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font-size: 15px; }
 
-.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule);
-  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
-.bar .in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
-.bar .status { font-size: 13px; color: var(--muted); }
-.bar .status.dirty { color: var(--warn); }
-.bar .status.err { color: var(--bad); }
-.bar .status.ok { color: var(--ok); }
-.bar .acts { display: flex; gap: 8px; flex-wrap: wrap; }
 
 details.settings { max-width: 640px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
 details.settings summary { cursor: pointer; color: var(--muted); }
@@ -167,18 +188,26 @@ footer { color: var(--muted); font-size: 13px; }
       <p id="token-status"></p>
     </div>
   </details>
-  <footer>한국어 전문은 Claude가 자막을 주제별로 나누고 군말만 걷어 내 옮긴 것입니다. 요약하지 않았지만 자동 자막과 기계 번역이라 틀린 곳이 있을 수 있습니다. 화자 표시는 문맥으로 추정한 것입니다.</footer>
+  <footer>한국어 전문은 Claude가 자막을 주제별로 나누고 군말만 걷어 내 옮긴 것입니다. 재생 중인 문장을 굵게 표시합니다(시간 정보가 없는 예전 자막은 문단 안에서 글자 수로 추정). 요약하지 않았지만 자동 자막과 기계 번역이라 틀린 곳이 있을 수 있습니다. 화자 표시는 문맥으로 추정한 것입니다.</footer>
 </div>
 
-<div class="bar" id="bar" hidden>
-  <div class="in">
-    <span class="status" id="status">메모 없음</span>
+<button class="notes-tab" id="notes-open" type="button" hidden>✎ 내 생각</button>
+<aside class="notes" id="notes" hidden aria-label="내 생각">
+  <div class="nhead"><b id="notes-label">내 생각</b><span class="nmeta" id="notes-meta"></span><span class="grow"></span>
+    <button class="linkbtn" type="button" id="notes-hide">숨기기</button></div>
+  <div class="ntools" id="ntools" hidden>
+    <button class="btn ghost small" type="button" id="stamp" title="지금 재생 중인 시점과 주제를 커서 위치에 넣습니다">⏱ 지금 시점 넣기</button>
+  </div>
+  <textarea id="note" hidden aria-label="내 생각" placeholder="영상을 보며 떠오른 생각, 반론, 연결되는 것, 해 볼 것…&#10;&#10;⏱ 버튼을 누르면 지금 보는 시점과 주제가 [12:34 · 주제] 형태로 들어갑니다."></textarea>
+  <p class="read" id="note-read" hidden></p>
+  <div class="nfoot" id="nfoot" hidden>
+    <span class="status" id="status"></span>
     <div class="acts">
       <button class="btn ghost" type="button" id="save">메모 저장</button>
       <button class="btn" type="button" id="wiki">위키로 보내기</button>
     </div>
   </div>
-</div>
+</aside>
 
 <script>
 (function () {
@@ -248,7 +277,7 @@ footer { color: var(--muted); font-size: 13px; }
   // ---- 데이터 ----
   let feedVideo = null, feedChannel = "";
   let T = null;                       // 대본
-  let notes = { topics: {}, overall: "" };
+  let notes = { overall: "" };
   let notesSha = null;
   const draftKey = "feed.draft." + id;
   let dirty = false;
@@ -271,9 +300,12 @@ footer { color: var(--muted); font-size: 13px; }
       try { const f = await getFile(REPO, "notes/" + id + ".json"); if (f) { notesSha = f.sha; n = JSON.parse(f.text); } } catch (e) {}
     }
     if (!n) n = await loadJSON("notes/" + id + ".json");
-    if (n) notes = { topics: n.topics || {}, overall: n.overall || "" };
+    if (n) notes = { overall: n.overall || "" };
+    // 예전 형식(주제별 메모)은 시점·주제 표시를 붙여 하나의 메모로 합친다
+    const old = Object.values((n && n.topics) || {}).filter(x => x && x.text && x.text.trim()).sort((a, b) => a.start - b.start);
+    if (old.length) notes.overall = old.map(x => "[" + fmt(x.start) + " · " + x.title + "] " + x.text.trim()).join("\n\n") + (notes.overall.trim() ? "\n\n" + notes.overall.trim() : "");
     const draft = owner ? store.get(draftKey, null) : null;
-    if (draft) { notes = draft; dirty = true; }
+    if (draft) { notes = { overall: draft.overall || "" }; dirty = true; }
   }
 
   // ---- 화면: 머리 ----
@@ -362,62 +394,68 @@ footer { color: var(--muted); font-size: 13px; }
   });
   $("grip").tabIndex = 0;
 
-  // ---- 재생 위치 따라 문단 굵게 + 화면 따라가기 ----
-  let paras = [], nowIdx = -1, lastUser = 0;
+  // ---- 재생 위치 따라 문장 굵게 + 화면 따라가기 ----
+  // sents: [{ t: 시작 초, el: 문장 span, row: 문단, topic }]
+  let sents = [], nowIdx = -1, lastUser = 0;
   ["wheel", "touchmove"].forEach(ev => addEventListener(ev, () => { lastUser = Date.now(); }, { passive: true }));
   addEventListener("keydown", e => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key) && !/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) lastUser = Date.now(); });
   $("follow").checked = store.get("watch.follow", true);
-  $("follow").addEventListener("change", () => { store.set("watch.follow", $("follow").checked); if ($("follow").checked) { lastUser = 0; if (nowIdx >= 0) scrollToEl(paras[nowIdx].el, true); } });
+  $("follow").addEventListener("change", () => { store.set("watch.follow", $("follow").checked); if ($("follow").checked) { lastUser = 0; if (nowIdx >= 0) scrollToEl(sents[nowIdx].el, true); } });
   function stickOffset() { return wide() ? 0 : $("side").offsetHeight; }
   function scrollToEl(node, middle) {
     const avail = innerHeight - stickOffset();
     const y = node.getBoundingClientRect().top + scrollY - stickOffset() - (middle ? avail * 0.3 : 12);
     window.scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
+  const nowTime = () => (ytp && ytp.getCurrentTime ? ytp.getCurrentTime() : 0);
   function tick() {
-    if (!paras.length || !ytp || !ytp.getCurrentTime) return;
-    const t = ytp.getCurrentTime() + 0.3;
-    let lo = 0, hi = paras.length - 1, i = -1;
-    while (lo <= hi) { const m = (lo + hi) >> 1; if (paras[m].start <= t) { i = m; lo = m + 1; } else hi = m - 1; }
+    if (!sents.length || !ytp || !ytp.getCurrentTime) return;
+    const t = nowTime() + 0.2;
+    let lo = 0, hi = sents.length - 1, i = -1;
+    while (lo <= hi) { const m = (lo + hi) >> 1; if (sents[m].t <= t) { i = m; lo = m + 1; } else hi = m - 1; }
     if (i === nowIdx) return;
-    if (nowIdx >= 0) paras[nowIdx].el.classList.remove("now");
+    const prev = nowIdx >= 0 ? sents[nowIdx] : null;
+    if (prev) prev.el.classList.remove("now");
     nowIdx = i;
-    if (i < 0) return;
-    paras[i].el.classList.add("now");
-    $("jump").value = paras[i].topic;
+    const cur = i >= 0 ? sents[i] : null;
+    if (prev && (!cur || prev.row !== cur.row)) prev.row.classList.remove("cur");
+    if (!cur) return;
+    cur.el.classList.add("now"); cur.row.classList.add("cur");
+    $("jump").value = cur.topic;
     const playing = ytp.getPlayerState && ytp.getPlayerState() === 1;
-    const active = document.activeElement && document.activeElement.tagName === "TEXTAREA";
-    if ($("follow").checked && playing && !active && Date.now() - lastUser > 5000) scrollToEl(paras[i].el, true);
+    const typing = document.activeElement && document.activeElement.tagName === "TEXTAREA";
+    // 문단이 바뀔 때, 또는 굵은 문장이 화면 밖으로 나갔을 때만 스크롤
+    const r = cur.el.getBoundingClientRect();
+    const bottom = !wide() && !$("notes").hidden ? $("notes").getBoundingClientRect().top : innerHeight;
+    const out = r.top < stickOffset() + 8 || r.bottom > bottom - 24;
+    if ($("follow").checked && playing && !typing && Date.now() - lastUser > 5000 && (out || !prev || prev.row !== cur.row)) scrollToEl(cur.el, true);
+  }
+
+  // 문장 나누기와 시간 붙이기. 문장마다 start가 있으면 그것을 기준점으로 쓰고,
+  // 같은 기준점을 공유하는 문장들(또는 start가 없는 예전 자막의 문단 안 문장들)은 다음 기준점까지 글자 수 비율로 나눈다.
+  function splitSentences(text) {
+    const out = (text.match(/[^.!?…。]+(?:[.!?…。]+["'”’)\]]*|$)\s*/g) || [text]).map(x => x.trim()).filter(Boolean);
+    return out.length ? out : [text];
+  }
+  function timeSentences(list) {
+    let i = 0;
+    while (i < list.length) {
+      let j = i + 1;
+      while (j < list.length && list[j].anchor == null) j++;
+      const start = list[i].anchor;
+      const total = list.slice(i, j).reduce((a, x) => a + x.len, 0) || 1;
+      let end = j < list.length ? list[j].anchor : start + total * 0.12;
+      if (end <= start) end = start + Math.min(total * 0.12, 1);
+      let acc = 0;
+      for (let k = i; k < j; k++) { list[k].t = start + (end - start) * acc / total; acc += list[k].len; }
+      i = j;
+    }
   }
 
   // ---- 화면: 대본 ----
   function speakerColor(name) {
     const i = T.speakers.findIndex(s => s.name === name);
     return "var(--c" + ((i < 0 ? 0 : i) % 6) + ")";
-  }
-  function noteBox(key, labelText, placeholder) {
-    const box = el("div", { class: "note" });
-    const text = key === "overall" ? notes.overall : (notes.topics[key] && notes.topics[key].text) || "";
-    if (owner) {
-      const taId = "note-" + key;
-      box.append(el("label", { for: taId }, labelText));
-      const ta = el("textarea", { id: taId, rows: "3", placeholder });
-      ta.value = text;
-      ta.addEventListener("input", () => {
-        if (key === "overall") notes.overall = ta.value;
-        else {
-          const t = T.topics.find(t => t.id === key);
-          if (ta.value.trim()) notes.topics[key] = { title: t ? t.title : "", start: t ? t.start : 0, text: ta.value };
-          else delete notes.topics[key];
-        }
-        markDirty(); updateTocMarks();
-      });
-      box.append(ta);
-    } else {
-      if (!text.trim()) return null;
-      box.append(el("span", { class: "label" }, labelText), el("p", { class: "read" }, text));
-    }
-    return box;
   }
   function renderTranscript() {
     main.replaceChildren();
@@ -426,7 +464,7 @@ footer { color: var(--muted); font-size: 13px; }
     main.append(sp);
 
     const jump = $("jump"); jump.replaceChildren();
-    paras = []; nowIdx = -1;
+    sents = []; nowIdx = -1;
     T.topics.forEach((t, n) => {
       jump.append(el("option", { value: t.id, id: "opt-" + t.id }, ""));
 
@@ -447,20 +485,32 @@ footer { color: var(--muted); font-size: 13px; }
         const ts = el("button", { class: "ts mono", type: "button", "aria-label": fmt(p.start) + "부터 재생" }, fmt(p.start));
         ts.addEventListener("click", () => seek(p.start));
         who.append(ts);
-        row.append(who, el("p", {}, p.text));
+        const para = el("p");
+        const list = p.sentences && p.sentences.length ? p.sentences : splitSentences(p.text).map(x => ({ text: x }));
+        let lastAnchor = null;
+        list.forEach((x, k) => {
+          const span = el("span", { class: "s" }, x.text);
+          if (k) para.append(" ");
+          para.append(span);
+          // 같은 시작 시간이 이어지면 기준점 하나로 묶어 글자 수로 나눈다
+          let anchor = x.start != null ? x.start : (k === 0 ? p.start : null);
+          if (anchor != null && anchor === lastAnchor) anchor = null;
+          if (anchor != null) lastAnchor = anchor;
+          sents.push({ anchor, len: x.text.length, el: span, row, topic: t.id });
+        });
+        row.append(who, para);
         sec.append(row);
-        paras.push({ start: p.start, el: row, topic: t.id });
         prev = p.speaker;
       });
-      const nb = noteBox(t.id, owner ? "내 생각" : "Luke의 생각", "이 주제를 듣고 든 생각, 반론, 연결되는 것…");
-      if (nb) sec.append(nb);
       main.append(sec);
     });
-    const end = el("section", { class: "topic", id: "overall" });
-    const eh = el("header"); eh.append(el("h2", {}, "영상 전체에 대한 생각"));
-    const ob = noteBox("overall", owner ? "전체 생각" : "Luke의 생각", "다 보고 난 뒤 남는 한 가지, 해 볼 것…");
-    if (ob) { end.append(eh, ob); main.append(end); }
-    paras.sort((a, b) => a.start - b.start);
+    if (sents.length && sents[0].anchor == null) sents[0].anchor = 0;
+    timeSentences(sents);
+    if (owner) {
+      const again = el("button", { class: "linkbtn", type: "button" }, "자막 다시 생성 (문장별 시간이 더 정확해짐 · API 비용 발생)");
+      again.addEventListener("click", () => { if (confirm("이 영상의 자막을 다시 만들까요? 몇 분 걸리고 API 비용이 듭니다.")) dispatch(); });
+      main.append(again);
+    }
     jump.hidden = false; $("follow-wrap").hidden = false;
     jump.onchange = () => { const s = $(jump.value); if (s) { lastUser = Date.now(); scrollToEl(s, false); } };
     updateTocMarks();
@@ -468,7 +518,7 @@ footer { color: var(--muted); font-size: 13px; }
   }
   function updateTocMarks() {
     if (!T) return;
-    T.topics.forEach((t, n) => { const o = $("opt-" + t.id); if (o) o.textContent = String(n + 1).padStart(2, "0") + " · " + fmt(t.start) + " · " + t.title + (notes.topics[t.id] ? " ✎" : ""); });
+    T.topics.forEach((t, n) => { const o = $("opt-" + t.id); if (o) o.textContent = String(n + 1).padStart(2, "0") + " · " + fmt(t.start) + " · " + t.title; });
   }
 
   // ---- 화면: 대본이 없을 때 ----
@@ -484,7 +534,7 @@ footer { color: var(--muted); font-size: 13px; }
         box.append(el("p", {}, "대본을 만드는 중입니다 (" + (r.status === "queued" ? "대기" : "진행") + ")."),
           el("p", { class: "muted" }, "2시간짜리 영상은 보통 10~20분 걸립니다. 이 페이지를 열어 두면 끝나는 대로 바로 보여 줍니다."));
       } else {
-        box.append(el("p", {}, "자막 생성가 실패했습니다 (" + r.conclusion + ")."),
+        box.append(el("p", {}, "자막 생성이 실패했습니다 (" + r.conclusion + ")."),
           el("p", { class: "muted" }, "로그에서 이유를 확인하세요. 유튜브가 GitHub 서버의 자막 요청을 막았는데 GEMINI_API_KEY 시크릿이 없는 경우가 가장 흔합니다."));
         const again = el("button", { class: "btn", type: "button" }, "다시 시도");
         again.addEventListener("click", dispatch);
@@ -527,7 +577,7 @@ footer { color: var(--muted); font-size: 13px; }
       const run = await findRun(since);
       if (run && run.status === "completed" && run.conclusion === "success") {
         T = await loadTranscript();
-        if (T) { store.del("feed.pending." + id); header(); renderTranscript(); return; }
+        if (T) { store.del("feed.pending." + id); header(); renderTranscript(); renderNotes(); return; }
       }
       if (run) renderMissing({ run });
       if (run && run.status === "completed" && run.conclusion !== "success") { store.del("feed.pending." + id); return; }
@@ -535,16 +585,49 @@ footer { color: var(--muted); font-size: 13px; }
     pollTimer = setTimeout(poll, 20000);
   }
 
+  // ---- 내 생각 패널 ----
+  function notesVisible(on) {
+    $("notes").hidden = !on; $("notes-open").hidden = on;
+    document.body.classList.toggle("notes-on", on);
+    applySize(sizeFrac);
+  }
+  function renderNotes() {
+    const hasText = !!notes.overall.trim();
+    $("note").hidden = !owner; $("ntools").hidden = !owner; $("nfoot").hidden = !owner;
+    $("note-read").hidden = owner;
+    $("notes-label").textContent = owner ? "내 생각" : "Luke의 생각";
+    if (owner) $("note").value = notes.overall;
+    else $("note-read").textContent = notes.overall;
+    if (!owner && !hasText) { $("notes").hidden = true; $("notes-open").hidden = true; document.body.classList.remove("notes-on"); applySize(sizeFrac); return; }
+    $("notes-open").textContent = owner ? "✎ 내 생각" : "✎ Luke의 생각";
+    // 넓은 화면은 처음부터 펼치고, 폰에서는 접어 둔다 (✎ 버튼으로 열기)
+    notesVisible(wide() ? store.get("watch.notesOpen", true) : false);
+  }
+  $("notes-hide").addEventListener("click", () => { if (wide()) store.set("watch.notesOpen", false); notesVisible(false); });
+  $("notes-open").addEventListener("click", () => { if (wide()) store.set("watch.notesOpen", true); notesVisible(true); if (owner && wide()) $("note").focus(); });
+  $("note").addEventListener("input", () => { notes.overall = $("note").value; markDirty(); });
+  $("stamp").addEventListener("click", () => {
+    const ta = $("note");
+    const cur = nowIdx >= 0 ? sents[nowIdx] : null;
+    const topic = cur && T ? (T.topics.find(t => t.id === cur.topic) || {}).title : "";
+    const tag = "[" + fmt(nowTime()) + (topic ? " · " + topic : "") + "] ";
+    const a = ta.selectionStart, b = ta.selectionEnd, v = ta.value;
+    const pre = a > 0 && v[a - 1] !== "\n" ? "\n" : "";
+    ta.value = v.slice(0, a) + pre + tag + v.slice(b);
+    ta.selectionStart = ta.selectionEnd = a + pre.length + tag.length;
+    ta.focus(); notes.overall = ta.value; markDirty();
+  });
+
   // ---- 메모 저장 ----
   function setStatus(text, cls) { const s = $("status"); s.textContent = text; s.className = "status" + (cls ? " " + cls : ""); }
   function markDirty() { dirty = true; store.set(draftKey, notes); setStatus("저장 안 한 메모가 있습니다 (이 브라우저에는 임시 보관됨)", "dirty"); }
-  const noteCount = () => Object.keys(notes.topics).length + (notes.overall.trim() ? 1 : 0);
+  const noteCount = () => (notes.overall.trim() ? 1 : 0);
 
   async function saveNotes() {
     const btn = $("save"); btn.disabled = true; setStatus("저장 중…");
     const payload = {
       videoId: id, title: T ? T.title : "", channel: T ? T.channel : feedChannel,
-      updatedAt: new Date().toISOString(), overall: notes.overall, topics: notes.topics
+      updatedAt: new Date().toISOString(), overall: notes.overall
     };
     const text = JSON.stringify(payload, null, 1) + "\n";
     const msg = "메모: " + (payload.title || id);
@@ -580,19 +663,21 @@ footer { color: var(--muted); font-size: 13px; }
     L.push("# " + title, "", "## 원문 정보", "",
       "- 영상: [유튜브](" + yt + ")", "- 채널: " + (T.channel || ""), "- 공개일: " + pub,
       "- 한국어 전문·메모 페이지: [구독 피드](" + page + ")", "");
-    if (notes.overall.trim()) L.push("## 전체 생각", "", notes.overall.trim(), "");
-    L.push("## 주제별 생각", "");
-    T.topics.forEach((t, n) => {
-      const nt = notes.topics[t.id];
-      if (!nt || !nt.text.trim()) return;
-      L.push("### " + (n + 1) + ". " + t.title, "", "[영상 " + fmt(t.start) + "](" + yt + "&t=" + t.start + "s) · [전문](" + page + "#" + t.id + ")", "", nt.text.trim(), "");
+    // [12:34 · 주제] 표시는 그 시점으로 가는 유튜브 링크로 바꾼다
+    const linked = notes.overall.trim().replace(/\[((?:\d+:)?\d{1,2}:\d{2})((?: · [^\]\n]+)?)\]/g, (m, ts, rest) => {
+      const sec = ts.split(":").reduce((a, x) => a * 60 + Number(x), 0);
+      return "[" + ts + rest + "](" + yt + "&t=" + sec + "s)";
     });
+    L.push("## 내 생각", "", linked, "");
+    L.push("## 영상 주제", "");
+    T.topics.forEach((t, n) => L.push((n + 1) + ". [" + fmt(t.start) + "](" + yt + "&t=" + t.start + "s) " + t.title + " · [전문](" + page + "#" + t.id + ")"));
+    L.push("");
     L.push("## 위키로 승격할 후보", "", "- [ ] ", "");
     return L.join("\n");
   }
   async function sendToWiki() {
     if (!T) return;
-    if (!noteCount()) { setStatus("보낼 메모가 없습니다. 주제 아래 칸에 생각을 먼저 적으세요.", "err"); return; }
+    if (!noteCount()) { setStatus("보낼 메모가 없습니다. 오른쪽 “내 생각” 칸에 먼저 적으세요.", "err"); return; }
     const btn = $("wiki"); btn.disabled = true;
     try {
       if (dirty && !(await saveNotes())) return;
@@ -644,10 +729,12 @@ footer { color: var(--muted); font-size: 13px; }
     T = await loadTranscript();
     await loadNotes();
     header();
-    $("bar").hidden = !(owner && T);
+    // 대본이 없으면 메모 패널도 숨긴다
+    $("notes").hidden = true; $("notes-open").hidden = true; document.body.classList.remove("notes-on");
     if (T) {
       renderTranscript();
-      if (owner) setStatus(dirty ? "저장 안 한 메모가 있습니다 (이 브라우저에는 임시 보관됨)" : noteCount() ? "메모 " + noteCount() + "개 저장되어 있음" : "아직 메모 없음", dirty ? "dirty" : "");
+      renderNotes();
+      if (owner) setStatus(dirty ? "저장 안 한 메모가 있습니다 (이 브라우저에는 임시 보관됨)" : noteCount() ? "저장된 메모 있음" : "아직 메모 없음", dirty ? "dirty" : "");
     } else if (owner && store.get("feed.pending." + id, 0)) {
       renderMissing({ run: { status: "queued", html_url: "https://github.com/" + OWNER + "/" + REPO + "/actions" } });
       poll();

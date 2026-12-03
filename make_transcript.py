@@ -188,7 +188,8 @@ def fetch_youtube_captions(video_id):
 
 
 def to_lines(snippets):
-    """짧은 자막 조각을 15~30초 단위 줄로 묶는다. 각 줄은 (시작 초, 텍스트)."""
+    """짧은 자막 조각을 5~12초 단위 줄로 묶는다. 각 줄은 (시작 초, 텍스트).
+    줄이 짧을수록 번역문의 문장마다 붙는 시간이 정확해진다 (재생 위치에 맞춰 문장을 굵게 표시하는 데 쓴다)."""
     lines, start, buf = [], None, []
     for t, text in snippets:
         text = re.sub(r"\s+", " ", text.replace("\n", " ")).strip()
@@ -196,7 +197,7 @@ def to_lines(snippets):
             start = t
         buf.append(text)
         joined = " ".join(buf)
-        if t - start >= 30 or (t - start >= 15 and re.search(r"[.?!。]$", text)) or len(joined) > 600:
+        if t - start >= 12 or (t - start >= 5 and re.search(r"[.?!。]$", text)) or len(joined) > 300:
             lines.append((int(start), joined))
             start, buf = None, []
     if buf:
@@ -319,11 +320,17 @@ TRANSLATE_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "start": {"type": "integer"},
                     "speaker": {"type": "string"},
-                    "text": {"type": "string"},
+                    "sentences": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {"start": {"type": "integer"}, "text": {"type": "string"}},
+                            "required": ["start", "text"], "additionalProperties": False,
+                        },
+                    },
                 },
-                "required": ["start", "speaker", "text"], "additionalProperties": False,
+                "required": ["speaker", "sentences"], "additionalProperties": False,
             },
         }
     },
@@ -347,7 +354,8 @@ Language
 Speakers and paragraphs
 - Auto-captions have no speaker labels. Decide who is speaking from context (questions usually come from the host). speaker must be exactly one of the names given.
 - Start a new paragraph whenever the speaker changes, and otherwise every 3–6 sentences at a natural break.
-- start: the integer in square brackets of the source line where the paragraph begins.
+- Give each paragraph as a list of sentences. A sentence is one Korean sentence as a reader would punctuate it.
+- start: for each sentence, the integer in square brackets of the source line where that sentence's content begins. Starts never go backwards. Several sentences may share one start when they come from the same line.
 
 Lines under "Context" are only there so you know what was just said. Do not render them."""
 
@@ -367,12 +375,22 @@ def render_part(meta, speakers, topic_title, context, part):
                 render_part(meta, speakers, topic_title, part[max(0, mid - 3):mid], part[mid:]))
     valid = {s["name"] for s in speakers}
     default = speakers[0]["name"] if speakers else ""
-    paras = []
+    lo, hi = part[0][0], part[-1][0]
+    paras, last = [], lo
     for p in out["paragraphs"]:
-        text = p["text"].strip()
-        if text:
-            paras.append({"start": int(p["start"]), "speaker": p["speaker"] if p["speaker"] in valid else default,
-                          "text": text})
+        sents = []
+        for x in p["sentences"]:
+            text = x["text"].strip()
+            if not text:
+                continue
+            # 이 구간 밖이거나 거꾸로 가는 시간은 바로 앞 문장 시간으로 맞춘다
+            st = int(x["start"])
+            st = last if st < last or st > hi else st
+            last = st
+            sents.append({"start": st, "text": text})
+        if sents:
+            paras.append({"start": sents[0]["start"], "speaker": p["speaker"] if p["speaker"] in valid else default,
+                          "text": " ".join(x["text"] for x in sents), "sentences": sents})
     return paras
 
 
