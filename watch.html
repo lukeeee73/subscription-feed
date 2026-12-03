@@ -693,7 +693,7 @@ footer { color: var(--muted); font-size: 13px; }
   function renderMissing(state) {
     main.replaceChildren();
     const box = el("div", { class: "notice" });
-    if (!owner && (token || !notes.length)) {
+    if (!owner) {
       box.append(el("p", {}, "이 영상은 아직 한국어 대본이 없습니다."),
         el("p", { class: "muted" }, "대본은 저장소 주인이 만들 수 있습니다. 주인이라면 페이지 아래 “주인 설정”에 GitHub 토큰을 넣으세요."));
     } else if (state && state.run) {
