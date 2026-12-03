@@ -131,7 +131,7 @@ footer a { color: inherit; }
 
   <footer>
     <span id="built"></span>
-    <span>“대본·메모”를 누르면 주제별 한국어 전문과 메모 칸이 있는 페이지가 열립니다.</span>
+    <span>“대본·메모”를 누르면 주제별 한국어 전문과 메모 칸이 있는 페이지가 열립니다. 주인은 <a href="watch.html?v=__FIRST__#settings">주인 설정</a>에서 GitHub 토큰을 넣으세요.</span>
     <span>썸네일이나 제목을 누르면 이 페이지 안에서 재생됩니다. 업로더가 외부 재생을 막은 영상은 “유튜브에서 열기”를 쓰세요.</span>
     <span>매일 06:17, 18:17(한국 시간)에 자동으로 갱신됩니다. 채널 추가는 <a href="https://github.com/lukeeee73/subscription-feed/blob/main/channels.json">channels.json</a>에서 합니다.</span>
   </footer>
@@ -200,6 +200,8 @@ footer a { color: inherit; }
     seg.append(el("button", { type: "button", id: "f-" + c.key, "data-f": c.key }, c.name));
   });
 
+  const firstId = (DATA.videos[0] || {}).id;
+  document.querySelectorAll('a[href*="__FIRST__"]').forEach(a => { a.href = "watch.html?v=" + (firstId || "") + "#settings"; });
   const built = new Date(DATA.builtAt);
   document.getElementById("built").textContent =
     "마지막 갱신: " + built.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }) + " (한국 시간)";

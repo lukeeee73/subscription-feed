@@ -552,6 +552,8 @@ footer { color: var(--muted); font-size: 13px; }
     if (!started) { started = true; player(); }
   }
 
+  if (location.hash === "#settings") { $("settings").open = true; setTimeout(() => $("settings").scrollIntoView({ block: "center" }), 300); }
+
   (async function init() {
     const feed = await loadJSON("feed.json");
     if (feed) {
