@@ -10,9 +10,13 @@
 flowchart TB
   A["1 GitHub Actions<br/>매일 06:17 · 18:17 KST"] --> B["2 채널별 RSS 2종 받기<br/>전체 업로드 + 롱폼 전용 UULF"]
   B -->|"롱폼만 남기고<br/>쇼츠 수 계산"| C["3 build_feed.py<br/>template.html에 데이터 삽입"]
-  C -->|"index.html 커밋"| D["4 GitHub Pages가 index.html 공개"]
+  C -->|"index.html 커밋 + Pages 배포"| D["4 GitHub Pages"]
   D -->|"브라우저에서 열기"| E["5 페이지 안 유튜브 임베드 재생<br/>봤음 표시는 브라우저에만 저장"]
 ```
+
+## 처음 설정
+
+레포 Settings → Pages → **Source: GitHub Actions**를 고릅니다(고르면 바로 저장됨). 그다음 Actions 탭에서 "피드 갱신"을 한 번 실행하면 페이지가 열립니다.
 
 ## 채널 추가
 
