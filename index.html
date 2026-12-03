@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<title>롱폼 구독 피드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 방송 편성표처럼 왼쪽에 날짜 열, 오른쪽에 그날 올라온 영상. 썸네일은 영상 중간 장면, 재생은 페이지 안에서. */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #161a22;
+  --muted: #5c6370;
+  --rule: #dfe2e8;
+  --shade: #e6e8ed;
+  --new: #c2410c;
+  --focus: #2c55b8;
+  --c0: #2c55b8; --c1: #0c7d62; --c2: #9a3fb5; --c3: #b45309; --c4: #be123c; --c5: #0e7490;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b; --surface: #1a1e26; --ink: #e8eaef; --muted: #9aa1ad; --rule: #2a303b; --shade: #232833;
+    --new: #fb923c; --focus: #8aa8f0;
+    --c0: #8aa8f0; --c1: #5cc9a8; --c2: #d29be6; --c3: #f0b35e; --c4: #f58aa3; --c5: #67c6dc;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+img { max-width: 100%; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 28px; }
+header { display: grid; gap: 10px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.source { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.source .name { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--chan, var(--muted)); }
+.source .stat { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.source .stat b { color: var(--ink); font-weight: 600; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--rule); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--muted); padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.toggle input { width: 16px; height: 16px; accent-color: var(--ink); }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.banner { font-size: 14px; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--new); border-radius: 6px; padding: 8px 12px; }
+
+.day { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.day:first-child { border-top: 0; }
+.date { padding-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.date strong { display: block; color: var(--ink); font-size: 15px; font-weight: 500; }
+.items { display: grid; gap: 22px; min-width: 0; }
+
+.item { display: grid; grid-template-columns: 220px 1fr; gap: 6px 16px; min-width: 0; align-items: start; }
+.item.playing { grid-template-columns: 1fr; }
+.media { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--shade); }
+.media button { all: unset; cursor: pointer; display: block; width: 100%; height: 100%; position: relative; }
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media .play { position: absolute; left: 8px; bottom: 8px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(0,0,0,.72); border-radius: 4px; padding: 2px 8px; }
+.media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.item.watched .media img { opacity: .55; }
+.body { display: grid; gap: 4px; min-width: 0; }
+.item.watched .title { color: var(--muted); font-weight: 500; }
+.chan { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--chan, var(--muted)); }
+.pill { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; border: 1px solid currentColor; }
+.pill.new { color: var(--new); }
+.pill.seen { color: var(--muted); }
+.title { all: unset; cursor: pointer; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+.title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.meta { font-size: 13px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; align-items: center; }
+.actions a, .actions button { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.actions a:hover, .actions button:hover { color: var(--ink); text-decoration-color: currentColor; }
+details { font-size: 14px; color: var(--muted); }
+details summary { cursor: pointer; font-size: 13px; width: fit-content; }
+details p { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; max-width: 65ch; }
+.empty { color: var(--muted); padding: 24px 0; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 4px; }
+footer a { color: inherit; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 24px; }
+  .day { grid-template-columns: 1fr; gap: 10px; }
+  .date strong { display: inline; margin-right: 6px; }
+  .item { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>롱폼 구독 피드</h1>
+    <p class="sub">구독 채널의 새 영상만 올라온 순서대로 보여 줍니다. 알고리즘 추천과 쇼츠는 없습니다.</p>
+  </header>
+
+  <section class="sources" id="sources" aria-label="구독 채널"></section>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="채널 고르기" id="seg"></div>
+    <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> 안 본 영상만</label>
+  </div>
+
+  <div class="banner" id="banner" hidden></div>
+  <main id="list" aria-live="polite"></main>
+
+  <footer>
+    <span id="built"></span>
+    <span>썸네일이나 제목을 누르면 이 페이지 안에서 재생됩니다. 업로더가 외부 재생을 막은 영상은 “유튜브에서 열기”를 쓰세요.</span>
+    <span>매일 06:17, 18:17(한국 시간)에 자동으로 갱신됩니다. 채널 추가는 <a href="https://github.com/lukeeee73/subscription-feed/blob/main/channels.json">channels.json</a>에서 합니다.</span>
+  </footer>
+</div>
+
+<script id="feed-data" type="application/json">{"builtAt": "2026-12-03T05:55:10+00:00", "channels": [{"key": "c0", "name": "Dwarkesh Patel", "handle": "@DwarkeshPatel", "recentUploads": 15, "shortsSkipped": 12}, {"key": "c1", "name": "코드팩토리", "handle": "@codefactory_official", "recentUploads": 15, "shortsSkipped": 0}], "videos": [{"id": "f-D4266zN_U", "title": "Mr. Amodei, tear down this wall", "published": "2026-12-02T19:25:15+00:00", "desc": "Read the essay here: https://www.dwarkesh.com/p/no-internal-external-gap\n\n(00:00:00) – Too dangerous for the public, too dangerous for RSI\n(00:04:02) – By default, the gap between the best internal and external models will increase\n(00:06:55) – The real world is the only alignment eval we have\n(00:11:28) – The public can't wake up to models it never sees\n(00:14:51) – Labs should be utilities, not everything companies\n(00:20:47) – Guaranteed access to superintelligence lowers the stakes of the race\n(00:22:27) – Labs can unilaterally close the internal-external gap\n(00:23:45) – Lawmakers should encourage, not block, deployment\n\nMusic by @tomfoxcatalog", "views": 141731, "ch": "c0"}, {"id": "TbKkN1cesTo", "title": "An honest conversation about what's happening in AI", "published": "2026-11-27T18:33:23+00:00", "desc": "New podcast episode between Ege Erdil and Daniel Kokotajlo. I thought this was going to be a debate, but they ended up agreeing on a lot more than I expected.\n\nTheir main point of disagreement is how likely it is that we get some intelligence explosion that gives us AIs more competent than any human expert before 2029. Ege puts this possibility at around 20%, whereas Daniel thinks it's higher than 50%.\n\nThey agree that there is not a huge difference in probability, and that, in either case, the situation is crazy enough that our civilization really needs to grapple with how the world might be transformed, and we need a plan that actually makes sense.\n\nIn particular, we should stop antagonizi", "views": 769296, "ch": "c0"}, {"id": "uQniZE07bhg", "title": "CapCut in ChatGPT, 내가 만든 서비스 광고 멋지게 만들기", "published": "2026-11-26T11:00:36+00:00", "desc": "▶ ChatGPT + CapCut 시작하기: https://www.capcut.com/tools/capcut-x-codex?utm_medium=social&utm_source=youtube&utm_campaign=codefactory_official\n미국에서는 ChatGPT 데스크톱 앱을 열고, 플러그인 디렉터리에서 CapCut을 찾아 설치하세요.\n그 외 지원 지역에서는 CapCut 설치 안내 페이지⁠￼의 안내에 따라 설치하세요.\n\n직접 만든 앱 ‘포커스 아일랜드’의 화면으로 20초 광고 영상을 만들어봅니다.\n실제 앱에서 녹화한 네 장면을 준비하고, ChatGPT로 편집 방향을 정한 뒤 CapCut으로 초안을 만드는 과정을 살펴봅니다. 편집 계획과 음악 추천, 결과 확인, 대화로 수정 요청하기, 편집 가능한 초안 확인까지 함께 봅니다.\n\n여러분이 만든 앱이나 소개할 제품의 화면으로도 시도해보세요.\n\n※ 이 영상은 CapCut의 유료광고를 포함합니다.\n\n⏱ 타임스탬프\n00:00 명상 앱의 20초 광고 만들기\n00:40 광고에 넣을 앱 화면 4개 고르기\n01:53 ChatGPT에 CapCut 연결하기\n02:22 광고 구성·문구·음악 요청하기\n03:57 재생 가능한 초안과 결과 비교\n05:02 대화로 장면 길이·자막·음악 수정하기\n05:49 CapCut Web에서 제목 길이 직접 수정하기\n06:11 편집 과정을 재사용할 스킬로 정리하기\n0", "views": 3798, "ch": "c1"}, {"id": "-C5CkwzBgqQ", "title": "Blender + Kimi K3.1 Pro로 SF 도서관 만들기", "published": "2026-11-25T11:00:03+00:00", "desc": "Try Kimi K3.1 Pro ! ➡️ https://www.kimi.ai/?utm_campaign=TR_5i3cCRKl&utm_content=&utm_medium=Youtube&utm_source=CH_kEMBez3l&utm_term=\nExtra 10% bonus for new users' first purchase for Kimi API, until Dec 31➡️https://platform.kimi.ai?track_id=track-00633556b0a741fa9376bc1c6f078e93\n\nKimi K3.1 Pro로 Blender Python 코드를 작성해 SF 도서관을 만들었습니다. 책 한 권을 만 번 넘게 배치하고, 코드에서 층수를 5층에서 3층으로 바꿉니다. 첫 렌더를 다시 보여주며 조명과 카메라를 수정하고, 문이 열리면 나타나는 관측실까지 완성합니다.\n\n이 영상은 Kimi의 유료광고를 포함합니다.\n\n00:00 완성된 SF 도서관 미리보기\n00:39 Kimi K3.1 Pro 소개와 벤치마크\n01:10 Kimi API Playground에서 Blender 코드 요청\n02:47 첫 렌더에서 조명 문제 찾기\n03:32 책 한 권을 만 번 배치하고 층수 바꾸기\n04:31 렌더를 보여주고 조명·카메라 수정\n05:41 문 뒤에 관측실 만들기\n07:04 문과 카메라 키프레임 확인\n08:10 Kimi의 Blender 작업 결과와 사용", "views": 4919, "ch": "c1"}, {"id": "Em6tbhj9o6A", "title": "The strongest objections to RSI", "published": "2026-11-24T21:43:11+00:00", "desc": "I read your comments. \n\nLink to the original essay: https://www.youtube.com/watch?v=1NHPDzpfR6Y\n\n(00:00:00) – “Do you have a real job?”\n(00:02:41) – Cindy Wu: Is AI research a verifiable domain?\n(00:11:10) – corsaren: The overarching objection\n(00:12:20) – corsaren: Are the essay’s examples sloppy intuition pumps?\n(00:13:51) – corsaren: Is online learning AI’s Millennium Prize problem?\n(00:17:39) – corsaren: Is human evolution evidence for transfer?\n(00:22:20) – corsaren: Can scaling RL let AIs ramp quickly in new contexts?\n(00:25:31) – Why take Paul Christiano’s predictions seriously?\n(00:26:26) – Intuitions for what superintelligence could be like\n(00:29:26) – Paul’s 2018 prediction and th", "views": 309887, "ch": "c0"}, {"id": "y7SgV6A7tDs", "title": "Paseo로 LLM 오케스트레이션 액기스 모음", "published": "2026-11-24T09:00:28+00:00", "desc": "코드팩토리 채용중이다: https://www.codefactory.ai/careers\nhttps://youtu.be/1AlbTXb8oPc\nhttps://youtu.be/d893Vei2Ll4\n\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nTh", "views": 36294, "ch": "c1"}, {"id": "CPa5lItdb8I", "title": "더욱 더 저렴하며 강력해진 MiniMax M3.1 Flash", "published": "2026-11-20T11:00:16+00:00", "desc": "MiniMax M Plan: https://platform.minimax.io/subscribe/token-plan\nMiniMax Code Desktop 다운로드: https://agent.minimax.io/download\nAPI 다큐멘테이션: https://platform.minimax.io/docs/guides/text-generation\n\n이번에도 구독과 좋아요 알림 설정 댓글 및 하잎보이 플리즈\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nThreads: https://bit.ly/codefactory_threads\nInstagram: https://bit.ly/codefactory_instagram\nFacebook: https://bit.ly/codefactory_facebook\nLinkedIn: https://bit.ly/codefactory_linkedin\n\n👉 바이브코딩 오픈톡방\n자", "views": 12551, "ch": "c1"}, {"id": "F0kYzwOhQyk", "title": "Gemini 4 Neon! Opus & Sol 늙크크 만들어 버리기~!", "published": "2026-11-19T02:47:16+00:00", "desc": "코팩은 채용중: https://www.codefactory.ai/careers\nhttps://youtu.be/57UgdAeM5Qs?si=IzjdzkQHS3tewMeX\nhttps://youtu.be/1AlbTXb8oPc?si=L4ZeZZtF3utoDvGG\nhttps://youtu.be/LNvBxBYvt28\n\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nThreads: https://bit.ly/codefactory_threads\nInstagram: https://bit.ly/codefactory_instagram\nFac", "views": 69542, "ch": "c1"}, {"id": "-_MCEmb0-wM", "title": "GPT 6.2 Sol! 걍 토큰 많이 먹여서 퍼포먼스 올린건가?", "published": "2026-11-18T09:00:03+00:00", "desc": "코팩은 채용중: https://www.codefactory.ai/careers\nhttps://youtu.be/hsgQjktXbrE?si=aPxy2fpTw-aNjFEj\nhttps://youtu.be/1NQj13T3ztM?si=Yoo8RF2gKdIQqh4M\nhttps://youtu.be/t2xod2KdmnI?si=gMvwgV2UDDKYeO-I\nhttps://youtu.be/57UgdAeM5Qs?si=Ht05AT5y6FQAMSac\n\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.c", "views": 32701, "ch": "c1"}, {"id": "hsgQjktXbrE", "title": "GPT 6.2 Astra! Fable보다 나은 것 같기도? 이번엔 진짜 엄청나긴 하다...", "published": "2026-11-18T07:20:35+00:00", "desc": "코팩은 채용중: https://www.codefactory.ai/careers\nhttps://youtu.be/-_MCEmb0-wM\nhttps://youtu.be/1NQj13T3ztM?si=Yoo8RF2gKdIQqh4M\nhttps://youtu.be/t2xod2KdmnI?si=gMvwgV2UDDKYeO-I\nhttps://youtu.be/57UgdAeM5Qs?si=Ht05AT5y6FQAMSac\n\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437", "views": 62886, "ch": "c1"}, {"id": "SyHM5hNPAEo", "title": "AIs might overthrow the government within a year – Paul Christiano", "published": "2026-11-16T18:08:23+00:00", "desc": "Paul Christiano is head of the Alignment Research Center. Previously, he was head of AI safety at the US AI Safety Institute. Before that, he led alignment at OpenAI, where he invented RLHF. He’s recently joined OpenAI’s board (though here he is speaking as a private citizen).\n\nPaul thinks that on the current trajectory (absent any slowing down), there is a 1 in 3 chance that we could have superintelligence powerful enough to overthrow the government within a year. (He articulates a concrete scenario).\n\nHe argues that the labs should pause further algorithmic progress until they can secure their weights and research secrets. Otherwise China could simply steal the superintelligence in the mid", "views": 629483, "ch": "c0"}, {"id": "1NHPDzpfR6Y", "title": "Recursive self-improvement has started", "published": "2026-11-13T18:37:05+00:00", "desc": "If you asked me earlier this year how far away we are from superintelligence, I’d probably have said at least the better part of a decade.\n\nBut over the last three months, from debating people on and off the podcast, I’ve updated my views a ton.\n\nLet me walk you through how my thinking has changed.\n\nIf you want to read the written version (with footnotes and links) you can check it out here: https://www.dwarkesh.com/p/rsi\n\nMusic by @tomfoxcatalog\n\n𝐓𝐈𝐌𝐄𝐒𝐓𝐀𝐌𝐏𝐒\n\n0:00:00 – AI is already speeding up AI progress\n0:02:03 – Math is a preview of what will happen to AI research\n0:11:10 – Automating the best researchers would speed up AI progress a lot\n0:14:24 – We might get a singularity or a spark\n0:", "views": 1013699, "ch": "c0"}, {"id": "t2xod2KdmnI", "title": "왜 또 좋음? Gemini 4 Hydrogen", "published": "2026-11-13T09:00:26+00:00", "desc": "코팩은 채용중: https://www.codefactory.ai/careers\nhttps://youtu.be/57UgdAeM5Qs?si=IzjdzkQHS3tewMeX\nhttps://youtu.be/1AlbTXb8oPc?si=L4ZeZZtF3utoDvGG\nhttps://youtu.be/LNvBxBYvt28\n\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nThreads: https://bit.ly/codefactory_threads\nInstagram: https://bit.ly/codefactory_instagram\nFac", "views": 83492, "ch": "c1"}, {"id": "57UgdAeM5Qs", "title": "갑자기 쓸만해져서 더 열받는 잼미니 Gemini 4 Carbon", "published": "2026-11-12T09:00:02+00:00", "desc": "코팩은 채용중: https://www.codefactory.ai/careers\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nThreads: https://bit.ly/codefactory_threads\nInstagram: https://bi", "views": 79988, "ch": "c1"}, {"id": "L4MAtCVa-IM", "title": "AI로 효율적인 광고 제작법", "published": "2026-11-11T12:07:53+00:00", "desc": "Collart AI: https://collart.app/ulink/ytb_codefactory\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nThreads: https://bit.ly/codefactory_threads\nInstagram: ", "views": 3699, "ch": "c1"}, {"id": "1NQj13T3ztM", "title": "Fable 5.2! 역시 맛있는건 또 먹어도 매번 맛있다", "published": "2026-11-10T07:25:36+00:00", "desc": "자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nThreads: https://bit.ly/codefactory_threads\nInstagram: https://bit.ly/codefactory_instagram\nFacebook: https:/", "views": 41294, "ch": "c1"}, {"id": "9t4yOJ7yfF0", "title": "Figma Agent로 완벽한 디자인 만들기", "published": "2026-11-06T11:00:23+00:00", "desc": "피그마 링크: https://psxid.figma.com/codefactory\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nThreads: https://bit.ly/codefactory_threads\nInstagram: https://bi", "views": 5331, "ch": "c1"}, {"id": "1NQwfImTseU", "title": "Which AI is the best liar?", "published": "2026-11-05T21:00:50+00:00", "desc": "I spent 20,000 dollars in API credits having different AI models play each other at Blood on the Clocktower (a Mafia or Werewolf type social deception game).\nThe results were fascinating. Models have gotten much better over the course of this year at creative on-the-spot scheming and bluffing, and also at reasoning as a team to break apart these underground conspiracies.\n\nI go through some of the most standout games these AIs played in this video. The new models are getting pretty good.  If my friends pulled off some of these moves while we were playing, I’d give them a fist bump.\nFwiw, OpenAI’s newer models are much better than Anthropic’s at this game.\n\nYou can see the full benchmark at th", "views": 185489, "ch": "c0"}, {"id": "d893Vei2Ll4", "title": "Orca로 LLM 오케스트레이션 액기스 모음", "published": "2026-11-05T09:30:36+00:00", "desc": "코드팩토리 채용중이다: https://www.codefactory.ai/careers\n\nhttps://youtu.be/y7SgV6A7tDs\nhttps://youtu.be/1AlbTXb8oPc\n\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nT", "views": 52302, "ch": "c1"}, {"id": "TxnVTk72a3E", "title": "ego lite 드디어 윈도즈 버전 출시! 역대 가장 인기 있었던 브라우저", "published": "2026-11-02T11:00:24+00:00", "desc": "ego lite 링크: https://link.ego.app/codefactory2\n\n자유 주제 톡방 (1000명): https://open.kakao.com/o/gg2S2GBc\n클로드 코드 톡방 (3500명): https://open.kakao.com/o/gDUhYNDh\n커서/안티그래비티 톡방 (700명): https://open.kakao.com/o/g9QCXSci\n\n오늘의 썸네일을 만든 AI 딱테잎: https://youtu.be/6WtHXFG7sQM\n디자인까지 점령한 클로드! 클로드 디자인: https://youtu.be/1GFbmyDJgqk\n디자인에 이어서 영상 편집까지 해주는 클로드: https://youtu.be/LNvBxBYvt28\n\n📕 국내 최초 안티그래비티 완벽 가이드 https://bit.ly/4sHpSlL\n\n📕 국내 최초 클로드 코드 완벽 가이드 https://bit.ly/4lEuMvd\n\n✉️ 최신 AI및 프로그래밍 무료 메일링 리스트 https://page.stibee.com/subscriptions/437644\n\n⭐️ 코드팩토리 통합링크 (모든 강의 및 서적) ⭐️\nhttps://links.codefactory.ai\n\n👉 SNS\nX(Twitter): https://bit.ly/codefactory_x\nThreads: https://bit.ly/codefactory_threads\nInstagram: https:", "views": 34931, "ch": "c1"}, {"id": "f0J_EeW42Lo", "title": "What Robert Caro learned about power after studying it for 50 years", "published": "2026-10-30T17:18:35+00:00", "desc": "𝐄𝐏𝐈𝐒𝐎𝐃𝐄 𝐋𝐈𝐍𝐊𝐒\n* Transcript: https://www.dwarkesh.com/p/robert-caro\n* Apple Podcasts: https://podcasts.apple.com/us/podcast/robert-caro-the-master-biographer-reflects-at-91/id1516093381?i=1000798931746\n* Spotify: https://open.spotify.com/episode/4qFEcgsHB5hAnRoGw0Ypiv\n\n𝐒𝐏𝐎𝐍𝐒𝐎𝐑𝐒\n* Antithesis lets you run thorough simulation tests on every PR your coding agents ship. That’s because Antithesis is FAST. On a recent project, it packed fifteen hours of simulation into each fifteen-minute run: every change could be tested in thousands of hostile worlds before being merged. Every minute your software spends in Antithesis is one of the unluckiest hours it will ever experience. Learn more at https://an", "views": 393583, "ch": "c0"}, {"id": "FdFkx6Sqprg", "title": "Seedance 2.5로 모션 그래픽 9개 한 번에 만들기 | BytePlus 실전 자동화", "published": "2026-10-30T11:00:12+00:00", "desc": "#seedance25 #Seedance25 #BytePlus #Seedance25API\n\n📌 BytePlus에서 절반 가격에 Seedance 2.5를 사용해보세요 : https://bit.ly/4xfZAs2\n🚀 BytePlus API 설정 자료 받기 : https://drive.google.com/drive/u/1/folders/1FTW19WWEtEcMKJJFGkjrvs4xw-aEoPz_\n\n영상 제작할 때 가장 머리 아픈 게 뭘까요? 아이디어 짜고 대본 쓰는 것도 일인데, 막상 렌더링하고 생성하려고 하면 비싼 비용에 끝없는 대기 시간까지… 사실 저도 오랫동안 골머리를 썩었습니다.\n\n그래서 이번엔 작정하고 '알짜배기 노하우'를 준비했습니다! 이번 영상에서는 GPT로 기획하고 BytePlus Seedance 2.5 공식 API를 연동해, 영상 생성 파이프라인을 처음부터 끝까지 100% 자동화하는 방법을 보여드릴게요. 단순한 설명에 그치지 않고, '한 번에 영상 9편 일괄 생성하기' 실무와 실제 들어간 비용까지 영수증 까듯 솔직하게 전부 공개합니다! 번거로운 수작업 편집에서 벗어나 영상 한 편당 제작 단가를 획기적으로 낮추고 싶다면, 이번 영상이 확실한 해답이 될 거예요. 지금 바로 영상에서 확인해보세요!\n\n타임스탬프\n0:00 영상 제작 시 겪는 현실적인 고충\n0:30 BytePlus의 3가지 핵심 강점\n2:45 GPT 프롬프트 구성 &a", "views": 44690, "ch": "c1"}, {"id": "kX_WmQK_tt0", "title": "What Robert Caro’s books taught me about power", "published": "2026-10-29T16:51:24+00:00", "desc": "I recently got to interview Robert Caro, who is my favorite author of all time.\n\nThis gave me the excuse to reread his biographies of Lyndon Johnson and Robert Moses. I decided to compile their lessons about power into this video essay.\n\nThanks to Max Farrens, who paired with me in writing the script for this video essay, and to Aaron and Ishan, who produced this video essay.\n\nMusic by Tom Fox @tomfoxcatalog \n\nIf you just want to read the essay: https://www.dwarkesh.com/p/lessons-in-power", "views": 294377, "ch": "c0"}, {"id": "frYSOKvNiiE", "title": "What will computer chips look like in 2045?", "published": "2026-10-22T16:00:07+00:00", "desc": "I spent two days touring Intel’s most advanced fab and talking to its technical leadership to understand what the chips of the future will look like.\n\nA lot of what's coming next – gate-all-around transistors, backside power, CFET, hybrid bonding – is hard to follow without actually seeing it, so we made all the awesome animated explainers that I wish I had while I was prepping.\n\nI also asked Intel’s leadership how the semiconductor industry will cope with the enormous shock in demand from AI.\n\nAI compute has grown 3x a year for the last decade, but according to Intel's CTO, Intel could only double leading-edge wafer production with today’s global stock of chipmaking tools.\n\nWhat kinds of tr", "views": 367927, "ch": "c0"}, {"id": "LwQQ7nBCGSs", "title": "How did a few hundred Spanish soldiers topple two empires? – Si Sheppard", "published": "2026-10-01T16:00:01+00:00", "desc": "New episode with military historian Si Sheppard.\n\nThe conquests of the Aztec and Inca empires might be the most shocking events in human history. Hernan Cortés and some hundreds of Conquistadors landed on a new continent they knew basically nothing about, and within 2 and a half years, conquered the 6 million strong Aztec empire.\n\nThen, a decade later, Francisco Pizarro did the same thing to an Incan Empire of some 10 million inhabitants.\n\nIn both cases, the Conquistadors consistently beat native armies while being literally 100x (or even in some cases 1000x) outnumbered - and in many cases, did so without taking a single casualty.\n\nAnd they did this with 99% of their military forces being m", "views": 906006, "ch": "c0"}, {"id": "f6cjAEr08qk", "title": "Sarah Paine — Why wars are so difficult to end", "published": "2026-09-25T18:04:31+00:00", "desc": "This is the final lecture in our series with Sarah Paine, and it's a fitting place to end.\n\nSarah tackles war termination: why wars are easy to start, hard to end, and even harder to end on the terms you wanted. Using the Russo-Japanese War as a model, she explains what goes wrong when regional wars escalate into global ones, or when conventional victories turn into endless insurgencies. It's especially relevant given what's going on today.\n\nAs we wrap up, I want to thank Sarah for doing this with me. It's been a real privilege to share her lectures with all of you. Thanks for watching.\n\n𝐓𝐈𝐌𝐄𝐒𝐓𝐀𝐌𝐏𝐒\n 00:00:00 – How Japan beat a far bigger Russia\n 00:08:18 – Clausewitz's culminating points of ", "views": 1799679, "ch": "c0"}, {"id": "6AgOfiZOWiY", "title": "OpenAI researcher on agent swarms & recursive self-improvement", "published": "2026-09-17T15:58:24+00:00", "desc": "New episode with Noam Brown.\n\nWe talk about multi-agent, Navier-Stokes, and what the current explosion of maths progress tells us about what happens once you automate AI research.\nAnd we also discuss how we will know if the models are actually aligned before we kick off RSI.\n\n𝐄𝐏𝐈𝐒𝐎𝐃𝐄 𝐋𝐈𝐍𝐊𝐒\n* Transcript: https://www.dwarkesh.com/p/noam-brown\n* Apple Podcasts: https://podcasts.apple.com/us/podcast/noam-brown-agent-swarms-alignment-recursive-self-improvement/id1516093381?i=1000790373289\n* Spotify: https://open.spotify.com/episode/3ngDaNm2UVDH0BsMUYVwcG?si=E_7EYGCoTn-rJbMUJLR7CQ\n\n𝐒𝐏𝐎𝐍𝐒𝐎𝐑𝐒\n* Jane Street has been interested in AI for a lot longer than you'd think, and not just for trading. In 2011", "views": 726916, "ch": "c0"}, {"id": "PrSf7IOYu-I", "title": "AI researchers debate how close we are to recursive self-improvement", "published": "2026-09-11T16:54:50+00:00", "desc": "New episode with John Schulman, Charlie O’Neill, and Beren Millidge.\n\nI got together with some of the most insightful AI researchers I know who are at the openish companies, because I wanted to hear the details of what's actually happening at the frontier and what comes next.\n\n𝐄𝐏𝐈𝐒𝐎𝐃𝐄 𝐋𝐈𝐍𝐊𝐒\n* Transcript: https://www.dwarkesh.com/p/john-beren-charlie\n* Apple Podcasts: https://podcasts.apple.com/us/podcast/ai-researchers-debate-how-close-we-are-to-recursive/id1516093381?i=1000789067132\n* Spotify: https://open.spotify.com/episode/0ePd4PUqCpN78hCjVRH0fr?si=wGvk7u5XQwaLfyrvysdIJQ\n\n𝐒𝐏𝐎𝐍𝐒𝐎𝐑𝐒\n* Antithesis helps you trust your code. As agents generate more and more of your software, the bottleneck sh", "views": 560530, "ch": "c0"}, {"id": "X50zezLFWWI", "title": "Ajeya Cotra – \"This might be the clearest warning shot we ever get\"", "published": "2026-09-01T16:03:54+00:00", "desc": "Ajeya Cotra is a researcher at METR, where she works on threat modeling for loss-of-control risks from advanced AI. Before that, she led the technical AI safety program at what is now Coefficient Giving. \n\nShe is one the three authors of METR and Redwood Research’s “Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident”.\n\nWe go through not only what she and her coauthors discovered during this investigation, but what it means for how we should train future, smarter AIs which might be involved in the process of recursive self-improvement.\n\nRead Ajeya's takeaways from this incident here: https://www.planned-obsolescence.o", "views": 1808000, "ch": "c0"}, {"id": "u15N3l4RT80", "title": "The OpenAI/Hugging Face attack, clearly explained", "published": "2026-08-31T20:49:34+00:00", "desc": "This is a video version of a post I wrote. If you want to read the original you can check it out here: https://www.dwarkesh.com/p/openai-huggingface\n\nOr listen to it on Spotify: https://open.spotify.com/episode/3twazfjzERPbaBx1zHZtG2?si=23PAgS7qTsqJCLsxuTX1VQ\n\nOr Apple Podcasts: https://podcasts.apple.com/us/podcast/the-rise-and-fall-of-agent-civilizations/id1516093381?i=1000787053246", "views": 1224159, "ch": "c0"}]}</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById("feed-data").textContent);
+  const CH = Object.fromEntries(DATA.channels.map(c => [c.key, c]));
+  const color = key => "var(--c" + (parseInt(key.slice(1), 10) % 6) + ")";
+  const VID = /^[A-Za-z0-9_-]{11}$/;
+  const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const watched = new Set(store.get("feed.watched", []));
+  const lastVisit = store.get("feed.lastVisit", null);
+  store.set("feed.lastVisit", new Date().toISOString());
+  let filter = store.get("feed.filter", "all");
+  if (filter !== "all" && !CH[filter]) filter = "all";
+  let playingId = null;
+  const unwatchedBox = document.getElementById("unwatched");
+  unwatchedBox.checked = !!store.get("feed.unwatchedOnly", false);
+
+  const kst = iso => new Date(new Date(iso).getTime() + 9 * 3600e3);
+  const dayKey = iso => kst(iso).toISOString().slice(0, 10);
+  function rel(iso) {
+    const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400e3);
+    if (d <= 0) return "오늘"; if (d === 1) return "어제";
+    if (d < 7) return d + "일 전"; if (d < 31) return Math.floor(d / 7) + "주 전";
+    return Math.floor(d / 30) + "달 전";
+  }
+  function views(n) {
+    if (n == null) return null;
+    if (n >= 1e8) return "조회 " + (n / 1e8).toFixed(1).replace(/\.0$/, "") + "억";
+    if (n >= 1e4) return "조회 " + (n / 1e4).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, "") + "만";
+    return "조회 " + n.toLocaleString("ko-KR");
+  }
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // 채널 카드와 필터 버튼
+  const src = document.getElementById("sources");
+  const seg = document.getElementById("seg");
+  seg.append(el("button", { type: "button", id: "f-all", "data-f": "all" }, "전체"));
+  DATA.channels.forEach(c => {
+    const card = el("div", { class: "source" });
+    card.style.setProperty("--chan", color(c.key));
+    const name = el("div", { class: "name" });
+    name.append(el("span", { class: "dot" }), document.createTextNode(c.name));
+    const stat = el("span", { class: "stat" });
+    stat.append("최근 업로드 ", el("b", {}, String(c.recentUploads)), "개 중 쇼츠 ", el("b", {}, String(c.shortsSkipped)), "개 걸러냄");
+    card.append(name);
+    if (c.handle) card.append(el("span", { class: "stat mono" }, c.handle));
+    card.append(stat);
+    src.append(card);
+    seg.append(el("button", { type: "button", id: "f-" + c.key, "data-f": c.key }, c.name));
+  });
+
+  const built = new Date(DATA.builtAt);
+  document.getElementById("built").textContent =
+    "마지막 갱신: " + built.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }) + " (한국 시간)";
+
+  function render() {
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+    const list = document.getElementById("list");
+    list.replaceChildren();
+    const vids = DATA.videos.filter(v => VID.test(v.id) && (filter === "all" || v.ch === filter) &&
+      !(unwatchedBox.checked && watched.has(v.id) && v.id !== playingId));
+
+    const banner = document.getElementById("banner");
+    const fresh = lastVisit ? DATA.videos.filter(v => v.published > lastVisit).length : 0;
+    banner.hidden = !fresh;
+    banner.textContent = fresh ? "지난 방문 이후 새 영상 " + fresh + "개" : "";
+
+    if (!vids.length) { list.append(el("p", { class: "empty" }, "조건에 맞는 영상이 없습니다. “안 본 영상만”을 끄거나 다른 채널을 골라 보세요.")); return; }
+
+    const groups = new Map();
+    vids.forEach(v => { const k = dayKey(v.published); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(v); });
+    for (const [k, items] of groups) {
+      const day = el("section", { class: "day" });
+      const d = new Date(k + "T00:00:00Z");
+      const date = el("div", { class: "date mono" });
+      date.append(el("strong", {}, k.slice(5).replace("-", ".") + " " + WEEK[d.getUTCDay()]), document.createTextNode(rel(items[0].published)));
+      const box = el("div", { class: "items" });
+      items.forEach(v => box.append(item(v)));
+      day.append(date, box);
+      list.append(day);
+    }
+  }
+
+  function thumb(v) {
+    const b = el("button", { type: "button", "aria-label": v.title + " 재생" });
+    const img = el("img", { src: "https://i.ytimg.com/vi/" + v.id + "/hq2.jpg", alt: "", loading: "lazy", decoding: "async" });
+    img.addEventListener("error", () => {
+      if (!img.dataset.fallback) { img.dataset.fallback = "1"; img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"; }
+      else img.remove();
+    });
+    b.append(img, el("span", { class: "play" }, "▶ 재생"));
+    b.addEventListener("click", () => play(v.id));
+    return b;
+  }
+
+  function item(v) {
+    const seen = watched.has(v.id);
+    const isPlaying = playingId === v.id;
+    const wrap = el("article", { class: "item" + (seen ? " watched" : "") + (isPlaying ? " playing" : ""), id: "v-" + v.id });
+    wrap.style.setProperty("--chan", color(v.ch));
+
+    const media = el("div", { class: "media" });
+    if (isPlaying) {
+      media.append(el("iframe", {
+        src: "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0&playsinline=1",
+        title: v.title,
+        allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+        allowfullscreen: "",
+        referrerpolicy: "strict-origin-when-cross-origin"
+      }));
+    } else {
+      media.append(thumb(v));
+    }
+
+    const body = el("div", { class: "body" });
+    const chan = el("div", { class: "chan" }, (CH[v.ch] && CH[v.ch].name) || "");
+    if (lastVisit && v.published > lastVisit) chan.append(el("span", { class: "pill new" }, "새 영상"));
+    if (seen) chan.append(el("span", { class: "pill seen" }, "봤음"));
+
+    const title = el("button", { type: "button", class: "title" }, v.title);
+    title.addEventListener("click", () => play(v.id));
+
+    const metaParts = [kst(v.published).toISOString().slice(11, 16) + " 업로드", views(v.views)].filter(Boolean);
+    const meta = el("div", { class: "meta mono" }, metaParts.join(" · "));
+
+    const actions = el("div", { class: "actions" });
+    if (isPlaying) {
+      const stop = el("button", { type: "button" }, "플레이어 닫기");
+      stop.addEventListener("click", () => { playingId = null; render(); });
+      actions.append(stop);
+    }
+    const yt = el("a", { href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener noreferrer" }, "유튜브에서 열기");
+    yt.addEventListener("click", () => mark(v.id, true));
+    const b = el("button", { type: "button", id: "w-" + v.id }, seen ? "안 본 것으로 되돌리기" : "봤음으로 표시");
+    b.addEventListener("click", () => mark(v.id, !watched.has(v.id)));
+    actions.append(yt, b);
+
+    body.append(chan, title, meta, actions);
+    if (v.desc) {
+      const det = el("details");
+      det.append(el("summary", {}, "설명 보기"), el("p", {}, v.desc));
+      body.append(det);
+    }
+    wrap.append(media, body);
+    return wrap;
+  }
+
+  function play(id) {
+    playingId = id;
+    watched.add(id);
+    store.set("feed.watched", [...watched]);
+    render();
+    const node = document.getElementById("v-" + id);
+    if (node) node.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  function mark(id, on) {
+    if (on) watched.add(id); else watched.delete(id);
+    store.set("feed.watched", [...watched]);
+    setTimeout(render, 0);
+  }
+
+  seg.addEventListener("click", e => {
+    const f = e.target.closest("button")?.dataset.f; if (!f) return;
+    filter = f; store.set("feed.filter", f); render();
+  });
+  unwatchedBox.addEventListener("change", () => { store.set("feed.unwatchedOnly", unwatchedBox.checked); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

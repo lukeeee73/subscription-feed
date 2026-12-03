@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<title>롱폼 구독 피드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 방송 편성표처럼 왼쪽에 날짜 열, 오른쪽에 그날 올라온 영상. 썸네일은 영상 중간 장면, 재생은 페이지 안에서. */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #161a22;
+  --muted: #5c6370;
+  --rule: #dfe2e8;
+  --shade: #e6e8ed;
+  --new: #c2410c;
+  --focus: #2c55b8;
+  --c0: #2c55b8; --c1: #0c7d62; --c2: #9a3fb5; --c3: #b45309; --c4: #be123c; --c5: #0e7490;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b; --surface: #1a1e26; --ink: #e8eaef; --muted: #9aa1ad; --rule: #2a303b; --shade: #232833;
+    --new: #fb923c; --focus: #8aa8f0;
+    --c0: #8aa8f0; --c1: #5cc9a8; --c2: #d29be6; --c3: #f0b35e; --c4: #f58aa3; --c5: #67c6dc;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body);
+  font-size: 15px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+img { max-width: 100%; }
+.wrap { max-width: 860px; margin: 0 auto; padding-block: 40px 64px; display: grid; gap: 28px; }
+header { display: grid; gap: 10px; }
+h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.source { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.source .name { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--chan, var(--muted)); }
+.source .stat { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.source .stat b { color: var(--ink); font-weight: 600; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--rule); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--muted); padding: 6px 14px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.toggle input { width: 16px; height: 16px; accent-color: var(--ink); }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.banner { font-size: 14px; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--new); border-radius: 6px; padding: 8px 12px; }
+
+.day { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding-block: 16px; border-top: 1px solid var(--rule); }
+.day:first-child { border-top: 0; }
+.date { padding-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.date strong { display: block; color: var(--ink); font-size: 15px; font-weight: 500; }
+.items { display: grid; gap: 22px; min-width: 0; }
+
+.item { display: grid; grid-template-columns: 220px 1fr; gap: 6px 16px; min-width: 0; align-items: start; }
+.item.playing { grid-template-columns: 1fr; }
+.media { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--shade); }
+.media button { all: unset; cursor: pointer; display: block; width: 100%; height: 100%; position: relative; }
+.media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.media .play { position: absolute; left: 8px; bottom: 8px; font-size: 12px; font-weight: 600; color: #fff; background: rgba(0,0,0,.72); border-radius: 4px; padding: 2px 8px; }
+.media iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media button:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.item.watched .media img { opacity: .55; }
+.body { display: grid; gap: 4px; min-width: 0; }
+.item.watched .title { color: var(--muted); font-weight: 500; }
+.chan { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--chan, var(--muted)); }
+.pill { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; border: 1px solid currentColor; }
+.pill.new { color: var(--new); }
+.pill.seen { color: var(--muted); }
+.title { all: unset; cursor: pointer; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
+.title:hover { text-decoration: underline; text-underline-offset: 3px; }
+.meta { font-size: 13px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; align-items: center; }
+.actions a, .actions button { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.actions a:hover, .actions button:hover { color: var(--ink); text-decoration-color: currentColor; }
+details { font-size: 14px; color: var(--muted); }
+details summary { cursor: pointer; font-size: 13px; width: fit-content; }
+details p { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; max-width: 65ch; }
+.empty { color: var(--muted); padding: 24px 0; }
+footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 4px; }
+footer a { color: inherit; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 24px; }
+  .day { grid-template-columns: 1fr; gap: 10px; }
+  .date strong { display: inline; margin-right: 6px; }
+  .item { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>롱폼 구독 피드</h1>
+    <p class="sub">구독 채널의 새 영상만 올라온 순서대로 보여 줍니다. 알고리즘 추천과 쇼츠는 없습니다.</p>
+  </header>
+
+  <section class="sources" id="sources" aria-label="구독 채널"></section>
+
+  <div class="controls">
+    <div class="seg" role="group" aria-label="채널 고르기" id="seg"></div>
+    <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> 안 본 영상만</label>
+  </div>
+
+  <div class="banner" id="banner" hidden></div>
+  <main id="list" aria-live="polite"></main>
+
+  <footer>
+    <span id="built"></span>
+    <span>썸네일이나 제목을 누르면 이 페이지 안에서 재생됩니다. 업로더가 외부 재생을 막은 영상은 “유튜브에서 열기”를 쓰세요.</span>
+    <span>매일 06:17, 18:17(한국 시간)에 자동으로 갱신됩니다. 채널 추가는 <a href="https://github.com/lukeeee73/subscription-feed/blob/main/channels.json">channels.json</a>에서 합니다.</span>
+  </footer>
+</div>
+
+<script id="feed-data" type="application/json">__FEED_DATA__</script>
+<script>
+(function () {
+  const DATA = JSON.parse(document.getElementById("feed-data").textContent);
+  const CH = Object.fromEntries(DATA.channels.map(c => [c.key, c]));
+  const color = key => "var(--c" + (parseInt(key.slice(1), 10) % 6) + ")";
+  const VID = /^[A-Za-z0-9_-]{11}$/;
+  const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const watched = new Set(store.get("feed.watched", []));
+  const lastVisit = store.get("feed.lastVisit", null);
+  store.set("feed.lastVisit", new Date().toISOString());
+  let filter = store.get("feed.filter", "all");
+  if (filter !== "all" && !CH[filter]) filter = "all";
+  let playingId = null;
+  const unwatchedBox = document.getElementById("unwatched");
+  unwatchedBox.checked = !!store.get("feed.unwatchedOnly", false);
+
+  const kst = iso => new Date(new Date(iso).getTime() + 9 * 3600e3);
+  const dayKey = iso => kst(iso).toISOString().slice(0, 10);
+  function rel(iso) {
+    const d = Math.floor((Date.now() - new Date(iso).getTime()) / 86400e3);
+    if (d <= 0) return "오늘"; if (d === 1) return "어제";
+    if (d < 7) return d + "일 전"; if (d < 31) return Math.floor(d / 7) + "주 전";
+    return Math.floor(d / 30) + "달 전";
+  }
+  function views(n) {
+    if (n == null) return null;
+    if (n >= 1e8) return "조회 " + (n / 1e8).toFixed(1).replace(/\.0$/, "") + "억";
+    if (n >= 1e4) return "조회 " + (n / 1e4).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, "") + "만";
+    return "조회 " + n.toLocaleString("ko-KR");
+  }
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // 채널 카드와 필터 버튼
+  const src = document.getElementById("sources");
+  const seg = document.getElementById("seg");
+  seg.append(el("button", { type: "button", id: "f-all", "data-f": "all" }, "전체"));
+  DATA.channels.forEach(c => {
+    const card = el("div", { class: "source" });
+    card.style.setProperty("--chan", color(c.key));
+    const name = el("div", { class: "name" });
+    name.append(el("span", { class: "dot" }), document.createTextNode(c.name));
+    const stat = el("span", { class: "stat" });
+    stat.append("최근 업로드 ", el("b", {}, String(c.recentUploads)), "개 중 쇼츠 ", el("b", {}, String(c.shortsSkipped)), "개 걸러냄");
+    card.append(name);
+    if (c.handle) card.append(el("span", { class: "stat mono" }, c.handle));
+    card.append(stat);
+    src.append(card);
+    seg.append(el("button", { type: "button", id: "f-" + c.key, "data-f": c.key }, c.name));
+  });
+
+  const built = new Date(DATA.builtAt);
+  document.getElementById("built").textContent =
+    "마지막 갱신: " + built.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }) + " (한국 시간)";
+
+  function render() {
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
+    const list = document.getElementById("list");
+    list.replaceChildren();
+    const vids = DATA.videos.filter(v => VID.test(v.id) && (filter === "all" || v.ch === filter) &&
+      !(unwatchedBox.checked && watched.has(v.id) && v.id !== playingId));
+
+    const banner = document.getElementById("banner");
+    const fresh = lastVisit ? DATA.videos.filter(v => v.published > lastVisit).length : 0;
+    banner.hidden = !fresh;
+    banner.textContent = fresh ? "지난 방문 이후 새 영상 " + fresh + "개" : "";
+
+    if (!vids.length) { list.append(el("p", { class: "empty" }, "조건에 맞는 영상이 없습니다. “안 본 영상만”을 끄거나 다른 채널을 골라 보세요.")); return; }
+
+    const groups = new Map();
+    vids.forEach(v => { const k = dayKey(v.published); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(v); });
+    for (const [k, items] of groups) {
+      const day = el("section", { class: "day" });
+      const d = new Date(k + "T00:00:00Z");
+      const date = el("div", { class: "date mono" });
+      date.append(el("strong", {}, k.slice(5).replace("-", ".") + " " + WEEK[d.getUTCDay()]), document.createTextNode(rel(items[0].published)));
+      const box = el("div", { class: "items" });
+      items.forEach(v => box.append(item(v)));
+      day.append(date, box);
+      list.append(day);
+    }
+  }
+
+  function thumb(v) {
+    const b = el("button", { type: "button", "aria-label": v.title + " 재생" });
+    const img = el("img", { src: "https://i.ytimg.com/vi/" + v.id + "/hq2.jpg", alt: "", loading: "lazy", decoding: "async" });
+    img.addEventListener("error", () => {
+      if (!img.dataset.fallback) { img.dataset.fallback = "1"; img.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"; }
+      else img.remove();
+    });
+    b.append(img, el("span", { class: "play" }, "▶ 재생"));
+    b.addEventListener("click", () => play(v.id));
+    return b;
+  }
+
+  function item(v) {
+    const seen = watched.has(v.id);
+    const isPlaying = playingId === v.id;
+    const wrap = el("article", { class: "item" + (seen ? " watched" : "") + (isPlaying ? " playing" : ""), id: "v-" + v.id });
+    wrap.style.setProperty("--chan", color(v.ch));
+
+    const media = el("div", { class: "media" });
+    if (isPlaying) {
+      media.append(el("iframe", {
+        src: "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0&playsinline=1",
+        title: v.title,
+        allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+        allowfullscreen: "",
+        referrerpolicy: "strict-origin-when-cross-origin"
+      }));
+    } else {
+      media.append(thumb(v));
+    }
+
+    const body = el("div", { class: "body" });
+    const chan = el("div", { class: "chan" }, (CH[v.ch] && CH[v.ch].name) || "");
+    if (lastVisit && v.published > lastVisit) chan.append(el("span", { class: "pill new" }, "새 영상"));
+    if (seen) chan.append(el("span", { class: "pill seen" }, "봤음"));
+
+    const title = el("button", { type: "button", class: "title" }, v.title);
+    title.addEventListener("click", () => play(v.id));
+
+    const metaParts = [kst(v.published).toISOString().slice(11, 16) + " 업로드", views(v.views)].filter(Boolean);
+    const meta = el("div", { class: "meta mono" }, metaParts.join(" · "));
+
+    const actions = el("div", { class: "actions" });
+    if (isPlaying) {
+      const stop = el("button", { type: "button" }, "플레이어 닫기");
+      stop.addEventListener("click", () => { playingId = null; render(); });
+      actions.append(stop);
+    }
+    const yt = el("a", { href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener noreferrer" }, "유튜브에서 열기");
+    yt.addEventListener("click", () => mark(v.id, true));
+    const b = el("button", { type: "button", id: "w-" + v.id }, seen ? "안 본 것으로 되돌리기" : "봤음으로 표시");
+    b.addEventListener("click", () => mark(v.id, !watched.has(v.id)));
+    actions.append(yt, b);
+
+    body.append(chan, title, meta, actions);
+    if (v.desc) {
+      const det = el("details");
+      det.append(el("summary", {}, "설명 보기"), el("p", {}, v.desc));
+      body.append(det);
+    }
+    wrap.append(media, body);
+    return wrap;
+  }
+
+  function play(id) {
+    playingId = id;
+    watched.add(id);
+    store.set("feed.watched", [...watched]);
+    render();
+    const node = document.getElementById("v-" + id);
+    if (node) node.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  function mark(id, on) {
+    if (on) watched.add(id); else watched.delete(id);
+    store.set("feed.watched", [...watched]);
+    setTimeout(render, 0);
+  }
+
+  seg.addEventListener("click", e => {
+    const f = e.target.closest("button")?.dataset.f; if (!f) return;
+    filter = f; store.set("feed.filter", f); render();
+  });
+  unwatchedBox.addEventListener("change", () => { store.set("feed.unwatchedOnly", unwatchedBox.checked); render(); });
+  render();
+})();
+</script>
+</body>
+</html>
