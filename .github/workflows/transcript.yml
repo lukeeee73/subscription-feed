@@ -26,6 +26,7 @@ jobs:
       - name: 자막 받기 → 주제 나누기 → 한국어 전문
         env:
           ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}
           VIDEO_ID: ${{ inputs.video_id }}
         run: python3 make_transcript.py "$VIDEO_ID"

@@ -33,7 +33,8 @@ sequenceDiagram
   participant W as Luke_wiki
   L->>P: 대본 만들기 클릭
   P->>A: workflow_dispatch (video_id)
-  A->>Y: 자막 받기 (사람 자막 우선, 없으면 자동 자막)
+  A->>Y: 3-A 유튜브 자막 받기 시도
+  Note over A,Y: 유튜브가 GitHub 서버를 막으면<br/>3-B Gemini가 영상 URL을 직접 읽고 20분씩 받아쓰기
   A->>C: 전체 자막 → 화자와 주제 경계
   A->>C: 주제별 한국어 전문 (군말만 제거, 요약 없음)
   A->>P: transcripts/ID.json 커밋
@@ -46,18 +47,22 @@ sequenceDiagram
 - 대본(`transcripts/`)과 메모(`notes/`)는 이 공개 레포에 저장되어 누구나 볼 수 있습니다. 토큰이 없는 방문자에게는 메모가 읽기 전용으로 보입니다.
 - 위키 노트는 Luke_wiki의 기본 브랜치 `inbox/`에 들어갑니다. 같은 영상을 다시 보내면 같은 파일을 갱신합니다.
 
-### 필요한 비밀값 2개
+### 필요한 비밀값 3개
 
 | 무엇 | 어디에 | 이름 | 권한 |
 |---|---|---|---|
 | Claude API 키 | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `CLAUDE_API_KEY` | — |
+| Gemini API 키 ([Google AI Studio](https://aistudio.google.com/apikey)) | 위와 같은 곳 | `GEMINI_API_KEY` | — |
 | GitHub fine-grained 토큰 | watch.html 맨 아래 "주인 설정" (이 브라우저에만 저장) | — | 저장소: `subscription-feed`, `Luke_wiki` / Contents: 읽기·쓰기 / Actions: 읽기·쓰기 |
 
-선택: 유튜브가 GitHub 서버의 자막 요청을 막으면 `YT_PROXY_URL` 시크릿(`http://user:pass@host:port`)에 프록시를 넣으면 그 경로로 받습니다.
+유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 대부분 막습니다. 그래서 받아쓰기는 사실상 Gemini가 합니다. 구글이 영상을 직접 읽기 때문에 막히지 않고, 화자 구분도 해 줍니다.
+
+선택: 유튜브 자막을 직접 받고 싶으면 `YT_PROXY_URL` 시크릿(`http://user:pass@host:port`)에 프록시를 넣으면 그 경로로 받습니다.
 
 ### 모델과 비용
 
 - `claude-opus-5-5`, 주제 나누기 effort `high`, 번역 effort `medium`. 바꾸려면 워크플로 환경 변수 `TRANSCRIPT_MODEL`, `SEGMENT_EFFORT`, `TRANSLATE_EFFORT`.
+- 받아쓰기: `gemini-flash-latest`(`GEMINI_MODEL`로 변경), 저해상도·20초에 한 장면만 보고 소리 위주로 읽음. 1시간에 약 10만 토큰.
 - 2시간 인터뷰 기준 입력 약 5만 토큰, 출력 약 10만 토큰 안팎 → 대략 $2~4. 실제 사용량은 Actions 로그 마지막 줄과 `transcripts/ID.json`의 `usage`에 남습니다.
 - 모델이 거절하면 서버 쪽 대체 모델로 다시 시도합니다 (`fallbacks: "default"`).
 

@@ -4,7 +4,8 @@
 결과: transcripts/<video_id>.json  (페이지가 그대로 읽는다)
 
 순서
-  1. 자막 받기 (youtube-transcript-api). 사람이 단 자막이 있으면 그것, 없으면 자동 자막.
+  1. 받아쓰기. 먼저 유튜브 자막(youtube-transcript-api)을 시도하고, 유튜브가 GitHub 서버를 막으면
+     Gemini에 영상 URL을 넘겨 20분씩 받아쓰게 한다 (구글이 영상을 직접 읽으므로 막히지 않는다).
   2. 전체 자막을 한 번에 보내 화자와 주제 경계를 정한다.        (Claude 1회)
   3. 주제마다(긴 주제는 잘라서) 한국어 전문으로 옮긴다.          (Claude 여러 회, 동시에 4개)
      - 요약하지 않는다. 숨소리·"음"·"어"·"you know"·말 더듬기·반복만 걷어 낸다.
@@ -15,10 +16,14 @@
   TRANSCRIPT_MODEL    기본 claude-opus-5-5
   SEGMENT_EFFORT      주제 나누기 effort, 기본 high
   TRANSLATE_EFFORT    번역 effort, 기본 medium
-  YT_PROXY_URL        선택. 유튜브가 Actions IP를 막을 때 쓸 프록시 (http://user:pass@host:port)
+  GEMINI_API_KEY      유튜브 자막이 막힐 때 받아쓰기용 (Google AI Studio 키)
+  GEMINI_MODEL        기본 gemini-flash-latest
+  YT_PROXY_URL        선택. 유튜브 자막을 프록시로 받을 때 (http://user:pass@host:port)
 """
 import concurrent.futures
 import datetime
+import time
+import urllib.error
 import json
 import os
 import re
@@ -43,9 +48,125 @@ client = anthropic.Anthropic(max_retries=5)
 usage_total = {"input_tokens": 0, "output_tokens": 0, "calls": 0, "fallbacks": 0}
 
 
-# ---------- 1. 자막 ----------
+# ---------- 1. 받아쓰기 ----------
 
 def fetch_captions(video_id):
+    try:
+        return fetch_youtube_captions(video_id)
+    except SystemExit:
+        raise
+    except Exception as e:
+        print(f"유튜브 자막을 못 받았습니다: {type(e).__name__}")
+        if not os.environ.get("GEMINI_API_KEY"):
+            raise SystemExit("유튜브가 이 서버의 자막 요청을 막았습니다. GEMINI_API_KEY 시크릿을 넣으면 Gemini 받아쓰기로 대신합니다.")
+        return gemini_transcribe(video_id)
+
+
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+CLIP = 1200  # Gemini에 한 번에 보내는 길이 (초)
+GEMINI_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "language": {"type": "STRING"},
+        "segments": {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+            "time": {"type": "STRING"}, "speaker": {"type": "STRING"}, "text": {"type": "STRING"}},
+            "required": ["time", "speaker", "text"]}},
+    },
+    "required": ["language", "segments"],
+}
+
+
+def parse_time(t):
+    nums = [int(x) for x in re.findall(r"\d+", t or "")][-3:]
+    sec = 0
+    for n in nums:
+        sec = sec * 60 + n
+    return sec
+
+
+class PastEnd(Exception):
+    pass
+
+
+def gemini_call(video_id, start, known):
+    prompt = (
+        "Transcribe all speech in this clip verbatim, in the language it is spoken. Do not translate, summarize or skip anything.\n"
+        "- One segment per one or two sentences.\n"
+        "- time: where the segment starts, as H:MM:SS measured from the start of the FULL video "
+        f"(this clip starts at {start // 3600}:{start % 3600 // 60:02d}:{start % 60:02d}).\n"
+        "- speaker: the person's name if it is stated or shown, otherwise a stable label such as A, B."
+        + (f" Speakers already identified earlier in this video: {', '.join(sorted(known))}." if known else "") + "\n"
+        "- language: the ISO 639-1 code of the main spoken language.\n"
+        "If there is no speech, return an empty segments list.")
+    body = {
+        "contents": [{"parts": [
+            {"file_data": {"file_uri": f"https://www.youtube.com/watch?v={video_id}"},
+             "video_metadata": {"start_offset": f"{start}s", "end_offset": f"{start + CLIP}s", "fps": 0.05}},
+            {"text": prompt}]}],
+        "generationConfig": {"responseMimeType": "application/json", "responseSchema": GEMINI_SCHEMA,
+                             "mediaResolution": "MEDIA_RESOLUTION_LOW", "maxOutputTokens": 65536},
+    }
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
+        "Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]})
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=600) as r:
+                d = json.load(r)
+            break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "replace")
+            # 시작 지점이 영상 길이를 넘으면 400 "empty ... media" 가 온다 = 영상 끝
+            if e.code == 400 and start > 0 and "empty" in msg:
+                raise PastEnd()
+            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(20 * (attempt + 1))
+                continue
+            raise RuntimeError(f"Gemini 오류 {e.code}: {msg[:300]}")
+    cand = (d.get("candidates") or [{}])[0]
+    text = "".join(p.get("text", "") for p in cand.get("content", {}).get("parts", []) if not p.get("thought"))
+    if not text:
+        raise RuntimeError(f"Gemini가 빈 응답을 줬습니다 (finishReason={cand.get('finishReason')})")
+    u = d.get("usageMetadata", {})
+    usage_total["gemini_input_tokens"] = usage_total.get("gemini_input_tokens", 0) + u.get("promptTokenCount", 0)
+    usage_total["gemini_output_tokens"] = usage_total.get("gemini_output_tokens", 0) + u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0)
+    return json.loads(text)
+
+
+def gemini_transcribe(video_id):
+    print(f"Gemini({GEMINI_MODEL})로 받아쓰기: {CLIP // 60}분씩")
+    snippets, known, lang, last_speaker = [], set(), "", None
+    for start in range(0, 12 * 3600, CLIP):
+        try:
+            out = gemini_call(video_id, start, known)
+        except PastEnd:
+            break
+        segs = out.get("segments", [])
+        times = [parse_time(s["time"]) for s in segs]
+        # 클립 기준 시간으로 답한 경우 보정
+        if start > 0 and times and max(times) < CLIP and min(times) < start:
+            times = [t + start for t in times]
+        for t, sgm in zip(times, segs):
+            t = min(max(t, start), start + CLIP)
+            if snippets and t < snippets[-1][0]:
+                t = snippets[-1][0]
+            text = sgm["text"].strip()
+            if not text:
+                continue
+            spk = sgm["speaker"].strip()
+            known.add(spk)
+            snippets.append((t, (f"({spk}) " if spk != last_speaker else "") + text))
+            last_speaker = spk
+        lang = lang or out.get("language", "")
+        print(f"  {fmt(start)}~ : {len(segs)}문장")
+        if not segs and start > 0:
+            break
+    if not snippets:
+        raise SystemExit("Gemini 받아쓰기 결과가 비었습니다.")
+    return {"language": lang, "languageName": f"Gemini 받아쓰기 ({lang})", "generated": True, "via": "gemini"}, snippets
+
+
+def fetch_youtube_captions(video_id):
     proxy = os.environ.get("YT_PROXY_URL")
     api = YouTubeTranscriptApi(proxy_config=GenericProxyConfig(http_url=proxy, https_url=proxy) if proxy else None)
     tlist = api.list(video_id)
