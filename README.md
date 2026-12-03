@@ -20,7 +20,7 @@ flowchart TB
 
 ## 한국어 대본과 메모
 
-피드에서 **대본·메모**를 누르면 `watch.html?v=영상ID`가 열립니다. 주제별 한국어 전문, 주제마다 내 생각을 적는 칸, 위키로 보내기 버튼이 있습니다.
+자막은 **누른 영상만** 만듭니다. 피드에서 내용이 궁금한 영상(팟캐스트 등)에 **자막 생성**을 누르면 만들어지고, 끝나면 **대본·메모 보기**로 `watch.html?v=영상ID`가 열립니다. 화면이 중요한 영상은 그냥 재생하면 됩니다. 주제별 한국어 전문, 주제마다 내 생각을 적는 칸, 위키로 보내기 버튼이 있습니다.
 
 ```mermaid
 sequenceDiagram
@@ -31,7 +31,7 @@ sequenceDiagram
   participant Y as 유튜브 자막
   participant C as Claude API
   participant W as Luke_wiki
-  L->>P: 대본 만들기 클릭
+  L->>P: 자막 생성 클릭 (피드 또는 상세 페이지)
   P->>A: workflow_dispatch (video_id)
   A->>Y: 3-A 유튜브 자막 받기 시도
   Note over A,Y: 유튜브가 GitHub 서버를 막으면<br/>3-B Gemini가 영상 URL을 직접 읽고 20분씩 받아쓰기

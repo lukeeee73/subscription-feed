@@ -91,6 +91,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .pill.doc { color: var(--chan, var(--muted)); }
 .pill.memo { color: var(--new); }
 .actions a.doc { color: var(--ink); font-weight: 600; text-decoration-color: currentColor; }
+.actions button.gen { color: var(--ink); font-weight: 600; text-decoration: none; border: 1px solid var(--rule); border-radius: 4px; padding: 0 8px; background: var(--surface); }
+.actions button.gen:hover { border-color: var(--ink); }
+.actions button.gen:disabled { opacity: .6; cursor: default; }
 .title { all: unset; cursor: pointer; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
 .title:hover { text-decoration: underline; text-underline-offset: 3px; }
 .meta { font-size: 13px; color: var(--muted); }
@@ -131,7 +134,7 @@ footer a { color: inherit; }
 
   <footer>
     <span id="built"></span>
-    <span>“대본·메모”를 누르면 주제별 한국어 전문과 메모 칸이 있는 페이지가 열립니다. 주인은 <a href="watch.html?v=__FIRST__#settings">주인 설정</a>에서 GitHub 토큰을 넣으세요.</span>
+    <span>“자막 생성”을 누른 영상만 주제별 한국어 전문이 만들어지고, “대본·메모 보기”로 전문과 메모를 봅니다. 주인은 <a href="watch.html?v=__FIRST__#settings">주인 설정</a>에서 GitHub 토큰을 넣으세요.</span>
     <span>썸네일이나 제목을 누르면 이 페이지 안에서 재생됩니다. 업로더가 외부 재생을 막은 영상은 “유튜브에서 열기”를 쓰세요.</span>
     <span>매일 06:17, 18:17(한국 시간)에 자동으로 갱신됩니다. 채널 추가는 <a href="https://github.com/lukeeee73/subscription-feed/blob/main/channels.json">channels.json</a>에서 합니다.</span>
   </footer>
@@ -147,6 +150,9 @@ footer a { color: inherit; }
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
   const HAS_T = new Set(DATA.transcripts || []);
   const HAS_N = new Set(DATA.notes || []);
+  // 주인 판별: watch.html의 "주인 설정"에서 넣은 토큰이 이 브라우저에 있으면 자막 생성 버튼을 보여 준다
+  const TOKEN = (() => { try { return JSON.parse(localStorage.getItem("feed.ghToken") || "null"); } catch (e) { return null; } })();
+  const OWNER = "lukeeee73", REPO = "subscription-feed";
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -288,8 +294,9 @@ footer a { color: inherit; }
     yt.addEventListener("click", () => mark(v.id, true));
     const b = el("button", { type: "button", id: "w-" + v.id }, seen ? "안 본 것으로 되돌리기" : "봤음으로 표시");
     b.addEventListener("click", () => mark(v.id, !watched.has(v.id)));
-    const doc = el("a", { href: "watch.html?v=" + v.id, class: "doc" }, HAS_T.has(v.id) ? "대본·메모 보기" : "대본·메모");
-    actions.append(doc, yt, b);
+    if (HAS_T.has(v.id)) actions.append(el("a", { href: "watch.html?v=" + v.id, class: "doc" }, "대본·메모 보기"));
+    else if (TOKEN) actions.append(genButton(v));
+    actions.append(yt, b);
 
     body.append(chan, title, meta, actions);
     if (v.desc) {
@@ -299,6 +306,33 @@ footer a { color: inherit; }
     }
     wrap.append(media, body);
     return wrap;
+  }
+
+  // 자막 생성: 누를 때만 GitHub Actions에 요청한다 (Claude·Gemini 비용은 이때만 든다)
+  function genButton(v) {
+    const key = "feed.pending." + v.id;
+    const pending = store.get(key, 0);
+    if (pending && Date.now() - pending < 3 * 3600e3) {
+      return el("a", { href: "watch.html?v=" + v.id, class: "doc" }, "자막 생성 중… (진행 보기)");
+    }
+    const btn = el("button", { type: "button", class: "gen" }, "자막 생성");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true; btn.textContent = "요청 중…";
+      try {
+        const r = await fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml/dispatches", {
+          method: "POST",
+          headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + TOKEN, "X-GitHub-Api-Version": "2022-11-28" },
+          body: JSON.stringify({ ref: "main", inputs: { video_id: v.id } })
+        });
+        if (!r.ok) throw new Error(r.status + (r.status === 401 ? " 토큰 만료" : r.status === 403 || r.status === 404 ? " 토큰 권한(Actions 쓰기) 확인" : ""));
+        store.set(key, Date.now());
+        btn.replaceWith(el("a", { href: "watch.html?v=" + v.id, class: "doc" }, "자막 생성 중… (진행 보기)"));
+      } catch (e) {
+        btn.disabled = false; btn.textContent = "자막 생성";
+        alert("자막 생성 요청 실패: " + e.message);
+      }
+    });
+    return btn;
   }
 
   function play(id) {

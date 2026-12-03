@@ -136,7 +136,7 @@ footer { color: var(--muted); font-size: 13px; }
   <details class="settings" id="settings">
     <summary>주인 설정 (GitHub 토큰)</summary>
     <div class="body">
-      <p>토큰을 넣으면 이 브라우저에서 대본 만들기, 메모 저장, 위키로 보내기를 할 수 있습니다. 토큰은 이 브라우저(localStorage)에만 남고 저장소나 페이지 코드에는 들어가지 않습니다.</p>
+      <p>토큰을 넣으면 이 브라우저에서 자막 생성, 메모 저장, 위키로 보내기를 할 수 있습니다. 토큰은 이 브라우저(localStorage)에만 남고 저장소나 페이지 코드에는 들어가지 않습니다.</p>
       <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub 토큰">
       <div class="row">
         <button class="btn" type="button" id="token-save">저장하고 확인</button>
@@ -377,7 +377,7 @@ footer { color: var(--muted); font-size: 13px; }
         box.append(el("p", {}, "대본을 만드는 중입니다 (" + (r.status === "queued" ? "대기" : "진행") + ")."),
           el("p", { class: "muted" }, "2시간짜리 영상은 보통 10~20분 걸립니다. 이 페이지를 열어 두면 끝나는 대로 바로 보여 줍니다."));
       } else {
-        box.append(el("p", {}, "대본 만들기가 실패했습니다 (" + r.conclusion + ")."),
+        box.append(el("p", {}, "자막 생성가 실패했습니다 (" + r.conclusion + ")."),
           el("p", { class: "muted" }, "로그에서 이유를 확인하세요. 유튜브가 GitHub 서버의 자막 요청을 막았는데 GEMINI_API_KEY 시크릿이 없는 경우가 가장 흔합니다."));
         const again = el("button", { class: "btn", type: "button" }, "다시 시도");
         again.addEventListener("click", dispatch);
@@ -387,7 +387,7 @@ footer { color: var(--muted); font-size: 13px; }
     } else {
       box.append(el("p", {}, "이 영상은 아직 한국어 대본이 없습니다."),
         el("p", { class: "muted" }, "버튼을 누르면 GitHub Actions가 자막을 받아(막히면 Gemini가 받아쓰기) Claude로 주제를 나누고 한국어 전문을 만듭니다. Claude API 사용료가 듭니다 (2시간 인터뷰 기준 대략 $2~4)."));
-      const go = el("button", { class: "btn", type: "button", id: "make" }, "대본 만들기");
+      const go = el("button", { class: "btn", type: "button", id: "make" }, "자막 생성");
       go.addEventListener("click", dispatch);
       box.append(go);
     }
@@ -408,7 +408,7 @@ footer { color: var(--muted); font-size: 13px; }
       renderMissing({ run: { status: "queued", html_url: "https://github.com/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml" } });
       poll();
     } catch (e) {
-      if (b) { b.disabled = false; b.textContent = "대본 만들기"; }
+      if (b) { b.disabled = false; b.textContent = "자막 생성"; }
       alert("요청 실패: " + e.message + (e.status === 403 || e.status === 404 ? "\n토큰에 Actions 읽기·쓰기 권한이 있는지 확인하세요." : ""));
     }
   }
@@ -510,7 +510,7 @@ footer { color: var(--muted); font-size: 13px; }
     try {
       const r = await (await gh("/repos/" + OWNER + "/" + REPO)).json();
       owner = !!(r.permissions && r.permissions.push);
-      st.textContent = owner ? "확인됨: 이 브라우저에서 대본 만들기·메모 저장·위키 보내기를 할 수 있습니다." : "이 토큰으로는 " + REPO + "에 쓸 수 없습니다. Contents 읽기·쓰기 권한을 확인하세요.";
+      st.textContent = owner ? "확인됨: 이 브라우저에서 자막 생성·메모 저장·위키 보내기를 할 수 있습니다." : "이 토큰으로는 " + REPO + "에 쓸 수 없습니다. Contents 읽기·쓰기 권한을 확인하세요.";
       $("who").textContent = owner ? "편집 모드" : "";
     } catch (e) {
       owner = false;
