@@ -105,17 +105,51 @@ main { display: grid; gap: 36px; min-width: 0; }
 .para.cur { border-left-color: var(--spk, var(--accent)); background: var(--surface); }
 .s.now { font-weight: 700; }
 
-/* 내 생각 패널: 오른쪽 가장자리에 고정, 숨기기 가능 */
-.notes { position: fixed; z-index: 20; right: 16px; top: 12px; bottom: 12px; width: 340px; display: flex; flex-direction: column; gap: 8px;
+/* 노트 패널: 오른쪽 가장자리에 고정, 숨기기 가능. 노트 한 장 = 인사이트 하나 = 대본의 한 대목 */
+.notes { position: fixed; z-index: 20; right: 16px; top: 12px; bottom: 12px; width: 360px; display: flex; flex-direction: column; gap: 8px;
   background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.14); }
 .nhead { display: flex; align-items: baseline; gap: 8px; }
 .nhead b { font-size: 15px; }
 .nhead .grow { flex: 1; }
 .nmeta { font-size: 12px; color: var(--muted); }
-.notes textarea { flex: 1; min-height: 120px; resize: none; width: 100%; border: 1px solid var(--note-rule); border-radius: 8px; background: var(--note); color: var(--ink);
-  font: inherit; font-size: 15px; line-height: 1.7; padding: 10px 12px; }
-.notes textarea:focus { outline: none; border-color: var(--accent); }
-.notes .read { flex: 1; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; background: var(--note); border-radius: 8px; padding: 10px 12px; margin: 0; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+
+/* 집중 타이머: 영상 아래 조절 줄에 붙어 있어 스크롤해도 보인다 */
+.timer { position: relative; display: inline-flex; }
+.tbtn { font-size: 13px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
+.tbtn.run { border-color: var(--ok); color: var(--ok); font-weight: 600; }
+.tbtn.brk { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.tbtn.paused { border-color: var(--warn); color: var(--warn); }
+.tpop { position: absolute; z-index: 25; top: calc(100% + 6px); right: 0; width: 240px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16); padding: 10px 12px; display: grid; gap: 8px; color: var(--ink); font-size: 13px; }
+.tpop .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.tpop input[type=number] { width: 56px; font: inherit; padding: 2px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
+.tpop .big { font-size: 22px; font-weight: 600; }
+.toast { position: fixed; z-index: 40; left: 50%; top: 16px; transform: translateX(-50%); max-width: calc(100vw - 32px); background: var(--ink); color: var(--bg);
+  border-radius: 10px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; box-shadow: 0 8px 28px rgba(0,0,0,.3); font-size: 14px; }
+.toast button { font-size: 13px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.nlist { flex: 1; overflow: auto; display: grid; gap: 10px; align-content: start; padding: 2px; margin: -2px; }
+.card { border: 1px solid var(--note-rule); background: var(--note); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; }
+.card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.card .ttl { font: inherit; font-weight: 600; font-size: 14px; border: 0; background: transparent; color: var(--ink); padding: 0; width: 100%; }
+.card .ttl:focus, .card textarea:focus { outline: none; }
+.card h3 { font-size: 14px; margin: 0; }
+.quote { border-left: 3px solid var(--note-rule); padding-left: 8px; font-size: 13px; line-height: 1.6; color: var(--muted); cursor: pointer; max-height: 7.2em; overflow: hidden; }
+.quote:hover { color: var(--ink); }
+.quote p { margin: 0; }
+.quote b { font-weight: 600; color: var(--ink); }
+.ameta { font-size: 12px; color: var(--muted); display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; }
+.card textarea { min-height: 72px; field-sizing: content; resize: vertical; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.65; padding: 0; width: 100%; }
+.card .read { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font-size: 14px; }
+.cfoot { display: flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.cfoot .grow { flex: 1; }
+.cfoot .ok { color: var(--ok); }
+.cfoot .dirty { color: var(--warn); }
+.s.anch { background: color-mix(in srgb, var(--note-rule) 45%, transparent); border-radius: 2px; cursor: pointer; }
+.s.flash { outline: 2px solid var(--accent); outline-offset: 1px; }
+.selmenu { position: absolute; z-index: 30; display: flex; gap: 2px; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 3px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.selmenu button { background: transparent; color: inherit; border: 0; padding: 5px 10px; font-size: 13px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.selmenu button:hover { background: rgba(127,127,127,.3); }
 .ntools { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn.small { font-size: 13px; padding: 3px 10px; }
 .nfoot { display: grid; gap: 8px; }
@@ -127,11 +161,11 @@ main { display: grid; gap: 36px; min-width: 0; }
 .notes-tab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
   border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
 @media (min-width: 1280px) {
-  body.notes-on .page { max-width: calc(2000px + 356px); padding-right: 356px; }
+  body.notes-on .page { max-width: calc(2000px + 376px); padding-right: 376px; }
   .notes { box-shadow: none; }
 }
 @media (max-width: 1079px) {
-  .notes { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; height: 45vh; }
+  .notes { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; height: 50vh; }
 }
 
 .note { background: var(--note); border: 1px solid var(--note-rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; }
@@ -178,6 +212,8 @@ footer { color: var(--muted); font-size: 13px; }
       <div class="ctrl">
         <label for="size">크기 <input type="range" id="size" min="0" max="100" step="1"></label>
         <select id="jump" aria-label="주제로 이동" hidden></select>
+        <span class="timer"><button class="tbtn mono" type="button" id="timer-btn" aria-haspopup="true" aria-expanded="false">⏱ 집중</button>
+          <div class="tpop" id="tpop" hidden></div></span>
         <label for="follow" id="follow-wrap" hidden><input type="checkbox" id="follow" checked> <span class="long">자막 </span>따라가기</label>
       </div>
     </aside>
@@ -204,23 +240,26 @@ footer { color: var(--muted); font-size: 13px; }
   <footer>한국어 전문은 Claude가 자막을 주제별로 나누고 군말만 걷어 내 옮긴 것입니다. 재생 중인 문장을 굵게 표시합니다(시간 정보가 없는 예전 자막은 문단 안에서 글자 수로 추정). 요약하지 않았지만 자동 자막과 기계 번역이라 틀린 곳이 있을 수 있습니다. 화자 표시는 문맥으로 추정한 것입니다.</footer>
 </div>
 
-<button class="notes-tab" id="notes-open" type="button" hidden>✎ 내 생각</button>
-<aside class="notes" id="notes" hidden aria-label="내 생각">
-  <div class="nhead"><b id="notes-label">내 생각</b><span class="nmeta" id="notes-meta"></span><span class="grow"></span>
+<button class="notes-tab" id="notes-open" type="button" hidden>✎ 노트</button>
+<aside class="notes" id="notes" hidden aria-label="노트">
+  <div class="nhead"><b id="notes-label">내 노트</b><span class="nmeta" id="notes-meta"></span><span class="grow"></span>
     <button class="linkbtn" type="button" id="notes-hide">숨기기</button></div>
   <div class="ntools" id="ntools" hidden>
-    <button class="btn ghost small" type="button" id="stamp" title="지금 재생 중인 시점과 주제를 커서 위치에 넣습니다">⏱ 지금 시점 넣기</button>
+    <button class="btn ghost small" type="button" id="new-now" title="지금 재생 중인 문장(과 바로 앞 문장)을 대목으로 새 노트를 만듭니다">📍 지금 대목으로 새 노트</button>
+    <button class="btn ghost small" type="button" id="new-blank">＋ 빈 노트</button>
   </div>
-  <textarea id="note" hidden aria-label="내 생각" placeholder="영상을 보며 떠오른 생각, 반론, 연결되는 것, 해 볼 것…&#10;&#10;⏱ 버튼을 누르면 지금 보는 시점과 주제가 [12:34 · 주제] 형태로 들어갑니다."></textarea>
-  <p class="read" id="note-read" hidden></p>
+  <p class="hint" id="hint" hidden>대본에서 문장을 드래그해 고르면 그 대목에 노트를 달 수 있어요. 노트 한 장이 위키 노트 한 개가 됩니다.</p>
+  <div class="nlist" id="nlist"></div>
   <div class="nfoot" id="nfoot" hidden>
     <span class="status" id="status"></span>
     <div class="acts">
-      <button class="btn ghost" type="button" id="save">메모 저장</button>
-      <button class="btn" type="button" id="wiki">위키로 보내기</button>
+      <button class="btn ghost" type="button" id="save">저장</button>
+      <button class="btn" type="button" id="wiki">바뀐 노트 모두 위키로</button>
     </div>
   </div>
 </aside>
+<div class="selmenu" id="selmenu" hidden role="menu"></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 (function () {
@@ -290,7 +329,7 @@ footer { color: var(--muted); font-size: 13px; }
   // ---- 데이터 ----
   let feedVideo = null, feedChannel = "";
   let T = null;                       // 대본
-  let notes = { overall: "" };
+  let notes = [];                     // [{ id, title, text, anchor, wiki, createdAt, updatedAt }]
   let notesSha = null;
   const draftKey = "feed.draft." + id;
   let dirty = false;
@@ -307,18 +346,26 @@ footer { color: var(--muted); font-size: 13px; }
     }
     return loadJSON("transcripts/" + id + ".json");
   }
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  // 예전 형식({overall} 또는 {topics})도 노트 목록으로 바꾼다
+  function migrateNotes(n) {
+    if (!n) return [];
+    if (Array.isArray(n.notes)) return n.notes;
+    const out = [];
+    Object.values(n.topics || {}).filter(x => x && x.text && x.text.trim()).sort((a, b) => a.start - b.start)
+      .forEach(x => out.push({ id: newId(), title: x.title || "", text: x.text.trim(), anchor: null, wiki: null }));
+    if ((n.overall || "").trim()) out.push({ id: newId(), title: "", text: n.overall.trim(), anchor: null, wiki: null });
+    return out;
+  }
   async function loadNotes() {
     let n = null;
     if (owner) {
       try { const f = await getFile(REPO, "notes/" + id + ".json"); if (f) { notesSha = f.sha; n = JSON.parse(f.text); } } catch (e) {}
     }
     if (!n) n = await loadJSON("notes/" + id + ".json");
-    if (n) notes = { overall: n.overall || "" };
-    // 예전 형식(주제별 메모)은 시점·주제 표시를 붙여 하나의 메모로 합친다
-    const old = Object.values((n && n.topics) || {}).filter(x => x && x.text && x.text.trim()).sort((a, b) => a.start - b.start);
-    if (old.length) notes.overall = old.map(x => "[" + fmt(x.start) + " · " + x.title + "] " + x.text.trim()).join("\n\n") + (notes.overall.trim() ? "\n\n" + notes.overall.trim() : "");
+    notes = migrateNotes(n);
     const draft = owner ? store.get(draftKey, null) : null;
-    if (draft) { notes = { overall: draft.overall || "" }; dirty = true; }
+    if (draft) { notes = migrateNotes(draft); dirty = true; }
   }
 
   // ---- 화면: 머리 ----
@@ -327,6 +374,7 @@ footer { color: var(--muted); font-size: 13px; }
     const chan = (T && T.channel) || feedChannel;
     const pub = (T && T.published) || (feedVideo && feedVideo.published);
     document.title = title + " · 대본과 메모";
+    if (typeof drawTimer === "function") drawTimer();
     $("title").textContent = title;
     const parts = [chan, pub ? kstDate(pub) : ""];
     if (T) parts.push("주제 " + T.topics.length + "개", "자막: " + (T.source.languageName || T.source.language));
@@ -415,6 +463,100 @@ footer { color: var(--muted); font-size: 13px; }
     e.preventDefault(); store.set("watch.size", sizeFrac);
   });
   $("grip").tabIndex = 0;
+
+  // ---- 집중 타이머 ----
+  // 상태는 브라우저에 저장해서 새로고침하거나 다른 영상으로 넘어가도 이어진다.
+  // { mode: "focus" | "break", end: 끝나는 시각(ms) | null, left: 일시정지 때 남은 ms | null, total: ms }
+  const TKEY = "focus.timer";
+  let timer = store.get(TKEY, null), audio = null;
+  const baseTitle = () => document.title.replace(/^\(\S+\) /, "");
+  const remain = () => !timer ? 0 : timer.end ? Math.max(0, timer.end - Date.now()) : (timer.left || 0);
+  const mmss = ms => { const t = Math.ceil(ms / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  function beep() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.35, 0.7].forEach(d => {
+        const o = audio.createOscillator(), g = audio.createGain();
+        o.frequency.value = 880; g.gain.setValueAtTime(0.0001, audio.currentTime + d);
+        g.gain.exponentialRampToValueAtTime(0.2, audio.currentTime + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + d + 0.3);
+        o.connect(g).connect(audio.destination); o.start(audio.currentTime + d); o.stop(audio.currentTime + d + 0.32);
+      });
+    } catch (e) {}
+  }
+  function toast(msg, actions) {
+    const t = $("toast"); t.replaceChildren(el("span", {}, msg));
+    (actions || []).forEach(([label, fn]) => { const b = el("button", { type: "button" }, label); b.addEventListener("click", () => { t.hidden = true; fn && fn(); }); t.append(b); });
+    t.hidden = false;
+  }
+  function startTimer(mode, minutes) {
+    try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+    const ms = Math.round(minutes * 60000);
+    timer = { mode, end: Date.now() + ms, left: null, total: ms };
+    store.set(TKEY, timer); $("toast").hidden = true; drawTimer(); renderTpop();
+  }
+  function stopTimer() { timer = null; store.del(TKEY); drawTimer(); renderTpop(); }
+  function pauseTimer() {
+    if (!timer) return;
+    if (timer.end) { timer.left = remain(); timer.end = null; } else { timer.end = Date.now() + timer.left; timer.left = null; }
+    store.set(TKEY, timer); drawTimer(); renderTpop();
+  }
+  function drawTimer() {
+    const b = $("timer-btn");
+    if (!timer) { b.textContent = "⏱ 집중"; b.className = "tbtn mono"; document.title = baseTitle(); return; }
+    const paused = !timer.end;
+    b.textContent = (paused ? "⏸ " : timer.mode === "break" ? "☕ " : "⏱ ") + mmss(remain());
+    b.className = "tbtn mono " + (paused ? "paused" : timer.mode === "break" ? "brk" : "run");
+    document.title = "(" + mmss(remain()) + ") " + baseTitle();
+  }
+  function finishTimer() {
+    const mode = timer.mode, mins = Math.round(timer.total / 60000);
+    stopTimer(); beep();
+    if (mode === "focus") {
+      if (store.get("focus.pauseVideo", true) && ytp && ytp.pauseVideo) ytp.pauseVideo();
+      toast("집중 " + mins + "분 끝. 잠깐 쉬어 가세요.", [["5분 휴식", () => startTimer("break", 5)], ["한 번 더 " + mins + "분", () => startTimer("focus", mins)], ["닫기"]]);
+    } else {
+      toast("휴식 끝. 다시 집중해 볼까요?", [["집중 " + store.get("focus.last", 25) + "분", () => startTimer("focus", store.get("focus.last", 25))], ["닫기"]]);
+    }
+  }
+  function renderTpop() {
+    const p = $("tpop"); if (p.hidden) return;
+    p.replaceChildren();
+    if (timer) {
+      p.append(el("div", {}, timer.mode === "break" ? "휴식 중" : "집중 중"), el("div", { class: "big mono" }, mmss(remain())));
+      const row = el("div", { class: "row" });
+      const pb = el("button", { class: "btn small", type: "button" }, timer.end ? "일시정지" : "계속");
+      pb.addEventListener("click", pauseTimer);
+      const sb = el("button", { class: "btn ghost small", type: "button" }, "끝내기");
+      sb.addEventListener("click", stopTimer);
+      row.append(pb, sb); p.append(row);
+    } else {
+      p.append(el("div", {}, "집중 시간을 고르세요"));
+      const row = el("div", { class: "row" });
+      [15, 25, 50].forEach(m => { const b = el("button", { class: "btn ghost small", type: "button" }, m + "분"); b.addEventListener("click", () => { store.set("focus.last", m); startTimer("focus", m); }); row.append(b); });
+      p.append(row);
+      const row2 = el("div", { class: "row" });
+      const inp = el("input", { type: "number", min: "1", max: "240", value: String(store.get("focus.last", 25)), "aria-label": "분" });
+      const go = el("button", { class: "btn small", type: "button" }, "시작");
+      go.addEventListener("click", () => { const m = Math.min(240, Math.max(1, Number(inp.value) || 25)); store.set("focus.last", m); startTimer("focus", m); });
+      row2.append(inp, el("span", {}, "분"), go); p.append(row2);
+    }
+    const lab = el("label", { class: "row" });
+    const cb = el("input", { type: "checkbox" }); cb.checked = store.get("focus.pauseVideo", true);
+    cb.addEventListener("change", () => store.set("focus.pauseVideo", cb.checked));
+    lab.append(cb, "집중이 끝나면 영상 멈추기"); p.append(lab);
+  }
+  $("timer-btn").addEventListener("click", e => {
+    e.stopPropagation();
+    const p = $("tpop"); p.hidden = !p.hidden; $("timer-btn").setAttribute("aria-expanded", String(!p.hidden)); renderTpop();
+  });
+  document.addEventListener("click", e => { if (!$("tpop").hidden && !e.target.closest(".timer")) { $("tpop").hidden = true; $("timer-btn").setAttribute("aria-expanded", "false"); } });
+  setInterval(() => {
+    if (timer && timer.end && remain() <= 0) finishTimer();
+    else if (timer) { drawTimer(); const big = document.querySelector("#tpop .big"); if (big) big.textContent = mmss(remain()); }
+  }, 500);
+  // 다른 탭에서 바뀐 타이머도 따라간다
+  addEventListener("storage", e => { if (e.key === TKEY) { timer = store.get(TKEY, null); drawTimer(); renderTpop(); } });
+  drawTimer();
 
   // ---- 재생 위치 따라 문장 굵게 + 화면 따라가기 ----
   // sents: [{ t: 시작 초, el: 문장 span, row: 문단, topic }]
@@ -518,7 +660,7 @@ footer { color: var(--muted); font-size: 13px; }
           let anchor = x.start != null ? x.start : (k === 0 ? p.start : null);
           if (anchor != null && anchor === lastAnchor) anchor = null;
           if (anchor != null) lastAnchor = anchor;
-          sents.push({ anchor, len: x.text.length, el: span, row, topic: t.id });
+          sents.push({ anchor, len: x.text.length, el: span, row, topic: t.id, speaker: p.speaker });
         });
         row.append(who, para);
         sec.append(row);
@@ -528,6 +670,7 @@ footer { color: var(--muted); font-size: 13px; }
     });
     if (sents.length && sents[0].anchor == null) sents[0].anchor = 0;
     timeSentences(sents);
+    sents.forEach((x, i) => { x.el.dataset.i = i; });
     if (owner) {
       const again = el("button", { class: "linkbtn", type: "button" }, "자막 다시 생성 (문장별 시간이 더 정확해짐 · API 비용 발생)");
       again.addEventListener("click", () => { if (confirm("이 영상의 자막을 다시 만들까요? 몇 분 걸리고 API 비용이 듭니다.")) dispatch(); });
@@ -608,52 +751,213 @@ footer { color: var(--muted); font-size: 13px; }
     pollTimer = setTimeout(poll, 20000);
   }
 
-  // ---- 내 생각 패널 ----
+  // ---- 노트 패널 ----
+  let activeId = null;
+  const noteById = nid => notes.find(n => n.id === nid);
   function notesVisible(on) {
     $("notes").hidden = !on; $("notes-open").hidden = on;
     document.body.classList.toggle("notes-on", on);
     applySize(sizeFrac);
   }
-  function renderNotes() {
-    const hasText = !!notes.overall.trim();
-    $("note").hidden = !owner; $("ntools").hidden = !owner; $("nfoot").hidden = !owner;
-    $("note-read").hidden = owner;
-    $("notes-label").textContent = owner ? "내 생각" : "Luke의 생각";
-    if (owner) $("note").value = notes.overall;
-    else $("note-read").textContent = notes.overall;
-    if (!owner && !hasText) { $("notes").hidden = true; $("notes-open").hidden = true; document.body.classList.remove("notes-on"); applySize(sizeFrac); return; }
-    $("notes-open").textContent = owner ? "✎ 내 생각" : "✎ Luke의 생각";
-    // 넓은 화면은 처음부터 펼치고, 폰에서는 접어 둔다 (✎ 버튼으로 열기)
-    notesVisible(wide() ? store.get("watch.notesOpen", true) : false);
-  }
+  function openNotes() { if (wide()) store.set("watch.notesOpen", true); notesVisible(true); }
   $("notes-hide").addEventListener("click", () => { if (wide()) store.set("watch.notesOpen", false); notesVisible(false); });
-  $("notes-open").addEventListener("click", () => { if (wide()) store.set("watch.notesOpen", true); notesVisible(true); if (owner && wide()) $("note").focus(); });
-  $("note").addEventListener("input", () => { notes.overall = $("note").value; markDirty(); });
-  $("stamp").addEventListener("click", () => {
-    const ta = $("note");
-    const cur = nowIdx >= 0 ? sents[nowIdx] : null;
-    const topic = cur && T ? (T.topics.find(t => t.id === cur.topic) || {}).title : "";
-    const tag = "[" + fmt(nowTime()) + (topic ? " · " + topic : "") + "] ";
-    const a = ta.selectionStart, b = ta.selectionEnd, v = ta.value;
-    const pre = a > 0 && v[a - 1] !== "\n" ? "\n" : "";
-    ta.value = v.slice(0, a) + pre + tag + v.slice(b);
-    ta.selectionStart = ta.selectionEnd = a + pre.length + tag.length;
-    ta.focus(); notes.overall = ta.value; markDirty();
+  $("notes-open").addEventListener("click", openNotes);
+
+  // 대목: 문장 번호(ia~ib)와 시간(start~end), 그리고 그때의 한국어 문장을 그대로 담아 둔다.
+  // 대본을 다시 만들면 문장 번호가 바뀌므로 그때는 시간으로 다시 찾는다.
+  function makeAnchor(a, b) {
+    const quote = [];
+    for (let i = a; i <= b; i++) {
+      const x = sents[i], last = quote[quote.length - 1];
+      if (last && last.speaker === x.speaker) last.text += " " + x.el.textContent;
+      else quote.push({ speaker: x.speaker, text: x.el.textContent });
+    }
+    const topic = T.topics.find(t => t.id === sents[a].topic) || {};
+    const end = b + 1 < sents.length ? sents[b + 1].t : sents[b].t + 5;
+    return { ia: a, ib: b, start: Math.floor(sents[a].t), end: Math.max(Math.floor(sents[a].t) + 1, Math.ceil(end)),
+             topic: topic.title || "", topicId: topic.id || "", quote, tv: T.createdAt || "" };
+  }
+  function anchorRange(an) {
+    if (!an || !sents.length) return null;
+    if (an.ia != null && an.tv === (T.createdAt || "") && an.ib < sents.length) return [an.ia, an.ib];
+    let a = -1, b = -1;
+    sents.forEach((x, i) => { if (x.t >= an.start - 0.5 && x.t < an.end) { if (a < 0) a = i; b = i; } });
+    return a < 0 ? null : [a, b];
+  }
+  function paintAnchors() {
+    sents.forEach(x => { x.el.classList.remove("anch"); delete x.el.dataset.note; });
+    notes.forEach(n => {
+      const r = anchorRange(n.anchor); if (!r) return;
+      for (let i = r[0]; i <= r[1]; i++) { sents[i].el.classList.add("anch"); sents[i].el.dataset.note = n.id; }
+    });
+  }
+  function jumpToAnchor(n) {
+    const r = anchorRange(n.anchor); if (!r) return;
+    const first = sents[r[0]].el;
+    seek(n.anchor.start); lastUser = Date.now();
+    scrollToEl(first, true);
+    for (let i = r[0]; i <= r[1]; i++) { const e = sents[i].el; e.classList.add("flash"); setTimeout(() => e.classList.remove("flash"), 1600); }
+  }
+
+  const hashNote = n => { const str = JSON.stringify([n.title || "", n.text || "", n.anchor && n.anchor.quote]); let h = 5381; for (let i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) | 0; return String(h >>> 0); };
+  const noteTitle = n => (n.title || "").trim() || (n.text || "").trim().split("\n")[0].slice(0, 60) || "";
+  function wikiState(n) {
+    if (!n.wiki) return ["", ""];
+    return hashNote(n) === n.wiki.hash ? ["위키에 있음 ✓", "ok"] : ["위키 노트와 달라짐", "dirty"];
+  }
+  function setActive(nid) {
+    activeId = nid;
+    document.querySelectorAll(".card").forEach(c => c.classList.toggle("active", c.dataset.id === nid));
+  }
+  function sortNotes() {
+    notes.sort((a, b) => (a.anchor ? a.anchor.start : 1e9) - (b.anchor ? b.anchor.start : 1e9));
+  }
+
+  function card(n) {
+    const c = el("div", { class: "card" + (n.id === activeId ? " active" : ""), id: "card-" + n.id });
+    c.dataset.id = n.id;
+    if (owner) {
+      c.addEventListener("focusin", () => setActive(n.id));
+      const ttl = el("input", { class: "ttl", type: "text", placeholder: "한 줄 인사이트 (위키 노트 제목)", "aria-label": "노트 제목" });
+      ttl.value = n.title || "";
+      ttl.addEventListener("input", () => { n.title = ttl.value; touch(n); });
+      c.append(ttl);
+    } else if (noteTitle(n)) c.append(el("h3", {}, noteTitle(n)));
+
+    if (n.anchor && n.anchor.quote && n.anchor.quote.length) {
+      const q = el("div", { class: "quote", title: "누르면 대본의 그 대목으로 이동하고 그 시점부터 재생" });
+      n.anchor.quote.forEach(x => { const line = el("p"); line.append(el("b", {}, x.speaker + " "), x.text); q.append(line); });
+      q.addEventListener("click", () => jumpToAnchor(n));
+      c.append(q);
+    }
+    const am = el("div", { class: "ameta" });
+    if (n.anchor) am.append(el("span", { class: "mono" }, fmt(n.anchor.start) + "–" + fmt(n.anchor.end)), el("span", {}, n.anchor.topic ? "· " + n.anchor.topic : ""));
+    else am.append(el("span", {}, "대목 없음"));
+    if (owner) {
+      const pick = el("button", { class: "linkbtn", type: "button" }, n.anchor ? "대목 바꾸기" : "대목 지정");
+      pick.addEventListener("click", () => { setActive(n.id); setStatus("대본에서 문장을 드래그한 뒤 ‘이 노트의 대목으로’를 누르세요."); });
+      am.append(pick);
+    }
+    c.append(am);
+
+    if (owner) {
+      const ta = el("textarea", { rows: "3", placeholder: "이 대목에서 든 생각, 반론, 연결되는 것, 해 볼 것…", "aria-label": "내 생각" });
+      ta.value = n.text || "";
+      ta.addEventListener("input", () => { n.text = ta.value; touch(n); });
+      c.append(ta);
+      const f = el("div", { class: "cfoot" });
+      const [st, cls] = wikiState(n);
+      const state = el("span", { class: "wstate " + cls }, st);
+      if (n.wiki) state.title = n.wiki.path;
+      const send = el("button", { class: "btn small", type: "button" }, "위키로");
+      send.addEventListener("click", () => sendNotes([n], send));
+      const del = el("button", { class: "linkbtn", type: "button" }, "삭제");
+      del.addEventListener("click", () => {
+        if (!confirm("이 노트를 지울까요?" + (n.wiki ? "\n(위키에 이미 보낸 노트는 위키에서 따로 지워야 합니다: " + n.wiki.path + ")" : ""))) return;
+        notes = notes.filter(x => x !== n); markDirty(); renderNotes();
+      });
+      f.append(state, el("span", { class: "grow" }), del, send);
+      c.append(f);
+    } else {
+      c.append(el("p", { class: "read" }, n.text || ""));
+    }
+    return c;
+  }
+  function touch(n) {
+    n.updatedAt = new Date().toISOString();
+    markDirty();
+    const c = $("card-" + n.id); if (!c) return;
+    const w = c.querySelector(".wstate"); if (w) { const [st, cls] = wikiState(n); w.textContent = st; w.className = "wstate " + cls; }
+  }
+  function renderNotes() {
+    sortNotes();
+    $("ntools").hidden = !owner; $("nfoot").hidden = !owner; $("hint").hidden = !owner;
+    $("notes-label").textContent = owner ? "내 노트" : "Luke의 노트";
+    $("notes-meta").textContent = notes.length ? notes.length + "개" : "";
+    const list = $("nlist"); list.replaceChildren(...notes.map(card));
+    if (owner && !notes.length) list.append(el("p", { class: "hint" }, "아직 노트가 없어요."));
+    paintAnchors();
+    if (!owner && !notes.length) { $("notes").hidden = true; $("notes-open").hidden = true; document.body.classList.remove("notes-on"); applySize(sizeFrac); return; }
+    $("notes-open").textContent = (owner ? "✎ 내 노트" : "✎ Luke의 노트") + (notes.length ? " " + notes.length : "");
+    if ($("notes").hidden && $("notes-open").hidden) notesVisible(wide() ? store.get("watch.notesOpen", true) : false);
+  }
+  function addNote(anchor) {
+    const n = { id: newId(), title: "", text: "", anchor, wiki: null, createdAt: new Date().toISOString() };
+    notes.push(n); activeId = n.id; markDirty(); renderNotes(); openNotes();
+    const c = $("card-" + n.id);
+    if (c) { c.scrollIntoView({ block: "nearest" }); c.querySelector("textarea").focus({ preventScroll: true }); }
+  }
+  function setAnchor(n, anchor) {
+    n.anchor = anchor; touch(n); renderNotes(); openNotes();
+    const c = $("card-" + n.id); if (c) c.scrollIntoView({ block: "nearest" });
+    setStatus("대목을 바꿨어요.", "ok");
+  }
+  $("new-blank").addEventListener("click", () => addNote(null));
+  $("new-now").addEventListener("click", () => {
+    if (!sents.length) return;
+    const i = Math.max(0, nowIdx);
+    addNote(makeAnchor(Math.max(0, i - 1), i));
   });
 
-  // ---- 메모 저장 ----
+  // 대본에서 드래그로 고른 문장 → 떠 있는 메뉴
+  function selRange() {
+    const sel = getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount || !sents.length) return null;
+    const r = sel.getRangeAt(0);
+    if (!main.contains(r.commonAncestorContainer)) return null;
+    let a = -1, b = -1;
+    for (let i = 0; i < sents.length; i++) {
+      if (r.intersectsNode(sents[i].el)) { if (a < 0) a = i; b = i; } else if (a >= 0) break;
+    }
+    if (a < 0) return null;
+    // 문장 끝/시작에 살짝 걸친 것은 빼기
+    if (a < b && sents[a].el.contains(r.startContainer) && r.startOffset >= (r.startContainer.textContent || "").length) a++;
+    if (b > a && sents[b].el.contains(r.endContainer) && r.endOffset === 0) b--;
+    return { a, b, rect: r.getBoundingClientRect() };
+  }
+  let selTimer = null, lastSel = null;
+  function hideMenu() { $("selmenu").hidden = true; lastSel = null; }
+  function showMenu() {
+    const r = owner ? selRange() : null;
+    if (!r) { hideMenu(); return; }
+    lastSel = r;
+    const m = $("selmenu"); m.replaceChildren();
+    const n = r.b - r.a + 1;
+    const add = el("button", { type: "button", role: "menuitem" }, "＋ 이 대목으로 새 노트 (" + n + "문장)");
+    add.addEventListener("click", () => { const s = lastSel; hideMenu(); getSelection().removeAllRanges(); addNote(makeAnchor(s.a, s.b)); });
+    m.append(add);
+    const act = activeId && noteById(activeId);
+    if (act) {
+      const to = el("button", { type: "button", role: "menuitem" }, "→ 이 노트의 대목으로: " + (noteTitle(act).slice(0, 14) || "제목 없음"));
+      to.addEventListener("click", () => { const s = lastSel; hideMenu(); getSelection().removeAllRanges(); setAnchor(act, makeAnchor(s.a, s.b)); });
+      m.append(to);
+    }
+    m.querySelectorAll("button").forEach(b => b.addEventListener("pointerdown", e => e.preventDefault()));
+    m.hidden = false;
+    const w = m.offsetWidth;
+    m.style.top = Math.round(r.rect.bottom + scrollY + 8) + "px";
+    m.style.left = Math.round(Math.min(Math.max(8, r.rect.left + scrollX), scrollX + document.documentElement.clientWidth - w - 8)) + "px";
+  }
+  document.addEventListener("selectionchange", () => { clearTimeout(selTimer); selTimer = setTimeout(showMenu, 250); });
+  // 칠해진 대목을 누르면 그 노트로
+  main.addEventListener("click", e => {
+    const sp = e.target.closest && e.target.closest(".s.anch");
+    if (!sp || !getSelection().isCollapsed) return;
+    const n = noteById(sp.dataset.note); if (!n) return;
+    openNotes(); setActive(n.id);
+    const c = $("card-" + n.id); if (c) c.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  });
+
+  // ---- 노트 저장 (subscription-feed/notes/ID.json, 공개) ----
   function setStatus(text, cls) { const s = $("status"); s.textContent = text; s.className = "status" + (cls ? " " + cls : ""); }
-  function markDirty() { dirty = true; store.set(draftKey, notes); setStatus("저장 안 한 메모가 있습니다 (이 브라우저에는 임시 보관됨)", "dirty"); }
-  const noteCount = () => (notes.overall.trim() ? 1 : 0);
+  function markDirty() { dirty = true; store.set(draftKey, { notes }); setStatus("저장 안 한 변경이 있습니다 (이 브라우저에는 임시 보관됨)", "dirty"); $("notes-meta").textContent = notes.length ? notes.length + "개" : ""; }
+  const noteCount = () => notes.length;
 
   async function saveNotes() {
     const btn = $("save"); btn.disabled = true; setStatus("저장 중…");
-    const payload = {
-      videoId: id, title: T ? T.title : "", channel: T ? T.channel : feedChannel,
-      updatedAt: new Date().toISOString(), overall: notes.overall
-    };
+    const payload = { videoId: id, title: T ? T.title : "", channel: T ? T.channel : feedChannel, updatedAt: new Date().toISOString(), notes };
     const text = JSON.stringify(payload, null, 1) + "\n";
-    const msg = "메모: " + (payload.title || id);
+    const msg = "노트: " + (payload.title || id);
     try {
       try { notesSha = await putFile(REPO, "notes/" + id + ".json", text, msg, notesSha); }
       catch (e) {
@@ -670,52 +974,69 @@ footer { color: var(--muted); font-size: 13px; }
     } finally { btn.disabled = false; }
   }
 
-  // ---- 위키로 보내기 ----
+  // ---- 위키로 보내기: 노트 한 장 = 위키 노트 한 개 (대목 원문 + 내 생각) ----
   const yq = s => '"' + String(s || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, " ") + '"';
   function slug(s) { return (s || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40); }
-  function wikiMarkdown(created) {
-    const title = T.title || id;
+  const START = "<!-- YT_NOTE_START -->", END = "<!-- YT_NOTE_END -->";
+  function noteBlock(n) {
     const yt = "https://www.youtube.com/watch?v=" + id;
     const page = PAGE_URL + "watch.html?v=" + id;
-    const pub = kstDate(T.published);
-    const tags = ["inbox", "youtube"]; const ch = slug(T.channel); if (ch) tags.push(ch);
-    const L = [];
-    L.push("---", "title: " + yq("YouTube 메모 — " + title), "created: " + created, "updated: " + today(),
-      "domain: " + WIKI_DOMAIN, "type: claim", "weight: reference", "confidence: low",
-      "tags: [" + tags.join(", ") + "]", "url: " + yq(yt), "author: " + yq(T.channel), "published: " + yq(pub), "---", "");
-    L.push("# " + title, "", "## 원문 정보", "",
-      "- 영상: [유튜브](" + yt + ")", "- 채널: " + (T.channel || ""), "- 공개일: " + pub,
-      "- 한국어 전문·메모 페이지: [구독 피드](" + page + ")", "");
-    // [12:34 · 주제] 표시는 그 시점으로 가는 유튜브 링크로 바꾼다
-    const linked = notes.overall.trim().replace(/\[((?:\d+:)?\d{1,2}:\d{2})((?: · [^\]\n]+)?)\]/g, (m, ts, rest) => {
-      const sec = ts.split(":").reduce((a, x) => a * 60 + Number(x), 0);
-      return "[" + ts + rest + "](" + yt + "&t=" + sec + "s)";
-    });
-    L.push("## 내 생각", "", linked, "");
-    L.push("## 영상 주제", "");
-    T.topics.forEach((t, n) => L.push((n + 1) + ". [" + fmt(t.start) + "](" + yt + "&t=" + t.start + "s) " + t.title + " · [전문](" + page + "#" + t.id + ")"));
-    L.push("");
-    L.push("## 위키로 승격할 후보", "", "- [ ] ", "");
+    const L = [START, "# " + (noteTitle(n) || "제목 없는 노트"), ""];
+    if (n.anchor && n.anchor.quote && n.anchor.quote.length) {
+      L.push("> [!quote] 대목 · [" + fmt(n.anchor.start) + "–" + fmt(n.anchor.end) + "](" + yt + "&t=" + n.anchor.start + "s)" + (n.anchor.topic ? " · " + n.anchor.topic : ""));
+      n.anchor.quote.forEach((x, k) => { if (k) L.push(">"); L.push("> **" + x.speaker + "** " + x.text); });
+      L.push("");
+    }
+    L.push("## 내 생각", "", (n.text || "").trim(), "");
+    L.push("## 출처", "", "- 영상: [" + (T.title || id) + "](" + yt + ") — " + (T.channel || "") + ", " + kstDate(T.published),
+      "- 한국어 전문: [구독 피드](" + page + (n.anchor && n.anchor.topicId ? "#" + n.anchor.topicId : "") + ")", END);
     return L.join("\n");
   }
-  async function sendToWiki() {
+  function noteMarkdown(n, existing) {
+    const yt = "https://www.youtube.com/watch?v=" + id + (n.anchor ? "&t=" + n.anchor.start + "s" : "");
+    const title = noteTitle(n) || "제목 없는 노트";
+    if (existing && existing.includes(START) && existing.includes(END)) {
+      // 옵시디언에서 덧붙인 부분은 살리고, 표시 사이와 frontmatter의 title·updated·url만 바꾼다
+      const a = existing.indexOf(START), b = existing.indexOf(END) + END.length;
+      return (existing.slice(0, a) + noteBlock(n) + existing.slice(b))
+        .replace(/^title:.*$/m, "title: " + yq(title)).replace(/^updated:.*$/m, "updated: " + today()).replace(/^url:.*$/m, "url: " + yq(yt));
+    }
+    const tags = ["inbox", "youtube", "insight"]; const ch = slug(T.channel); if (ch) tags.push(ch);
+    return ["---", "title: " + yq(title), "created: " + today(), "updated: " + today(),
+      "domain: " + WIKI_DOMAIN, "type: claim", "weight: reference", "confidence: low",
+      "tags: [" + tags.join(", ") + "]", "url: " + yq(yt), "author: " + yq(T.channel), "published: " + yq(kstDate(T.published)),
+      "video: " + yq(T.title), "---", "", noteBlock(n), "", "## 연결", "", "- [ ] ", ""].join("\n");
+  }
+  let wikiBranch = null;
+  async function sendNotes(list, btn) {
     if (!T) return;
-    if (!noteCount()) { setStatus("보낼 메모가 없습니다. 오른쪽 “내 생각” 칸에 먼저 적으세요.", "err"); return; }
-    const btn = $("wiki"); btn.disabled = true;
+    list = list.filter(n => (n.text || "").trim());
+    if (!list.length) { setStatus("보낼 노트가 없습니다. 생각을 먼저 적으세요.", "err"); return; }
+    if (btn) btn.disabled = true;
+    let done = 0;
     try {
-      if (dirty && !(await saveNotes())) return;
-      setStatus("위키로 보내는 중…");
-      const repo = await (await gh("/repos/" + OWNER + "/" + WIKI_REPO)).json();
-      const branch = repo.default_branch;
-      const path = WIKI_DIR + "/youtube-" + (kstDate(T.published) || today()) + "-" + id + ".md";
-      const cur = await getFile(WIKI_REPO, path, branch);
-      const m = cur && cur.text.match(/^created:\s*(\d{4}-\d{2}-\d{2})/m);
-      await putFile(WIKI_REPO, path, wikiMarkdown(m ? m[1] : today()), (cur ? "inbox: YouTube 메모 갱신 — " : "inbox: YouTube 메모 — ") + T.title, cur && cur.sha, branch);
-      const s = $("status"); s.className = "status ok"; s.replaceChildren("위키에 보냄 · ",
-        el("a", { href: "https://github.com/" + OWNER + "/" + WIKI_REPO + "/blob/" + encodeURIComponent(branch) + "/" + path, target: "_blank", rel: "noopener noreferrer" }, path));
+      if (!wikiBranch) wikiBranch = (await (await gh("/repos/" + OWNER + "/" + WIKI_REPO)).json()).default_branch;
+      for (const n of list) {
+        setStatus("위키로 보내는 중… (" + (done + 1) + "/" + list.length + ")");
+        const path = (n.wiki && n.wiki.path) || (WIKI_DIR + "/yt-" + (slug(noteTitle(n)) || "note") + "-" + n.id + ".md");
+        const cur = await getFile(WIKI_REPO, path, wikiBranch);
+        await putFile(WIKI_REPO, path, noteMarkdown(n, cur && cur.text), (cur ? "inbox: 유튜브 노트 갱신 — " : "inbox: 유튜브 노트 — ") + noteTitle(n), cur && cur.sha, wikiBranch);
+        n.wiki = { path, sentAt: new Date().toISOString(), hash: hashNote(n) };
+        done++;
+      }
+      dirty = true;
+      await saveNotes();   // 어느 노트가 어디로 갔는지 기록
+      renderNotes();
+      setStatus("위키에 " + done + "개 보냄 (Luke_wiki/" + WIKI_DIR + "/)", "ok");
     } catch (e) {
-      setStatus("위키 보내기 실패: " + e.message + (e.status === 403 || e.status === 404 ? " (토큰에 Luke_wiki 쓰기 권한이 있는지 확인)" : ""), "err");
-    } finally { btn.disabled = false; }
+      if (done) { dirty = true; await saveNotes(); renderNotes(); }
+      setStatus("위키 보내기 실패 (" + done + "개 성공): " + e.message + (e.status === 403 || e.status === 404 ? " (토큰에 Luke_wiki 쓰기 권한이 있는지 확인)" : ""), "err");
+    } finally { if (btn) btn.disabled = false; }
+  }
+  function sendChanged() {
+    const list = notes.filter(n => (n.text || "").trim() && (!n.wiki || hashNote(n) !== n.wiki.hash));
+    if (!list.length) { setStatus("위키와 달라진 노트가 없습니다.", "ok"); return; }
+    sendNotes(list, $("wiki"));
   }
 
   // ---- 토큰 설정 ----
@@ -741,7 +1062,7 @@ footer { color: var(--muted); font-size: 13px; }
   $("token-clear").addEventListener("click", () => { token = ""; store.del("feed.ghToken"); $("token").value = ""; checkToken().then(start); });
 
   $("save").addEventListener("click", saveNotes);
-  $("wiki").addEventListener("click", sendToWiki);
+  $("wiki").addEventListener("click", sendChanged);
   document.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "s" && owner) { e.preventDefault(); saveNotes(); } });
   window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -757,7 +1078,7 @@ footer { color: var(--muted); font-size: 13px; }
     if (T) {
       renderTranscript();
       renderNotes();
-      if (owner) setStatus(dirty ? "저장 안 한 메모가 있습니다 (이 브라우저에는 임시 보관됨)" : noteCount() ? "저장된 메모 있음" : "아직 메모 없음", dirty ? "dirty" : "");
+      if (owner) setStatus(dirty ? "저장 안 한 변경이 있습니다 (이 브라우저에는 임시 보관됨)" : noteCount() ? "노트 " + noteCount() + "개 저장되어 있음" : "", dirty ? "dirty" : "");
     } else if (owner && store.get("feed.pending." + id, 0)) {
       renderMissing({ run: { status: "queued", html_url: "https://github.com/" + OWNER + "/" + REPO + "/actions" } });
       poll();
