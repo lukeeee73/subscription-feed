@@ -44,16 +44,16 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
 .textcol { display: contents; }
 .head { order: -1; }
+.top { order: -2; }
 .side { position: sticky; top: 0; z-index: 6; background: var(--bg); padding-block: 8px; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .player { width: var(--pw, 100%); max-width: 100%; margin-inline: auto; }
-/* 넓은 화면: 대본 칸(--tw)은 오른쪽에 폭 고정, 영상은 그 왼쪽에 붙어 있고 커질 때 왼쪽 여백 쪽으로 자란다.
-   영상은 스크롤해도 화면 세로 가운데(--stick-top)에 머문다. */
+/* 넓은 화면: 영상 | 대본 | 노트 세 칸을 화면 가운데 한 묶음(최대 1880px)으로 둔다.
+   비율은 대략 영상 5 : 대본 5 : 노트 3. 영상은 대본 쪽에 붙어 있고, 스크롤해도 화면 세로 가운데(--stick-top)에 머문다. */
 @media (min-width: 1080px) {
-  :root { --tw: clamp(480px, 42vw, 760px); }
-  .page { max-width: 2000px; }
-  .layout { grid-template-columns: minmax(0, 1fr) var(--tw); align-items: start; }
+  .page { max-width: 1600px; }
+  .layout { grid-template-columns: minmax(0, 1fr) minmax(480px, 1fr); align-items: start; }
   .textcol { display: grid; gap: 24px; align-content: start; min-width: 0; }
-  .head { order: 0; }
+  .head, .top { order: 0; }
   .side { top: var(--stick-top, 12px); padding-block: 0; justify-items: end; }
   .player { width: var(--pw, 480px); margin: 0; }
   .ctrl { width: var(--pw, 480px); max-width: 100%; justify-content: flex-end; }
@@ -161,8 +161,9 @@ main { display: grid; gap: 36px; min-width: 0; }
 .notes-tab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
   border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
 @media (min-width: 1280px) {
-  body.notes-on .page { max-width: calc(2000px + 376px); padding-right: 376px; }
-  .notes { box-shadow: none; }
+  body.notes-on .page { max-width: 1880px; }
+  body.notes-on .layout { grid-template-columns: minmax(0, 5fr) minmax(460px, 5fr) minmax(300px, 3fr); gap: 24px; }
+  .notes { position: sticky; top: 12px; right: auto; bottom: auto; width: auto; height: calc(100vh - 36px); box-shadow: none; min-width: 0; }
 }
 @media (max-width: 1079px) {
   .notes { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; height: 50vh; }
@@ -199,10 +200,6 @@ footer { color: var(--muted); font-size: 13px; }
 </head>
 <body>
 <div class="page">
-  <div class="top">
-    <a href="./">← 피드로</a>
-    <span class="meta" id="who"></span>
-  </div>
   <div class="layout">
     <aside class="side" id="side">
       <div class="player" id="player">
@@ -218,12 +215,33 @@ footer { color: var(--muted); font-size: 13px; }
       </div>
     </aside>
     <div class="textcol">
+      <div class="top">
+        <a href="./">← 피드로</a>
+        <span class="meta" id="who"></span>
+      </div>
       <div class="head">
         <h1 id="title">불러오는 중…</h1>
         <div class="meta" id="meta"></div>
       </div>
       <main id="main" aria-live="polite"></main>
     </div>
+    <aside class="notes" id="notes" hidden aria-label="노트">
+      <div class="nhead"><b id="notes-label">내 노트</b><span class="nmeta" id="notes-meta"></span><span class="grow"></span>
+        <button class="linkbtn" type="button" id="notes-hide">숨기기</button></div>
+      <div class="ntools" id="ntools" hidden>
+        <button class="btn ghost small" type="button" id="new-now" title="지금 재생 중인 문장(과 바로 앞 문장)을 대목으로 새 노트를 만듭니다">📍 지금 대목으로 새 노트</button>
+        <button class="btn ghost small" type="button" id="new-blank">＋ 빈 노트</button>
+      </div>
+      <p class="hint" id="hint" hidden>대본에서 문장을 드래그해 고르면 그 대목에 노트를 달 수 있어요. 노트 한 장이 위키 노트 한 개가 됩니다.</p>
+      <div class="nlist" id="nlist"></div>
+      <div class="nfoot" id="nfoot" hidden>
+        <span class="status" id="status"></span>
+        <div class="acts">
+          <button class="btn ghost" type="button" id="save">저장</button>
+          <button class="btn" type="button" id="wiki">바뀐 노트 모두 위키로</button>
+        </div>
+      </div>
+    </aside>
   </div>
   <details class="settings" id="settings">
     <summary>주인 설정 (GitHub 토큰)</summary>
@@ -241,23 +259,7 @@ footer { color: var(--muted); font-size: 13px; }
 </div>
 
 <button class="notes-tab" id="notes-open" type="button" hidden>✎ 노트</button>
-<aside class="notes" id="notes" hidden aria-label="노트">
-  <div class="nhead"><b id="notes-label">내 노트</b><span class="nmeta" id="notes-meta"></span><span class="grow"></span>
-    <button class="linkbtn" type="button" id="notes-hide">숨기기</button></div>
-  <div class="ntools" id="ntools" hidden>
-    <button class="btn ghost small" type="button" id="new-now" title="지금 재생 중인 문장(과 바로 앞 문장)을 대목으로 새 노트를 만듭니다">📍 지금 대목으로 새 노트</button>
-    <button class="btn ghost small" type="button" id="new-blank">＋ 빈 노트</button>
-  </div>
-  <p class="hint" id="hint" hidden>대본에서 문장을 드래그해 고르면 그 대목에 노트를 달 수 있어요. 노트 한 장이 위키 노트 한 개가 됩니다.</p>
-  <div class="nlist" id="nlist"></div>
-  <div class="nfoot" id="nfoot" hidden>
-    <span class="status" id="status"></span>
-    <div class="acts">
-      <button class="btn ghost" type="button" id="save">저장</button>
-      <button class="btn" type="button" id="wiki">바뀐 노트 모두 위키로</button>
-    </div>
-  </div>
-</aside>
+
 <div class="selmenu" id="selmenu" hidden role="menu"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -435,8 +437,8 @@ footer { color: var(--muted); font-size: 13px; }
     stickCenter();
     return frac;
   }
-  let sizeFrac = applySize(store.get("watch.size", 0.45));
-  $("size").addEventListener("input", () => { sizeFrac = applySize($("size").value / 100); store.set("watch.size", sizeFrac); });
+  let sizeFrac = applySize(store.get("watch.size2", 1));
+  $("size").addEventListener("input", () => { sizeFrac = applySize($("size").value / 100); store.set("watch.size2", sizeFrac); });
   window.addEventListener("resize", () => applySize(sizeFrac));
   $("grip").addEventListener("pointerdown", e => {
     e.preventDefault();
@@ -452,7 +454,7 @@ footer { color: var(--muted); font-size: 13px; }
     const up = () => {
       document.body.classList.remove("dragging");
       grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up);
-      store.set("watch.size", sizeFrac);
+      store.set("watch.size2", sizeFrac);
     };
     grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
   });
@@ -460,7 +462,7 @@ footer { color: var(--muted); font-size: 13px; }
     if (e.key === "ArrowUp" || e.key === (wide() ? "ArrowLeft" : "ArrowRight")) sizeFrac = applySize(sizeFrac + 0.05);
     else if (e.key === "ArrowDown" || e.key === (wide() ? "ArrowRight" : "ArrowLeft")) sizeFrac = applySize(sizeFrac - 0.05);
     else return;
-    e.preventDefault(); store.set("watch.size", sizeFrac);
+    e.preventDefault(); store.set("watch.size2", sizeFrac);
   });
   $("grip").tabIndex = 0;
 
@@ -759,8 +761,9 @@ footer { color: var(--muted); font-size: 13px; }
     document.body.classList.toggle("notes-on", on);
     applySize(sizeFrac);
   }
-  function openNotes() { if (wide()) store.set("watch.notesOpen", true); notesVisible(true); }
-  $("notes-hide").addEventListener("click", () => { if (wide()) store.set("watch.notesOpen", false); notesVisible(false); });
+  const roomy = () => matchMedia("(min-width: 1280px)").matches;
+  function openNotes() { if (roomy()) store.set("watch.notesOpen", true); notesVisible(true); }
+  $("notes-hide").addEventListener("click", () => { if (roomy()) store.set("watch.notesOpen", false); notesVisible(false); });
   $("notes-open").addEventListener("click", openNotes);
 
   // 대목: 문장 번호(ia~ib)와 시간(start~end), 그리고 그때의 한국어 문장을 그대로 담아 둔다.
@@ -876,10 +879,17 @@ footer { color: var(--muted); font-size: 13px; }
     $("notes-meta").textContent = notes.length ? notes.length + "개" : "";
     const list = $("nlist"); list.replaceChildren(...notes.map(card));
     if (owner && !notes.length) list.append(el("p", { class: "hint" }, "아직 노트가 없어요."));
+    if (!owner) {
+      // 토큰이 없거나 확인이 안 되면 왜 쓸 수 없는지 패널 안에서 바로 보여 준다
+      const why = token ? "토큰 확인이 안 돼서 읽기 전용입니다. " + ($("token-status").textContent || "") : "노트를 쓰려면 이 브라우저에 GitHub 토큰을 넣어 주세요.";
+      const go = el("button", { class: "btn ghost small", type: "button" }, "주인 설정 열기");
+      go.addEventListener("click", () => { $("settings").open = true; $("settings").scrollIntoView({ block: "center" }); $("token").focus({ preventScroll: true }); });
+      const box = el("div", { class: "card" }); box.append(el("p", { class: "hint" }, (notes.length ? "" : "아직 노트가 없어요. ") + why), go);
+      if (notes.length) list.append(box); else list.replaceChildren(box);
+    }
     paintAnchors();
-    if (!owner && !notes.length) { $("notes").hidden = true; $("notes-open").hidden = true; document.body.classList.remove("notes-on"); applySize(sizeFrac); return; }
     $("notes-open").textContent = (owner ? "✎ 내 노트" : "✎ Luke의 노트") + (notes.length ? " " + notes.length : "");
-    if ($("notes").hidden && $("notes-open").hidden) notesVisible(wide() ? store.get("watch.notesOpen", true) : false);
+    if ($("notes").hidden && $("notes-open").hidden) notesVisible(roomy() ? store.get("watch.notesOpen", true) : false);
   }
   function addNote(anchor) {
     const n = { id: newId(), title: "", text: "", anchor, wiki: null, createdAt: new Date().toISOString() };
@@ -1045,7 +1055,8 @@ footer { color: var(--muted); font-size: 13px; }
     if (!token) { owner = false; st.textContent = "토큰 없음: 읽기 전용으로 보입니다."; $("who").textContent = ""; return; }
     try {
       const r = await (await gh("/repos/" + OWNER + "/" + REPO)).json();
-      owner = !!(r.permissions && r.permissions.push);
+      // 세분화 토큰은 permissions를 안 줄 때가 있다. 그때는 읽기가 됐으면 주인으로 보고, 쓰기 실패는 저장할 때 알린다.
+      owner = r.permissions ? !!(r.permissions.push || r.permissions.maintain || r.permissions.admin) : true;
       st.textContent = owner ? "확인됨: 이 브라우저에서 자막 생성·메모 저장·위키 보내기를 할 수 있습니다." : "이 토큰으로는 " + REPO + "에 쓸 수 없습니다. Contents 읽기·쓰기 권한을 확인하세요.";
       $("who").textContent = owner ? "편집 모드" : "";
     } catch (e) {
