@@ -1,0 +1,47 @@
+name: 대본 만들기
+run-name: 대본 만들기 ${{ inputs.video_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "유튜브 영상 ID (11자리)"
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: transcript-${{ inputs.video_id }}
+  cancel-in-progress: false
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 패키지 설치
+        run: pip install anthropic==2.16.0 youtube-transcript-api==1.2.5
+      - name: 자막 받기 → 주제 나누기 → 한국어 전문
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: python3 make_transcript.py "$VIDEO_ID"
+      - name: 피드에 '대본 있음' 표시 (실패해도 대본은 저장)
+        continue-on-error: true
+        run: python3 build_feed.py
+      - name: 커밋
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add transcripts/ index.html feed.json
+          git commit -m "대본: $VIDEO_ID"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

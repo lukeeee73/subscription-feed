@@ -88,6 +88,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .pill { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; border: 1px solid currentColor; }
 .pill.new { color: var(--new); }
 .pill.seen { color: var(--muted); }
+.pill.doc { color: var(--chan, var(--muted)); }
+.pill.memo { color: var(--new); }
+.actions a.doc { color: var(--ink); font-weight: 600; text-decoration-color: currentColor; }
 .title { all: unset; cursor: pointer; font-size: 17px; font-weight: 600; line-height: 1.45; color: var(--ink); overflow-wrap: anywhere; }
 .title:hover { text-decoration: underline; text-underline-offset: 3px; }
 .meta { font-size: 13px; color: var(--muted); }
@@ -128,6 +131,7 @@ footer a { color: inherit; }
 
   <footer>
     <span id="built"></span>
+    <span>“대본·메모”를 누르면 주제별 한국어 전문과 메모 칸이 있는 페이지가 열립니다.</span>
     <span>썸네일이나 제목을 누르면 이 페이지 안에서 재생됩니다. 업로더가 외부 재생을 막은 영상은 “유튜브에서 열기”를 쓰세요.</span>
     <span>매일 06:17, 18:17(한국 시간)에 자동으로 갱신됩니다. 채널 추가는 <a href="https://github.com/lukeeee73/subscription-feed/blob/main/channels.json">channels.json</a>에서 합니다.</span>
   </footer>
@@ -141,6 +145,8 @@ footer a { color: inherit; }
   const color = key => "var(--c" + (parseInt(key.slice(1), 10) % 6) + ")";
   const VID = /^[A-Za-z0-9_-]{11}$/;
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+  const HAS_T = new Set(DATA.transcripts || []);
+  const HAS_N = new Set(DATA.notes || []);
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -261,6 +267,8 @@ footer a { color: inherit; }
     const chan = el("div", { class: "chan" }, (CH[v.ch] && CH[v.ch].name) || "");
     if (lastVisit && v.published > lastVisit) chan.append(el("span", { class: "pill new" }, "새 영상"));
     if (seen) chan.append(el("span", { class: "pill seen" }, "봤음"));
+    if (HAS_T.has(v.id)) chan.append(el("span", { class: "pill doc" }, "한국어 대본"));
+    if (HAS_N.has(v.id)) chan.append(el("span", { class: "pill memo" }, "메모"));
 
     const title = el("button", { type: "button", class: "title" }, v.title);
     title.addEventListener("click", () => play(v.id));
@@ -278,7 +286,8 @@ footer a { color: inherit; }
     yt.addEventListener("click", () => mark(v.id, true));
     const b = el("button", { type: "button", id: "w-" + v.id }, seen ? "안 본 것으로 되돌리기" : "봤음으로 표시");
     b.addEventListener("click", () => mark(v.id, !watched.has(v.id)));
-    actions.append(yt, b);
+    const doc = el("a", { href: "watch.html?v=" + v.id, class: "doc" }, HAS_T.has(v.id) ? "대본·메모 보기" : "대본·메모");
+    actions.append(doc, yt, b);
 
     body.append(chan, title, meta, actions);
     if (v.desc) {

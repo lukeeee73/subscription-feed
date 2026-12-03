@@ -18,6 +18,49 @@ flowchart TB
 
 레포 Settings → Pages → Source: **Deploy from a branch**, Branch: **main / (root)**. 봇이 `index.html`을 커밋할 때마다 Pages가 자동으로 다시 공개합니다. 이미 저장된 설정과 같으면 Save 버튼은 회색으로 보입니다.
 
+## 한국어 대본과 메모
+
+피드에서 **대본·메모**를 누르면 `watch.html?v=영상ID`가 열립니다. 주제별 한국어 전문, 주제마다 내 생각을 적는 칸, 위키로 보내기 버튼이 있습니다.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor L as 나 (브라우저)
+  participant P as watch.html
+  participant A as GitHub Actions<br/>transcript.yml
+  participant Y as 유튜브 자막
+  participant C as Claude API
+  participant W as Luke_wiki
+  L->>P: 대본 만들기 클릭
+  P->>A: workflow_dispatch (video_id)
+  A->>Y: 자막 받기 (사람 자막 우선, 없으면 자동 자막)
+  A->>C: 전체 자막 → 화자와 주제 경계
+  A->>C: 주제별 한국어 전문 (군말만 제거, 요약 없음)
+  A->>P: transcripts/ID.json 커밋
+  L->>P: 주제 아래 메모 작성 → 메모 저장
+  P->>P: notes/ID.json 커밋 (공개)
+  L->>W: 위키로 보내기 → inbox/youtube-날짜-ID.md
+```
+
+- 읽는 순서: 1번에서 시작해 위에서 아래로.
+- 대본(`transcripts/`)과 메모(`notes/`)는 이 공개 레포에 저장되어 누구나 볼 수 있습니다. 토큰이 없는 방문자에게는 메모가 읽기 전용으로 보입니다.
+- 위키 노트는 Luke_wiki의 기본 브랜치 `inbox/`에 들어갑니다. 같은 영상을 다시 보내면 같은 파일을 갱신합니다.
+
+### 필요한 비밀값 2개
+
+| 무엇 | 어디에 | 이름 | 권한 |
+|---|---|---|---|
+| Claude API 키 | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `CLAUDE_API_KEY` | — |
+| GitHub fine-grained 토큰 | watch.html 맨 아래 "주인 설정" (이 브라우저에만 저장) | — | 저장소: `subscription-feed`, `Luke_wiki` / Contents: 읽기·쓰기 / Actions: 읽기·쓰기 |
+
+선택: 유튜브가 GitHub 서버의 자막 요청을 막으면 `YT_PROXY_URL` 시크릿(`http://user:pass@host:port`)에 프록시를 넣으면 그 경로로 받습니다.
+
+### 모델과 비용
+
+- `claude-opus-5-5`, 주제 나누기 effort `high`, 번역 effort `medium`. 바꾸려면 워크플로 환경 변수 `TRANSCRIPT_MODEL`, `SEGMENT_EFFORT`, `TRANSLATE_EFFORT`.
+- 2시간 인터뷰 기준 입력 약 5만 토큰, 출력 약 10만 토큰 안팎 → 대략 $2~4. 실제 사용량은 Actions 로그 마지막 줄과 `transcripts/ID.json`의 `usage`에 남습니다.
+- 모델이 거절하면 서버 쪽 대체 모델로 다시 시도합니다 (`fallbacks: "default"`).
+
 ## 채널 추가
 
 `channels.json`에 한 줄을 추가하면 다음 갱신 때 반영됩니다. 바로 반영하려면 Actions 탭에서 "피드 갱신"을 수동 실행하세요.
@@ -31,4 +74,5 @@ flowchart TB
 ## 참고
 
 - 롱폼 전용 RSS(`playlist_id=UULF...`)는 유튜브가 공식 문서로 밝힌 규칙이 아닙니다. 바뀌면 쇼츠 거르는 방법을 바꿔야 합니다.
+- 한국어 전문은 영상의 번역 전문입니다. 공개 레포에 두면 원 채널의 저작권과 충돌할 수 있으니, 문제가 되면 해당 `transcripts/ID.json`을 지우세요.
 - 갱신할 때마다 봇이 `index.html`을 커밋합니다. 공개 레포는 60일 동안 활동이 없으면 예약 실행이 멈추는데, 이 커밋 덕분에 계속 돌아갑니다.

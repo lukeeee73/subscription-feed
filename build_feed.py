@@ -4,6 +4,7 @@
 - 채널 목록: channels.json (id가 없으면 handle로 채널 페이지에서 찾아본다)
 - 롱폼: playlist_id=UULF<채널ID 뒷부분> 피드 (쇼츠·라이브 제외 업로드 목록, 비공식 규칙)
 - 쇼츠 수: 전체 업로드 피드에는 있지만, 롱폼 피드가 덮는 기간 안에서 빠진 영상 수
+- feed.json도 같이 쓴다 (영상 상세 페이지 watch.html과 make_transcript.py가 읽는다)
 """
 import datetime
 import json
@@ -79,8 +80,14 @@ def main():
         videos += [{**v, "ch": key} for v in longform]
         print(f"{c.get('name')}: 롱폼 {len(longform)}개, 최근 업로드 {len(everything)}개 중 쇼츠 {len(skipped)}개 제외")
     videos.sort(key=lambda v: v["published"], reverse=True)
+    def ids_in(folder):
+        d = os.path.join(ROOT, folder)
+        return sorted(f[:-5] for f in os.listdir(d) if f.endswith(".json")) if os.path.isdir(d) else []
     data = {"builtAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-            "channels": channels, "videos": videos}
+            "channels": channels, "videos": videos,
+            "transcripts": ids_in("transcripts"), "notes": ids_in("notes")}
+    with open(os.path.join(ROOT, "feed.json"), "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     html = open(os.path.join(ROOT, "template.html"), encoding="utf-8").read()
     assert "__FEED_DATA__" in html

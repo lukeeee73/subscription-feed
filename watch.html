@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<title>대본과 메모</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* 넓은 화면: 왼쪽에 영상과 목차를 고정, 오른쪽에 주제별 전문과 메모. 좁은 화면: 위에서 아래로. */
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --ink: #161a22; --muted: #5c6370; --rule: #dfe2e8; --shade: #e6e8ed;
+  --accent: #2c55b8; --note: #fff8e6; --note-rule: #e9cf8f; --ok: #0c7d62; --warn: #b45309; --bad: #be123c;
+  --c0: #2c55b8; --c1: #0c7d62; --c2: #9a3fb5; --c3: #b45309; --c4: #be123c; --c5: #0e7490;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12151b; --surface: #1a1e26; --ink: #e8eaef; --muted: #9aa1ad; --rule: #2a303b; --shade: #232833;
+    --accent: #8aa8f0; --note: #2a2619; --note-rule: #6b5a2a; --ok: #5cc9a8; --warn: #f0b35e; --bad: #f58aa3;
+    --c0: #8aa8f0; --c1: #5cc9a8; --c2: #d29be6; --c3: #f0b35e; --c4: #f58aa3; --c5: #67c6dc;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--accent); }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+button { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.page { max-width: 1240px; margin: 0 auto; padding-block: 24px 120px; display: grid; gap: 24px; }
+.layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1080px) {
+  .layout { grid-template-columns: 440px minmax(0, 1fr); align-items: start; }
+  .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+}
+.top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; font-size: 14px; }
+.top a { color: var(--muted); }
+h1 { font-size: 24px; line-height: 1.35; margin: 0; font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
+.meta { color: var(--muted); font-size: 13px; }
+.side { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.player { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--shade); }
+.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.toc { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 8px 12px 14px; }
+.toc h2 { font-size: 13px; color: var(--muted); font-weight: 600; margin: 0 0 6px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.toc a { display: grid; grid-template-columns: 52px 1fr auto; gap: 8px; text-decoration: none; color: var(--ink); font-size: 14px; line-height: 1.45; padding: 4px 6px; border-radius: 4px; }
+.toc a:hover { background: var(--shade); }
+.toc .t { color: var(--muted); font-size: 12px; padding-top: 1px; }
+.toc .has { color: var(--warn); font-size: 12px; }
+
+main { display: grid; gap: 36px; min-width: 0; }
+.notice { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; display: grid; gap: 10px; }
+.notice p { margin: 0; }
+.notice .muted { color: var(--muted); font-size: 14px; }
+.btn { border: 1px solid var(--ink); background: var(--ink); color: var(--bg); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 14px; width: fit-content; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn:disabled { opacity: .5; cursor: default; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 13px; }
+
+.speakers { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.speakers b { font-weight: 600; }
+.topic { display: grid; gap: 14px; scroll-margin-top: 16px; }
+.topic header { display: grid; gap: 2px; border-top: 2px solid var(--ink); padding-top: 10px; }
+.topic .num { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
+.topic h2 { font-size: 20px; line-height: 1.4; margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+.para { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 12px; }
+.para .who { font-size: 12px; font-weight: 600; padding-top: 4px; line-height: 1.4; color: var(--spk, var(--muted)); overflow-wrap: anywhere; }
+.para .ts { display: block; font-size: 11px; font-weight: 400; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
+.para .ts:hover { color: var(--accent); }
+.para p { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
+.para.same .who .name { visibility: hidden; }
+
+.note { background: var(--note); border: 1px solid var(--note-rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; }
+.note label, .note .label { font-size: 12px; font-weight: 600; color: var(--warn); }
+.note textarea { width: 100%; min-height: 72px; resize: vertical; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.7; padding: 0; field-sizing: content; }
+.note textarea::placeholder { color: var(--muted); }
+.note textarea:focus { outline: none; }
+.note:focus-within { border-color: var(--accent); }
+.note .read { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font-size: 15px; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule);
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.bar .in { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.bar .status { font-size: 13px; color: var(--muted); }
+.bar .status.dirty { color: var(--warn); }
+.bar .status.err { color: var(--bad); }
+.bar .status.ok { color: var(--ok); }
+.bar .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+details.settings { max-width: 640px; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; font-size: 14px; }
+details.settings summary { cursor: pointer; color: var(--muted); }
+details.settings .body { display: grid; gap: 10px; padding-top: 10px; }
+details.settings p { margin: 0; color: var(--muted); font-size: 13px; }
+details.settings input { font: inherit; font-family: var(--font-mono); font-size: 13px; width: 100%; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
+details.settings .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+footer { color: var(--muted); font-size: 13px; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 20px; }
+  .para { grid-template-columns: 1fr; }
+  .para .who { display: flex; gap: 8px; align-items: baseline; padding: 0 0 2px; }
+  .para.same .who { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="./">← 피드로</a>
+    <span class="meta" id="who"></span>
+  </div>
+  <div class="layout">
+    <aside class="side">
+      <div class="player" id="player"></div>
+      <div>
+        <h1 id="title">불러오는 중…</h1>
+        <div class="meta" id="meta"></div>
+      </div>
+      <nav class="toc" id="toc" hidden aria-label="주제 목차"><h2>주제</h2><ol id="toc-list"></ol></nav>
+    </aside>
+    <main id="main" aria-live="polite"></main>
+  </div>
+  <details class="settings" id="settings">
+    <summary>주인 설정 (GitHub 토큰)</summary>
+    <div class="body">
+      <p>토큰을 넣으면 이 브라우저에서 대본 만들기, 메모 저장, 위키로 보내기를 할 수 있습니다. 토큰은 이 브라우저(localStorage)에만 남고 저장소나 페이지 코드에는 들어가지 않습니다.</p>
+      <input type="password" id="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub 토큰">
+      <div class="row">
+        <button class="btn" type="button" id="token-save">저장하고 확인</button>
+        <button class="btn ghost" type="button" id="token-clear">지우기</button>
+      </div>
+      <p id="token-status"></p>
+    </div>
+  </details>
+  <footer>한국어 전문은 Claude가 자막을 주제별로 나누고 군말만 걷어 내 옮긴 것입니다. 요약하지 않았지만 자동 자막과 기계 번역이라 틀린 곳이 있을 수 있습니다. 화자 표시는 문맥으로 추정한 것입니다.</footer>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <span class="status" id="status">메모 없음</span>
+    <div class="acts">
+      <button class="btn ghost" type="button" id="save">메모 저장</button>
+      <button class="btn" type="button" id="wiki">위키로 보내기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  // ---- 설정 ----
+  const OWNER = "lukeeee73";
+  const REPO = "subscription-feed";
+  const WIKI_REPO = "Luke_wiki";
+  const WIKI_DIR = "inbox";
+  const WIKI_DOMAIN = "ai";
+  const PAGE_URL = "https://" + OWNER + ".github.io/" + REPO + "/";
+  const API = "https://api.github.com";
+
+  const VID = /^[A-Za-z0-9_-]{11}$/;
+  const id = new URLSearchParams(location.search).get("v") || "";
+  const $ = s => document.getElementById(s);
+  const main = $("main");
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  const fmt = s => { s = Math.max(0, s | 0); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = s % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+  const kstDate = iso => iso ? new Date(new Date(iso).getTime() + 9 * 3600e3).toISOString().slice(0, 10) : "";
+  const today = () => kstDate(new Date().toISOString());
+
+  if (!VID.test(id)) { $("title").textContent = "영상 ID가 없습니다"; main.append(el("p", {}, "피드에서 영상의 “대본·메모”를 눌러 들어오세요.")); return; }
+
+  // ---- GitHub API ----
+  let token = store.get("feed.ghToken", "");
+  let owner = false;   // 토큰이 이 저장소에 쓰기 권한이 있으면 true
+  async function gh(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({ "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, opts.headers || {});
+    if (token) headers.Authorization = "Bearer " + token;
+    const r = await fetch(API + path, Object.assign({}, opts, { headers, cache: "no-store" }));
+    if (!r.ok && !(opts.okStatus || []).includes(r.status)) {
+      let msg = ""; try { msg = (await r.json()).message || ""; } catch (e) {}
+      const err = new Error(r.status + " " + msg); err.status = r.status; throw err;
+    }
+    return r;
+  }
+  const b64encode = s => { const b = new TextEncoder().encode(s); let out = ""; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); };
+  const b64decode = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+
+  async function getFile(repo, path, ref) {
+    const r = await gh("/repos/" + OWNER + "/" + repo + "/contents/" + path + (ref ? "?ref=" + encodeURIComponent(ref) : ""), { okStatus: [404] });
+    if (r.status === 404) return null;
+    const j = await r.json();
+    return { sha: j.sha, text: b64decode(j.content || "") };
+  }
+  async function putFile(repo, path, text, message, sha, branch) {
+    const body = { message, content: b64encode(text) };
+    if (sha) body.sha = sha;
+    if (branch) body.branch = branch;
+    const r = await gh("/repos/" + OWNER + "/" + repo + "/contents/" + path, { method: "PUT", body: JSON.stringify(body) });
+    return (await r.json()).content.sha;
+  }
+
+  // ---- 데이터 ----
+  let feedVideo = null, feedChannel = "";
+  let T = null;                       // 대본
+  let notes = { topics: {}, overall: "" };
+  let notesSha = null;
+  const draftKey = "feed.draft." + id;
+  let dirty = false;
+
+  async function loadJSON(path) {
+    try { const r = await fetch(path, { cache: "no-cache" }); return r.ok ? await r.json() : null; } catch (e) { return null; }
+  }
+  async function loadTranscript() {
+    if (owner) {
+      try {
+        const r = await gh("/repos/" + OWNER + "/" + REPO + "/contents/transcripts/" + id + ".json", { headers: { Accept: "application/vnd.github.raw+json" }, okStatus: [404] });
+        if (r.status !== 404) return await r.json();
+      } catch (e) {}
+    }
+    return loadJSON("transcripts/" + id + ".json");
+  }
+  async function loadNotes() {
+    let n = null;
+    if (owner) {
+      try { const f = await getFile(REPO, "notes/" + id + ".json"); if (f) { notesSha = f.sha; n = JSON.parse(f.text); } } catch (e) {}
+    }
+    if (!n) n = await loadJSON("notes/" + id + ".json");
+    if (n) notes = { topics: n.topics || {}, overall: n.overall || "" };
+    const draft = owner ? store.get(draftKey, null) : null;
+    if (draft) { notes = draft; dirty = true; }
+  }
+
+  // ---- 화면: 머리 ----
+  function header() {
+    const title = (T && T.title) || (feedVideo && feedVideo.title) || id;
+    const chan = (T && T.channel) || feedChannel;
+    const pub = (T && T.published) || (feedVideo && feedVideo.published);
+    document.title = title + " · 대본과 메모";
+    $("title").textContent = title;
+    const parts = [chan, pub ? kstDate(pub) : ""];
+    if (T) parts.push("주제 " + T.topics.length + "개", "자막: " + (T.source.languageName || T.source.language));
+    $("meta").replaceChildren();
+    $("meta").append(document.createTextNode(parts.filter(Boolean).join(" · ") + " · "),
+      el("a", { href: "https://www.youtube.com/watch?v=" + id, target: "_blank", rel: "noopener noreferrer" }, "유튜브에서 열기"));
+  }
+  function player() {
+    const f = el("iframe", {
+      src: "https://www.youtube-nocookie.com/embed/" + id + "?enablejsapi=1&rel=0&playsinline=1&origin=" + encodeURIComponent(location.origin),
+      title: "영상 플레이어",
+      allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share",
+      allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin"
+    });
+    f.addEventListener("load", () => f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*"));
+    $("player").replaceChildren(f);
+  }
+  function seek(sec) {
+    const f = document.querySelector("#player iframe");
+    if (!f) return;
+    const send = (func, args) => f.contentWindow.postMessage(JSON.stringify({ event: "command", func, args: args || [] }), "*");
+    send("seekTo", [sec, true]); send("playVideo");
+    if (matchMedia("(max-width: 1079px)").matches) $("player").scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+
+  // ---- 화면: 대본 ----
+  function speakerColor(name) {
+    const i = T.speakers.findIndex(s => s.name === name);
+    return "var(--c" + ((i < 0 ? 0 : i) % 6) + ")";
+  }
+  function noteBox(key, labelText, placeholder) {
+    const box = el("div", { class: "note" });
+    const text = key === "overall" ? notes.overall : (notes.topics[key] && notes.topics[key].text) || "";
+    if (owner) {
+      const taId = "note-" + key;
+      box.append(el("label", { for: taId }, labelText));
+      const ta = el("textarea", { id: taId, rows: "3", placeholder });
+      ta.value = text;
+      ta.addEventListener("input", () => {
+        if (key === "overall") notes.overall = ta.value;
+        else {
+          const t = T.topics.find(t => t.id === key);
+          if (ta.value.trim()) notes.topics[key] = { title: t ? t.title : "", start: t ? t.start : 0, text: ta.value };
+          else delete notes.topics[key];
+        }
+        markDirty(); updateTocMarks();
+      });
+      box.append(ta);
+    } else {
+      if (!text.trim()) return null;
+      box.append(el("span", { class: "label" }, labelText), el("p", { class: "read" }, text));
+    }
+    return box;
+  }
+  function renderTranscript() {
+    main.replaceChildren();
+    const sp = el("div", { class: "speakers" });
+    T.speakers.forEach(s => { const b = el("b", {}, s.name); b.style.color = speakerColor(s.name); sp.append(el("span", {}, "")); sp.lastChild.append(b, " " + s.role); });
+    main.append(sp);
+
+    const tocList = $("toc-list"); tocList.replaceChildren();
+    T.topics.forEach((t, n) => {
+      const a = el("a", { href: "#" + t.id });
+      a.append(el("span", { class: "t mono" }, fmt(t.start)), el("span", {}, t.title), el("span", { class: "has", id: "has-" + t.id }, ""));
+      const li = el("li"); li.append(a); tocList.append(li);
+
+      const sec = el("section", { class: "topic", id: t.id });
+      const h = el("header");
+      const num = el("div", { class: "num mono" }, String(n + 1).padStart(2, "0"));
+      const tsb = el("button", { class: "linkbtn mono", type: "button" }, "▶ " + fmt(t.start));
+      tsb.addEventListener("click", () => seek(t.start));
+      num.append(tsb);
+      h.append(num, el("h2", {}, t.title));
+      sec.append(h);
+      let prev = null;
+      t.paragraphs.forEach(p => {
+        const row = el("div", { class: "para" + (p.speaker === prev ? " same" : "") });
+        row.style.setProperty("--spk", speakerColor(p.speaker));
+        const who = el("div", { class: "who" });
+        who.append(el("span", { class: "name" }, p.speaker));
+        const ts = el("button", { class: "ts mono", type: "button", "aria-label": fmt(p.start) + "부터 재생" }, fmt(p.start));
+        ts.addEventListener("click", () => seek(p.start));
+        who.append(ts);
+        row.append(who, el("p", {}, p.text));
+        sec.append(row);
+        prev = p.speaker;
+      });
+      const nb = noteBox(t.id, owner ? "내 생각" : "Luke의 생각", "이 주제를 듣고 든 생각, 반론, 연결되는 것…");
+      if (nb) sec.append(nb);
+      main.append(sec);
+    });
+    const end = el("section", { class: "topic", id: "overall" });
+    const eh = el("header"); eh.append(el("h2", {}, "영상 전체에 대한 생각"));
+    const ob = noteBox("overall", owner ? "전체 생각" : "Luke의 생각", "다 보고 난 뒤 남는 한 가지, 해 볼 것…");
+    if (ob) { end.append(eh, ob); main.append(end); }
+    $("toc").hidden = false;
+    updateTocMarks();
+    if (location.hash) { const target = document.getElementById(location.hash.slice(1)); if (target) target.scrollIntoView(); }
+  }
+  function updateTocMarks() {
+    if (!T) return;
+    T.topics.forEach(t => { const m = $("has-" + t.id); if (m) m.textContent = notes.topics[t.id] ? "✎" : ""; });
+  }
+
+  // ---- 화면: 대본이 없을 때 ----
+  function renderMissing(state) {
+    main.replaceChildren();
+    const box = el("div", { class: "notice" });
+    if (!owner) {
+      box.append(el("p", {}, "이 영상은 아직 한국어 대본이 없습니다."),
+        el("p", { class: "muted" }, "대본은 저장소 주인이 만들 수 있습니다. 주인이라면 페이지 아래 “주인 설정”에 GitHub 토큰을 넣으세요."));
+    } else if (state && state.run) {
+      const r = state.run;
+      if (r.status !== "completed") {
+        box.append(el("p", {}, "대본을 만드는 중입니다 (" + (r.status === "queued" ? "대기" : "진행") + ")."),
+          el("p", { class: "muted" }, "2시간짜리 영상은 보통 10~20분 걸립니다. 이 페이지를 열어 두면 끝나는 대로 바로 보여 줍니다."));
+      } else {
+        box.append(el("p", {}, "대본 만들기가 실패했습니다 (" + r.conclusion + ")."),
+          el("p", { class: "muted" }, "로그에서 이유를 확인하세요. 자막을 못 받은 경우(유튜브가 GitHub 서버를 막음)가 가장 흔합니다."));
+        const again = el("button", { class: "btn", type: "button" }, "다시 시도");
+        again.addEventListener("click", dispatch);
+        box.append(again);
+      }
+      box.append(el("a", { href: r.html_url, target: "_blank", rel: "noopener noreferrer" }, "GitHub Actions 로그 보기"));
+    } else {
+      box.append(el("p", {}, "이 영상은 아직 한국어 대본이 없습니다."),
+        el("p", { class: "muted" }, "버튼을 누르면 GitHub Actions가 자막을 받아 Claude로 주제를 나누고 한국어 전문을 만듭니다. Claude API 사용료가 듭니다 (2시간 인터뷰 기준 대략 $2~4)."));
+      const go = el("button", { class: "btn", type: "button", id: "make" }, "대본 만들기");
+      go.addEventListener("click", dispatch);
+      box.append(go);
+    }
+    main.append(box);
+  }
+
+  async function findRun(since) {
+    const r = await gh("/repos/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml/runs?per_page=20");
+    const runs = (await r.json()).workflow_runs || [];
+    return runs.find(x => (x.display_title || "").includes(id) && (!since || new Date(x.created_at).getTime() >= since - 120e3)) || null;
+  }
+  async function dispatch() {
+    const b = $("make"); if (b) { b.disabled = true; b.textContent = "요청 중…"; }
+    try {
+      await gh("/repos/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml/dispatches",
+        { method: "POST", body: JSON.stringify({ ref: "main", inputs: { video_id: id } }) });
+      store.set("feed.pending." + id, Date.now());
+      renderMissing({ run: { status: "queued", html_url: "https://github.com/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml" } });
+      poll();
+    } catch (e) {
+      if (b) { b.disabled = false; b.textContent = "대본 만들기"; }
+      alert("요청 실패: " + e.message + (e.status === 403 || e.status === 404 ? "\n토큰에 Actions 읽기·쓰기 권한이 있는지 확인하세요." : ""));
+    }
+  }
+  let pollTimer = null;
+  async function poll() {
+    clearTimeout(pollTimer);
+    const since = store.get("feed.pending." + id, 0);
+    try {
+      const run = await findRun(since);
+      if (run && run.status === "completed" && run.conclusion === "success") {
+        T = await loadTranscript();
+        if (T) { store.del("feed.pending." + id); header(); renderTranscript(); return; }
+      }
+      if (run) renderMissing({ run });
+      if (run && run.status === "completed" && run.conclusion !== "success") { store.del("feed.pending." + id); return; }
+    } catch (e) {}
+    pollTimer = setTimeout(poll, 20000);
+  }
+
+  // ---- 메모 저장 ----
+  function setStatus(text, cls) { const s = $("status"); s.textContent = text; s.className = "status" + (cls ? " " + cls : ""); }
+  function markDirty() { dirty = true; store.set(draftKey, notes); setStatus("저장 안 한 메모가 있습니다 (이 브라우저에는 임시 보관됨)", "dirty"); }
+  const noteCount = () => Object.keys(notes.topics).length + (notes.overall.trim() ? 1 : 0);
+
+  async function saveNotes() {
+    const btn = $("save"); btn.disabled = true; setStatus("저장 중…");
+    const payload = {
+      videoId: id, title: T ? T.title : "", channel: T ? T.channel : feedChannel,
+      updatedAt: new Date().toISOString(), overall: notes.overall, topics: notes.topics
+    };
+    const text = JSON.stringify(payload, null, 1) + "\n";
+    const msg = "메모: " + (payload.title || id);
+    try {
+      try { notesSha = await putFile(REPO, "notes/" + id + ".json", text, msg, notesSha); }
+      catch (e) {
+        if (e.status !== 409 && e.status !== 422) throw e;
+        const cur = await getFile(REPO, "notes/" + id + ".json");
+        notesSha = await putFile(REPO, "notes/" + id + ".json", text, msg, cur && cur.sha);
+      }
+      dirty = false; store.del(draftKey);
+      setStatus("저장됨 · " + new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" }) + " (공개 페이지에는 1~2분 뒤 반영)", "ok");
+      return true;
+    } catch (e) {
+      setStatus("저장 실패: " + e.message, "err");
+      return false;
+    } finally { btn.disabled = false; }
+  }
+
+  // ---- 위키로 보내기 ----
+  const yq = s => '"' + String(s || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, " ") + '"';
+  function slug(s) { return (s || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40); }
+  function wikiMarkdown(created) {
+    const title = T.title || id;
+    const yt = "https://www.youtube.com/watch?v=" + id;
+    const page = PAGE_URL + "watch.html?v=" + id;
+    const pub = kstDate(T.published);
+    const tags = ["inbox", "youtube"]; const ch = slug(T.channel); if (ch) tags.push(ch);
+    const L = [];
+    L.push("---", "title: " + yq("YouTube 메모 — " + title), "created: " + created, "updated: " + today(),
+      "domain: " + WIKI_DOMAIN, "type: claim", "weight: reference", "confidence: low",
+      "tags: [" + tags.join(", ") + "]", "url: " + yq(yt), "author: " + yq(T.channel), "published: " + yq(pub), "---", "");
+    L.push("# " + title, "", "## 원문 정보", "",
+      "- 영상: [유튜브](" + yt + ")", "- 채널: " + (T.channel || ""), "- 공개일: " + pub,
+      "- 한국어 전문·메모 페이지: [구독 피드](" + page + ")", "");
+    if (notes.overall.trim()) L.push("## 전체 생각", "", notes.overall.trim(), "");
+    L.push("## 주제별 생각", "");
+    T.topics.forEach((t, n) => {
+      const nt = notes.topics[t.id];
+      if (!nt || !nt.text.trim()) return;
+      L.push("### " + (n + 1) + ". " + t.title, "", "[영상 " + fmt(t.start) + "](" + yt + "&t=" + t.start + "s) · [전문](" + page + "#" + t.id + ")", "", nt.text.trim(), "");
+    });
+    L.push("## 위키로 승격할 후보", "", "- [ ] ", "");
+    return L.join("\n");
+  }
+  async function sendToWiki() {
+    if (!T) return;
+    if (!noteCount()) { setStatus("보낼 메모가 없습니다. 주제 아래 칸에 생각을 먼저 적으세요.", "err"); return; }
+    const btn = $("wiki"); btn.disabled = true;
+    try {
+      if (dirty && !(await saveNotes())) return;
+      setStatus("위키로 보내는 중…");
+      const repo = await (await gh("/repos/" + OWNER + "/" + WIKI_REPO)).json();
+      const branch = repo.default_branch;
+      const path = WIKI_DIR + "/youtube-" + (kstDate(T.published) || today()) + "-" + id + ".md";
+      const cur = await getFile(WIKI_REPO, path, branch);
+      const m = cur && cur.text.match(/^created:\s*(\d{4}-\d{2}-\d{2})/m);
+      await putFile(WIKI_REPO, path, wikiMarkdown(m ? m[1] : today()), (cur ? "inbox: YouTube 메모 갱신 — " : "inbox: YouTube 메모 — ") + T.title, cur && cur.sha, branch);
+      const s = $("status"); s.className = "status ok"; s.replaceChildren("위키에 보냄 · ",
+        el("a", { href: "https://github.com/" + OWNER + "/" + WIKI_REPO + "/blob/" + encodeURIComponent(branch) + "/" + path, target: "_blank", rel: "noopener noreferrer" }, path));
+    } catch (e) {
+      setStatus("위키 보내기 실패: " + e.message + (e.status === 403 || e.status === 404 ? " (토큰에 Luke_wiki 쓰기 권한이 있는지 확인)" : ""), "err");
+    } finally { btn.disabled = false; }
+  }
+
+  // ---- 토큰 설정 ----
+  async function checkToken() {
+    const st = $("token-status");
+    if (!token) { owner = false; st.textContent = "토큰 없음: 읽기 전용으로 보입니다."; $("who").textContent = ""; return; }
+    try {
+      const r = await (await gh("/repos/" + OWNER + "/" + REPO)).json();
+      owner = !!(r.permissions && r.permissions.push);
+      st.textContent = owner ? "확인됨: 이 브라우저에서 대본 만들기·메모 저장·위키 보내기를 할 수 있습니다." : "이 토큰으로는 " + REPO + "에 쓸 수 없습니다. Contents 읽기·쓰기 권한을 확인하세요.";
+      $("who").textContent = owner ? "편집 모드" : "";
+    } catch (e) {
+      owner = false;
+      st.textContent = "토큰 확인 실패: " + e.message + " (만료됐거나 저장소 접근 권한이 없습니다)";
+    }
+  }
+  $("token").value = token ? "••••••••" : "";
+  $("token-save").addEventListener("click", async () => {
+    const v = $("token").value.trim();
+    if (v && !v.startsWith("•")) { token = v; store.set("feed.ghToken", v); }
+    await checkToken(); start();
+  });
+  $("token-clear").addEventListener("click", () => { token = ""; store.del("feed.ghToken"); $("token").value = ""; checkToken().then(start); });
+
+  $("save").addEventListener("click", saveNotes);
+  $("wiki").addEventListener("click", sendToWiki);
+  document.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "s" && owner) { e.preventDefault(); saveNotes(); } });
+  window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  // ---- 시작 ----
+  let started = false;
+  async function start() {
+    clearTimeout(pollTimer);
+    T = await loadTranscript();
+    await loadNotes();
+    header();
+    $("bar").hidden = !(owner && T);
+    if (T) {
+      renderTranscript();
+      if (owner) setStatus(dirty ? "저장 안 한 메모가 있습니다 (이 브라우저에는 임시 보관됨)" : noteCount() ? "메모 " + noteCount() + "개 저장되어 있음" : "아직 메모 없음", dirty ? "dirty" : "");
+    } else if (owner && store.get("feed.pending." + id, 0)) {
+      renderMissing({ run: { status: "queued", html_url: "https://github.com/" + OWNER + "/" + REPO + "/actions" } });
+      poll();
+    } else if (owner) {
+      let run = null; try { run = await findRun(0); } catch (e) {}
+      if (run && run.status !== "completed") { store.set("feed.pending." + id, new Date(run.created_at).getTime()); renderMissing({ run }); poll(); }
+      else renderMissing(null);
+    } else renderMissing(null);
+    if (!started) { started = true; player(); }
+  }
+
+  (async function init() {
+    const feed = await loadJSON("feed.json");
+    if (feed) {
+      feedVideo = (feed.videos || []).find(v => v.id === id) || null;
+      const c = feedVideo && (feed.channels || []).find(c => c.key === feedVideo.ch);
+      feedChannel = c ? c.name : "";
+    }
+    header();
+    await checkToken();
+    start();
+  })();
+})();
+</script>
+</body>
+</html>
