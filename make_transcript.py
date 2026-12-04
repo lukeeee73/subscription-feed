@@ -416,10 +416,10 @@ def video_meta(video_id):
     if os.path.exists(feed):
         data = json.load(open(feed, encoding="utf-8"))
         chans = {c["key"]: c["name"] for c in data.get("channels", [])}
-        for v in data.get("videos", []):
-            if v["id"] == video_id:
-                meta.update(title=v["title"], channel=chans.get(v["ch"], ""), published=v["published"],
-                            desc=v.get("desc", ""))
+        for v in data.get("videos", []) + data.get("saved", []):
+            if v["id"] == video_id and not meta["title"]:
+                meta.update(title=v.get("title", ""), channel=chans.get(v.get("ch"), "") or v.get("channel", ""),
+                            published=v.get("published", ""), desc=v.get("desc", ""))
     if not meta["title"]:
         url = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(
             f"https://www.youtube.com/watch?v={video_id}")

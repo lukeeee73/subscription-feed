@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [channels.json, template.html, build_feed.py, "notes/**", .github/workflows/feed.yml]
+    paths: [channels.json, saved.json, template.html, build_feed.py, "notes/**", .github/workflows/feed.yml]
 
 permissions:
   contents: write

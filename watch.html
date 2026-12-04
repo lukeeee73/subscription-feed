@@ -1576,9 +1576,10 @@ footer { color: var(--muted); font-size: 13px; }
   (async function init() {
     const feed = await loadJSON("feed.json");
     if (feed) {
-      feedVideo = (feed.videos || []).find(v => v.id === id) || null;
-      const c = feedVideo && (feed.channels || []).find(c => c.key === feedVideo.ch);
-      feedChannel = c ? c.name : "";
+      // 구독 채널 영상이 아니면 저장함(feed.saved)에서 찾는다
+      feedVideo = (feed.videos || []).find(v => v.id === id) || (feed.saved || []).find(v => v.id === id) || null;
+      const c = feedVideo && feedVideo.ch && (feed.channels || []).find(c => c.key === feedVideo.ch);
+      feedChannel = c ? c.name : (feedVideo && feedVideo.channel) || "";
     }
     header();
     vault = await Auth.vault(false);
