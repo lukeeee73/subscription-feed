@@ -301,9 +301,7 @@ footer { color: var(--muted); font-size: 13px; }
   // ---- 설정 ----
   const OWNER = "lukeeee73";
   const REPO = "subscription-feed";
-  const WIKI_REPO = "Luke_wiki";
-  const WIKI_DIR = "inbox";
-  const WIKI_DOMAIN = "ai";
+  const WIKI_REPO = "luke-brain";   // 위키: raw/ 원본 → sources/ 원문 카드 → notes/ 노트 (README 참고)
   const PAGE_URL = "https://" + OWNER + ".github.io/" + REPO + "/";
   const API = "https://api.github.com";
 
@@ -840,7 +838,7 @@ footer { color: var(--muted); font-size: 13px; }
   const hashNote = n => { const str = JSON.stringify([n.title || "", n.text || "", n.anchor && n.anchor.quote]); let h = 5381; for (let i = 0; i < str.length; i++) h = (h * 33 + str.charCodeAt(i)) | 0; return String(h >>> 0); };
   const noteTitle = n => (n.title || "").trim() || (n.text || "").trim().split("\n")[0].slice(0, 60) || "";
   function wikiState(n) {
-    if (!n.wiki) return ["", ""];
+    if (!n.wiki || n.wiki.repo !== WIKI_REPO) return ["", ""];
     return hashNote(n) === n.wiki.hash ? ["위키에 있음 ✓", "ok"] : ["위키 노트와 달라짐", "dirty"];
   }
   function setActive(nid) {
@@ -1022,67 +1020,138 @@ footer { color: var(--muted); font-size: 13px; }
     } finally { btn.disabled = false; }
   }
 
-  // ---- 위키로 보내기: 노트 한 장 = 위키 노트 한 개 (대목 원문 + 내 생각) ----
+  // ---- 위키(luke-brain)로 보내기 ----
+  // 영상 하나 = 원본 raw/youtube/날짜-영상.md(한국어 전문, 한 번 넣으면 고치지 않음) + 원문 카드 sources/날짜-영상.md
+  // 노트 한 장 = notes/날짜-영상-인사이트-note.md (## 사실: 대목 원문과 시점, ## 내 생각: 내가 쓴 것)
+  // 날짜는 영상 발행일(한국 시간). 바뀐 파일은 모두 커밋 하나로 올려서 위키 점검(check.py)이 중간에 깨지지 않게 한다.
   const yq = s => '"' + String(s || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, " ") + '"';
-  function slug(s) { return (s || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40); }
+  function slug(s, max) { return (s || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, "-").replace(/^-+|-+$/g, "").slice(0, max || 40).replace(/-+$/, ""); }
   const START = "<!-- YT_NOTE_START -->", END = "<!-- YT_NOTE_END -->";
-  function noteBlock(n) {
-    const yt = "https://www.youtube.com/watch?v=" + id;
-    const page = PAGE_URL + "watch.html?v=" + id;
-    const L = [START, "# " + (noteTitle(n) || "제목 없는 노트"), ""];
-    if (n.anchor && n.anchor.quote && n.anchor.quote.length) {
-      L.push("> [!quote] 대목 · [" + fmt(n.anchor.start) + "–" + fmt(n.anchor.end) + "](" + yt + "&t=" + n.anchor.start + "s)" + (n.anchor.topic ? " · " + n.anchor.topic : ""));
-      n.anchor.quote.forEach((x, k) => { if (k) L.push(">"); L.push("> **" + x.speaker + "** " + x.text); });
-      L.push("");
-    }
-    L.push("## 내 생각", "", (n.text || "").trim(), "");
-    L.push("## 출처", "", "- 영상: [" + (T.title || id) + "](" + yt + ") — " + (T.channel || "") + ", " + kstDate(T.published),
-      "- 한국어 전문: [구독 피드](" + page + (n.anchor && n.anchor.topicId ? "#" + n.anchor.topicId : "") + ")", END);
+  const LSTART = "<!-- YT_NOTES_START -->", LEND = "<!-- YT_NOTES_END -->";
+  const ytUrl = t => "https://www.youtube.com/watch?v=" + id + (t != null ? "&t=" + Math.floor(t) + "s" : "");
+  const pageUrl = topicId => PAGE_URL + "watch.html?v=" + id + (topicId ? "#" + topicId : "");
+  function videoBase() { return (kstDate(T.published) || today()) + "-" + (slug(T.title, 50) || id); }
+  // 마커 사이만 바꾸고 나머지(옵시디언에서 덧붙인 것)는 그대로 둔다
+  function swapBlock(text, a, b, block) {
+    if (!text || !text.includes(a) || !text.includes(b)) return null;
+    return text.slice(0, text.indexOf(a)) + block + text.slice(text.indexOf(b) + b.length);
+  }
+  function rawMarkdown() {
+    const L = ["# " + T.title, "",
+      "- 영상: " + ytUrl(), "- 채널: " + (T.channel || ""), "- 발행: " + kstDate(T.published),
+      "- 원어 자막: " + (T.source.languageName || T.source.language) + (T.source.generated ? " (자동)" : ""),
+      "- 한국어 전문: " + (T.model || "Claude") + "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, " + kstDate(T.createdAt) + ")",
+      "- 화자 표시는 문맥으로 추정", ""];
+    const names = {}; (T.speakers || []).forEach(x => names[x.id] = x.name);
+    T.topics.forEach((tp, i) => {
+      L.push("## " + String(i + 1).padStart(2, "0") + " · " + fmt(tp.start) + " · " + tp.title, "");
+      tp.paragraphs.forEach(pg => L.push("**" + (names[pg.speaker] || pg.speaker || "") + "** [" + fmt(pg.start) + "](" + ytUrl(pg.start) + ") " + pg.text, ""));
+    });
     return L.join("\n");
   }
-  function noteMarkdown(n, existing) {
-    const yt = "https://www.youtube.com/watch?v=" + id + (n.anchor ? "&t=" + n.anchor.start + "s" : "");
-    const title = noteTitle(n) || "제목 없는 노트";
-    if (existing && existing.includes(START) && existing.includes(END)) {
-      // 옵시디언에서 덧붙인 부분은 살리고, 표시 사이와 frontmatter의 title·updated·url만 바꾼다
-      const a = existing.indexOf(START), b = existing.indexOf(END) + END.length;
-      return (existing.slice(0, a) + noteBlock(n) + existing.slice(b))
-        .replace(/^title:.*$/m, "title: " + yq(title)).replace(/^updated:.*$/m, "updated: " + today()).replace(/^url:.*$/m, "url: " + yq(yt));
-    }
-    const tags = ["inbox", "youtube", "insight"]; const ch = slug(T.channel); if (ch) tags.push(ch);
-    return ["---", "title: " + yq(title), "created: " + today(), "updated: " + today(),
-      "domain: " + WIKI_DOMAIN, "type: claim", "weight: reference", "confidence: low",
-      "tags: [" + tags.join(", ") + "]", "url: " + yq(yt), "author: " + yq(T.channel), "published: " + yq(kstDate(T.published)),
-      "video: " + yq(T.title), "---", "", noteBlock(n), "", "## 연결", "", "- [ ] ", ""].join("\n");
+  function noteLinks(stems) { return [LSTART, ...stems.map(x => "- 분석 노트: [[" + x + "]]"), LEND].join("\n"); }
+  function sourceMarkdown(base, rawPath, stems, existing) {
+    const swapped = swapBlock(existing, LSTART, LEND, noteLinks(stems));
+    if (swapped) return swapped;
+    const tags = ["youtube"]; const ch = slug(T.channel, 30); if (ch) tags.push(ch);
+    return ["---", "title: " + yq(T.title), "kind: video", "author: " + yq(T.channel), "url: " + yq(ytUrl()),
+      "published: " + yq(kstDate(T.published)), "collected: " + today(), "origin: primary", "raw: " + rawPath,
+      "tags: [" + tags.join(", ") + "]", "---", "", "# " + T.title, "",
+      (T.channel || "") + "의 유튜브 영상. 원본은 한국어 전문(자막을 Claude가 옮김, 요약 없음)이고, 화면 내용은 들어 있지 않다.", "",
+      "- 원본: " + rawPath, "- 한국어 전문 페이지: " + pageUrl(), noteLinks(stems), ""].join("\n");
   }
+  function noteBlock(n, base) {
+    const a = n.anchor;
+    const L = [START, "# " + (noteTitle(n) || "제목 없는 노트"), "", "## 사실", ""];
+    if (a && a.quote && a.quote.length) {
+      L.push("> [!quote] [" + fmt(a.start) + "–" + fmt(a.end) + "](" + ytUrl(a.start) + ")" + (a.topic ? " · " + a.topic : ""));
+      a.quote.forEach((x, k) => { if (k) L.push(">"); L.push("> **" + x.speaker + "** " + x.text); });
+      L.push("", "- 위치: [[" + base + "]] " + fmt(a.start) + "–" + fmt(a.end) + " · [한국어 전문](" + pageUrl(a.topicId) + ")");
+    } else {
+      L.push("- 위치: [[" + base + "]] (대목 지정 없음)");
+    }
+    L.push("", "## 내 생각", "", (n.text || "").trim(), END);
+    return L.join("\n");
+  }
+  function noteMarkdown(n, base, existing) {
+    const swapped = swapBlock(existing, START, END, noteBlock(n, base));
+    if (swapped) return swapped;
+    return ["---", "source: " + yq("[[" + base + "]]"), "date: " + kstDate(T.published), "written: " + today(),
+      'expires: ""', 'intake: ""', "about: []", "url: " + yq(ytUrl(n.anchor ? n.anchor.start : null)), "note_id: " + n.id,
+      "---", "", noteBlock(n, base), ""].join("\n");
+  }
+  async function sha256hex(text) {
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  // 여러 파일을 커밋 하나로: 브랜치 끝 → 새 트리 → 커밋 → 브랜치 이동 (그 사이 다른 커밋이 끼면 다시 시도)
+  async function commitFiles(repo, branch, build, message) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = (await (await gh("/repos/" + OWNER + "/" + repo + "/git/ref/heads/" + encodeURIComponent(branch))).json()).object.sha;
+      const base = (await (await gh("/repos/" + OWNER + "/" + repo + "/git/commits/" + head)).json()).tree.sha;
+      const files = await build(head);   // [{ path, content }]
+      if (!files.length) return head;
+      const tree = (await (await gh("/repos/" + OWNER + "/" + repo + "/git/trees", { method: "POST",
+        body: JSON.stringify({ base_tree: base, tree: files.map(f => ({ path: f.path, mode: "100644", type: "blob", content: f.content })) }) })).json()).sha;
+      const commit = (await (await gh("/repos/" + OWNER + "/" + repo + "/git/commits", { method: "POST",
+        body: JSON.stringify({ message, tree, parents: [head] }) })).json()).sha;
+      const r = await gh("/repos/" + OWNER + "/" + repo + "/git/refs/heads/" + encodeURIComponent(branch), { method: "PATCH",
+        body: JSON.stringify({ sha: commit, force: false }), okStatus: [409, 422] });
+      if (r.ok) return commit;
+    }
+    throw new Error("다른 변경과 겹쳐 3번 실패했습니다. 잠시 뒤 다시 보내 주세요.");
+  }
+  const sentHere = n => n.wiki && n.wiki.repo === WIKI_REPO;   // 예전 위키(Luke_wiki)로 보낸 기록은 새 위키에선 안 보낸 것으로
   let wikiBranch = null;
   async function sendNotes(list, btn) {
     if (!T) return;
     list = list.filter(n => (n.text || "").trim());
     if (!list.length) { setStatus("보낼 노트가 없습니다. 생각을 먼저 적으세요.", "err"); return; }
     if (btn) btn.disabled = true;
-    let done = 0;
+    setStatus("위키로 보내는 중… (" + list.length + "개)");
     try {
       if (!wikiBranch) wikiBranch = (await (await gh("/repos/" + OWNER + "/" + WIKI_REPO)).json()).default_branch;
-      for (const n of list) {
-        setStatus("위키로 보내는 중… (" + (done + 1) + "/" + list.length + ")");
-        const path = (n.wiki && n.wiki.path) || (WIKI_DIR + "/yt-" + (slug(noteTitle(n)) || "note") + "-" + n.id + ".md");
-        const cur = await getFile(WIKI_REPO, path, wikiBranch);
-        await putFile(WIKI_REPO, path, noteMarkdown(n, cur && cur.text), (cur ? "inbox: 유튜브 노트 갱신 — " : "inbox: 유튜브 노트 — ") + noteTitle(n), cur && cur.sha, wikiBranch);
-        n.wiki = { path, sentAt: new Date().toISOString(), hash: hashNote(n) };
-        done++;
-      }
+      const base = videoBase(), rawPath = "raw/youtube/" + base + ".md", srcPath = "sources/" + base + ".md";
+      const paths = {};
+      await commitFiles(WIKI_REPO, wikiBranch, async head => {
+        const files = [];
+        // 1) 원본: 없을 때만 넣고 raw.sha256에 지문을 더한다 (원본은 고치지 않는 규칙)
+        if (!await getFile(WIKI_REPO, rawPath, head)) {
+          const raw = rawMarkdown();
+          const man = await getFile(WIKI_REPO, "raw.sha256", head);
+          const lines = (man ? man.text : "").split("\n").filter(x => x.trim());
+          lines.push((await sha256hex(raw)) + "  youtube/" + base + ".md");
+          files.push({ path: rawPath, content: raw }, { path: "raw.sha256", content: lines.join("\n") + "\n" });
+        }
+        // 2) 노트: 노트마다 파일 하나. 같은 이름이 다른 노트 것이면 노트 번호를 붙인다
+        for (const n of list) {
+          let path = sentHere(n) ? n.wiki.path : "notes/" + base + "-" + (slug(noteTitle(n), 40) || "note") + "-note.md";
+          let cur = await getFile(WIKI_REPO, path, head);
+          if (!sentHere(n) && cur && !cur.text.includes("note_id: " + n.id)) {
+            path = path.replace(/-note\.md$/, "-" + n.id.slice(-4) + "-note.md"); cur = await getFile(WIKI_REPO, path, head);
+          }
+          paths[n.id] = path;
+          files.push({ path, content: noteMarkdown(n, base, cur && cur.text) });
+        }
+        // 3) 원문 카드: 이 영상의 노트 목록(이번에 보내는 것 + 이미 보낸 것)
+        const stems = [...new Set(notes.map(n => paths[n.id] || (sentHere(n) && n.wiki.path)).filter(Boolean)
+          .map(p => p.split("/").pop().replace(/\.md$/, "")))].sort();
+        const src = await getFile(WIKI_REPO, srcPath, head);
+        files.push({ path: srcPath, content: sourceMarkdown(base, rawPath, stems, src && src.text) });
+        return files;
+      }, "youtube: " + T.title + " — 노트 " + list.length + "개" + (list.length === 1 ? " (" + noteTitle(list[0]) + ")" : ""));
+      const at = new Date().toISOString();
+      list.forEach(n => { n.wiki = { repo: WIKI_REPO, path: paths[n.id], sentAt: at, hash: hashNote(n) }; });
       dirty = true;
       await saveNotes();   // 어느 노트가 어디로 갔는지 기록
       renderNotes();
-      setStatus("위키에 " + done + "개 보냄 (Luke_wiki/" + WIKI_DIR + "/)", "ok");
+      setStatus("위키에 " + list.length + "개 보냄 (" + WIKI_REPO + "/notes/)", "ok");
     } catch (e) {
-      if (done) { dirty = true; await saveNotes(); renderNotes(); }
-      setStatus("위키 보내기 실패 (" + done + "개 성공): " + e.message + (e.status === 403 || e.status === 404 ? " (토큰에 Luke_wiki 쓰기 권한이 있는지 확인)" : ""), "err");
+      setStatus("위키 보내기 실패: " + e.message + (e.status === 403 || e.status === 404 ? " (토큰에 " + WIKI_REPO + " 쓰기 권한이 있는지 확인)" : ""), "err");
     } finally { if (btn) btn.disabled = false; }
   }
   function sendChanged() {
-    const list = notes.filter(n => (n.text || "").trim() && (!n.wiki || hashNote(n) !== n.wiki.hash));
+    const list = notes.filter(n => (n.text || "").trim() && (!sentHere(n) || hashNote(n) !== n.wiki.hash));
     if (!list.length) { setStatus("위키와 달라진 노트가 없습니다.", "ok"); return; }
     sendNotes(list, $("wiki"));
   }
