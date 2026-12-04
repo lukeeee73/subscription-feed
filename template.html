@@ -42,6 +42,8 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+/* 목록을 다 그린 뒤에 한 번에 보여 준다: 빈 틀이 먼저 보였다가 내용이 차면서 아래로 밀리지 않게 */
+html:not(.ready) .wrap { visibility: hidden; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body);
@@ -54,7 +56,6 @@ img { max-width: 100%; }
 header { display: grid; gap: 10px; }
 h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 .sub { color: var(--muted); margin: 0; }
-.lockbtn { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0 0 0 6px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -65,7 +66,7 @@ h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; letter-spa
 .source .stat b { color: var(--ink); font-weight: 600; }
 
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--rule); }
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--fn, 0px)); z-index: 5; background: var(--bg); padding-block: 10px; border-bottom: 1px solid var(--rule); }
 .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 18px; overflow: hidden; background: var(--surface); }
 .seg button { font: inherit; font-size: 14px; border: 0; background: transparent; color: var(--muted); padding: 6px 14px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -73,7 +74,7 @@ h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; letter-spa
 .toggle input { width: 16px; height: 16px; accent-color: var(--ink); }
 button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.focusnote { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font-size: 14px;
+.focusnote { position: sticky; top: 0; z-index: 6; display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font-size: 14px;
   background: var(--ink); color: var(--bg); border-radius: 8px; padding: 10px 14px; }
 .focusnote b { font-family: var(--font-mono, monospace); font-size: 18px; }
 .focusnote a { color: inherit; font-weight: 600; }
@@ -85,7 +86,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
 .date strong { display: block; color: var(--ink); font-size: 15px; font-weight: 500; }
 .items { display: grid; gap: 22px; min-width: 0; }
 
-.item { display: grid; grid-template-columns: 220px 1fr; gap: 6px 16px; min-width: 0; align-items: start; }
+.item { display: grid; grid-template-columns: 220px 1fr; gap: 6px 16px; min-width: 0; align-items: start; scroll-margin-top: calc(72px + var(--fn, 0px)); }
 .item.playing { grid-template-columns: 1fr; }
 .media { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 6px; overflow: hidden; background: var(--shade); }
 .media button { all: unset; cursor: pointer; display: block; width: 100%; height: 100%; position: relative; }
@@ -129,6 +130,7 @@ details p { margin: 6px 0 0; white-space: pre-line; overflow-wrap: anywhere; max
 .savebox button:disabled { opacity: .6; cursor: default; }
 .savebox .hint { font-size: 13px; color: var(--muted); margin: 0; }
 .savebox .hint.err { color: var(--new); }
+.savebox .inlinebtn, .inlinebtn { font: inherit; font-weight: inherit; border-radius: 0; color: inherit; background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .why { font-size: 14px; color: var(--ink); border-left: 2px solid var(--rule); padding-left: 8px; overflow-wrap: anywhere; }
 footer { color: var(--muted); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; display: grid; gap: 4px; }
 footer a { color: inherit; }
@@ -139,13 +141,16 @@ footer a { color: inherit; }
   .date strong { display: inline; margin-right: 6px; }
   .item { grid-template-columns: 1fr; }
 }
+/* 손가락으로 쓰는 화면: 입력 칸 글자가 16px보다 작으면 iOS가 누를 때 화면을 확대해 버린다 */
+@media (pointer: coarse) { .savebox input[type=text], .savebox input#why { font-size: 16px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>롱폼 피드</h1>
-    <p class="sub">유튜브에서 보다가 남기고 싶은 영상을 URL로 저장해 두고, 필요할 때 대본을 만들어 노트를 씁니다. 채널 전체를 따라가지 않아 여러 사람의 영상을 고르게 담을 수 있습니다. <button type="button" id="lock-now" class="lockbtn" hidden>🔒 잠그기</button><a id="unlock-link" class="lockbtn" href="watch.html?v=__FIRST__#settings" hidden>🔒 주인이면 암호로 열기</a></p>
+    <p class="sub">유튜브에서 보다가 남기고 싶은 영상을 URL로 저장해 두고, 필요할 때 대본을 만들어 노트를 씁니다. 채널 전체를 따라가지 않아 여러 사람의 영상을 고르게 담을 수 있습니다.</p>
+    <div id="auth-chip"></div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="보기">
@@ -160,7 +165,7 @@ footer a { color: inherit; }
     <input type="text" id="why" placeholder="왜 저장했는지 한 줄 (선택)" aria-label="저장한 이유" maxlength="200">
     <p class="hint" id="savehint">youtube.com/watch?v=…, youtu.be/…, 쇼츠·라이브 주소 모두 됩니다.</p>
   </form>
-  <p class="savebox hint" id="saveowner" hidden>저장은 주인만 할 수 있습니다. <a href="watch.html?v=__FIRST__#settings">주인 설정</a>에서 GitHub 토큰을 넣거나 암호로 여세요.</p>
+  <p class="savebox hint" id="saveowner" hidden><span>저장은 주인만 할 수 있습니다. 주인이면 <button type="button" class="inlinebtn" data-auth>암호나 토큰으로 인증</button>하세요.</span></p>
   <section class="sources" id="sources" aria-label="구독 채널"></section>
 
   <div class="controls">
@@ -175,7 +180,7 @@ footer a { color: inherit; }
   <footer>
     <span id="built"></span>
     <span>📌 저장함: 유튜브 앱·사이트에서 “공유 → 링크 복사” 후 위 칸에 붙여 넣으세요. 컴퓨터에서는 즐겨찾기 버튼(README의 “한 번에 저장”)으로 보던 영상을 바로 저장할 수 있습니다.</span>
-    <span>“자막 생성”을 누른 영상만 주제별 한국어 전문이 만들어지고, “대본·메모 보기”로 전문과 메모를 봅니다. 주인은 <a href="watch.html?v=__FIRST__#settings">주인 설정</a>에서 GitHub 토큰을 넣거나, 공용 PC에서는 암호로 여세요.</span>
+    <span>“자막 생성”을 누른 영상만 주제별 한국어 전문이 만들어지고, “대본·메모 보기”로 전문과 메모를 봅니다. 주인은 처음 뜨는 창이나 위쪽 <button type="button" class="inlinebtn" data-auth>주인 인증</button>에서 암호(공용 PC)나 GitHub 토큰으로 인증합니다.</span>
     <span>썸네일이나 제목을 누르면 이 페이지 안에서 재생됩니다. 업로더가 외부 재생을 막은 영상은 “유튜브에서 열기”를 쓰세요.</span>
     <span>매일 06:17, 18:17(한국 시간)에 자동으로 갱신됩니다. 구독 채널 추가·삭제는 <a href="https://github.com/lukeeee73/subscription-feed/blob/main/channels.json">channels.json</a>에서 합니다.</span>
   </footer>
@@ -192,19 +197,17 @@ footer a { color: inherit; }
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
   const HAS_T = new Set(DATA.transcripts || []);
   const HAS_N = new Set(DATA.notes || []);
-  // 주인 판별: watch.html의 "주인 설정"에서 넣었거나 암호로 연 토큰이 있으면 자막 생성 버튼을 보여 준다 (auth.js)
+  // 주인 판별: 처음 뜨는 인증 창에서 암호나 토큰이 확인되면 저장·자막 생성 버튼을 보여 준다 (auth.js).
+  // 인증·잠금으로 상태가 바뀌어도 페이지를 새로 열지 않고 목록만 다시 그린다(재생 중인 영상은 그대로 둔다).
   const Auth = window.FeedAuth;
-  const TOKEN = Auth ? Auth.token() : null;
+  let TOKEN = Auth ? Auth.token() : null;
   if (Auth) {
-    Auth.watch(() => location.reload());
-    const lock = document.getElementById("lock-now");
-    if (lock && Auth.mode() === "session") { lock.hidden = false; lock.addEventListener("click", () => { Auth.forget(); location.reload(); }); }
     // 집중 중에 피드로 오면: 남은 시간과 하던 영상으로 돌아가는 길을 맨 위에 보여 준다
     const fn = document.getElementById("focusnote");
     const drawFocus = () => {
       let t = null; try { t = JSON.parse(localStorage.getItem("focus.timer") || "null"); } catch (e) {}
       const left = !t ? 0 : t.end ? t.end - Date.now() : (t.left || 0);
-      if (!t || t.mode !== "focus" || left <= 0) { fn.hidden = true; return; }
+      if (!t || t.mode !== "focus" || left <= 0) { if (!fn.hidden) { fn.hidden = true; document.documentElement.style.setProperty("--fn", "0px"); } return; }
       const sec = Math.ceil(left / 1000), page = (() => { try { return JSON.parse(localStorage.getItem("focus.page") || "null"); } catch (e) { return null; } })();
       fn.replaceChildren();
       const b = document.createElement("b"); b.textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
@@ -212,10 +215,10 @@ footer a { color: inherit; }
       fn.append("🎯 ", b, msg);
       if (page) { const a = document.createElement("a"); a.href = page.replace(/^.*\/(watch\.html\?.*)$/, "$1"); a.textContent = "← 하던 영상으로 돌아가기"; fn.append(a); }
       fn.hidden = false;
+      // 집중 안내가 맨 위에 붙어 있는 동안 필터 줄은 그 아래에 붙는다 (둘이 겹치지 않게)
+      document.documentElement.style.setProperty("--fn", fn.offsetHeight + "px");
     };
     drawFocus(); setInterval(drawFocus, 1000);
-    // 토큰이 없는데 잠긴 토큰이 있으면 암호로 여는 곳을 알려 준다
-    if (!TOKEN) Auth.vault(false).then(v => { const a = document.getElementById("unlock-link"); if (v && a) a.hidden = false; });
   }
   const OWNER = "lukeeee73", REPO = "subscription-feed";
 
@@ -278,8 +281,7 @@ footer a { color: inherit; }
     seg.append(el("button", { type: "button", id: "f-" + c.key, "data-f": c.key }, c.name));
   });
 
-  const firstId = (DATA.videos[0] || (DATA.saved || [])[0] || {}).id;
-  document.querySelectorAll('a[href*="__FIRST__"]').forEach(a => { a.href = "watch.html?v=" + (firstId || "") + "#settings"; });
+  document.querySelectorAll("[data-auth]").forEach(b => b.addEventListener("click", () => Auth && Auth.openDialog()));
   const built = new Date(DATA.builtAt);
   document.getElementById("built").textContent =
     "마지막 갱신: " + built.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }) + " (한국 시간)";
@@ -295,8 +297,7 @@ footer a { color: inherit; }
     seg.querySelectorAll("button").forEach(b => { b.hidden = (view === "saved") !== !!b.dataset.s; });
     if (view === "saved") return renderSaved();
     seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === filter)));
-    const list = document.getElementById("list");
-    list.replaceChildren();
+    const list = document.createDocumentFragment();
     const vids = DATA.videos.filter(v => VID.test(v.id) && (filter === "all" || v.ch === filter) &&
       !(unwatchedBox.checked && watched.has(v.id) && v.id !== playingId));
 
@@ -305,16 +306,37 @@ footer a { color: inherit; }
     banner.hidden = !fresh;
     banner.textContent = fresh ? "지난 방문 이후 새 영상 " + fresh + "개" : "";
 
-    if (!vids.length) { list.append(el("p", { class: "empty" }, "조건에 맞는 영상이 없습니다. “안 본 영상만”을 끄거나 다른 채널을 골라 보세요.")); return; }
-    days(list, vids, v => v.published);
+    if (!vids.length) list.append(el("p", { class: "empty" }, "조건에 맞는 영상이 없습니다. “안 본 영상만”을 끄거나 다른 채널을 골라 보세요."));
+    else days(list, vids, v => v.published);
+    commit(list);
+  }
+
+  // 새로 만든 목록(fresh)을 화면에 넣는다. 재생 중인 영상의 플레이어는 DOM에서 떼면 처음부터 다시 틀어지므로,
+  // 그 항목만 제자리에 둔 채 글 부분과 둘레의 다른 항목·날짜를 새것으로 바꾼다.
+  function commit(fresh) {
+    const list = document.getElementById("list");
+    const live = playingId && document.getElementById("v-" + playingId);
+    const repl = playingId && fresh.querySelector("#v-" + CSS.escape(playingId));
+    if (!live || !repl || !live.querySelector("iframe") || !list.contains(live)) { list.replaceChildren(fresh); return; }
+    const around = (keep, from) => {   // keep 둘레의 형제를 from 둘레의 형제로 바꾼다
+      while (keep.previousSibling) keep.previousSibling.remove();
+      while (keep.nextSibling) keep.nextSibling.remove();
+      while (from.parentNode.firstChild !== from) keep.before(from.parentNode.firstChild);
+      let after = keep; while (from.nextSibling) { const n = from.nextSibling; after.after(n); after = n; }
+    };
+    live.className = repl.className;
+    live.querySelector(".body").replaceWith(repl.querySelector(".body"));
+    around(live, repl);                                   // 같은 날의 다른 영상
+    const liveDay = live.closest(".day"), newDay = repl.closest(".day");
+    liveDay.querySelector(".date").replaceWith(newDay.querySelector(".date"));
+    around(liveDay, newDay);                              // 다른 날짜
   }
 
   // 저장함 보기: 저장한 날 순서로. 날짜 열은 "저장한 날"이다.
   function renderSaved() {
     seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === savedFilter)));
     document.getElementById("banner").hidden = true;
-    const list = document.getElementById("list");
-    list.replaceChildren();
+    const list = document.createDocumentFragment();
     const vids = saved.filter(v => VID.test(v.id) &&
       (savedFilter === "all" || (savedFilter === "doc") === HAS_T.has(v.id)) &&
       !(unwatchedBox.checked && watched.has(v.id) && v.id !== playingId))
@@ -323,10 +345,10 @@ footer a { color: inherit; }
       list.append(el("p", { class: "empty" }, TOKEN
         ? "아직 저장한 영상이 없습니다. 유튜브에서 남기고 싶은 영상의 주소를 위 칸에 붙여 넣으세요."
         : "아직 저장한 영상이 없습니다."));
-      return;
     }
-    if (!vids.length) { list.append(el("p", { class: "empty" }, "조건에 맞는 영상이 없습니다. “안 본 영상만”을 끄거나 “전체”를 골라 보세요.")); return; }
-    days(list, vids, v => v.addedAt || v.published || new Date().toISOString());
+    else if (!vids.length) list.append(el("p", { class: "empty" }, "조건에 맞는 영상이 없습니다. “안 본 영상만”을 끄거나 “전체”를 골라 보세요."));
+    else days(list, vids, v => v.addedAt || v.published || new Date().toISOString());
+    commit(list);
   }
 
   function days(list, vids, when) {
@@ -463,14 +485,15 @@ footer a { color: inherit; }
     watched.add(id);
     store.set("feed.watched", [...watched]);
     render();
+    // 커진 플레이어가 화면 밖으로 나갔을 때만 그만큼만 움직인다 (위에 붙은 필터 줄에 가리지 않게 scroll-margin-top을 둔다)
     const node = document.getElementById("v-" + id);
-    if (node) node.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (node) requestAnimationFrame(() => node.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   }
 
   function mark(id, on) {
     if (on) watched.add(id); else watched.delete(id);
     store.set("feed.watched", [...watched]);
-    setTimeout(render, 0);
+    render();
   }
 
   seg.addEventListener("click", e => {
@@ -511,7 +534,10 @@ footer a { color: inherit; }
         const r = await fetch("saved.json?t=" + Date.now(), { cache: "no-store" });
         if (r.ok) items = (await r.json()).items;
       }
-      if (Array.isArray(items)) { saved = withMeta(items); render(); }
+      if (Array.isArray(items)) {
+        const next = withMeta(items);
+        if (JSON.stringify(next) !== JSON.stringify(saved)) { saved = next; render(); }   // 같으면 다시 그리지 않는다 (화면이 한 번 더 깜빡이지 않게)
+      }
     } catch (e) {}
   }
   // 최신 saved.json을 읽어 change(items)를 적용하고 커밋. 그사이 다른 기기가 고쳤으면(409) 다시 읽고 한 번 더.
@@ -607,10 +633,24 @@ footer a { color: inherit; }
     document.getElementById("url").value = addParam;
     if (TOKEN) setTimeout(() => document.getElementById("savebox").requestSubmit(), 0);
   }
+  if (Auth) Auth.init({
+    chip: document.getElementById("auth-chip"),
+    onChange() {
+      const was = !!TOKEN;
+      TOKEN = Auth.token();
+      render();
+      if (TOKEN && !was) {
+        loadSaved();
+        // 즐겨찾기 버튼으로 들어왔는데 인증 전이었으면, 인증되는 대로 저장한다
+        if (addParam && document.getElementById("url").value === addParam) document.getElementById("savebox").requestSubmit();
+      }
+    }
+  });
   loadSaved();
   unwatchedBox.addEventListener("change", () => { store.set("feed.unwatchedOnly", unwatchedBox.checked); render(); });
   render();
 })();
 </script>
+<script>document.documentElement.classList.add("ready");</script>
 </body>
 </html>
