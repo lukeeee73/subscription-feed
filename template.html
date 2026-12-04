@@ -47,6 +47,7 @@ img { max-width: 100%; }
 header { display: grid; gap: 10px; }
 h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
 .sub { color: var(--muted); margin: 0; }
+.lockbtn { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0 0 0 6px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 
 .sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -119,7 +120,7 @@ footer a { color: inherit; }
 <div class="wrap">
   <header>
     <h1>롱폼 구독 피드</h1>
-    <p class="sub">구독 채널의 새 영상만 올라온 순서대로 보여 줍니다. 알고리즘 추천과 쇼츠는 없습니다.</p>
+    <p class="sub">구독 채널의 새 영상만 올라온 순서대로 보여 줍니다. 알고리즘 추천과 쇼츠는 없습니다. <button type="button" id="lock-now" class="lockbtn" hidden>🔒 잠그기</button><a id="unlock-link" class="lockbtn" href="watch.html?v=__FIRST__#settings" hidden>🔒 주인이면 암호로 열기</a></p>
   </header>
 
   <section class="sources" id="sources" aria-label="구독 채널"></section>
@@ -134,13 +135,14 @@ footer a { color: inherit; }
 
   <footer>
     <span id="built"></span>
-    <span>“자막 생성”을 누른 영상만 주제별 한국어 전문이 만들어지고, “대본·메모 보기”로 전문과 메모를 봅니다. 주인은 <a href="watch.html?v=__FIRST__#settings">주인 설정</a>에서 GitHub 토큰을 넣으세요.</span>
+    <span>“자막 생성”을 누른 영상만 주제별 한국어 전문이 만들어지고, “대본·메모 보기”로 전문과 메모를 봅니다. 주인은 <a href="watch.html?v=__FIRST__#settings">주인 설정</a>에서 GitHub 토큰을 넣거나, 공용 PC에서는 암호로 여세요.</span>
     <span>썸네일이나 제목을 누르면 이 페이지 안에서 재생됩니다. 업로더가 외부 재생을 막은 영상은 “유튜브에서 열기”를 쓰세요.</span>
     <span>매일 06:17, 18:17(한국 시간)에 자동으로 갱신됩니다. 채널 추가는 <a href="https://github.com/lukeeee73/subscription-feed/blob/main/channels.json">channels.json</a>에서 합니다.</span>
   </footer>
 </div>
 
 <script id="feed-data" type="application/json">__FEED_DATA__</script>
+<script src="auth.js"></script>
 <script>
 (function () {
   const DATA = JSON.parse(document.getElementById("feed-data").textContent);
@@ -150,8 +152,16 @@ footer a { color: inherit; }
   const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
   const HAS_T = new Set(DATA.transcripts || []);
   const HAS_N = new Set(DATA.notes || []);
-  // 주인 판별: watch.html의 "주인 설정"에서 넣은 토큰이 이 브라우저에 있으면 자막 생성 버튼을 보여 준다
-  const TOKEN = (() => { try { return JSON.parse(localStorage.getItem("feed.ghToken") || "null"); } catch (e) { return null; } })();
+  // 주인 판별: watch.html의 "주인 설정"에서 넣었거나 암호로 연 토큰이 있으면 자막 생성 버튼을 보여 준다 (auth.js)
+  const Auth = window.FeedAuth;
+  const TOKEN = Auth ? Auth.token() : null;
+  if (Auth) {
+    Auth.watch(() => location.reload());
+    const lock = document.getElementById("lock-now");
+    if (lock && Auth.mode() === "session") { lock.hidden = false; lock.addEventListener("click", () => { Auth.forget(); location.reload(); }); }
+    // 토큰이 없는데 잠긴 토큰이 있으면 암호로 여는 곳을 알려 준다
+    if (!TOKEN) Auth.vault(false).then(v => { const a = document.getElementById("unlock-link"); if (v && a) a.hidden = false; });
+  }
   const OWNER = "lukeeee73", REPO = "subscription-feed";
 
   const store = {
