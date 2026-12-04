@@ -36,6 +36,15 @@ javascript:void(window.open('https://lukeeee73.github.io/subscription-feed/?add=
 
 아이폰은 단축어 앱에서 "공유 시트에 표시" → "URL 열기: `https://lukeeee73.github.io/subscription-feed/?add=`[단축어 입력]"으로 같은 일을 할 수 있습니다.
 
+## 📱 폰 홈 화면에 추가
+
+페이지에 앱 아이콘과 이름(`manifest.webmanifest`, `icons/`)이 들어 있어 홈 화면에 앱처럼 둘 수 있습니다. 홈 화면에서 열면 주소창 없이 전체 화면으로 뜹니다.
+
+- **안드로이드(Chrome):** 페이지 열기 → 오른쪽 위 ⋮ → **홈 화면에 추가**(또는 **앱 설치**)
+- **아이폰(Safari):** 페이지 열기 → 아래 공유 버튼 → **홈 화면에 추가**
+
+아이폰에서는 홈 화면 앱이 Safari와 저장 공간을 따로 씁니다. Safari에서 넣어 둔 토큰이 홈 화면 앱에는 없으니 처음 한 번 다시 넣거나 잠긴 토큰 암호로 풉니다.
+
 ## 작동 방식
 
 ```mermaid
