@@ -155,37 +155,43 @@
   const changed = why => { drawChips(); try { if (cfg.onChange) cfg.onChange(why); } catch (e) {} };
   const lockText = () => { const m = lockMin(); return !m ? "탭을 닫으면" : "탭을 닫거나 " + (m % 60 ? m + "분" : m / 60 + "시간") + " 동안 안 쓰면"; };
   const CSS = `
-.fa-dlg { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto;
-  overscroll-behavior: contain; padding: 20px; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); color: var(--ink);
-  font-family: var(--font-body); font-size: 15px; line-height: 1.6; box-shadow: 0 16px 48px rgba(0,0,0,.28); }
+.fa-dlg { position: fixed; inset: 0; margin: auto; width: min(400px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto;
+  overscroll-behavior: contain; padding: 28px; border: 2px solid #0a0a0a; border-radius: 0; background: #ffffff; color: #0a0a0a;
+  font-family: inherit; font-size: 15px; line-height: 1.6; }
 .fa-dlg:not([open]) { display: none; }
-.fa-dlg::backdrop { background: rgba(0,0,0,.45); }
-.fa-dlg h2 { font-size: 19px; line-height: 1.3; margin: 0 0 4px; }
-.fa-dlg h3 { font-size: 14px; margin: 0; }
+.fa-dlg::backdrop { background: rgba(10,10,10,.7); }
+.fa-dlg h2, .fa-title { display: block; font-size: 22px; font-weight: 900; line-height: 1.3; margin: 0; }
 .fa-dlg p { margin: 0; }
-.fa-dlg form, .fa-dlg .fa-body { display: grid; gap: 10px; margin-top: 14px; }
-.fa-sub, .fa-note { color: var(--muted); font-size: 13px; }
-.fa-label { font-size: 13px; font-weight: 600; margin-bottom: -6px; }
-.fa-dlg input[type=password], .fa-dlg input[type=text], .fa-dlg select { font: inherit; font-size: 16px; width: 100%; min-width: 0; padding: 9px 10px;
-  border: 1px solid var(--rule); border-radius: 8px; background: var(--bg); color: var(--ink); }
-.fa-dlg input.fa-mono { font-family: var(--font-mono); }
-.fa-check { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; }
-.fa-check input { width: 16px; height: 16px; flex: none; accent-color: var(--ink); }
-.fa-msg { font-size: 13px; color: var(--muted); min-height: 1.6em; overflow-wrap: anywhere; }
-.fa-msg.err { color: var(--bad, var(--new)); }
-.fa-msg.ok { color: var(--ok, var(--muted)); }
+.fa-dlg form, .fa-dlg .fa-body { display: grid; gap: 12px; margin-top: 14px; }
+.fa-dlg > form:first-child { margin-top: 0; }
+.fa-sub, .fa-note { color: #5c5c5c; font-size: 13px; }
+.fa-label { font-size: 13px; font-weight: 700; margin-bottom: -6px; }
+.fa-dlg input[type=password], .fa-dlg input[type=text], .fa-dlg select { font: inherit; font-size: 16px; width: 100%; min-width: 0; height: 48px; padding: 0 12px;
+  border: 2px solid #0a0a0a; border-radius: 0; background: #ffffff; color: #0a0a0a; }
+.fa-check { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; min-height: 32px; }
+.fa-check input { width: 16px; height: 16px; flex: none; margin: 0; accent-color: #0a0a0a; }
+.fa-msg { font-size: 13px; color: #5c5c5c; overflow-wrap: anywhere; }
+.fa-msg:empty { display: none; }
+.fa-msg.err { color: #0a0a0a; font-weight: 700; }
+.fa-msg.ok { color: #0a0a0a; }
 .fa-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.fa-btn { font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 16px; cursor: pointer; }
-.fa-btn.fa-ghost { background: transparent; color: var(--ink); border-color: var(--rule); font-weight: 500; }
-.fa-btn:disabled { opacity: .55; cursor: default; }
-.fa-link { font: inherit; font-size: 13px; color: var(--muted); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; width: fit-content; }
-.fa-link:hover { color: var(--ink); }
-.fa-dlg details { border-top: 1px solid var(--rule); padding-top: 10px; }
-.fa-dlg summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.fa-btn { font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; border: 2px solid #0a0a0a; border-radius: 0; background: #0a0a0a; color: #ffffff; padding: 0 18px; cursor: pointer; transition: background-color .2s, color .2s; }
+.fa-btn:hover { background: #3a3a3a; border-color: #3a3a3a; }
+.fa-btn.fa-ghost { background: transparent; color: #0a0a0a; }
+.fa-btn.fa-ghost:hover { background: #0a0a0a; border-color: #0a0a0a; color: #ffffff; }
+.fa-btn:disabled { opacity: .5; cursor: default; }
+.fa-link { font: inherit; font-size: 13px; color: #5c5c5c; background: none; border: 0; padding: 0; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; width: fit-content; }
+.fa-link:hover { color: #0a0a0a; }
+.fa-dlg details { border-top: 2px solid #0a0a0a; padding-top: 10px; }
+.fa-dlg summary { cursor: pointer; font-size: 14px; font-weight: 700; }
 .fa-dlg details > div { display: grid; gap: 10px; padding-top: 10px; }
-.fa-dlg :focus-visible { outline: 2px solid var(--accent, var(--focus)); outline-offset: 2px; }
-.fa-chip { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 13px; color: var(--muted); }
-.fa-chip.warn span { color: var(--bad, var(--new)); }
+.fa-dlg :focus-visible { outline: 3px solid #7d7d7d; outline-offset: 2px; }
+.fa-chip { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fa-ic { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; padding: 0; border: 2px solid var(--chip-fg, #0a0a0a); border-radius: 0; background: transparent;
+  color: var(--chip-fg, #0a0a0a); cursor: pointer; transition: background-color .2s, color .2s; }
+.fa-ic:hover, .fa-ic[aria-expanded="true"] { background: var(--chip-fg, #0a0a0a); color: var(--chip-bg, #ffffff); }
+.fa-chip.warn .fa-ic:first-child { border-style: dashed; }
+.fa-state { font-size: 12px; font-weight: 700; color: var(--chip-fg, #0a0a0a); }
 `;
   function ensure() {
     if (dlg) return dlg;
@@ -214,16 +220,15 @@
       spellcheck: "false", autocapitalize: "off", placeholder: isPass ? "암호" : "github_pat_…", autofocus: true });
     const keep = h("input", { type: "checkbox" });
     const msg = h("p", { class: "fa-msg", role: "status" });
-    const go = h("button", { class: "fa-btn", type: "submit" }, isPass ? "암호로 열기" : "토큰 확인하고 열기");
-    const skip = h("button", { class: "fa-btn fa-ghost", type: "button" }, "보기만 하기");
+    const go = h("button", { class: "fa-btn", type: "submit" }, "열기");
+    const skip = h("button", { class: "fa-btn fa-ghost", type: "button" }, "보기만");
     skip.addEventListener("click", close);
     const form = h("form", {},
-      h("label", { class: "fa-label", for: "fa-secret" }, isPass ? "암호" : "GitHub 토큰"), input,
-      h("label", { class: "fa-check" }, keep, "이 기기에 기억 (내 폰·노트북일 때만)"),
-      h("p", { class: "fa-note" }, "체크하지 않으면 이 탭에서만 열리고 " + lockText() + " 잠깁니다. 공용 PC에서는 체크하지 마세요."),
+      h("label", { class: "fa-title", id: "fa-title", for: "fa-secret" }, isPass ? "암호" : "GitHub 토큰"), input,
+      h("label", { class: "fa-check", title: "내 폰·노트북일 때만. 체크하지 않으면 이 탭에서만 열리고 " + lockText() + " 잠깁니다." }, keep, "이 기기에 기억"),
       msg, h("div", { class: "fa-row" }, go, skip));
     if (vault) {
-      const sw = h("button", { class: "fa-link", type: "button" }, isPass ? "암호 대신 GitHub 토큰으로 인증" : "암호로 인증");
+      const sw = h("button", { class: "fa-link", type: "button" }, isPass ? "토큰으로" : "암호로");
       sw.addEventListener("click", () => draw(isPass ? "token" : "pass"));
       form.append(sw);
     }
@@ -245,28 +250,24 @@
       ss.del(VIEWER);
       close(); changed("unlock");
     });
-    return [
-      h("h2", { id: "fa-title" }, "주인 인증"),
-      h("p", { class: "fa-sub" }, "주인이면 " + (vault ? "암호나 토큰으로" : "GitHub 토큰으로") + " 인증하세요. 영상 저장, 자막 생성, 노트 쓰기를 할 수 있습니다. 인증하지 않아도 영상·대본·노트를 볼 수 있습니다."),
-      form
-    ];
+    return [form];
   }
 
   // 주인일 때: 상태, 잠그기, 자동 잠금, 암호로 잠가 두기, 토큰 바꾸기
   function ownerView() {
     const tok = Auth.token(), mode = Auth.mode();
-    const check = h("p", { class: "fa-msg", role: "status" }, "토큰 확인 중…");
+    const check = h("p", { class: "fa-msg", role: "status" }, "확인 중…");
     const body = h("div", { class: "fa-body" });
 
-    const lock = h("button", { class: "fa-btn", type: "button", autofocus: true }, mode === "session" ? "🔒 지금 잠그기" : "이 기기에서 토큰 지우기");
+    const lock = h("button", { class: "fa-btn", type: "button", autofocus: true }, mode === "session" ? "잠그기" : "이 기기에서 지우기");
     lock.addEventListener("click", () => { if (Auth.lock()) close(); });
-    const swap = h("button", { class: "fa-btn fa-ghost", type: "button" }, mode === "session" ? "이 기기에 기억하기" : "이 탭에서만 쓰기");
+    const swap = h("button", { class: "fa-btn fa-ghost", type: "button" }, mode === "session" ? "이 기기에 기억" : "이 탭에서만");
     swap.addEventListener("click", () => { Auth.remember(tok, mode === "session" ? "device" : "session"); draw(); changed("mode"); });
     const done = h("button", { class: "fa-btn fa-ghost", type: "button" }, "닫기");
     done.addEventListener("click", close);
 
     const sel = h("select", { id: "fa-lockmin" });
-    [[30, "30분 동안 안 쓰면"], [60, "1시간 동안 안 쓰면"], [180, "3시간 동안 안 쓰면"], [0, "탭을 닫을 때만"]].forEach(([v, t]) => sel.append(h("option", { value: v }, t)));
+    [[30, "30분 안 쓰면"], [60, "1시간 안 쓰면"], [180, "3시간 안 쓰면"], [0, "탭을 닫을 때만"]].forEach(([v, t]) => sel.append(h("option", { value: v }, t)));
     sel.value = String(lockMin());
     sel.addEventListener("change", () => { Auth.lockMinutes(+sel.value); Auth.touch(); draw(); drawChips(); });
 
@@ -275,8 +276,8 @@
     const p2 = h("input", { type: "password", autocomplete: "new-password", spellcheck: "false", placeholder: "암호 한 번 더", "aria-label": "암호 확인" });
     const sst = h("p", { class: "fa-msg", role: "status" });
     const say = (text, cls) => { sst.className = "fa-msg" + (cls ? " " + cls : ""); sst.textContent = text; };
-    const rand = h("button", { class: "fa-btn fa-ghost", type: "button" }, "무작위 암호 만들기");
-    rand.addEventListener("click", () => { const p = Auth.randomPass(); p1.type = p2.type = "text"; p1.value = p2.value = p; say("이 암호를 종이나 폰 메모에 적어 두세요: " + p); });
+    const rand = h("button", { class: "fa-btn fa-ghost", type: "button" }, "무작위 암호");
+    rand.addEventListener("click", () => { const p = Auth.randomPass(); p1.type = p2.type = "text"; p1.value = p2.value = p; say("적어 두세요: " + p); });
     const seal = h("button", { class: "fa-btn", type: "button", disabled: true }, "잠가서 저장");
     seal.addEventListener("click", async () => {
       const weak = Auth.weak(p1.value);
@@ -288,7 +289,7 @@
         if (await Auth.open(v, p1.value) !== tok) throw new Error("검증 실패");
         await Auth.saveVault(v, tok);
         vault = v; draw();
-        const st = dlg.querySelector("#fa-seal-msg"); if (st) { st.className = "fa-msg ok"; st.textContent = "잠가서 저장했습니다. 공용 PC에서는 처음 뜨는 창에 암호만 치면 됩니다."; }
+        const st = dlg.querySelector("#fa-seal-msg"); if (st) { st.className = "fa-msg ok"; st.textContent = "잠가서 저장했습니다."; }
         dlg.querySelector("#fa-seal").open = true;
       } catch (e) { say("저장 실패: " + e.message, "err"); seal.disabled = false; }
     });
@@ -300,15 +301,13 @@
       catch (e) { say("지우기 실패: " + e.message, "err"); }
     });
     const created = vault && vault.created ? new Date(new Date(vault.created).getTime() + 9 * 3600e3).toISOString().slice(0, 10) : "";
-    const sealBox = h("details", { id: "fa-seal" }, h("summary", {}, "암호로 잠가 두기 (공용 PC용)" + (vault ? " · 설정됨" : "")), h("div", {},
-      h("p", { class: "fa-note" }, "지금 쓰는 토큰을 내가 정한 암호로 잠가 저장소에 올려 둡니다(vault.json, 암호문만 공개). 공용 PC에서는 긴 토큰 대신 이 암호만 치면 열립니다. 암호는 어디에도 저장되지 않으니 잊으면 새로 잠그면 됩니다."),
-      h("p", { class: "fa-note" }, vault ? "잠긴 토큰 있음 · " + created + "에 잠금. 토큰을 새로 받았으면 다시 잠그세요." : "아직 잠긴 토큰이 없습니다."),
+    const sealBox = h("details", { id: "fa-seal" }, h("summary", {}, "암호로 잠가 두기" + (vault ? " · " + created : "")), h("div", {},
       p1, p2, h("div", { class: "fa-row" }, rand, seal, vault ? del : null), sst));
 
     // 토큰 바꾸기
     const nt = h("input", { type: "password", class: "fa-mono", autocomplete: "off", spellcheck: "false", autocapitalize: "off", placeholder: "github_pat_…", "aria-label": "새 GitHub 토큰" });
     const nst = h("p", { class: "fa-msg", role: "status" });
-    const nb = h("button", { class: "fa-btn", type: "submit" }, "확인하고 바꾸기");
+    const nb = h("button", { class: "fa-btn", type: "submit" }, "바꾸기");
     const nf = h("form", {}, nt, h("div", { class: "fa-row" }, nb), nst);
     nf.style.marginTop = "0";
     nf.addEventListener("submit", async e => {
@@ -320,35 +319,47 @@
       Auth.remember(v, mode || "device");
       draw(); changed("unlock");
     });
-    const tokBox = h("details", {}, h("summary", {}, "토큰 바꾸기"), h("div", {},
-      h("p", { class: "fa-note" }, "토큰은 이 브라우저에만 남고 저장소나 페이지 코드에는 들어가지 않습니다. 바꾼 뒤에는 암호로도 다시 잠가 주세요."), nf));
+    const tokBox = h("details", {}, h("summary", {}, "토큰 바꾸기"), h("div", {}, nf));
 
     const apply = res => {
       check.className = "fa-msg " + (res.ok ? "ok" : "err");
-      check.textContent = res.ok ? "토큰 확인됨: 영상 저장, 자막 생성, 노트 저장을 할 수 있습니다." : res.msg;
+      check.textContent = res.ok ? "" : res.msg;
       seal.disabled = !res.ok;
       if (!res.ok && !res.offline) tokBox.open = true;
     };
     if (checked && checked.tok === tok) apply(checked); else Auth.verify(tok).then(res => { if (check.isConnected) apply(res); });
 
     body.append(check, h("div", { class: "fa-row" }, lock, swap),
-      h("label", { class: "fa-label", for: "fa-lockmin" }, "“이 탭에서만”일 때 자동 잠금"), sel, sealBox, tokBox, h("div", { class: "fa-row" }, done));
+      h("label", { class: "fa-label", for: "fa-lockmin" }, "자동 잠금"), sel, sealBox, tokBox, h("div", { class: "fa-row" }, done));
     return [
-      h("h2", { id: "fa-title" }, "주인 설정"),
-      h("p", { class: "fa-sub" }, mode === "session" ? "이 탭에서만 열려 있습니다. " + lockText() + " 잠깁니다." : "이 기기에 토큰이 기억되어 있습니다."),
+      h("h2", { id: "fa-title" }, "주인"),
+      h("p", { class: "fa-sub" }, mode === "session" ? "이 탭에서만 · " + lockText() + " 잠김" : "이 기기에 기억됨"),
       body
     ];
   }
 
   // 머리말에 두는 한 줄: 지금 상태 + 인증/설정 버튼 (+ 이 탭에서만일 때 잠그기)
+  const ICON = {
+    key: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>',
+    gear: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+    lock: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="5" y="11" width="14" height="9"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+  };
   function drawChips() {
     for (const box of chips) {
       const mode = Auth.mode(), bad = mode && checked && checked.tok === Auth.token() && !checked.ok;
       box.className = "fa-chip" + (bad ? " warn" : "");
-      const open = h("button", { class: "fa-link", type: "button" }, mode ? "주인 설정" : "🔑 주인 인증");
+      const label = !mode ? "주인 인증" : bad ? "주인 설정 (토큰 확인 안 됨 · 읽기 전용)" : "주인 설정";
+      const open = h("button", { class: "fa-ic", type: "button", "aria-label": label, title: label });
+      open.innerHTML = mode ? ICON.gear : ICON.key;
       open.addEventListener("click", () => Auth.openDialog());
-      const kids = [h("span", {}, bad ? "토큰 확인 안 됨 · 읽기 전용" : mode === "session" ? "주인 · 이 탭에서만" : mode === "device" ? "주인 · 이 기기에 기억" : "보는 중"), open];
-      if (mode === "session") { const l = h("button", { class: "fa-link", type: "button" }, "🔒 잠그기"); l.addEventListener("click", () => Auth.lock()); kids.push(l); }
+      const kids = [open];
+      if (mode === "session") {
+        const l = h("button", { class: "fa-ic", type: "button", "aria-label": "잠그기", title: "잠그기" });
+        l.innerHTML = ICON.lock;
+        l.addEventListener("click", () => Auth.lock());
+        kids.push(l);
+      }
+      if (bad) kids.push(h("span", { class: "fa-state" }, "읽기 전용"));
       box.replaceChildren(...kids);
     }
   }

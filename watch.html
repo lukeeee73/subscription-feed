@@ -4,361 +4,292 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <title>대본과 메모</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#2c55b8">
+<meta name="theme-color" content="#0a0a0a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="롱폼 피드">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-/* 넓은 화면: 왼쪽에 영상(크기 조절 가능)을 고정, 오른쪽에 주제별 전문과 메모. 좁은 화면: 영상을 위에 고정하고 아래로 스크롤.
-   재생 위치에 해당하는 문단을 굵게 표시하고, 원하면 화면이 따라간다. */
+/* 넓은 화면: 왼쪽 검은 레일에 영상·조절 줄·생각 칸, 오른쪽 흰 면에 주제별 대본. 영상을 줄이면 레일이 좁아지고 남는 폭은 모두 대본으로 간다.
+   좁은 화면: 영상을 위에 붙여 두고 아래로 스크롤, 생각 칸은 아래에서 올라온다. 색은 검정과 흰색뿐이고, 표시한 문장은 반전한다. */
 :root {
-  --bg: #f4f5f7; --surface: #ffffff; --ink: #161a22; --muted: #5c6370; --rule: #dfe2e8; --shade: #e6e8ed;
-  --accent: #2c55b8; --note: #fff8e6; --note-rule: #e9cf8f; --ok: #0c7d62; --warn: #b45309; --bad: #be123c;
-  --c0: #2c55b8; --c1: #0c7d62; --c2: #9a3fb5; --c3: #b45309; --c4: #be123c; --c5: #0e7490;
-  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --k: #0a0a0a; --w: #ffffff; --g: #5c5c5c; --g2: #a8a8a8; --g3: #7d7d7d;
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --num: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
   color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #12151b; --surface: #1a1e26; --ink: #e8eaef; --muted: #9aa1ad; --rule: #2a303b; --shade: #232833;
-    --accent: #8aa8f0; --note: #2a2619; --note-rule: #6b5a2a; --ok: #5cc9a8; --warn: #f0b35e; --bad: #f58aa3;
-    --c0: #8aa8f0; --c1: #5cc9a8; --c2: #d29be6; --c3: #f0b35e; --c4: #f58aa3; --c5: #67c6dc;
-    color-scheme: dark;
-  }
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 /* 대본·노트가 있는지 알기 전에는 칸 배치가 정해지지 않는다. 다 그린 뒤 한 번에 보여 줘서 영상과 제목이 자리를 옮겨 다니지 않게 한다 */
-body.loading .layout, body.loading footer { visibility: hidden; }
-body.loading .page::before { content: "불러오는 중…"; position: absolute; left: 0; right: 0; top: 40vh; text-align: center; color: var(--muted); font-size: 14px; }
+body.loading .layout { visibility: hidden; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
-body {
-  margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.75;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-a { color: var(--accent); }
-.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
-button { font: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body { margin: 0; background: var(--w); color: var(--k); font-family: var(--font); font-size: 16px; line-height: 1.75; }
+a { color: inherit; }
+.mono { font-family: var(--num); font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; border-radius: 0; }
+:focus-visible { outline: 3px solid var(--g3); outline-offset: 2px; }
+::selection { background: var(--k); color: var(--w); }
+.s.anch::selection { background: var(--g3); color: var(--w); }
+.side ::selection { background: var(--w); color: var(--k); }
 
-.page { max-width: 1240px; margin: 0 auto; padding-block: 24px 120px; display: grid; gap: 24px; }
-.layout { display: grid; gap: 28px; grid-template-columns: minmax(0, 1fr); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); }
 .textcol { display: contents; }
-.head { order: -1; }
-.top { order: -2; }
-/* 칸 폭을 minmax(0, 1fr)로 묶는다: 그냥 두면 조절 줄(주제 고르기)의 최소 폭만큼 칸이 넓어져 폰에서 페이지가 화면보다 넓어지고 배율이 어긋난다 */
-.side { position: sticky; top: var(--fb, 0px); z-index: 6; background: var(--bg); padding-block: 8px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; min-width: 0; }
-.player { width: var(--pw, 100%); max-width: 100%; margin-inline: auto; }
-/* 넓은 화면: 영상 | 대본 | 노트 세 칸을 화면 가운데 한 묶음(최대 1880px)으로 둔다.
-   영상 칸은 영상 크기만큼, 노트 칸은 300~380px, 나머지는 모두 대본. 영상은 대본 쪽에 붙어 있고, 스크롤해도 화면 세로 가운데(--stick-top)에 머문다. */
-@media (min-width: 1080px) {
-  .page { max-width: 1600px; }
-  /* 영상 칸은 영상 폭만큼만 차지한다. 영상을 줄이면 남는 폭은 모두 대본 칸으로 간다 */
-  .layout { grid-template-columns: auto minmax(480px, 1fr); align-items: start; }
-  .para p { max-width: none; }
-  .textcol { display: grid; gap: 24px; align-content: start; min-width: 0; }
-  .head, .top { order: 0; }
-  .side { top: var(--stick-top, 12px); padding-block: 0; justify-items: end; }
-  .player { width: var(--pw, 480px); margin: 0; }
-  .ctrl { width: var(--pw, 480px); max-width: 100%; justify-content: flex-end; }
-  .grip { left: -6px; right: auto; cursor: nesw-resize; }
-  body.dragging { cursor: nesw-resize; }
-}
-.top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; font-size: 14px; }
-.top a { color: var(--muted); }
-h1 { font-size: 24px; line-height: 1.35; margin: 0; font-weight: 700; text-wrap: balance; overflow-wrap: anywhere; }
-.meta { color: var(--muted); font-size: 13px; }
-.head { display: grid; gap: 2px; }
-.player { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; background: var(--shade); }
-.player .frame { position: absolute; inset: 0; border-radius: 8px; overflow: hidden; }
+.top { order: -2; display: flex; gap: 12px; align-items: flex-start; padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
+.head { flex: 1; min-width: 0; }
+h1 { font: 700 22px/1.25 var(--num); letter-spacing: -0.02em; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.meta { color: var(--g); font-size: 13px; margin-top: 6px; }
+.meta a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+/* 칸 폭을 minmax(0, 1fr)로 묶는다: 그냥 두면 조절 줄의 최소 폭만큼 칸이 넓어져 폰에서 페이지가 화면보다 넓어진다 */
+.side { order: -1; position: sticky; top: var(--fb, 0px); z-index: 6; min-width: 0; background: var(--k); color: var(--w); --chip-fg: #ffffff; --chip-bg: #0a0a0a;
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
+.side .back { display: none; }
+.player { position: relative; aspect-ratio: 16 / 9; width: var(--pw, 100%); max-width: 100%; margin-inline: auto; background: #1c1c1c; }
+.player .frame { position: absolute; inset: 0; overflow: hidden; }
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.grip { position: absolute; right: -6px; bottom: -6px; width: 22px; height: 22px; cursor: nwse-resize; touch-action: none; border-radius: 4px;
-  background: var(--surface); border: 1px solid var(--rule); display: grid; place-items: center; color: var(--muted); font-size: 12px; line-height: 1; z-index: 2; }
-.grip:hover { color: var(--ink); border-color: var(--ink); }
-body.dragging { user-select: none; cursor: nwse-resize; }
-body.dragging iframe { pointer-events: none; }
-.ctrl { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13px; color: var(--muted); }
-.ctrl label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-.ctrl input[type=range] { width: 110px; accent-color: var(--ink); }
-.ctrl input[type=checkbox] { accent-color: var(--ink); }
-.ctrl select { font: inherit; font-size: 13px; color: var(--ink); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 6px; min-width: 0; flex: 1 1 160px; max-width: 100%; }
+.ctrl { position: relative; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.ctrl .sz { flex: 1 1 110px; display: flex; align-items: center; min-height: 36px; }
+.ctrl input[type=range] { width: 100%; margin: 0; accent-color: var(--w); }
+.ctrl .chk { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; font-weight: 700; cursor: pointer; }
+.ctrl .chk input { margin: 0; accent-color: var(--w); }
+@supports selector(:has(*)) {
+  .ctrl .chk { position: relative; border: 2px solid var(--w); padding: 0 12px; transition: background-color .2s, color .2s; }
+  .ctrl .chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ctrl .chk:has(input:checked) { background: var(--w); color: var(--k); }
+  .ctrl .chk:has(input:focus-visible) { outline: 3px solid var(--g3); outline-offset: 2px; }
+}
+.ctrl select { flex: 1 1 100%; min-width: 0; max-width: 100%; height: 36px; padding: 0 8px; font: inherit; font-size: 13px; color: var(--w); background: var(--k); border: 2px solid var(--w); border-radius: 0; }
+main { display: grid; gap: 36px; min-width: 0; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 120px max(16px, env(safe-area-inset-left, 0px)); }
 
+@media (min-width: 1080px) {
+  .layout { grid-template-columns: calc(var(--pw, 480px) + 48px) minmax(0, 1fr); align-items: start; }
+  .side { order: 0; height: calc(100vh - var(--fb, 0px)); padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+  .side .back { display: inline-grid; margin-left: -2px; }
+  .player { width: 100%; margin: 0; flex: none; }
+  .ctrl { flex: none; }
+  .textcol { display: block; min-width: 0; padding: 32px 56px 120px 48px; }
+  .top { padding: 0; }
+  .top .back2 { display: none; }
+  h1 { font-size: 40px; line-height: 1.08; }
+  .meta { font-size: 14px; margin-top: 10px; }
+  main { padding: 0; margin-top: 32px; }
+}
 
-main { display: grid; gap: 36px; min-width: 0; }
-.notice { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; display: grid; gap: 10px; }
+.notice { border: 2px solid var(--k); padding: 16px 18px; display: grid; gap: 10px; }
 .notice p { margin: 0; }
-.notice .muted { color: var(--muted); font-size: 14px; }
-.notice.compact { padding: 10px 14px; gap: 6px; }
+.notice a { text-decoration: underline; text-underline-offset: 3px; font-size: 14px; width: fit-content; }
+.muted { color: var(--g); font-size: 13px; }
 .row-inline { display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; }
-.btn { border: 1px solid var(--ink); background: var(--ink); color: var(--bg); border-radius: 6px; padding: 6px 14px; cursor: pointer; font-size: 14px; width: fit-content; }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn { border: 2px solid var(--k); background: var(--k); color: var(--w); min-height: 44px; padding: 0 18px; font-size: 14px; font-weight: 700; cursor: pointer; width: fit-content; transition: background-color .2s, color .2s; }
+.btn.ghost { background: transparent; color: var(--k); }
+.btn.small { min-height: 36px; padding: 0 12px; font-size: 13px; }
 .btn:disabled { opacity: .5; cursor: default; }
-.linkbtn { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 13px; }
+.linkbtn { background: none; border: 0; padding: 0; min-height: 32px; color: var(--g); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 13px; }
+.linkbtn:hover { color: var(--k); }
 
-.speakers { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); }
-.speakers b { font-weight: 600; }
-.topic { display: grid; gap: 14px; }
-.topic header { display: grid; gap: 2px; border-top: 2px solid var(--ink); padding-top: 10px; }
-.topic .num { font-size: 12px; color: var(--muted); display: flex; gap: 10px; align-items: center; }
-.topic h2 { font-size: 20px; line-height: 1.4; margin: 0; font-weight: 700; overflow-wrap: anywhere; }
-.para { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 12px; }
-.para .who { font-size: 12px; font-weight: 600; padding-top: 4px; line-height: 1.4; color: var(--spk, var(--muted)); overflow-wrap: anywhere; }
-.para .ts { display: block; font-size: 11px; font-weight: 400; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 2px; }
-.para .ts:hover { color: var(--accent); }
-.para p { margin: 0; max-width: 68ch; overflow-wrap: anywhere; }
+.speakers { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--g); }
+.speakers b { font-weight: 700; color: var(--k); }
+.topic { display: grid; gap: 16px; }
+.topic header { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 16px; align-items: baseline; border-top: 2px solid var(--k); padding-top: 14px; }
+.topic .num { font: 700 24px var(--num); }
+.topic h2 { font-size: 24px; line-height: 1.35; margin: 0; font-weight: 900; overflow-wrap: anywhere; }
+.ttools { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0 16px; align-items: center; }
+.para { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0 12px; border-left: 3px solid transparent; margin-left: -11px; padding-left: 8px; transition: border-color .2s; }
+.para .who { font-size: 12px; font-weight: 700; padding-top: 6px; line-height: 1.4; overflow-wrap: anywhere; }
+.para .ts { display: block; font: 500 12px var(--num); color: var(--g); background: none; border: 0; padding: 0; cursor: pointer; }
+.para .ts:hover { color: var(--k); text-decoration: underline; }
+.para p { margin: 0; font-size: 17px; line-height: 1.9; overflow-wrap: anywhere; }
 .para.same .who .name { visibility: hidden; }
-.para { border-left: 3px solid transparent; margin-left: -11px; padding-left: 8px; border-radius: 2px; transition: background-color .2s; }
-.para.cur { border-left-color: var(--spk, var(--accent)); background: var(--surface); }
+.para.cur { border-left-color: var(--k); }
+.s { transition: background-color .2s, color .2s; }
 .s.now { font-weight: 700; }
+.s.anch { background: var(--k); color: var(--w); cursor: pointer; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.s.anch.memoed { box-shadow: inset 0 -3px 0 var(--g3); }
+.s.flash { outline: 3px solid var(--g3); outline-offset: 1px; }
+/* 대목 메모: 그 문단 바로 아래, 글 칸에 맞춰 붙는다 */
+.memo { margin: 6px 0 6px 100px; border: 2px solid var(--k); padding: 10px 12px; display: grid; gap: 4px; }
+.memo.read { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.memo textarea { width: 100%; min-height: 1.7em; field-sizing: content; resize: vertical; border: 0; border-radius: 0; background: transparent; color: var(--k); font: inherit; font-size: 15px; line-height: 1.7; padding: 0; }
+.memo textarea:focus { outline: none; }
+.memo:focus-within { box-shadow: 4px 4px 0 var(--k); }
+.mfoot { display: flex; gap: 0 14px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--g); }
+.mfoot .grow, .cfoot .grow, .nhead .grow { flex: 1; }
+.memo:not(:focus-within) .mfoot { display: none; }
+.skip { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; cursor: pointer; }
+.skip input { margin: 0; accent-color: currentColor; }
+body.memos-off .memo:not(.force) { display: none; }
+.readline { margin: 10px 0 10px 100px; display: flex; gap: 0 12px; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700; border-top: 2px solid var(--k); padding-top: 4px; }
+.selmenu { position: absolute; z-index: 30; display: flex; background: var(--k); color: var(--w); border: 2px solid var(--k); }
+.selmenu button { background: transparent; border: 0; min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.selmenu button:hover { background: var(--w); color: var(--k); }
 
-/* 노트 패널: 오른쪽 가장자리에 고정, 숨기기 가능. 노트 한 장 = 인사이트 하나 = 대본의 한 대목 */
-.notes { position: fixed; z-index: 20; right: 16px; top: calc(12px + var(--fb, 0px)); bottom: 12px; width: 360px; display: flex; flex-direction: column; gap: 8px;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; box-shadow: 0 8px 28px rgba(0,0,0,.14); }
+/* 생각 칸: 넓은 화면은 레일에서 영상 아래 남은 높이를 다 쓴다. 좁은 화면은 아래에서 올라온다. */
+.notes { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: 60vh; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--k); color: var(--w); border-top: 2px solid var(--w); padding: 14px max(16px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
 .nhead { display: flex; align-items: baseline; gap: 8px; }
-.nhead b { font-size: 15px; }
-.nhead .grow { flex: 1; }
-.nmeta { font-size: 12px; color: var(--muted); }
-.hint { font-size: 12px; color: var(--muted); margin: 0; }
+.nhead label { font-size: 12px; font-weight: 700; }
+.nmeta, .readinfo, .status { font-size: 12px; color: var(--g2); }
+.readinfo { margin: 0; display: flex; gap: 0 10px; flex-wrap: wrap; align-items: center; }
+.notes .linkbtn { color: var(--g2); }
+.notes .linkbtn:hover { color: var(--w); }
+.notes .btn { background: var(--w); color: var(--k); border-color: var(--w); }
+.notes .btn.ghost { background: transparent; color: var(--w); }
+.ntools { display: flex; gap: 8px; flex-wrap: wrap; }
+.obox { flex: 1 1 auto; min-height: 140px; display: flex; }
+.obox textarea { flex: 1; width: 100%; resize: none; border: 2px solid var(--w); border-radius: 0; background: transparent; color: var(--w); font: inherit; font-size: 15px; line-height: 1.7; padding: 10px 12px; }
+.obox textarea:focus { outline: 3px solid var(--g3); outline-offset: 0; }
+.nlist { flex: none; display: grid; gap: 8px; align-content: start; }
+.nlist:empty { display: none; }
+.card { border: 2px solid var(--w); padding: 10px 12px; display: grid; gap: 6px; }
+.card.active { box-shadow: 4px 4px 0 var(--g3); }
+.card h3 { font-size: 13px; margin: 0; }
+.quote { border-left: 3px solid var(--g3); padding-left: 8px; font-size: 13px; line-height: 1.6; color: var(--g2); cursor: pointer; max-height: 7.2em; overflow: hidden; }
+.quote p { margin: 0; }
+.quote b { font-weight: 700; color: var(--w); }
+.ameta, .cfoot { display: flex; gap: 0 10px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--g2); }
+.ameta .tsj { font-family: var(--num); }
+.card textarea { width: 100%; min-height: 60px; field-sizing: content; resize: vertical; border: 0; border-radius: 0; background: transparent; color: var(--w); font: inherit; font-size: 14px; line-height: 1.65; padding: 0; }
+.card textarea:focus { outline: none; }
+.card textarea.fact { min-height: 40px; font-size: 13px; }
+.card .read { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font-size: 14px; }
+.card .read.fact-read { font-size: 13px; color: var(--g2); }
+.fact-label { font-size: 11px; font-weight: 700; color: var(--g2); margin-bottom: -4px; }
+.flag { font-size: 11px; font-weight: 700; border: 2px solid currentColor; padding: 0 6px; }
+.nfoot { flex: none; display: grid; gap: 6px; }
+.nfoot .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.status:empty { display: none; }
+.status.dirty, .status.err, .status.ok { color: var(--w); }
+.status.err { font-weight: 700; }
+.notes-tab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; min-height: 44px; padding: 0 18px;
+  border: 2px solid var(--w); background: var(--k); color: var(--w); font-size: 14px; font-weight: 700; cursor: pointer; }
+@media (min-width: 1080px) {
+  .notes { position: static; flex: 1 1 auto; min-height: 0; height: auto; overflow: visible; padding: 14px 0 0; }
+  .obox { min-height: 120px; }
+  .nlist { max-height: 38%; overflow-y: auto; }
+  #notes-hide, .notes-tab { display: none; }
+}
 
 /* 집중 바: 타이머가 돌면 화면 맨 위에 늘 붙어 있다. 남은 시간, 진행 막대, 목표, 딴 데 다녀온 횟수 */
 .focusbar { position: fixed; z-index: 35; left: 0; right: 0; top: 0; height: 48px; display: flex; align-items: center; gap: 12px;
-  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
-  background: var(--ink); color: var(--bg); box-shadow: 0 2px 12px rgba(0,0,0,.18); font-size: 14px; }
-.fb-ico { font-size: 18px; line-height: 1; }
-.fb-time { font-size: 24px; font-weight: 700; letter-spacing: .02em; background: none; border: 0; color: inherit; padding: 0; cursor: pointer; }
-.fb-track { flex: 1 1 120px; min-width: 48px; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--bg) 22%, transparent); overflow: hidden; }
-.fb-fill { height: 100%; width: 0; background: var(--ok); border-radius: 4px; transition: width .5s linear; }
-.focusbar.brk .fb-fill { background: var(--accent); }
-.focusbar.paused { background: var(--warn); }
-.focusbar.paused .fb-fill { background: var(--bg); opacity: .6; }
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); background: var(--k); color: var(--w); border-bottom: 2px solid var(--w); font-size: 14px; }
+.fb-ico { font: 700 12px var(--num); letter-spacing: .08em; }
+.fb-time { font: 700 24px var(--num); background: none; border: 0; color: inherit; padding: 0; cursor: pointer; }
+.fb-track { flex: 1 1 120px; min-width: 48px; height: 6px; background: #3a3a3a; overflow: hidden; }
+.fb-fill { height: 100%; width: 0; background: var(--w); transition: width .5s linear; }
+.focusbar.brk .fb-fill { background: var(--g2); }
+.focusbar.paused { background: #3a3a3a; }
+.focusbar.paused .fb-track { background: var(--g3); }
 .focusbar.ending .fb-time { animation: fbpulse 1s ease-in-out infinite; }
 @keyframes fbpulse { 50% { opacity: .35; } }
-@media (prefers-reduced-motion: reduce) { .focusbar.ending .fb-time { animation: none; text-decoration: underline; } }
-.fb-goal { min-width: 0; max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .92; }
-.fb-away { font-size: 12px; opacity: .85; white-space: nowrap; }
-.fb-btn { font-size: 13px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 6px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+.fb-goal { min-width: 0; max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fb-away { font-size: 12px; white-space: nowrap; }
+.fb-btn { font-size: 13px; font-weight: 700; min-height: 32px; border: 2px solid var(--w); background: transparent; color: var(--w); padding: 0 10px; cursor: pointer; white-space: nowrap; }
+.fb-btn:hover { background: var(--w); color: var(--k); }
 body.focusing { --fb: 48px; padding-top: 48px; }
+.checkin { position: fixed; z-index: 36; top: calc(var(--fb, 0px) + 10px); left: 50%; transform: translateX(-50%); width: min(520px, calc(100vw - 32px));
+  background: var(--w); color: var(--k); border: 2px solid var(--k); box-shadow: 6px 6px 0 var(--k); padding: 12px; display: grid; gap: 6px; font-size: 13px; }
+.checkin .row { display: flex; gap: 6px; flex-wrap: wrap; }
+.checkin input { flex: 1 1 200px; min-width: 0; height: 40px; padding: 0 10px; font: inherit; font-size: 14px; border: 2px solid var(--k); border-radius: 0; background: var(--w); color: var(--k); }
+.timer { display: inline-flex; }
+.tbtn { font: 500 13px var(--num); min-height: 36px; padding: 0 12px; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.tbtn.run, .tbtn.brk { background: var(--w); color: var(--k); border-color: var(--w); font-weight: 700; }
+.tbtn.paused { border-style: dashed; }
+.tpop { position: absolute; z-index: 25; top: calc(100% + 6px); left: 0; width: min(300px, 100%); background: var(--w); color: var(--k); border: 2px solid var(--w); box-shadow: 0 0 0 2px var(--k);
+  padding: 12px; display: grid; gap: 8px; font-size: 13px; }
+.tpop .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.tpop input[type=number], .tpop input.goal, .tpop select { font: inherit; font-size: 13px; height: 32px; padding: 0 8px; border: 2px solid var(--k); border-radius: 0; background: var(--w); color: var(--k); }
+.tpop input[type=number] { width: 60px; }
+.tpop input.goal { width: 100%; }
+.tpop .big { font: 700 22px var(--num); }
+.toast { position: fixed; z-index: 40; left: 50%; top: calc(16px + var(--fb, 0px)); transform: translateX(-50%); max-width: calc(100vw - 32px); background: var(--k); color: var(--w);
+  border: 2px solid var(--w); box-shadow: 0 0 0 2px var(--k); padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.toast button { font-size: 13px; font-weight: 700; min-height: 32px; border: 2px solid var(--w); background: transparent; color: var(--w); padding: 0 10px; cursor: pointer; }
+
 @media (max-width: 640px) {
   .focusbar { gap: 8px; }
   .fb-goal, .fb-away { display: none; }
   .fb-time { font-size: 20px; }
-}
-.checkin { position: fixed; z-index: 36; top: calc(var(--fb, 0px) + 10px); left: 50%; transform: translateX(-50%); width: min(520px, calc(100vw - 32px));
-  background: var(--surface); border: 1px solid var(--accent); border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: 10px 12px; display: grid; gap: 6px; font-size: 13px; }
-.checkin .row { display: flex; gap: 6px; flex-wrap: wrap; }
-.checkin input { flex: 1 1 200px; min-width: 0; font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
-.muted { color: var(--muted); font-size: 12px; }
-.tpop input.goal { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); width: 100%; }
-.tpop select { font: inherit; font-size: 13px; padding: 2px 4px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
-
-/* 집중 타이머: 영상 아래 조절 줄에 붙어 있어 스크롤해도 보인다 */
-.timer { position: relative; display: inline-flex; }
-.tbtn { font-size: 13px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 2px 10px; cursor: pointer; }
-.tbtn.run { border-color: var(--ok); color: var(--ok); font-weight: 600; }
-.tbtn.brk { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-.tbtn.paused { border-color: var(--warn); color: var(--warn); }
-.tpop { position: absolute; z-index: 25; top: calc(100% + 6px); right: 0; width: 280px; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.16); padding: 10px 12px; display: grid; gap: 8px; color: var(--ink); font-size: 13px; }
-.tpop .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.tpop input[type=number] { width: 56px; font: inherit; padding: 2px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
-.tpop .big { font-size: 22px; font-weight: 600; }
-.toast { position: fixed; z-index: 40; left: 50%; top: calc(16px + var(--fb, 0px)); transform: translateX(-50%); max-width: calc(100vw - 32px); background: var(--ink); color: var(--bg);
-  border-radius: 10px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; box-shadow: 0 8px 28px rgba(0,0,0,.3); font-size: 14px; }
-.toast button { font-size: 13px; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 6px; padding: 3px 10px; cursor: pointer; }
-.nlist { flex: 1; overflow: auto; display: grid; gap: 10px; align-content: start; padding: 2px; margin: -2px; }
-.card { border: 1px solid var(--note-rule); background: var(--note); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; }
-.card.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-.card .ttl { font: inherit; font-weight: 600; font-size: 14px; border: 0; background: transparent; color: var(--ink); padding: 0; width: 100%; }
-.card .ttl:focus, .card textarea:focus { outline: none; }
-.card h3 { font-size: 14px; margin: 0; }
-.quote { border-left: 3px solid var(--note-rule); padding-left: 8px; font-size: 13px; line-height: 1.6; color: var(--muted); cursor: pointer; max-height: 7.2em; overflow: hidden; }
-.quote:hover { color: var(--ink); }
-.quote p { margin: 0; }
-.quote b { font-weight: 600; color: var(--ink); }
-.ameta { font-size: 12px; color: var(--muted); display: flex; gap: 4px 8px; flex-wrap: wrap; align-items: center; }
-.card textarea { min-height: 72px; field-sizing: content; resize: vertical; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.65; padding: 0; width: 100%; }
-.card .read { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font-size: 14px; }
-.cfoot { display: flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-.cfoot .grow { flex: 1; }
-.cfoot .ok { color: var(--ok); }
-.cfoot .dirty { color: var(--warn); }
-.s.anch { background: color-mix(in srgb, var(--note-rule) 45%, transparent); border-radius: 2px; cursor: pointer; }
-.s.flash { outline: 2px solid var(--accent); outline-offset: 1px; }
-.s.anch.memoed { text-decoration: underline dotted var(--warn); text-underline-offset: 4px; }
-/* 대목 메모: 그 문단 바로 아래, 글 칸에 맞춰 붙는다 */
-.memo { margin: 2px 0 2px 100px; border-left: 3px solid var(--note-rule); background: var(--note); border-radius: 0 8px 8px 0; padding: 8px 12px; display: grid; gap: 4px; }
-.memo.read { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
-.memo textarea { width: 100%; min-height: 1.7em; field-sizing: content; resize: vertical; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.7; padding: 0; }
-.memo textarea:focus { outline: none; }
-.memo:focus-within { border-left-color: var(--accent); }
-.mfoot { display: flex; gap: 4px 12px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--muted); }
-.mfoot .grow { flex: 1; }
-.memo:not(:focus-within) .mfoot { display: none; }
-.skip { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; color: var(--muted); cursor: pointer; }
-.skip input { accent-color: var(--ink); }
-body.memos-off .memo:not(.force) { display: none; }
-.readline { margin: 10px 0 10px 100px; display: flex; gap: 6px 12px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--ok); border-top: 2px dashed var(--ok); padding-top: 6px; }
-.readbtn { font-size: 12px; margin-left: auto; opacity: 0; }
-.topic header:hover .readbtn, .readbtn:focus-visible { opacity: 1; }
-@media (hover: none) { .readbtn { opacity: 1; } }
-.obox { display: grid; gap: 4px; }
-.obox label { font-size: 12px; font-weight: 600; color: var(--warn); }
-.obox textarea { width: 100%; min-height: 72px; max-height: 30vh; field-sizing: content; resize: vertical; border: 1px solid var(--note-rule); background: var(--note); color: var(--ink); border-radius: 8px; font: inherit; font-size: 14px; line-height: 1.65; padding: 8px 10px; }
-.obox textarea:focus { outline: none; border-color: var(--accent); }
-.readinfo { margin: 0; font-size: 12px; color: var(--ok); display: flex; gap: 4px 10px; flex-wrap: wrap; align-items: center; }
-.card.mini { font: inherit; text-align: left; color: var(--ink); cursor: pointer; width: 100%; gap: 3px; padding: 8px 10px; }
-.card.mini:hover { border-color: var(--accent); }
-.card.mini .quote { max-height: none; cursor: inherit; font-size: 12px; }
-.card.mini .etext { font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
-.card.mini .etext:empty { display: none; }
-.card.later, .card.skipped { opacity: .55; }
-.flag { font-size: 11px; border: 1px solid currentColor; border-radius: 999px; padding: 0 6px; }
-.selmenu { position: absolute; z-index: 30; display: flex; gap: 2px; background: var(--ink); color: var(--bg); border-radius: 8px; padding: 3px; box-shadow: 0 6px 20px rgba(0,0,0,.25); }
-.selmenu button { background: transparent; color: inherit; border: 0; padding: 5px 10px; font-size: 13px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
-.selmenu button:hover { background: rgba(127,127,127,.3); }
-.ntools { display: flex; gap: 8px; flex-wrap: wrap; }
-.btn.small { font-size: 13px; padding: 3px 10px; }
-.nfoot { display: grid; gap: 8px; }
-.nfoot .acts { display: flex; gap: 8px; flex-wrap: wrap; }
-.status { font-size: 12px; color: var(--muted); }
-.status.dirty { color: var(--warn); }
-.status.err { color: var(--bad); }
-.status.ok { color: var(--ok); }
-.notes-tab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; border: 1px solid var(--ink); background: var(--ink); color: var(--bg);
-  border-radius: 999px; padding: 8px 16px; font-size: 14px; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
-@media (min-width: 1280px) {
-  body.notes-on .page { max-width: 1880px; }
-  body.notes-on .layout { grid-template-columns: auto minmax(460px, 1fr) minmax(300px, 380px); gap: 24px; }
-  .notes { position: sticky; top: calc(12px + var(--fb, 0px)); right: auto; bottom: auto; width: auto; height: calc(100vh - 36px - var(--fb, 0px)); box-shadow: none; min-width: 0; }
-}
-@media (min-width: 1080px) {
-  body.no-t .page, body.no-t.notes-on .page { max-width: 1600px; }
-  body.no-t .layout, body.no-t.notes-on .layout { grid-template-columns: minmax(0, 1fr); gap: 16px 24px; }
-  body.no-t.notes-on .layout { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); }
-  body.no-t .textcol { grid-column: 1; grid-row: 1; }
-  body.no-t .side { grid-column: 1; grid-row: 2; position: static; justify-items: center; }
-  body.no-t .ctrl { justify-content: center; }
-  body.no-t .notes { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: calc(12px + var(--fb, 0px)); right: auto; bottom: auto;
-    width: auto; height: calc(100vh - 36px - var(--fb, 0px)); box-shadow: none; min-width: 0; }
-}
-.card textarea.fact { min-height: 44px; font-size: 13px; color: var(--muted); }
-.card textarea.fact:focus { color: var(--ink); }
-.fact-label { font-size: 11px; font-weight: 600; color: var(--warn); margin-bottom: -4px; }
-.card .read.fact-read { font-size: 13px; color: var(--muted); }
-.ameta .tsj { font-family: var(--font-mono); font-size: 12px; }
-@media (max-width: 1079px) {
-  /* 좁은 화면의 노트 패널: 패널 전체가 스크롤되고 저장·위키 버튼은 아래에 붙어 있다 */
-  .notes { left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; height: 55vh; overflow-y: auto; overscroll-behavior: contain; }
-  .nlist { flex: none; overflow: visible; }
-  .nfoot { position: sticky; bottom: -12px; background: var(--surface); padding-block: 8px 12px; margin-bottom: -12px; border-top: 1px solid var(--rule); }
-  .nhead { position: sticky; top: -12px; background: var(--surface); padding-block: 12px 6px; margin-top: -12px; z-index: 1; }
-  .notes #hint { display: none; }
-}
-
-.note { background: var(--note); border: 1px solid var(--note-rule); border-radius: 8px; padding: 10px 12px; display: grid; gap: 6px; }
-.note label, .note .label { font-size: 12px; font-weight: 600; color: var(--warn); }
-.note textarea { width: 100%; min-height: 72px; resize: vertical; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.7; padding: 0; field-sizing: content; }
-.note textarea::placeholder { color: var(--muted); }
-.note textarea:focus { outline: none; }
-.note:focus-within { border-color: var(--accent); }
-.note .read { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; font-size: 15px; }
-
-
-footer { color: var(--muted); font-size: 13px; }
-
-@media (max-width: 640px) {
-  h1 { font-size: 20px; }
+  .topic h2, .topic .num { font-size: 20px; }
   .para { grid-template-columns: 1fr; }
   .para .who { display: flex; gap: 8px; align-items: baseline; padding: 0 0 2px; }
   .para.same .who { display: none; }
   .memo, .readline { margin-left: 0; }
-  .ctrl { gap: 4px 8px; }
-  .ctrl input[type=range] { width: 72px; }
-  .ctrl select { flex-basis: 120px; }
-  .ctrl .long { display: none; }
 }
 /* 손가락으로 쓰는 화면: 입력 칸 글자가 16px보다 작으면 iOS가 누를 때 화면을 확대해 버린다 */
 @media (pointer: coarse) {
-  .card .ttl, .card textarea, .card textarea.fact, .memo textarea, .obox textarea, .checkin input, .tpop input.goal, .tpop input[type=number], .tpop select, .ctrl select { font-size: 16px; }
+  .card textarea, .card textarea.fact, .memo textarea, .obox textarea, .checkin input, .tpop input.goal, .tpop input[type=number], .tpop select, .ctrl select { font-size: 16px; }
 }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body class="loading">
 <div class="focusbar" id="focusbar" hidden role="timer" aria-live="off">
-  <span class="fb-ico" id="fb-ico" aria-hidden="true">🎯</span>
+  <span class="fb-ico" id="fb-ico" aria-hidden="true">집중</span>
   <button class="fb-time mono" type="button" id="fb-time" title="타이머 설정 열기">0:00</button>
   <div class="fb-track" aria-hidden="true"><div class="fb-fill" id="fb-fill"></div></div>
   <span class="fb-goal" id="fb-goal"></span>
   <span class="fb-away mono" id="fb-away"></span>
-  <button class="fb-btn" type="button" id="fb-pause">⏸</button>
+  <button class="fb-btn" type="button" id="fb-pause">멈춤</button>
   <button class="fb-btn" type="button" id="fb-stop">끝내기</button>
 </div>
 <div class="checkin" id="checkin" hidden role="dialog" aria-label="중간 점검"></div>
 <div class="page">
   <div class="layout">
     <aside class="side" id="side">
+      <a class="fa-ic back" href="./" aria-label="피드로" title="피드로"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
       <div class="player" id="player">
         <div class="frame"><div id="yt"></div></div>
-        <div class="grip" id="grip" role="separator" aria-label="끌어서 영상 크기 조절" title="끌어서 크기 조절">⤢</div>
       </div>
       <div class="ctrl">
-        <label for="size">크기 <input type="range" id="size" min="0" max="100" step="1"></label>
-        <select id="jump" aria-label="주제로 이동" hidden></select>
-        <span class="timer"><button class="tbtn mono" type="button" id="timer-btn" aria-haspopup="true" aria-expanded="false">⏱ 집중</button>
+        <label class="sz" for="size" title="영상 크기"><input type="range" id="size" min="0" max="100" step="1" aria-label="영상 크기"></label>
+        <span class="timer"><button class="tbtn" type="button" id="timer-btn" aria-haspopup="true" aria-expanded="false">집중</button>
           <div class="tpop" id="tpop" hidden></div></span>
-        <label for="follow" id="follow-wrap" hidden><input type="checkbox" id="follow" checked> <span class="long">자막 </span>따라가기</label>
-        <label for="memos-on" id="memos-wrap" hidden title="끄면 대본만 깨끗하게 보입니다. 하이라이트 색은 남고, 칠한 문장을 누르면 그 메모만 열립니다."><input type="checkbox" id="memos-on" checked> 메모 보기</label>
+        <label class="chk" for="follow" id="follow-wrap" hidden title="재생 중인 문장을 화면이 따라갑니다"><input type="checkbox" id="follow" checked> 따라가기</label>
+        <label class="chk" for="memos-on" id="memos-wrap" hidden title="끄면 대본만 보입니다. 표시한 문장을 누르면 그 메모만 열립니다."><input type="checkbox" id="memos-on" checked> 메모</label>
+        <select id="jump" aria-label="주제로 이동" hidden></select>
+      </div>
+      <div class="notes" id="notes" hidden aria-label="생각">
+        <div class="nhead"><label for="overall">생각</label><span class="nmeta" id="notes-meta"></span><span class="grow"></span>
+          <button class="linkbtn" type="button" id="notes-hide">닫기</button></div>
+        <div class="obox" id="obox"><textarea id="overall"></textarea></div>
+        <div class="ntools" id="ntools" hidden>
+          <button class="btn ghost small" type="button" id="new-now" title="방금 15초에 메모를 답니다 (N 키)">지금 시점에 메모</button>
+          <button class="btn ghost small" type="button" id="new-blank">시점 없는 메모</button>
+          <button class="btn ghost small" type="button" id="read-now" title="위키에는 읽은 곳까지만 들어갑니다">지금까지 읽음</button>
+        </div>
+        <p class="readinfo" id="readinfo" hidden></p>
+        <div class="nlist" id="nlist"></div>
+        <div class="nfoot" id="nfoot" hidden>
+          <span class="status" id="status"></span>
+          <span class="status" id="wstate"></span>
+          <div class="acts">
+            <button class="btn ghost" type="button" id="save">저장</button>
+            <button class="btn" type="button" id="wiki">위키로 보내기</button>
+          </div>
+        </div>
       </div>
     </aside>
     <div class="textcol">
       <div class="top">
-        <a href="./">← 피드로</a>
+        <a class="fa-ic back2" href="./" aria-label="피드로" title="피드로"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <div class="head">
+          <h1 id="title"></h1>
+          <div class="meta" id="meta"></div>
+        </div>
         <span id="auth-chip"></span>
-      </div>
-      <div class="head">
-        <h1 id="title">불러오는 중…</h1>
-        <div class="meta" id="meta"></div>
       </div>
       <main id="main" aria-live="polite"></main>
     </div>
-    <aside class="notes" id="notes" hidden aria-label="노트">
-      <div class="nhead"><b id="notes-label">내 노트</b><span class="nmeta" id="notes-meta"></span><span class="grow"></span>
-        <button class="linkbtn" type="button" id="notes-hide">숨기기</button></div>
-      <div class="ntools" id="ntools" hidden>
-        <button class="btn ghost small" type="button" id="new-now" title="지금 재생 중인 문장(과 바로 앞 문장)에 메모를 답니다">📍 지금 대목에 메모</button>
-        <button class="btn ghost small" type="button" id="new-blank" title="대본의 특정 대목에 붙지 않는 메모">＋ 대목 없는 메모</button>
-        <button class="btn ghost small" type="button" id="read-now" title="지금 재생 위치까지 읽은 것으로 표시합니다. 위키에는 읽은 곳까지만 들어갑니다.">📖 지금까지 읽음</button>
-      </div>
-      <div class="obox" id="obox">
-        <label for="overall">전체 생각</label>
-        <textarea id="overall" rows="3" placeholder="이 영상에서 무엇을 얻었나, 왜 봤나, 다음에 할 것… (위키 문서의 ‘내 생각’ 맨 앞에 들어갑니다)"></textarea>
-      </div>
-      <p class="hint" id="hint" hidden></p>
-      <p class="readinfo" id="readinfo" hidden></p>
-      <div class="nlist" id="nlist"></div>
-      <div class="nfoot" id="nfoot" hidden>
-        <span class="status" id="status"></span>
-        <span class="status" id="wstate"></span>
-        <div class="acts">
-          <button class="btn ghost" type="button" id="save">저장</button>
-          <button class="btn" type="button" id="wiki" title="영상 한 편을 위키 문서 한 장으로 보냅니다. 다시 보내면 같은 문서를 고칩니다.">위키로 보내기</button>
-        </div>
-      </div>
-    </aside>
   </div>
-  <footer>한국어 전문은 Claude가 자막을 주제별로 나누고 군말만 걷어 내 옮긴 것입니다. 재생 중인 문장을 굵게 표시합니다(시간 정보가 없는 예전 자막은 문단 안에서 글자 수로 추정). 요약하지 않았지만 자동 자막과 기계 번역이라 틀린 곳이 있을 수 있습니다. 화자 표시는 문맥으로 추정한 것입니다.</footer>
 </div>
 
-<button class="notes-tab" id="notes-open" type="button" hidden>✎ 노트</button>
+<button class="notes-tab" id="notes-open" type="button" hidden>생각</button>
 
 <div class="selmenu" id="selmenu" hidden role="menu"></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -490,7 +421,6 @@ footer { color: var(--muted); font-size: 13px; }
     if (typeof drawTimer === "function") drawTimer();
     $("title").textContent = title;
     const parts = [chan, pub ? kstDate(pub) : ""];
-    if (T) parts.push("주제 " + T.topics.length + "개", "자막: " + (T.source.languageName || T.source.language));
     $("meta").replaceChildren();
     $("meta").append(document.createTextNode(parts.filter(Boolean).join(" · ") + " · "),
       el("a", { href: "https://www.youtube.com/watch?v=" + id, target: "_blank", rel: "noopener noreferrer" }, "유튜브에서 열기"));
@@ -526,61 +456,29 @@ footer { color: var(--muted); font-size: 13px; }
   const wide = () => matchMedia("(min-width: 1080px)").matches;
   function sizeRange() {
     if (wide()) {
-      // 대본 칸 왼쪽의 남는 폭 전부까지. 영상과 조절 줄이 화면 높이 안에 들어오게.
-      // 대본이 있으면: 화면 폭에서 노트 칸과 대본 최소 폭(480px)을 뺀 만큼, 그리고 남는 폭의 60%까지만 (대본이 너무 좁아지지 않게)
-      const lay = document.querySelector(".layout"), gap = parseFloat(getComputedStyle(lay).columnGap) || 24;
-      const free = lay.clientWidth - (document.body.classList.contains("notes-on") && roomy() ? $("notes").offsetWidth + gap : 0) - gap;
-      const room = T ? Math.min(free - 480, free * 0.6) : $("side").clientWidth;
-      // 대본이 없으면 제목 아래 큰 영상 하나: 영상 위쪽 위치부터 화면 아래(조절 줄 몫 빼고)까지 들어가게
-      const roomH = T ? innerHeight - 90 - fbPx() : innerHeight - ($("side").getBoundingClientRect().top + scrollY) - 64;
-      const max = Math.max(300, Math.min(room, roomH * 16 / 9));
+      // 영상을 줄이면 레일이 좁아지고 남는 폭은 모두 대본으로 간다.
+      // 대본 글 칸은 480px 아래로 좁아지지 않게, 영상 아래 생각 칸은 화면 안에 남게 한다.
+      const W = document.querySelector(".layout").clientWidth;
+      const max = Math.max(300, Math.min(W * 0.5, W - 48 - 104 - 480, (innerHeight - fbPx() - 440) * 16 / 9));
       return [Math.min(280, max), max];
     }
-    const box = document.querySelector(".layout").clientWidth;
+    const box = $("side").clientWidth - 32;
     const max = Math.min(box, (innerHeight * 0.55) * 16 / 9);
     return [Math.min(220, max), max];
-  }
-  function stickCenter() {
-    // 영상+조절 줄 묶음을 화면 세로 가운데에 고정
-    const h = $("side").offsetHeight, fb = fbPx();
-    document.documentElement.style.setProperty("--stick-top", Math.max(12 + fb, Math.round(fb + (innerHeight - fb - h) / 2)) + "px");
   }
   function applySize(frac) {
     frac = Math.min(1, Math.max(0, frac));
     const [lo, hi] = sizeRange();
     document.documentElement.style.setProperty("--pw", Math.round(lo + (hi - lo) * frac) + "px");
     $("size").value = Math.round(frac * 100);
-    stickCenter();
     return frac;
   }
-  let sizeFrac = applySize(store.get("watch.size2", 1));
-  $("size").addEventListener("input", () => { sizeFrac = applySize($("size").value / 100); store.set("watch.size2", sizeFrac); });
-  window.addEventListener("resize", () => applySize(sizeFrac));
-  $("grip").addEventListener("pointerdown", e => {
-    e.preventDefault();
-    const grip = $("grip"); grip.setPointerCapture(e.pointerId);
-    document.body.classList.add("dragging");
-    const box = $("player").getBoundingClientRect();
-    const move = ev => {
-      const [lo, hi] = sizeRange();
-      // 넓은 화면: 오른쪽 끝이 고정이라 왼쪽으로 끌면 커진다. 좁은 화면: 가운데 정렬이라 양쪽으로 커진다.
-      const w = wide() ? box.right - ev.clientX : (ev.clientX - (box.left + box.width / 2)) * 2;
-      sizeFrac = applySize((w - lo) / Math.max(1, hi - lo));
-    };
-    const up = () => {
-      document.body.classList.remove("dragging");
-      grip.removeEventListener("pointermove", move); grip.removeEventListener("pointerup", up); grip.removeEventListener("pointercancel", up);
-      store.set("watch.size2", sizeFrac);
-    };
-    grip.addEventListener("pointermove", move); grip.addEventListener("pointerup", up); grip.addEventListener("pointercancel", up);
+  let sizeFrac = applySize(store.get("watch.size3", 0.45));
+  $("size").addEventListener("input", () => { sizeFrac = applySize($("size").value / 100); store.set("watch.size3", sizeFrac); });
+  window.addEventListener("resize", () => {
+    applySize(sizeFrac);
+    if (wide() && $("notes").hidden && paneWanted()) notesVisible(true);
   });
-  $("grip").addEventListener("keydown", e => {
-    if (e.key === "ArrowUp" || e.key === (wide() ? "ArrowLeft" : "ArrowRight")) sizeFrac = applySize(sizeFrac + 0.05);
-    else if (e.key === "ArrowDown" || e.key === (wide() ? "ArrowRight" : "ArrowLeft")) sizeFrac = applySize(sizeFrac - 0.05);
-    else return;
-    e.preventDefault(); store.set("watch.size2", sizeFrac);
-  });
-  $("grip").tabIndex = 0;
 
   // ---- 집중 타이머 ----
   // 상태는 브라우저에 저장해서 새로고침하거나 다른 영상으로 넘어가도 이어진다.
@@ -646,23 +544,23 @@ footer { color: var(--muted); font-size: 13px; }
   function drawTimer() {
     const b = $("timer-btn"), bar = $("focusbar");
     if (!timer) {
-      b.textContent = "⏱ 집중"; b.className = "tbtn mono"; document.title = baseTitle();
+      b.textContent = "집중"; b.className = "tbtn"; document.title = baseTitle();
       if (!bar.hidden) { bar.hidden = true; document.body.classList.remove("focusing"); if (typeof applySize === "function") applySize(sizeFrac); }
       return;
     }
     const paused = !timer.end, brk = timer.mode === "break", left = remain();
-    b.textContent = (paused ? "⏸ " : brk ? "☕ " : "⏱ ") + mmss(left);
+    b.textContent = mmss(left);
     b.className = "tbtn mono " + (paused ? "paused" : brk ? "brk" : "run");
     document.title = "(" + mmss(left) + ") " + baseTitle();
     // 화면 맨 위 집중 바: 스크롤해도 늘 보인다
     if (bar.hidden) { bar.hidden = false; document.body.classList.add("focusing"); if (typeof applySize === "function") applySize(sizeFrac); }
     bar.className = "focusbar" + (brk ? " brk" : "") + (paused ? " paused" : "") + (!paused && left < 60000 ? " ending" : "");
-    $("fb-ico").textContent = paused ? "⏸" : brk ? "☕" : "🎯";
+    $("fb-ico").textContent = paused ? "멈춤" : brk ? "쉬는 중" : "집중";
     $("fb-time").textContent = mmss(left);
     $("fb-fill").style.width = Math.min(100, 100 * (1 - left / timer.total)).toFixed(1) + "%";
     $("fb-goal").textContent = brk ? "쉬는 중 · 화면에서 눈을 떼세요" : timer.goal ? "목표: " + timer.goal : "";
     $("fb-away").textContent = !brk && timer.leaves ? "딴 데 " + timer.leaves + "번 · " + mmss(timer.away) : "";
-    $("fb-pause").textContent = paused ? "▶ 계속" : "⏸";
+    $("fb-pause").textContent = paused ? "계속" : "멈춤";
     $("fb-pause").setAttribute("aria-label", paused ? "계속" : "일시정지");
   }
   function finishTimer() {
@@ -781,7 +679,7 @@ footer { color: var(--muted); font-size: 13px; }
     timer = store.get(TKEY, timer) || timer;
     timer.leaves = (timer.leaves || 0) + 1; timer.away = (timer.away || 0) + away; saveTimer(); drawTimer();
     toast("딴 곳에 " + mmss(away) + " 다녀왔어요 (이번 집중에서 " + timer.leaves + "번째). 남은 " + mmss(remain()) + "만 버텨 봐요.",
-      [[resume ? "▶ 이어 보기" : "다시 집중", () => { if (resume && ytp) ytp.playVideo(); }], ["닫기"]]);
+      [[resume ? "이어 보기" : "다시 집중", () => { if (resume && ytp) ytp.playVideo(); }], ["닫기"]]);
   });
 
   setInterval(() => {
@@ -891,15 +789,16 @@ footer { color: var(--muted); font-size: 13px; }
       const sec = el("section", { class: "topic", id: t.id });
       const h = el("header");
       const num = el("div", { class: "num mono" }, String(n + 1).padStart(2, "0"));
-      const tsb = el("button", { class: "linkbtn mono", type: "button" }, "▶ " + fmt(t.start));
+      const tools = el("div", { class: "ttools" });
+      const tsb = el("button", { class: "linkbtn mono", type: "button", "aria-label": fmt(t.start) + "부터 재생" }, fmt(t.start));
       tsb.addEventListener("click", () => seek(t.start));
-      num.append(tsb);
+      tools.append(tsb);
       if (owner) {
-        const rb = el("button", { class: "linkbtn readbtn", type: "button", title: "이 주제 끝까지 읽은 것으로 표시합니다. 위키에는 읽은 곳까지만 들어갑니다." }, "📖 이 주제까지 읽음");
+        const rb = el("button", { class: "linkbtn", type: "button", title: "위키에는 읽은 곳까지만 들어갑니다" }, "여기까지 읽음");
         rb.addEventListener("click", () => { const nx = T.topics[n + 1]; setRead(nx ? nx.start : sentEnd(sents.length - 1)); });
-        num.append(rb);
+        tools.append(rb);
       }
-      h.append(num, el("h2", {}, t.title));
+      h.append(num, el("h2", {}, t.title), tools);
       sec.append(h);
       let prev = null;
       t.paragraphs.forEach(p => {
@@ -933,7 +832,7 @@ footer { color: var(--muted); font-size: 13px; }
     timeSentences(sents);
     sents.forEach((x, i) => { x.el.dataset.i = i; });
     if (owner) {
-      const again = el("button", { class: "linkbtn", type: "button" }, "자막 다시 생성 (문장별 시간이 더 정확해짐 · API 비용 발생)");
+      const again = el("button", { class: "linkbtn", type: "button" }, "대본 다시 만들기");
       again.addEventListener("click", () => { if (confirm("이 영상의 자막을 다시 만들까요? 몇 분 걸리고 API 비용이 듭니다.")) dispatch(); });
       main.append(again);
     }
@@ -959,27 +858,23 @@ footer { color: var(--muted); font-size: 13px; }
     main.replaceChildren();
     const box = el("div", { class: "notice" });
     if (!owner) {
-      box.append(el("p", {}, "이 영상은 아직 한국어 대본이 없습니다."),
-        el("p", { class: "muted" }, "대본은 저장소 주인이 만들 수 있습니다. 주인이라면 위쪽 “주인 인증”에서 암호나 GitHub 토큰으로 인증하세요."));
+      box.append(el("p", {}, "아직 대본이 없습니다."));
     } else if (state && state.run) {
       const r = state.run;
       if (r.status !== "completed") {
-        box.append(el("p", {}, "대본을 만드는 중입니다 (" + (r.status === "queued" ? "대기" : "진행") + ")."),
-          el("p", { class: "muted" }, "2시간짜리 영상은 보통 10~20분 걸립니다. 이 페이지를 열어 두면 끝나는 대로 바로 보여 줍니다."));
+        box.append(el("p", {}, "대본을 만드는 중입니다 (" + (r.status === "queued" ? "대기" : "진행") + "). 끝나면 여기에 바로 나옵니다."));
       } else {
-        box.append(el("p", {}, "자막 생성이 실패했습니다 (" + r.conclusion + ")."),
-          el("p", { class: "muted" }, "로그에서 이유를 확인하세요. 유튜브가 GitHub 서버의 자막 요청을 막았는데 GEMINI_API_KEY 시크릿이 없는 경우가 가장 흔합니다."));
+        box.append(el("p", {}, "대본 만들기가 실패했습니다 (" + r.conclusion + ")."));
         const again = el("button", { class: "btn", type: "button" }, "다시 시도");
         again.addEventListener("click", dispatch);
         box.append(again);
       }
-      box.append(el("a", { href: r.html_url, target: "_blank", rel: "noopener noreferrer" }, "GitHub Actions 로그 보기"));
+      box.append(el("a", { href: r.html_url, target: "_blank", rel: "noopener noreferrer" }, "로그 보기"));
     } else {
-      box.append(el("p", {}, "대본 없이 보는 중입니다. 영상을 보며 노트에 생각을 적으면 지금 시점이 함께 붙어요."));
       const row = el("div", { class: "row-inline" });
-      const go = el("button", { class: "btn ghost small", type: "button", id: "make" }, "한국어 대본 만들기 (선택)");
+      const go = el("button", { class: "btn", type: "button", id: "make" }, "대본 만들기");
       go.addEventListener("click", dispatch);
-      row.append(go, el("span", { class: "muted" }, "내용이 궁금한 영상만. Claude API 비용 2시간 기준 약 $2~4, 10~20분 걸림"));
+      row.append(go, el("span", { class: "muted" }, "2시간 영상 기준 약 $2~4 · 10~20분"));
       box.append(row);
     }
     box.classList.toggle("compact", !(state && state.run));
@@ -1000,7 +895,7 @@ footer { color: var(--muted); font-size: 13px; }
       renderMissing({ run: { status: "queued", html_url: "https://github.com/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml" } });
       poll();
     } catch (e) {
-      if (b) { b.disabled = false; b.textContent = "자막 생성"; }
+      if (b) { b.disabled = false; b.textContent = "대본 만들기"; }
       alert("요청 실패: " + e.message + (e.status === 403 || e.status === 404 ? "\n토큰에 Actions 읽기·쓰기 권한이 있는지 확인하세요." : ""));
     }
   }
@@ -1028,12 +923,13 @@ footer { color: var(--muted); font-size: 13px; }
   const openIds = new Set();   // 글이 없어도 펼쳐 둔 메모 칸 (방금 만든 것, 하이라이트를 눌러 연 것)
   const noteById = nid => notes.find(n => n.id === nid);
   function notesVisible(on) {
-    $("notes").hidden = !on; $("notes-open").hidden = on;
+    $("notes").hidden = !on; $("notes-open").hidden = on || !paneWanted();
     document.body.classList.toggle("notes-on", on);
     applySize(sizeFrac);
   }
-  const roomy = () => matchMedia("(min-width: 1280px)").matches;
-  const openKey = () => !T ? "watch.notesOpenNoT" : roomy() ? "watch.notesOpen" : null;
+  // 넓은 화면에서는 생각 칸이 레일에 늘 있다. 좁은 화면에서는 버튼으로 연다(대본 없는 영상은 열어 둔 상태를 기억).
+  const paneWanted = () => owner || !!overall.trim() || notes.some(n => !anchorRange(n.anchor));
+  const openKey = () => !T && !wide() ? "watch.notesOpenNoT" : null;
   function openNotes() { if (openKey()) store.set(openKey(), true); notesVisible(true); }
   $("notes-hide").addEventListener("click", () => { if (openKey()) store.set(openKey(), false); notesVisible(false); });
   $("notes-open").addEventListener("click", openNotes);
@@ -1117,8 +1013,8 @@ footer { color: var(--muted); font-size: 13px; }
       let last = -1; sents.forEach((x, i) => { if (x.t < readUntil) last = i; });
       if (last >= 0) {
         const line = el("div", { class: "readline" });
-        line.append(el("span", {}, "📖 여기까지 읽음 (" + fmt(readUntil) + ")" + (owner ? " · 위키에는 여기까지만 들어갑니다" : "")));
-        if (owner) { const x = el("button", { class: "linkbtn", type: "button" }, "표시 지우기"); x.addEventListener("click", () => setRead(null)); line.append(x); }
+        line.append(el("span", {}, "여기까지 읽음 · " + fmt(readUntil)));
+        if (owner) { const x = el("button", { class: "linkbtn", type: "button" }, "지우기"); x.addEventListener("click", () => setRead(null)); line.append(x); }
         below(sents[last].row, line);
       }
     }
@@ -1128,7 +1024,7 @@ footer { color: var(--muted); font-size: 13px; }
     const box = el("div", { class: "memo" + (openIds.has(n.id) ? " force" : ""), id: "memo-" + n.id });
     box.hidden = !open;
     if (!owner) { box.classList.add("read"); box.textContent = n.text; return box; }
-    const ta = el("textarea", { rows: "1", placeholder: "이 대목에 대한 내 생각 (비워 두면 하이라이트만 남아요)", "aria-label": "이 대목에 대한 내 생각" });
+    const ta = el("textarea", { rows: "1", placeholder: "내 생각", "aria-label": "이 대목에 대한 내 생각" });
     ta.value = n.text || "";
     ta.addEventListener("input", () => {
       n.text = ta.value; touch(n);
@@ -1137,9 +1033,9 @@ footer { color: var(--muted); font-size: 13px; }
     });
     ta.addEventListener("focus", () => setActive(n.id));
     const foot = el("div", { class: "mfoot" });
-    const ts = el("button", { class: "linkbtn mono", type: "button", title: "그 시점부터 재생" }, "▶ " + fmt(n.anchor.start));
+    const ts = el("button", { class: "linkbtn mono", type: "button", title: "그 시점부터 재생" }, fmt(n.anchor.start));
     ts.addEventListener("click", () => seek(n.anchor.start));
-    const del = el("button", { class: "linkbtn", type: "button" }, has ? "메모·하이라이트 지우기" : "하이라이트 지우기");
+    const del = el("button", { class: "linkbtn", type: "button" }, "지우기");
     del.addEventListener("click", () => removeItem(n));
     const close = el("button", { class: "linkbtn", type: "button" }, "접기");
     close.addEventListener("click", () => { openIds.delete(n.id); box.classList.remove("force"); if (!(n.text || "").trim()) box.hidden = true; else if (document.body.classList.contains("memos-off")) renderNotes(); });
@@ -1192,24 +1088,11 @@ footer { color: var(--muted); font-size: 13px; }
     notes.sort((a, b) => (a.anchor ? a.anchor.start : 1e9) - (b.anchor ? b.anchor.start : 1e9));
   }
 
-  // 패널 목록의 한 줄: 대본에 자리가 있는 표시. 누르면 그 대목으로 간다.
-  function entry(n) {
-    const has = !!(n.text || "").trim();
-    const c = el("button", { type: "button", class: "card mini" + (inRead(n) ? "" : " later") + (n.skip ? " skipped" : ""), id: "ent-" + n.id });
-    c.dataset.id = n.id;
-    const head = el("div", { class: "ameta" });
-    head.append(el("span", { class: "mono" }, (has ? "✎ " : "🖍 ") + fmt(n.anchor.start)), el("span", {}, n.anchor.topic ? "· " + n.anchor.topic : ""));
-    if (n.skip) head.append(el("span", { class: "flag" }, "위키 제외"));
-    else if (!inRead(n)) head.append(el("span", { class: "flag" }, "읽은 곳 뒤"));
-    c.append(head, el("div", { class: "quote" }, clip(quoteText(n), 90)), el("div", { class: "etext" }, clip(n.text, 140)));
-    c.addEventListener("click", () => { jumpToAnchor(n); if (owner) openMemo(n, false); });
-    return c;
-  }
-  // 패널의 카드: 대본에 자리가 없는 메모(대본 없이 본 영상, 대목 없는 메모, 흐름 메모)는 여기서 쓴다
+  // 생각 칸의 카드: 대본에 자리가 없는 메모(대본 없이 본 영상, 대목 없는 메모, 흐름 메모)는 여기서 쓴다
   function card(n) {
     const c = el("div", { class: "card" + (n.id === activeId ? " active" : ""), id: "card-" + n.id });
     c.dataset.id = n.id;
-    if (n.kind === "flow") c.append(el("h3", {}, "흐름 메모 (집중 중 한 줄 정리)"));
+    if (n.kind === "flow") c.append(el("h3", {}, "흐름 메모"));
     const qt = quoteFor(n);
     if (qt.length) {
       const q = el("div", { class: "quote", title: "누르면 그 시점부터 재생" });
@@ -1219,17 +1102,17 @@ footer { color: var(--muted); font-size: 13px; }
     }
     const am = el("div", { class: "ameta" });
     if (n.anchor) {
-      const tj = el("button", { class: "linkbtn tsj", type: "button", title: "그 시점부터 재생" }, "▶ " + fmt(n.anchor.start) + "–" + fmt(n.anchor.end));
+      const tj = el("button", { class: "linkbtn tsj", type: "button", title: "그 시점부터 재생" }, fmt(n.anchor.start) + "–" + fmt(n.anchor.end));
       tj.addEventListener("click", () => jumpToAnchor(n));
       am.append(tj, el("span", {}, n.anchor.topic ? "· " + n.anchor.topic : !qt.length ? "· 영상 시점" : ""));
       if (!inRead(n)) am.append(el("span", { class: "flag" }, "읽은 곳 뒤"));
     } else if (n.kind !== "flow") am.append(el("span", {}, "대목 없음"));
     if (owner && n.kind !== "flow") {
-      const pick = el("button", { class: "linkbtn", type: "button" }, sents.length ? "대목 지정" : (n.anchor ? "지금 시점으로 바꾸기" : "지금 시점 붙이기"));
+      const pick = el("button", { class: "linkbtn", type: "button" }, sents.length ? "대목 지정" : (n.anchor ? "지금 시점으로" : "지금 시점 붙이기"));
       pick.addEventListener("click", () => {
         setActive(n.id);
         if (!sents.length) { setAnchor(n, timeAnchor()); return; }
-        setStatus("대본에서 문장을 드래그한 뒤 ‘→ 고른 메모의 대목으로’를 누르세요.");
+        setStatus("대본에서 문장을 드래그한 뒤 ‘고른 메모의 대목으로’를 누르세요.");
       });
       am.append(pick);
     }
@@ -1242,12 +1125,12 @@ footer { color: var(--muted); font-size: 13px; }
     c.addEventListener("focusin", () => setActive(n.id));
     // 들은 내용(사실): 대본이 없을 때 영상에서 들은 말을 받아 적는 칸. 위키의 ## 사실로 간다.
     if (n.kind !== "flow" && (!sents.length || n.fact)) {
-      const fact = el("textarea", { class: "fact", rows: "2", placeholder: "들은 내용 — 영상에서 실제로 나온 말·숫자를 받아 적기 (위키의 ‘사실’로 감)", "aria-label": "들은 내용" });
+      const fact = el("textarea", { class: "fact", rows: "2", placeholder: "영상에서 실제로 나온 말·숫자", "aria-label": "들은 내용" });
       fact.value = n.fact || "";
       fact.addEventListener("input", () => { n.fact = fact.value; touch(n); });
-      c.append(el("div", { class: "fact-label" }, "들은 내용 → 위키의 ‘사실’"), fact, el("div", { class: "fact-label" }, "내 생각 → 위키의 ‘내 생각’"));
+      c.append(el("div", { class: "fact-label" }, "들은 내용 → 사실"), fact, el("div", { class: "fact-label" }, "내 생각"));
     }
-    const ta = el("textarea", { rows: "3", placeholder: n.kind === "flow" ? "집중 중 한 줄 정리가 여기 쌓여요" : "내 생각 — 반론, 연결되는 것, 앞으로 어떻게 될지, 해 볼 것…", "aria-label": "내 생각" });
+    const ta = el("textarea", { rows: "3", placeholder: "내 생각", "aria-label": "내 생각" });
     ta.value = n.text || "";
     ta.addEventListener("input", () => { n.text = ta.value; touch(n); });
     const f = el("div", { class: "cfoot" });
@@ -1259,47 +1142,28 @@ footer { color: var(--muted); font-size: 13px; }
   }
   let wikiTimer = null;
   function touch(n) {
-    if (n) {
-      n.updatedAt = new Date().toISOString();
-      const e = $("ent-" + n.id);
-      if (e) { e.querySelector(".etext").textContent = clip(n.text, 140); e.querySelector(".mono").textContent = ((n.text || "").trim() ? "✎ " : "🖍 ") + fmt(n.anchor.start); }
-    }
+    if (n) n.updatedAt = new Date().toISOString();
     markDirty();
     clearTimeout(wikiTimer); wikiTimer = setTimeout(drawWikiState, 600);
   }
   const counts = () => { const m = notes.filter(n => (n.text || "").trim()).length; return { m, h: notes.length - m }; };
   const countText = () => { const c = counts(); return [c.h ? "하이라이트 " + c.h : "", c.m ? "메모 " + c.m : ""].filter(Boolean).join(" · "); };
   function renderList() {
-    const list = $("nlist");
-    list.replaceChildren(...notes.map(n => anchorRange(n.anchor) ? entry(n) : card(n)));
-    if (owner && !notes.length) list.append(el("p", { class: "hint" }, "아직 표시한 곳이 없어요."));
-    if (!owner && (token || !notes.length)) {
-      // 토큰이 없거나 확인이 안 되면 왜 쓸 수 없는지 패널 안에서 바로 보여 준다
-      const why = token ? "토큰 확인이 안 돼서 읽기 전용입니다. " + tokenMsg
-        : "메모를 쓰려면 주인 인증이 필요합니다.";
-      const go = el("button", { class: "btn ghost small", type: "button" }, token ? "주인 설정 열기" : "🔑 주인 인증");
-      go.addEventListener("click", () => Auth.openDialog());
-      const box = el("div", { class: "card" }); box.append(el("p", { class: "hint" }, (notes.length ? "" : "아직 메모가 없어요. ") + why));
-      box.append(go);
-      if (notes.length) list.append(box); else list.replaceChildren(box);
-    }
+    // 대본 안에 자리가 있는 표시는 대본에서 바로 보인다. 여기에는 자리가 없는 메모(대본 없이 본 영상, 시점 없는 메모, 흐름 메모)만 둔다.
+    $("nlist").replaceChildren(...notes.filter(n => !anchorRange(n.anchor)).map(card));
     $("notes-meta").textContent = countText();
-    $("notes-open").textContent = (owner ? "✎ 내 노트" : "✎ Luke의 노트") + (notes.length ? " " + notes.length : "");
+    $("notes-open").textContent = "생각" + (notes.length ? " " + notes.length : "");
     const ri = $("readinfo");
     ri.hidden = readUntil == null;
     if (readUntil != null) {
       const later = notes.filter(n => !inRead(n)).length;
-      ri.replaceChildren(el("span", {}, "📖 " + fmt(readUntil) + "까지 읽음" + (owner ? " · 위키에는 여기까지만" + (later ? " (뒤의 표시 " + later + "개는 빠짐)" : "") : "")));
-      if (owner) { const x = el("button", { class: "linkbtn", type: "button" }, "표시 지우기"); x.addEventListener("click", () => setRead(null)); ri.append(x); }
+      ri.replaceChildren(el("span", {}, fmt(readUntil) + "까지 읽음" + (later ? " · 뒤의 표시 " + later + "개는 위키에서 빠짐" : "")));
+      if (owner) { const x = el("button", { class: "linkbtn", type: "button" }, "지우기"); x.addEventListener("click", () => setRead(null)); ri.append(x); }
     }
   }
   function renderNotes() {
     sortNotes();
-    $("ntools").hidden = !owner; $("nfoot").hidden = !owner; $("hint").hidden = !owner;
-    $("new-now").textContent = sents.length ? "📍 지금 대목에 메모" : "📍 지금 시점에 메모";
-    $("hint").textContent = sents.length ? "대본에서 문장을 드래그하면 하이라이트하거나 메모를 달 수 있어요. N 키는 지금 문장에 메모. 위키에는 영상 한 편이 문서 한 장으로 갑니다."
-      : "영상을 보다가 ‘📍 지금 시점에 메모’(또는 N 키)를 누르면 방금 15초에 메모가 붙어요. 나중에 대본을 만들면 그 시점의 문장이 자동으로 이어집니다.";
-    $("notes-label").textContent = owner ? "내 노트" : "Luke의 노트";
+    $("ntools").hidden = !owner || !!sents.length; $("nfoot").hidden = !owner;
     const ov = $("overall");
     if (document.activeElement !== ov) ov.value = overall;
     ov.readOnly = !owner;
@@ -1307,7 +1171,7 @@ footer { color: var(--muted); font-size: 13px; }
     renderList();
     paintInline();
     drawWikiState();
-    if ($("notes").hidden && $("notes-open").hidden) notesVisible(!T ? store.get("watch.notesOpenNoT", true) : roomy() ? store.get("watch.notesOpen", true) : false);
+    if ($("notes").hidden) notesVisible(paneWanted() && (wide() || (!T && store.get("watch.notesOpenNoT", true))));
   }
   $("overall").addEventListener("input", () => { if (!owner) return; overall = $("overall").value; touch(null); });
   function addItem(anchor, text, open) {
@@ -1374,11 +1238,11 @@ footer { color: var(--muted); font-size: 13px; }
       b.addEventListener("click", () => { const s = lastSel; hideMenu(); getSelection().removeAllRanges(); fn(s); });
       m.append(b);
     };
-    item("🖍 하이라이트", s => addItem(makeAnchor(s.a, s.b), "", false));
-    item("✎ 메모", s => addItem(makeAnchor(s.a, s.b), "", true));
+    item("하이라이트", s => addItem(makeAnchor(s.a, s.b), "", false));
+    item("메모", s => addItem(makeAnchor(s.a, s.b), "", true));
     const act = activeId && noteById(activeId);
-    if (act && !anchorRange(act.anchor) && act.kind !== "flow") item("→ 고른 메모의 대목으로", s => setAnchor(act, makeAnchor(s.a, s.b)));
-    item("📖 여기까지 읽음", s => setRead(sentEnd(s.b)));
+    if (act && !anchorRange(act.anchor) && act.kind !== "flow") item("고른 메모의 대목으로", s => setAnchor(act, makeAnchor(s.a, s.b)));
+    item("여기까지 읽음", s => setRead(sentEnd(s.b)));
     m.querySelectorAll("button").forEach(b => b.addEventListener("pointerdown", e => e.preventDefault()));
     m.hidden = false;
     const w = m.offsetWidth;
