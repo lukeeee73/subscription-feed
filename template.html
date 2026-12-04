@@ -66,6 +66,10 @@ h1 { font-size: 28px; line-height: 1.25; margin: 0; font-weight: 700; letter-spa
 .toggle input { width: 16px; height: 16px; accent-color: var(--ink); }
 button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
+.focusnote { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px 14px; flex-wrap: wrap; align-items: center; font-size: 14px;
+  background: var(--ink); color: var(--bg); border-radius: 8px; padding: 10px 14px; }
+.focusnote b { font-family: var(--font-mono, monospace); font-size: 18px; }
+.focusnote a { color: inherit; font-weight: 600; }
 .banner { font-size: 14px; background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--new); border-radius: 6px; padding: 8px 12px; }
 
 .day { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding-block: 16px; border-top: 1px solid var(--rule); }
@@ -130,6 +134,7 @@ footer a { color: inherit; }
     <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> 안 본 영상만</label>
   </div>
 
+  <div class="focusnote" id="focusnote" hidden></div>
   <div class="banner" id="banner" hidden></div>
   <main id="list" aria-live="polite"></main>
 
@@ -159,6 +164,21 @@ footer a { color: inherit; }
     Auth.watch(() => location.reload());
     const lock = document.getElementById("lock-now");
     if (lock && Auth.mode() === "session") { lock.hidden = false; lock.addEventListener("click", () => { Auth.forget(); location.reload(); }); }
+    // 집중 중에 피드로 오면: 남은 시간과 하던 영상으로 돌아가는 길을 맨 위에 보여 준다
+    const fn = document.getElementById("focusnote");
+    const drawFocus = () => {
+      let t = null; try { t = JSON.parse(localStorage.getItem("focus.timer") || "null"); } catch (e) {}
+      const left = !t ? 0 : t.end ? t.end - Date.now() : (t.left || 0);
+      if (!t || t.mode !== "focus" || left <= 0) { fn.hidden = true; return; }
+      const sec = Math.ceil(left / 1000), page = (() => { try { return JSON.parse(localStorage.getItem("focus.page") || "null"); } catch (e) { return null; } })();
+      fn.replaceChildren();
+      const b = document.createElement("b"); b.textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+      const msg = document.createElement("span"); msg.textContent = "집중 중" + (t.goal ? " · " + t.goal : "") + ". 새 영상 고르기는 집중이 끝난 뒤에!";
+      fn.append("🎯 ", b, msg);
+      if (page) { const a = document.createElement("a"); a.href = page.replace(/^.*\/(watch\.html\?.*)$/, "$1"); a.textContent = "← 하던 영상으로 돌아가기"; fn.append(a); }
+      fn.hidden = false;
+    };
+    drawFocus(); setInterval(drawFocus, 1000);
     // 토큰이 없는데 잠긴 토큰이 있으면 암호로 여는 곳을 알려 준다
     if (!TOKEN) Auth.vault(false).then(v => { const a = document.getElementById("unlock-link"); if (v && a) a.hidden = false; });
   }
@@ -304,8 +324,12 @@ footer a { color: inherit; }
     yt.addEventListener("click", () => mark(v.id, true));
     const b = el("button", { type: "button", id: "w-" + v.id }, seen ? "안 본 것으로 되돌리기" : "봤음으로 표시");
     b.addEventListener("click", () => mark(v.id, !watched.has(v.id)));
-    if (HAS_T.has(v.id)) actions.append(el("a", { href: "watch.html?v=" + v.id, class: "doc" }, "대본·메모 보기"));
-    else if (TOKEN) actions.append(genButton(v));
+    // 대본이 없어도 영상을 보며 노트를 쓸 수 있다. 대본은 내용이 궁금한 영상만 따로 만든다.
+    if (HAS_T.has(v.id)) actions.append(el("a", { href: "watch.html?v=" + v.id, class: "doc" }, "대본·노트"));
+    else {
+      if (TOKEN || HAS_N.has(v.id)) actions.append(el("a", { href: "watch.html?v=" + v.id, class: "doc" }, TOKEN ? "보며 노트 쓰기" : "노트 보기"));
+      if (TOKEN) actions.append(genButton(v));
+    }
     actions.append(yt, b);
 
     body.append(chan, title, meta, actions);
