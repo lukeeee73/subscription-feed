@@ -18,9 +18,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 /* 넓은 화면: 왼쪽 검은 레일에 영상·조절 줄·생각 칸, 오른쪽 흰 면에 주제별 대본. 영상을 줄이면 레일이 좁아지고 남는 폭은 모두 대본으로 간다.
-   좁은 화면: 영상을 위에 붙여 두고 아래로 스크롤, 생각 칸은 아래에서 올라온다. 색은 검정과 흰색뿐이고, 표시한 문장은 반전한다. */
+   좁은 화면: 영상을 위에 붙여 두고 아래로 스크롤, 생각 칸은 아래에서 올라온다. 화면은 검정과 흰색, 하이라이트만 옅은 세 색(회색·모래·안개)을 쓴다. */
 :root {
   --k: #0a0a0a; --w: #ffffff; --g: #5c5c5c; --g2: #a8a8a8; --g3: #7d7d7d;
+  /* 하이라이트 세 색: 흰 면 위에서 글자는 검정 그대로 읽히는 옅은 무채·저채도 색 */
+  --h-g: #e4e4e2; --h-y: #efe5c8; --h-b: #d9e2ea;
   --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --num: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
   color-scheme: light;
@@ -109,8 +111,13 @@ main { display: grid; gap: 36px; min-width: 0; padding: 24px max(16px, env(safe-
 .para.cur { border-left-color: var(--k); }
 .s { transition: background-color .2s, color .2s; }
 .s.now { font-weight: 700; }
-.s.anch { background: var(--k); color: var(--w); cursor: pointer; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.s.anch.memoed { box-shadow: inset 0 -3px 0 var(--g3); }
+.s.anch { background: var(--h-g); cursor: pointer; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.s.anch.c-y { background: var(--h-y); }
+.s.anch.c-b { background: var(--h-b); }
+.s.anch.memoed { box-shadow: inset 0 -2px 0 var(--k); }
+.s.anch.linked { text-decoration: underline dotted var(--k) 2px; text-underline-offset: 5px; }
+.s.anch.pick { outline: 2px solid var(--k); outline-offset: 1px; }
+.s.anch.lit { outline: 2px dashed var(--k); outline-offset: 1px; }
 .s.flash { outline: 3px solid var(--g3); outline-offset: 1px; }
 /* 대목 메모: 그 문단 바로 아래, 글 칸에 맞춰 붙는다 */
 .memo { margin: 6px 0 6px 100px; border: 2px solid var(--k); padding: 10px 12px; display: grid; gap: 4px; }
@@ -128,6 +135,32 @@ body.memos-off .memo:not(.force) { display: none; }
 .selmenu { position: absolute; z-index: 30; display: flex; background: var(--k); color: var(--w); border: 2px solid var(--k); }
 .selmenu button { background: transparent; border: 0; min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .selmenu button:hover { background: var(--w); color: var(--k); }
+/* 하이라이트 색 고르기: 메뉴 안의 세 칸. 지금 색은 흰 테두리 */
+.selmenu .sw { display: flex; align-items: center; gap: 6px; padding: 0 10px; border-right: 2px solid #3a3a3a; }
+.selmenu .sw button { width: 24px; min-height: 24px; height: 24px; padding: 0; border: 2px solid var(--k); box-shadow: 0 0 0 1px #5c5c5c; }
+.selmenu .sw button:hover, .selmenu .sw button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--w); }
+.selmenu .sw .c-g { background: var(--h-g); } .selmenu .sw .c-y { background: var(--h-y); } .selmenu .sw .c-b { background: var(--h-b); }
+.selmenu .sw .c-g:hover { background: var(--h-g); } .selmenu .sw .c-y:hover { background: var(--h-y); } .selmenu .sw .c-b:hover { background: var(--h-b); }
+/* 연결 노트: 떨어진 하이라이트들을 묶어 쓰는 생각. 마지막 하이라이트의 문단 아래에 붙는다 */
+.memo.link { border-style: solid; border-width: 2px 2px 2px 8px; }
+.lrefs { display: grid; gap: 2px; margin-bottom: 4px; }
+.lref { display: flex; gap: 8px; align-items: baseline; text-align: left; background: none; border: 0; padding: 2px 0; cursor: pointer; font-size: 13px; line-height: 1.5; color: var(--k); }
+.lref .t { font: 500 12px var(--num); color: var(--g); flex: none; }
+.lref .q { padding: 0 3px; background: var(--h-g); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.lref .q.c-y { background: var(--h-y); } .lref .q.c-b { background: var(--h-b); }
+.lref:hover .q { text-decoration: underline; }
+.lhead { font-size: 12px; font-weight: 700; }
+.lref { width: 100%; }
+.ltext { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.memo.link .mfoot { display: flex; }
+.card .lref { color: var(--w); } .card .lref .t { color: var(--g2); } .card .lref .q { color: var(--k); }
+/* 연결 고르는 중: 화면 아래에 붙는 막대 */
+.linkbar { position: fixed; z-index: 32; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px);
+  background: var(--k); color: var(--w); border: 2px solid var(--w); box-shadow: 0 0 0 2px var(--k); padding: 8px 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.linkbar button { font-size: 13px; font-weight: 700; min-height: 36px; border: 2px solid var(--w); background: transparent; color: var(--w); padding: 0 12px; cursor: pointer; }
+.linkbar button.go { background: var(--w); color: var(--k); }
+.linkbar button:disabled { opacity: .45; cursor: default; }
+body.linking .s.anch { cursor: copy; }
 
 /* 생각 칸: 넓은 화면은 레일에서 영상 아래 남은 높이를 다 쓴다. 좁은 화면은 아래에서 올라온다. */
 .notes { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: 60vh; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain;
@@ -293,6 +326,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
 
 <div class="selmenu" id="selmenu" hidden role="menu"></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="linkbar" id="linkbar" hidden role="status"></div>
 
 <script src="auth.js"></script>
 <script>
@@ -363,7 +397,8 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   // ---- 데이터 ----
   let feedVideo = null, feedChannel = "";
   let T = null;                       // 대본
-  let notes = [];                     // 표시들: [{ id, anchor, text, skip, fact, kind, createdAt, updatedAt }]. text가 비면 하이라이트만
+  let notes = [];                     // 표시들: [{ id, anchor, text, skip, fact, kind, c, refs, createdAt, updatedAt }]. text가 비면 하이라이트만
+                                      // c: 하이라이트 색("y" 모래, "b" 안개, 없으면 회색). kind "link": refs의 하이라이트들을 이어서 쓴 생각
   let overall = "";                   // 영상 전체에 대한 생각
   let readUntil = null;               // 읽은 곳(초). 있으면 위키에는 여기까지만 들어간다
   let notesSha = null;
@@ -928,7 +963,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     applySize(sizeFrac);
   }
   // 넓은 화면에서는 생각 칸이 레일에 늘 있다. 좁은 화면에서는 버튼으로 연다(대본 없는 영상은 열어 둔 상태를 기억).
-  const paneWanted = () => owner || !!overall.trim() || notes.some(n => !anchorRange(n.anchor));
+  const paneWanted = () => owner || !!overall.trim() || notes.some(n => !placed(n));
   const openKey = () => !T && !wide() ? "watch.notesOpenNoT" : null;
   function openNotes() { if (openKey()) store.set(openKey(), true); notesVisible(true); }
   $("notes-hide").addEventListener("click", () => { if (openKey()) store.set(openKey(), false); notesVisible(false); });
@@ -977,6 +1012,23 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     sents.forEach((x, i) => { if (x.t >= an.start - 0.5 && x.t < an.end) { if (a < 0) a = i; b = i; } });
     return a < 0 ? null : [a, b];
   }
+  // ---- 하이라이트 색 · 연결 ----
+  // 색은 세 가지(회색이 기본). 마지막에 고른 색을 기억해 "메모"로 만들 때도 쓴다.
+  // 연결 노트 = 떨어진 하이라이트 여러 개(refs) + 그 관계에 대한 내 생각. 대본에서는 가장 뒤 하이라이트의 문단 아래에 붙는다.
+  const HL = [["g", "회색"], ["y", "모래"], ["b", "안개"]];
+  let hlColor = store.get("watch.hlColor", "g");
+  let linking = null;   // 연결 고르는 중: { ids: Set, editId: 고치는 연결 노트 id | null }
+  const colorCls = n => n && n.c && n.c !== "g" ? "c-" + n.c : "";
+  const isLink = n => n.kind === "link";
+  const linksOf = n => notes.filter(L => isLink(L) && (L.refs || []).includes(n.id));
+  const linkRefs = L => (L.refs || []).map(noteById).filter(x => x && x.anchor).sort((a, b) => a.anchor.start - b.anchor.start);
+  function linkSpot(L) {   // 연결 노트가 붙을 문장 번호: 이어 준 하이라이트 중 가장 뒤의 끝 문장
+    let best = null;
+    linkRefs(L).forEach(x => { const r = anchorRange(x.anchor); if (r && (best == null || r[1] > best)) best = r[1]; });
+    return best;
+  }
+  const placed = n => isLink(n) ? linkSpot(n) != null : !!anchorRange(n.anchor);
+
   // 인용: 저장된 것, 없으면 (시점으로만 만든 표시라도) 지금 대본에서 그 시간의 문장
   function quoteFor(n) {
     const a = n.anchor; if (!a) return [];
@@ -998,17 +1050,24 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   // 대본 안에 그리기: 하이라이트 색, 문단 아래의 메모 칸, 읽은 곳 선
   function paintInline() {
     main.querySelectorAll(".memo, .readline").forEach(e => e.remove());
-    sents.forEach(x => { x.el.classList.remove("anch", "memoed"); delete x.el.dataset.note; });
+    sents.forEach(x => { x.el.classList.remove("anch", "memoed", "c-y", "c-b", "linked", "pick", "lit"); delete x.el.dataset.note; });
     if (!sents.length) return;
     const tail = new Map();   // 문단 → 그 아래에 마지막으로 붙인 것
     const below = (row, node) => { (tail.get(row) || row).after(node); tail.set(row, node); };
     notes.forEach(n => {
+      if (isLink(n)) return;
       const r = anchorRange(n.anchor); if (!r) return;
-      const has = !!(n.text || "").trim();
-      for (let i = r[0]; i <= r[1]; i++) { const e = sents[i].el; e.classList.add("anch"); e.classList.toggle("memoed", has); e.dataset.note = n.id; }
+      const has = !!(n.text || "").trim(), cc = colorCls(n), lk = linksOf(n).length > 0;
+      for (let i = r[0]; i <= r[1]; i++) {
+        const e = sents[i].el; e.classList.add("anch"); e.classList.toggle("memoed", has); e.classList.toggle("linked", lk);
+        if (cc) e.classList.add(cc);
+        e.dataset.note = n.id;
+      }
       if (!owner && !has) return;
       below(sents[r[1]].row, memoBlock(n, has));
     });
+    notes.filter(isLink).forEach(L => { const i = linkSpot(L); if (i != null) below(sents[i].row, linkBlock(L)); });
+    if (linking) drawLinking();
     if (readUntil != null) {
       let last = -1; sents.forEach((x, i) => { if (x.t < readUntil) last = i; });
       if (last >= 0) {
@@ -1043,6 +1102,40 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     box.append(ta, foot);
     return box;
   }
+  // 연결 노트 칸: 이어 준 하이라이트 목록(누르면 그 대목으로) + 내 생각
+  function refList(L) {
+    const box = el("div", { class: "lrefs" });
+    linkRefs(L).forEach(x => {
+      const b = el("button", { class: "lref", type: "button", title: "그 대목으로" });
+      b.append(el("span", { class: "t" }, fmt(x.anchor.start)), el("span", { class: "q " + colorCls(x) }, clip(quoteText(x), 90)));
+      b.addEventListener("click", () => jumpToAnchor(x));
+      box.append(b);
+    });
+    return box;
+  }
+  function lightLink(L, on) {
+    linkRefs(L).forEach(x => { const r = anchorRange(x.anchor); if (r) for (let i = r[0]; i <= r[1]; i++) sents[i].el.classList.toggle("lit", on); });
+  }
+  function linkBlock(L) {
+    const box = el("div", { class: "memo link" + (openIds.has(L.id) ? " force" : ""), id: "memo-" + L.id });
+    box.append(el("div", { class: "lhead" }, "연결 · " + linkRefs(L).length), refList(L));
+    box.addEventListener("mouseenter", () => lightLink(L, true));
+    box.addEventListener("mouseleave", () => { if (!box.contains(document.activeElement)) lightLink(L, false); });
+    if (!owner) { if ((L.text || "").trim()) box.append(el("div", { class: "ltext" }, L.text)); return box; }
+    const ta = el("textarea", { rows: "2", placeholder: "이 대목들을 이어 본 내 생각", "aria-label": "연결한 대목들에 대한 내 생각" });
+    ta.value = L.text || "";
+    ta.addEventListener("input", () => { L.text = ta.value; touch(L); });
+    ta.addEventListener("focus", () => { setActive(L.id); lightLink(L, true); });
+    ta.addEventListener("blur", () => lightLink(L, false));
+    const foot = el("div", { class: "mfoot" });
+    const edit = el("button", { class: "linkbtn", type: "button" }, "잇는 대목 고치기");
+    edit.addEventListener("click", () => startLink((L.refs || []).filter(noteById), L.id));
+    const del = el("button", { class: "linkbtn", type: "button" }, "연결 지우기");
+    del.addEventListener("click", () => removeItems([L]));
+    foot.append(edit, skipToggle(L), el("span", { class: "grow" }), del);
+    box.append(ta, foot);
+    return box;
+  }
   function skipToggle(n) {
     const lab = el("label", { class: "skip", title: "이 표시는 위키 문서에 넣지 않습니다. 이 페이지(공개)에는 그대로 보입니다." });
     const cb = el("input", { type: "checkbox" }); cb.checked = !!n.skip;
@@ -1055,7 +1148,12 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   function removeItems(list) {
     const withText = list.filter(n => (n.text || "").trim()).length;
     if (withText && !confirm(withText > 1 ? "메모가 붙은 표시 " + withText + "개를 지울까요?" : "이 메모를 지울까요?")) return;
-    notes = notes.filter(x => !list.includes(x)); list.forEach(n => openIds.delete(n.id)); markDirty(); renderNotes();
+    const gone = new Set(list.map(n => n.id));
+    notes = notes.filter(x => !gone.has(x.id)); list.forEach(n => openIds.delete(n.id));
+    // 지운 하이라이트는 연결에서도 뺀다. 글 없이 하나만 남은 연결은 함께 지운다
+    notes.forEach(L => { if (isLink(L)) L.refs = (L.refs || []).filter(r => !gone.has(r)); });
+    notes = notes.filter(L => !isLink(L) || L.refs.length >= 2 || (L.text || "").trim());
+    markDirty(); renderNotes();
     setStatus("지웠어요. 저장을 눌러야 저장소에 반영돼요.", "dirty");
   }
   // 문장 번호 a~b와 겹치는 표시들 (대본에 칠해진 것)
@@ -1099,6 +1197,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     const c = el("div", { class: "card" + (n.id === activeId ? " active" : ""), id: "card-" + n.id });
     c.dataset.id = n.id;
     if (n.kind === "flow") c.append(el("h3", {}, "흐름 메모"));
+    if (isLink(n)) c.append(el("h3", {}, "연결"), refList(n));
     const qt = quoteFor(n);
     if (qt.length) {
       const q = el("div", { class: "quote", title: "누르면 그 시점부터 재생" });
@@ -1112,8 +1211,8 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       tj.addEventListener("click", () => jumpToAnchor(n));
       am.append(tj, el("span", {}, n.anchor.topic ? "· " + n.anchor.topic : !qt.length ? "· 영상 시점" : ""));
       if (!inRead(n)) am.append(el("span", { class: "flag" }, "읽은 곳 뒤"));
-    } else if (n.kind !== "flow") am.append(el("span", {}, "대목 없음"));
-    if (owner && n.kind !== "flow") {
+    } else if (n.kind !== "flow" && !isLink(n)) am.append(el("span", {}, "대목 없음"));
+    if (owner && n.kind !== "flow" && !isLink(n)) {
       const pick = el("button", { class: "linkbtn", type: "button" }, sents.length ? "대목 지정" : (n.anchor ? "지금 시점으로" : "지금 시점 붙이기"));
       pick.addEventListener("click", () => {
         setActive(n.id);
@@ -1130,7 +1229,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     }
     c.addEventListener("focusin", () => setActive(n.id));
     // 들은 내용(사실): 대본이 없을 때 영상에서 들은 말을 받아 적는 칸. 위키의 ## 사실로 간다.
-    if (n.kind !== "flow" && (!sents.length || n.fact)) {
+    if (n.kind !== "flow" && !isLink(n) && (!sents.length || n.fact)) {
       const fact = el("textarea", { class: "fact", rows: "2", placeholder: "영상에서 실제로 나온 말·숫자", "aria-label": "들은 내용" });
       fact.value = n.fact || "";
       fact.addEventListener("input", () => { n.fact = fact.value; touch(n); });
@@ -1152,11 +1251,11 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     markDirty();
     clearTimeout(wikiTimer); wikiTimer = setTimeout(drawWikiState, 600);
   }
-  const counts = () => { const m = notes.filter(n => (n.text || "").trim()).length; return { m, h: notes.length - m }; };
-  const countText = () => { const c = counts(); return [c.h ? "하이라이트 " + c.h : "", c.m ? "메모 " + c.m : ""].filter(Boolean).join(" · "); };
+  const counts = () => { const l = notes.filter(isLink).length, m = notes.filter(n => !isLink(n) && (n.text || "").trim()).length; return { m, l, h: notes.length - m - l }; };
+  const countText = () => { const c = counts(); return [c.h ? "하이라이트 " + c.h : "", c.m ? "메모 " + c.m : "", c.l ? "연결 " + c.l : ""].filter(Boolean).join(" · "); };
   function renderList() {
     // 대본 안에 자리가 있는 표시는 대본에서 바로 보인다. 여기에는 자리가 없는 메모(대본 없이 본 영상, 시점 없는 메모, 흐름 메모)만 둔다.
-    $("nlist").replaceChildren(...notes.filter(n => !anchorRange(n.anchor)).map(card));
+    $("nlist").replaceChildren(...notes.filter(n => !placed(n)).map(card));
     $("notes-meta").textContent = countText();
     $("notes-open").textContent = "생각" + (notes.length ? " " + notes.length : "");
     const ri = $("readinfo");
@@ -1180,8 +1279,9 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     if ($("notes").hidden) notesVisible(paneWanted() && (wide() || (!T && store.get("watch.notesOpenNoT", true))));
   }
   $("overall").addEventListener("input", () => { if (!owner) return; overall = $("overall").value; touch(null); });
-  function addItem(anchor, text, open) {
+  function addItem(anchor, text, open, color) {
     const n = { id: newId(), text: text || "", anchor, createdAt: new Date().toISOString() };
+    if (color && color !== "g") n.c = color;
     notes.push(n); activeId = n.id;
     if (open) openIds.add(n.id);
     markDirty(); renderNotes();
@@ -1247,12 +1347,63 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     b.addEventListener("pointerdown", e => e.preventDefault());
     m.append(b);
   }
-  // 칠한 문장을 눌렀을 때: 메모 열기 · 하이라이트 지우기
+  // 색 세 칸. 누르면 그 색을 기억하고 fn(색, 고른 문장)을 부른다
+  function swatches(m, cur, fn) {
+    const w = el("div", { class: "sw", role: "group", "aria-label": "하이라이트 색" });
+    HL.forEach(([c, name]) => {
+      const b = el("button", { type: "button", class: "c-" + c, role: "menuitemradio", title: name, "aria-label": name + " 하이라이트", "aria-pressed": String(cur === c) });
+      b.addEventListener("pointerdown", e => e.preventDefault());
+      b.addEventListener("click", () => { const s = lastSel; hideMenu(); getSelection().removeAllRanges(); hlColor = c; store.set("watch.hlColor", c); fn(c, s); });
+      w.append(b);
+    });
+    m.append(w);
+  }
+  function setColor(n, c) { if (c === "g") delete n.c; else n.c = c; touch(n); paintInline(); }
+  // 고른 문장에 하이라이트. 똑같은 범위가 이미 칠해져 있으면 색만 바꾼다
+  function highlight(s, c) {
+    const same = notes.find(n => { if (isLink(n) || n.kind === "flow") return false; const r = anchorRange(n.anchor); return r && r[0] === s.a && r[1] === s.b; });
+    if (same) { setColor(same, c); return same; }
+    return addItem(makeAnchor(s.a, s.b), "", false, c);
+  }
+  // 칠한 문장을 눌렀을 때: 색 · 메모 · 연결 · 지우기
   function showNoteMenu(n, x, y) {
     const m = $("selmenu"); m.replaceChildren(); lastSel = null; pinned = true;
-    menuItem(m, (n.text || "").trim() ? "메모 열기" : "메모 쓰기", () => openMemo(n, true));
-    menuItem(m, "하이라이트 지우기", () => removeItems([n]));
+    swatches(m, n.c || "g", c => setColor(n, c));
+    menuItem(m, (n.text || "").trim() ? "메모 열기" : "메모", () => openMemo(n, true));
+    menuItem(m, "연결", () => startLink([n.id]));
+    const ls = linksOf(n);
+    if (ls.length) menuItem(m, "연결 노트" + (ls.length > 1 ? " " + ls.length : ""), () => { ls.forEach(L => lightLink(L, true)); setTimeout(() => ls.forEach(L => lightLink(L, false)), 1600); openMemo(ls[0], true); });
+    menuItem(m, "지우기", () => removeItems([n]));
     placeMenu(x, y);
+  }
+
+  // 연결 고르기: 하이라이트를 누를 때마다 고름/뺌, 드래그해서 새로 칠한 것은 바로 고름. 2개 이상이면 노트를 쓴다
+  function startLink(ids, editId) {
+    linking = { ids: new Set(ids), editId: editId || null };
+    hideMenu(); document.body.classList.add("linking"); drawLinking();
+  }
+  function drawLinking() {
+    sents.forEach(x => x.el.classList.remove("pick"));
+    const bar = $("linkbar");
+    if (!linking) { bar.hidden = true; document.body.classList.remove("linking"); return; }
+    linking.ids.forEach(nid => { const r = anchorRange((noteById(nid) || {}).anchor); if (r) for (let i = r[0]; i <= r[1]; i++) sents[i].el.classList.add("pick"); });
+    const k = linking.ids.size;
+    const go = el("button", { type: "button", class: "go" }, linking.editId ? "완료" : "노트 쓰기");
+    go.disabled = k < 2; go.addEventListener("click", finishLink);
+    const no = el("button", { type: "button" }, "취소");
+    no.addEventListener("click", () => { linking = null; drawLinking(); });
+    bar.replaceChildren(el("span", {}, (k < 2 ? "이을 하이라이트를 누르거나 새로 칠하세요" : "이을 대목") + " · " + k + "개"), go, no);
+    bar.hidden = false;
+  }
+  function toggleLinkPick(n) { if (linking.ids.has(n.id)) linking.ids.delete(n.id); else linking.ids.add(n.id); drawLinking(); }
+  function finishLink() {
+    const ids = [...linking.ids].filter(noteById), editId = linking.editId;
+    linking = null; drawLinking();
+    if (ids.length < 2) return;
+    let L = editId && noteById(editId);
+    if (L) { L.refs = ids; touch(L); }
+    else { L = { id: newId(), kind: "link", refs: ids, text: "", createdAt: new Date().toISOString() }; notes.push(L); activeId = L.id; markDirty(); }
+    renderNotes(); openMemo(L, true); lightLink(L, true);
   }
   function showMenu() {
     const r = owner ? selRange() : null;
@@ -1261,8 +1412,13 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     lastSel = r;
     const m = $("selmenu"); m.replaceChildren();
     const item = (label, fn) => menuItem(m, label, fn);
-    item("하이라이트", s => addItem(makeAnchor(s.a, s.b), "", false));
-    item("메모", s => addItem(makeAnchor(s.a, s.b), "", true));
+    if (linking) {   // 연결 고르는 중: 칠하면 바로 연결에 더한다
+      swatches(m, hlColor, (c, s) => { const n = highlight(s, c); linking.ids.add(n.id); drawLinking(); });
+      placeMenu(r.rect.left, r.rect.bottom);
+      return;
+    }
+    swatches(m, hlColor, (c, s) => highlight(s, c));
+    item("메모", s => addItem(makeAnchor(s.a, s.b), "", true, hlColor));
     const act = activeId && noteById(activeId);
     if (act && !anchorRange(act.anchor) && act.kind !== "flow") item("고른 메모의 대목으로", s => setAnchor(act, makeAnchor(s.a, s.b)));
     const hit = notesIn(r.a, r.b);
@@ -1276,12 +1432,13 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     const sp = e.target.closest && e.target.closest(".s.anch");
     if (!sp || !getSelection().isCollapsed) return;
     const n = noteById(sp.dataset.note); if (!n) return;
+    if (linking) { toggleLinkPick(n); return; }
     if (owner) showNoteMenu(n, e.clientX, e.clientY + 8);
     else if ((n.text || "").trim()) openMemo(n, false);
   });
   // 메뉴 밖을 누르거나 Esc를 누르면 닫는다
   document.addEventListener("click", e => { if (pinned && !e.target.closest("#selmenu, .s.anch")) hideMenu(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && pinned) hideMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && pinned) hideMenu(); else if (e.key === "Escape" && linking) { linking = null; drawLinking(); } });
 
   // ---- 저장 (subscription-feed/notes/ID.json, 공개) ----
   function setStatus(text, cls) { const s = $("status"); s.textContent = text; s.className = "status" + (cls ? " " + cls : ""); }
@@ -1444,11 +1601,19 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     L.push("- 읽은 곳: " + (readUntil == null ? "표시 없음 (표시한 대목 전부)" : "처음부터 " + fmt(readUntil) + "까지. 그 뒤는 아직 읽지 않았다."));
     L.push("", "## 내 생각", "");
     if (overall.trim()) L.push(overall.trim(), "");
-    items.filter(n => n.kind !== "flow" && (n.text || "").trim()).forEach(n => {
+    items.filter(n => n.kind !== "flow" && !isLink(n) && (n.text || "").trim()).forEach(n => {
       const a = n.anchor, q = clip(quoteText(n), 240);
       L.push("### " + (a ? "[" + fmt(a.start) + "](" + ytUrl(a.start) + ")" + (a.topic ? " · " + a.topic : "") : "대목 없는 메모"), "");
       if (q) L.push("> " + q, "");
       L.push(n.text.trim(), "");
+    });
+    // 연결: 떨어진 대목을 이어 본 생각. 이은 대목(시점·인용)을 먼저 적고 그 아래에 내 생각
+    items.filter(n => isLink(n) && linkRefs(n).length).forEach(k => {
+      const refs = linkRefs(k);
+      L.push("### 연결 · " + refs.map(x => fmt(x.anchor.start)).join(" ↔ "), "");
+      refs.forEach(x => L.push("- [" + fmt(x.anchor.start) + "](" + ytUrl(x.anchor.start) + ")" + (x.anchor.topic ? " · " + x.anchor.topic : "") + " — " + clip(quoteText(x), 200)));
+      L.push("");
+      if ((k.text || "").trim()) L.push(k.text.trim(), "");
     });
     const flow = items.find(n => n.kind === "flow" && (n.text || "").trim());
     if (flow) L.push("### 흐름 메모 (집중 중 한 줄 정리)", "", flow.text.trim(), "");
@@ -1456,7 +1621,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     L.push(END);
     return L.join("\n");
   }
-  const hasWikiContent = () => !!overall.trim() || wikiItems().some(n => n.anchor || (n.text || "").trim() || (n.fact || "").trim());
+  const hasWikiContent = () => !!overall.trim() || wikiItems().some(n => n.anchor || (n.text || "").trim() || (n.fact || "").trim() || (isLink(n) && linkRefs(n).length > 1));
   function docMarkdown(base, existing) {
     const swapped = swapBlock(existing, START, END, docBlock(base));
     if (swapped) return swapped;
