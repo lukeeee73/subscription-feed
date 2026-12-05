@@ -59,6 +59,13 @@ def video_page_meta(vid):
     return out
 
 
+def transcript_published(vid):
+    try:
+        return json.load(open(os.path.join(ROOT, "transcripts", vid + ".json"), encoding="utf-8")).get("published") or ""
+    except Exception:
+        return ""
+
+
 def saved_videos(previous):
     """saved.json(내가 고른 영상) + 예전에 채워 둔 정보(previous) → 화면에 쓸 목록. 새 영상만 유튜브에 묻는다."""
     path = os.path.join(ROOT, "saved.json")
@@ -74,6 +81,9 @@ def saved_videos(previous):
         meta = cache.get(vid)
         if not meta or not meta.get("published"):
             meta = {**(meta or {}), **video_page_meta(vid)}
+            # 유튜브가 GitHub 서버에 발행일을 안 주면, 대본을 만들 때 받아 둔 발행일을 쓴다
+            if not meta.get("published"):
+                meta["published"] = transcript_published(vid)
             print(f"  저장함 {vid}: 발행일 {meta.get('published') or '모름'}")
         out.append({"id": vid,
                     "title": it.get("title") or meta.get("title") or "",
