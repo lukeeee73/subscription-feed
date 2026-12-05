@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
-<title>롱폼 구독 피드</title>
+<title>롱폼 피드</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
-/* 검은 레일(이름, 저장함·구독, 고르기, 주인 버튼) + 흰 면(번호가 붙은 영상 목록). 색은 검정과 흰색뿐이고, 줄에 올리면 반전한다. */
+/* 검은 레일(이름, 저장함, 고르기, 주인 버튼) + 흰 면(번호가 붙은 영상 목록). 색은 검정과 흰색뿐이고, 줄에 올리면 반전한다. */
 :root {
   --k: #0a0a0a; --w: #ffffff; --g: #5c5c5c; --g2: #a8a8a8; --g3: #7d7d7d;
   --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -38,9 +38,7 @@ a { color: inherit; text-decoration: none; }
 .rail { flex: 1 1 240px; max-width: 100%; background: var(--k); color: var(--w); padding: 32px 28px; display: flex; flex-direction: column; gap: 28px; --chip-fg: #ffffff; --chip-bg: #0a0a0a; }
 .mark { font: 700 44px/0.95 var(--num); letter-spacing: -0.03em; width: fit-content; }
 .tabs { display: grid; gap: 4px; }
-.tabs button { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 52px; font-size: 26px; font-weight: 900; color: var(--g3); text-align: left; transition: color .2s, padding .2s; }
-.tabs button[aria-selected="true"] { color: var(--w); }
-.tabs button:hover { padding-left: 6px; }
+.tabs .cur { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 52px; margin: 0; font-size: 26px; font-weight: 900; color: var(--w); }
 .tabs .n { font: 500 14px var(--num); }
 .seg { display: grid; justify-items: start; }
 .seg button { min-height: 36px; font-size: 14px; color: var(--g2); text-align: left; }
@@ -75,8 +73,6 @@ a { color: inherit; text-decoration: none; }
 .fls { flex: none; display: flex; gap: 6px; }
 .fls:empty { display: none; }
 .fl { font-size: 11px; font-weight: 700; border: 2px solid currentColor; padding: 2px 8px; white-space: nowrap; }
-.fl.new { background: var(--k); color: var(--w); border-color: var(--k); }
-.row:hover .fl.new, .row:focus-within .fl.new { background: var(--w); color: var(--k); border-color: var(--w); }
 .mw { position: relative; flex: none; }
 .more { width: 44px; height: 44px; display: grid; place-items: center; }
 .more:hover, .more[aria-expanded="true"] { background: var(--w); color: var(--k); }
@@ -94,8 +90,7 @@ a { color: inherit; text-decoration: none; }
   .mark { font-size: 28px; }
   .mark br { display: none; }
   .tabs { display: flex; gap: 24px; }
-  .tabs button { min-height: 44px; font-size: 22px; gap: 8px; }
-  .tabs button:hover { padding-left: 0; }
+  .tabs .cur { min-height: 44px; font-size: 22px; gap: 8px; }
   .seg { display: flex; flex-wrap: wrap; gap: 0 18px; }
   .railfoot { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .content { padding: 20px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
@@ -113,10 +108,7 @@ a { color: inherit; text-decoration: none; }
 <div class="wrap">
   <aside class="rail">
     <a class="mark" href="./" aria-label="롱폼 피드">LONG<br>FORM</a>
-    <nav class="tabs" role="tablist" aria-label="보기">
-      <button type="button" role="tab" id="t-saved" data-v="saved">저장함<span class="n" id="n-saved"></span></button>
-      <button type="button" role="tab" id="t-feed" data-v="feed">구독<span class="n" id="n-feed"></span></button>
-    </nav>
+    <div class="tabs"><h1 class="cur">저장함<span class="n" id="n-saved"></span></h1></div>
     <div class="seg" role="group" aria-label="고르기" id="seg"></div>
     <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> 안 본 것만</label>
     <div class="railfoot">
@@ -140,7 +132,6 @@ a { color: inherit; text-decoration: none; }
 <script>
 (function () {
   const DATA = JSON.parse(document.getElementById("feed-data").textContent);
-  const CH = Object.fromEntries(DATA.channels.map(c => [c.key, c]));
   const VID = /^[A-Za-z0-9_-]{11}$/;
   const HAS_T = new Set(DATA.transcripts || []);
   const HAS_N = new Set(DATA.notes || []);
@@ -172,13 +163,6 @@ a { color: inherit; text-decoration: none; }
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
   const watched = new Set(store.get("feed.watched", []));
-  const lastVisit = store.get("feed.lastVisit", null);
-  store.set("feed.lastVisit", new Date().toISOString());
-  let filter = store.get("feed.filter", "all");
-  if (filter !== "all" && !CH[filter]) filter = "all";
-  // 보기: 저장함(saved, 기본) 또는 구독 채널(feed)
-  let view = store.get("feed.view", "saved");
-  if (view !== "feed") view = "saved";
   // 저장함: saved.json이 원본(내가 고른 목록), DATA.saved는 봇이 발행일·설명을 채워 둔 사본
   const SAVED_META = Object.fromEntries((DATA.saved || []).map(v => [v.id, v]));
   let saved = (DATA.saved || []).slice();
@@ -198,10 +182,8 @@ a { color: inherit; text-decoration: none; }
     more: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
     plus: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg>'
   };
-  // 고르기 버튼: 구독은 채널, 저장함은 대본이 있는지
+  // 고르기 버튼: 대본이 있는지
   const seg = document.getElementById("seg");
-  seg.append(el("button", { type: "button", id: "f-all", "data-f": "all" }, "전체"));
-  DATA.channels.forEach(c => seg.append(el("button", { type: "button", id: "f-" + c.key, "data-f": c.key }, c.name)));
   [["all", "전체"], ["todo", "대본 전"], ["doc", "대본 있음"]].forEach(([k, label]) => seg.append(el("button", { type: "button", id: "s-" + k, "data-s": k }, label)));
   document.getElementById("built").textContent = "갱신 " + kst(DATA.builtAt).toISOString().slice(5, 16).replace("-", ".").replace("T", " ");
 
@@ -211,28 +193,21 @@ a { color: inherit; text-decoration: none; }
   addOpen.innerHTML = ICON.plus;
   addOpen.addEventListener("click", () => {
     adding = !adding;
-    if (adding) { view = "saved"; store.set("feed.view", view); }
     render();
     if (adding) document.getElementById("url").focus();
   });
 
   function render() {
     openMenu = null;
-    const isSaved = view === "saved";
-    document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === view)));
     document.getElementById("n-saved").textContent = saved.length ? String(saved.length) : "";
-    document.getElementById("n-feed").textContent = DATA.videos.length ? String(DATA.videos.length) : "";
     addOpen.hidden = !TOKEN;
-    addOpen.setAttribute("aria-expanded", String(adding && isSaved));
-    document.getElementById("savebox").hidden = !isSaved || !TOKEN || !adding;
-    seg.querySelectorAll("button").forEach(b => {
-      b.hidden = isSaved !== !!b.dataset.s;
-      b.setAttribute("aria-pressed", String(b.dataset.s ? b.dataset.s === savedFilter : b.dataset.f === filter));
-    });
-    // 저장함은 저장한 날 순서, 구독은 올라온 순서
-    const pool = isSaved ? saved.slice().sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || "")) : DATA.videos;
+    addOpen.setAttribute("aria-expanded", String(adding));
+    document.getElementById("savebox").hidden = !TOKEN || !adding;
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === savedFilter)));
+    // 저장한 날 순서 (최근이 위)
+    const pool = saved.slice().sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || ""));
     const vids = pool.filter(v => VID.test(v.id) &&
-      (isSaved ? (savedFilter === "all" || (savedFilter === "doc") === HAS_T.has(v.id)) : (filter === "all" || v.ch === filter)) &&
+      (savedFilter === "all" || (savedFilter === "doc") === HAS_T.has(v.id)) &&
       !(unwatchedBox.checked && watched.has(v.id)));
     const list = document.getElementById("list");
     if (!vids.length) list.replaceChildren(el("p", { class: "empty" }, "영상이 없습니다."));
@@ -248,25 +223,23 @@ a { color: inherit; text-decoration: none; }
   document.addEventListener("click", e => { if (openMenu && !openMenu.box.contains(e.target)) closeMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && openMenu) { const b = openMenu.btn; closeMenu(); b.focus(); } });
 
-  // 한 줄 = 번호, 제목(누르면 영상 화면), 채널·날짜, 표시(새·저장·대본·메모), ⋯ 메뉴
+  // 한 줄 = 번호, 제목(누르면 영상 화면), 채널·저장한 날, 표시(대본·메모), ⋯ 메뉴
   function row(v, i) {
-    const seen = watched.has(v.id), isSaved = !v.ch;
+    const seen = watched.has(v.id);
     const wrap = el("article", { class: "row" + (seen ? " watched" : ""), id: "v-" + v.id });
-    const when = isSaved ? (v.addedAt || v.published) : v.published;
+    const when = v.addedAt || v.published;
     const lnk = el("a", { class: "lnk", href: "watch.html?v=" + v.id });
     lnk.append(el("span", { class: "ttl" }, v.title),
-      el("span", { class: "ch" }, [(isSaved ? v.channel : CH[v.ch] && CH[v.ch].name) || "", when ? dayKey(when).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
-    if (isSaved && v.why) lnk.append(el("span", { class: "why" }, v.why));
+      el("span", { class: "ch" }, [v.channel || "", when ? dayKey(when).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
+    if (v.why) lnk.append(el("span", { class: "why" }, v.why));
     lnk.addEventListener("click", () => { watched.add(v.id); store.set("feed.watched", [...watched]); });
     const fls = el("span", { class: "fls" });
-    if (!isSaved && lastVisit && v.published > lastVisit) fls.append(el("span", { class: "fl new" }, "새"));
-    if (!isSaved && savedIds().has(v.id)) fls.append(el("span", { class: "fl" }, "저장"));
     if (HAS_T.has(v.id)) fls.append(el("span", { class: "fl" }, "대본"));
     if (HAS_N.has(v.id)) fls.append(el("span", { class: "fl" }, "메모"));
-    wrap.append(el("span", { class: "no", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")), lnk, fls, menu(v, isSaved, seen));
+    wrap.append(el("span", { class: "no", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")), lnk, fls, menu(v, seen));
     return wrap;
   }
-  function menu(v, isSaved, seen) {
+  function menu(v, seen) {
     const box = el("div", { class: "mw" });
     const btn = el("button", { type: "button", class: "more", "aria-label": v.title + " 더 보기", "aria-haspopup": "true", "aria-expanded": "false" });
     btn.innerHTML = ICON.more;
@@ -284,17 +257,10 @@ a { color: inherit; text-decoration: none; }
     pop.append(yt, b);
     // 대본은 내용이 궁금한 영상만 따로 만든다 (Claude·Gemini 비용은 이때만 든다)
     if (TOKEN && !HAS_T.has(v.id)) pop.append(genButton(v));
-    if (TOKEN && isSaved) {
+    if (TOKEN) {
       const rm = el("button", { type: "button" }, "저장함에서 빼기");
       rm.addEventListener("click", () => removeSaved(v, rm));
       pop.append(rm);
-    } else if (TOKEN && !savedIds().has(v.id)) {
-      const pin = el("button", { type: "button" }, "저장함에 담기");
-      pin.addEventListener("click", () => {
-        pin.disabled = true; pin.textContent = "담는 중…";
-        addVideos([v.id], { title: v.title, channel: (CH[v.ch] || {}).name || "" }).then(ok => { if (!ok) { pin.disabled = false; pin.textContent = "저장함에 담기"; } });
-      });
-      pop.append(pin);
     }
     box.append(btn, pop);
     return box;
@@ -332,13 +298,7 @@ a { color: inherit; text-decoration: none; }
 
   seg.addEventListener("click", e => {
     const btn = e.target.closest("button"); if (!btn) return;
-    if (btn.dataset.s) { savedFilter = btn.dataset.s; store.set("feed.savedFilter", savedFilter); return render(); }
-    const f = btn.dataset.f; if (!f) return;
-    filter = f; store.set("feed.filter", f); render();
-  });
-  document.querySelector(".tabs").addEventListener("click", e => {
-    const v = e.target.closest("button")?.dataset.v; if (!v || v === view) return;
-    view = v; store.set("feed.view", v); adding = false; render();
+    if (btn.dataset.s) { savedFilter = btn.dataset.s; store.set("feed.savedFilter", savedFilter); render(); }
   });
 
   // ---------- 저장함: saved.json 읽기·쓰기 ----------
@@ -416,13 +376,13 @@ a { color: inherit; text-decoration: none; }
     return { title: "", channel: "" };
   }
   const hint = (msg, err) => { const h = document.getElementById("savehint"); h.textContent = msg || ""; h.hidden = !msg; h.classList.toggle("err", !!err); };
-  async function addVideos(ids, known) {
+  async function addVideos(ids) {
     const have = savedIds();
     const fresh = ids.filter(id => !have.has(id));
     if (!fresh.length) { hint("이미 저장함에 있습니다."); return true; }
     hint("제목 확인 중…");
     const now = new Date().toISOString();
-    const metas = await Promise.all(fresh.map(id => known && fresh.length === 1 && known.title ? known : oembed(id)));
+    const metas = await Promise.all(fresh.map(oembed));
     const add = fresh.map((id, i) => ({ id, title: metas[i].title, channel: metas[i].channel, addedAt: now }));
     hint("저장 중…");
     try {
@@ -436,7 +396,7 @@ a { color: inherit; text-decoration: none; }
       return true;
     } catch (e) {
       hint("저장 실패: " + e.message, true);
-      if (view !== "saved" || !adding) alert("저장 실패: " + e.message);
+      if (!adding) alert("저장 실패: " + e.message);
       return false;
     }
   }
@@ -462,7 +422,7 @@ a { color: inherit; text-decoration: none; }
   const addParam = new URLSearchParams(location.search).get("add");
   if (addParam) {
     history.replaceState(null, "", location.pathname);
-    view = "saved"; store.set("feed.view", view); adding = true;
+    adding = true;
     document.getElementById("url").value = addParam;
     if (TOKEN) setTimeout(() => document.getElementById("savebox").requestSubmit(), 0);
   }

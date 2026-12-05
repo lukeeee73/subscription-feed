@@ -1775,8 +1775,8 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   inTurn(async function init() {
     const feed = await loadJSON("feed.json");
     if (feed) {
-      // 구독 채널 영상이 아니면 저장함(feed.saved)에서 찾는다
-      feedVideo = (feed.videos || []).find(v => v.id === id) || (feed.saved || []).find(v => v.id === id) || null;
+      // 저장함(feed.saved)에서 찾는다. 예전 feed.json의 구독 영상(videos)도 읽을 수 있게 남겨 둔다
+      feedVideo = (feed.saved || []).find(v => v.id === id) || (feed.videos || []).find(v => v.id === id) || null;
       const c = feedVideo && feedVideo.ch && (feed.channels || []).find(c => c.key === feedVideo.ch);
       feedChannel = c ? c.name : (feedVideo && feedVideo.channel) || "";
     }

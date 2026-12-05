@@ -1,3 +1,22 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "uQniZE07bhg",
+      "title": "CapCut in ChatGPT, 내가 만든 서비스 광고 멋지게 만들기",
+      "channel": "코드팩토리",
+      "addedAt": "2026-12-03T07:20:34+00:00"
+    },
+    {
+      "id": "f-D4266zN_U",
+      "title": "Mr. Amodei, tear down this wall",
+      "channel": "Dwarkesh Patel",
+      "addedAt": "2026-12-03T07:56:48+00:00"
+    },
+    {
+      "id": "1NHPDzpfR6Y",
+      "title": "Recursive self-improvement has started",
+      "channel": "Dwarkesh Patel",
+      "addedAt": "2026-12-04T03:40:47+00:00"
+    }
+  ]
 }
