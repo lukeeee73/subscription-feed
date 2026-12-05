@@ -1050,10 +1050,16 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     lab.append(cb, "위키에 넣지 않기");
     return lab;
   }
-  function removeItem(n) {
-    if ((n.text || "").trim() && !confirm("이 메모를 지울까요?")) return;
-    notes = notes.filter(x => x !== n); openIds.delete(n.id); markDirty(); renderNotes();
+  function removeItem(n) { removeItems([n]); }
+  // 하이라이트 지우기: 글이 없는 표시는 바로, 메모가 붙은 표시는 한 번 물어보고 지운다
+  function removeItems(list) {
+    const withText = list.filter(n => (n.text || "").trim()).length;
+    if (withText && !confirm(withText > 1 ? "메모가 붙은 표시 " + withText + "개를 지울까요?" : "이 메모를 지울까요?")) return;
+    notes = notes.filter(x => !list.includes(x)); list.forEach(n => openIds.delete(n.id)); markDirty(); renderNotes();
+    setStatus("지웠어요. 저장을 눌러야 저장소에 반영돼요.", "dirty");
   }
+  // 문장 번호 a~b와 겹치는 표시들 (대본에 칠해진 것)
+  const notesIn = (a, b) => notes.filter(n => { const r = anchorRange(n.anchor); return r && r[0] <= b && r[1] >= a; });
   function openMemo(n, focus) {
     openIds.add(n.id);
     const box = $("memo-" + n.id);
@@ -1227,27 +1233,42 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     return { a, b, rect: r.getBoundingClientRect() };
   }
   let selTimer = null, lastSel = null;
-  function hideMenu() { $("selmenu").hidden = true; lastSel = null; }
+  let pinned = false;   // 칠한 문장을 눌러 띄운 메뉴: 선택이 없어도 닫지 않는다
+  function hideMenu() { $("selmenu").hidden = true; lastSel = null; pinned = false; }
+  function placeMenu(left, bottom) {
+    const m = $("selmenu"); m.hidden = false;
+    const w = m.offsetWidth;
+    m.style.top = Math.round(bottom + scrollY + 8) + "px";
+    m.style.left = Math.round(Math.min(Math.max(8, left + scrollX), scrollX + document.documentElement.clientWidth - w - 8)) + "px";
+  }
+  function menuItem(m, label, fn) {
+    const b = el("button", { type: "button", role: "menuitem" }, label);
+    b.addEventListener("click", () => { const s = lastSel; hideMenu(); getSelection().removeAllRanges(); fn(s); });
+    b.addEventListener("pointerdown", e => e.preventDefault());
+    m.append(b);
+  }
+  // 칠한 문장을 눌렀을 때: 메모 열기 · 하이라이트 지우기
+  function showNoteMenu(n, x, y) {
+    const m = $("selmenu"); m.replaceChildren(); lastSel = null; pinned = true;
+    menuItem(m, (n.text || "").trim() ? "메모 열기" : "메모 쓰기", () => openMemo(n, true));
+    menuItem(m, "하이라이트 지우기", () => removeItems([n]));
+    placeMenu(x, y);
+  }
   function showMenu() {
     const r = owner ? selRange() : null;
-    if (!r) { hideMenu(); return; }
+    if (!r) { if (!pinned) hideMenu(); return; }
+    pinned = false;
     lastSel = r;
     const m = $("selmenu"); m.replaceChildren();
-    const item = (label, fn) => {
-      const b = el("button", { type: "button", role: "menuitem" }, label);
-      b.addEventListener("click", () => { const s = lastSel; hideMenu(); getSelection().removeAllRanges(); fn(s); });
-      m.append(b);
-    };
+    const item = (label, fn) => menuItem(m, label, fn);
     item("하이라이트", s => addItem(makeAnchor(s.a, s.b), "", false));
     item("메모", s => addItem(makeAnchor(s.a, s.b), "", true));
     const act = activeId && noteById(activeId);
     if (act && !anchorRange(act.anchor) && act.kind !== "flow") item("고른 메모의 대목으로", s => setAnchor(act, makeAnchor(s.a, s.b)));
+    const hit = notesIn(r.a, r.b);
+    if (hit.length) item(hit.length > 1 ? "하이라이트 지우기 (" + hit.length + ")" : "하이라이트 지우기", () => removeItems(hit));
     item("여기까지 읽음", s => setRead(sentEnd(s.b)));
-    m.querySelectorAll("button").forEach(b => b.addEventListener("pointerdown", e => e.preventDefault()));
-    m.hidden = false;
-    const w = m.offsetWidth;
-    m.style.top = Math.round(r.rect.bottom + scrollY + 8) + "px";
-    m.style.left = Math.round(Math.min(Math.max(8, r.rect.left + scrollX), scrollX + document.documentElement.clientWidth - w - 8)) + "px";
+    placeMenu(r.rect.left, r.rect.bottom);
   }
   document.addEventListener("selectionchange", () => { clearTimeout(selTimer); selTimer = setTimeout(showMenu, 250); });
   // 칠해진 대목을 누르면 그 메모 칸이 열린다 (메모 숨기기 중에도)
@@ -1255,8 +1276,12 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     const sp = e.target.closest && e.target.closest(".s.anch");
     if (!sp || !getSelection().isCollapsed) return;
     const n = noteById(sp.dataset.note); if (!n) return;
-    if (owner || (n.text || "").trim()) openMemo(n, owner);
+    if (owner) showNoteMenu(n, e.clientX, e.clientY + 8);
+    else if ((n.text || "").trim()) openMemo(n, false);
   });
+  // 메뉴 밖을 누르거나 Esc를 누르면 닫는다
+  document.addEventListener("click", e => { if (pinned && !e.target.closest("#selmenu, .s.anch")) hideMenu(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && pinned) hideMenu(); });
 
   // ---- 저장 (subscription-feed/notes/ID.json, 공개) ----
   function setStatus(text, cls) { const s = $("status"); s.textContent = text; s.className = "status" + (cls ? " " + cls : ""); }
@@ -1315,8 +1340,11 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   function rawMarkdown() {
     const L = ["# " + T.title, "",
       "- 영상: " + ytUrl(), "- 채널: " + (T.channel || ""), "- 발행: " + kstDate(T.published),
-      "- 원어 자막: " + (T.source.languageName || T.source.language) + (T.source.generated ? " (자동)" : ""),
-      "- 한국어 전문: " + (T.model || "Claude") + "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, " + kstDate(T.createdAt) + ")",
+      ...(T.source.via === "video"
+        ? ["- 원어: " + (T.source.languageName || T.source.language),
+           "- 한국어 전문: " + T.model + " — 영상을 직접 듣고 군말만 걷어 옮긴 뒤 주제별로 나눔 (요약 없음, " + kstDate(T.createdAt) + ")"]
+        : ["- 원어 자막: " + (T.source.languageName || T.source.language) + (T.source.generated ? " (자동)" : ""),
+           "- 한국어 전문: " + (T.model || "Claude") + "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, " + kstDate(T.createdAt) + ")"]),
       "- 화자 표시는 문맥으로 추정", ""];
     const names = {}; (T.speakers || []).forEach(x => names[x.id] = x.name);
     T.topics.forEach((tp, i) => {

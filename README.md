@@ -75,15 +75,12 @@ sequenceDiagram
   actor L as 나 (브라우저)
   participant P as watch.html
   participant A as GitHub Actions<br/>transcript.yml
-  participant Y as 유튜브 자막
-  participant C as Claude API
+  participant G as Gemini API<br/>gemini-4-neon
   participant W as luke-brain
   L->>P: 대본 만들기 클릭 (피드의 ⋯ 또는 영상 화면)
   P->>A: workflow_dispatch (video_id)
-  A->>Y: 3-A 유튜브 자막 받기 시도
-  Note over A,Y: 유튜브가 GitHub 서버를 막으면<br/>3-B Gemini가 영상 URL을 직접 읽고 20분씩 받아쓰기
-  A->>C: 전체 자막 → 화자와 주제 경계
-  A->>C: 주제별 한국어 전문 (군말만 제거, 요약 없음)
+  A->>G: 영상 URL을 20분씩 → 듣고 바로 한국어 전문 (문장마다 시간, 군말만 제거, 요약 없음)
+  A->>G: 한국어 전문 전체 → 화자 이름과 주제 경계
   A->>P: transcripts/ID.json 커밋
   L->>P: 대본 문장을 드래그 → 하이라이트 / 메모 / 여기까지 읽음
   L->>P: 대목 메모와 전체 생각 작성 → 저장
@@ -93,7 +90,7 @@ sequenceDiagram
 
 - 읽는 순서: 1번에서 시작해 위에서 아래로.
 - 대본(`transcripts/`)과 메모(`notes/`)는 이 공개 레포에 저장되어 누구나 볼 수 있습니다. 토큰이 없는 방문자에게는 메모가 읽기 전용으로 보입니다.
-- **하이라이트와 대목 메모**: 대본에서 문장을 드래그하면 메뉴가 뜹니다. **하이라이트**는 문장을 검게 반전하고, **메모**는 그 문단 바로 아래에 내 생각을 적는 칸을 엽니다. 메모를 비워 두면 하이라이트만 남습니다. 표시한 문장을 누르면 메모 칸이 열리고 거기서 지울 수 있습니다.
+- **하이라이트와 대목 메모**: 대본에서 문장을 드래그하면 메뉴가 뜹니다. **하이라이트**는 문장을 검게 반전하고, **메모**는 그 문단 바로 아래에 내 생각을 적는 칸을 엽니다. 메모를 비워 두면 하이라이트만 남습니다. 표시한 문장을 누르면 “메모 열기 · 하이라이트 지우기” 메뉴가 뜹니다. 여러 문장을 드래그했을 때도 겹치는 표시를 “하이라이트 지우기”로 한 번에 지울 수 있습니다.
 - 영상 아래 **메모** 버튼을 끄면 메모가 모두 접혀 대본만 보입니다. 표시는 남고, 표시한 문장을 누르면 그 메모만 열립니다.
 - **생각**: 영상 아래에서 레일의 남은 높이를 다 쓰는 칸. 영상 한 편에 대한 생각을 길게 씁니다. 표시한 곳의 시간순 목록은 없습니다. 표시와 메모는 대본 안에서 바로 보입니다. 대본에 자리가 없는 메모(대본 없이 본 영상의 시점 메모, 흐름 메모)만 이 칸 아래에 카드로 나옵니다.
 - **여기까지 읽음**: 다 못 봤을 때 읽은 곳을 표시합니다(드래그 메뉴, 주제 제목 아래의 **여기까지 읽음**). 표시가 있으면 위키에는 그 앞의 대목만 들어가고, 문서에 어디까지 읽었는지 적힙니다. 표시를 지우면 전부 들어갑니다.
@@ -145,12 +142,11 @@ flowchart TB
 - 흐름 메모는 **저장**을 눌러야 남고, 위키 문서의 `## 내 생각` 끝에 들어갑니다(빼려면 그 카드의 **위키에 넣지 않기**).
 - ⏱ 버튼에서 목표, 시간, 나가면 멈춤, 끝나면 영상 멈춤, 확인 간격(끔·3·5·10분)을 바꿀 수 있습니다.
 
-### 필요한 비밀값 3개
+### 필요한 비밀값 2개
 
 | 무엇 | 어디에 | 이름 | 권한 |
 |---|---|---|---|
-| Claude API 키 | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `CLAUDE_API_KEY` | — |
-| Gemini API 키 ([Google AI Studio](https://aistudio.google.com/apikey)) | 위와 같은 곳 | `GEMINI_API_KEY` | — |
+| Gemini API 키 ([Google AI Studio](https://aistudio.google.com/apikey)) | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `GEMINI_API_KEY` | — |
 | GitHub fine-grained 토큰 | 처음 뜨는 "주인 인증" 창 (이 브라우저에만 저장) | — | 저장소: `subscription-feed`, `luke-brain` / Contents: 읽기·쓰기 / Actions: 읽기·쓰기 |
 
 ### 주인 인증: 처음 한 번, 그 자리에서
@@ -188,16 +184,15 @@ flowchart LR
   T -->|"탭 닫기 · 자동 잠금 · 🔒 잠그기"| X["4. 토큰 사라짐"]
 ```
 
-유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 대부분 막습니다. 그래서 받아쓰기는 사실상 Gemini가 합니다. 구글이 영상을 직접 읽기 때문에 막히지 않고, 화자 구분도 해 줍니다.
-
-선택: 유튜브 자막을 직접 받고 싶으면 `YT_PROXY_URL` 시크릿(`http://user:pass@host:port`)에 프록시를 넣으면 그 경로로 받습니다.
+유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 대부분 막습니다. 그래서 유튜브 자막은 쓰지 않고, Gemini가 영상 URL을 직접 듣고 바로 한국어로 옮깁니다. 구글이 영상을 직접 읽기 때문에 막히지 않습니다.
 
 ### 모델과 비용
 
-- `claude-opus-5-5`, 주제 나누기 effort `high`, 번역 effort `medium`. 바꾸려면 워크플로 환경 변수 `TRANSCRIPT_MODEL`, `SEGMENT_EFFORT`, `TRANSLATE_EFFORT`.
-- 받아쓰기: `gemini-flash-latest`(`GEMINI_MODEL`로 변경), 저해상도·20초에 한 장면만 보고 소리 위주로 읽음. 1시간에 약 10만 토큰.
-- 2시간 인터뷰 기준 입력 약 5만 토큰, 출력 약 10만 토큰 안팎 → 대략 $2~4. 실제 사용량은 Actions 로그 마지막 줄과 `transcripts/ID.json`의 `usage`에 남습니다.
-- 모델이 거절하면 서버 쪽 대체 모델로 다시 시도합니다 (`fallbacks: "default"`).
+- `gemini-4-neon` 하나로 합니다(`GEMINI_MODEL`로 변경). 영상을 20분씩 4개 구간까지 동시에 보내고, 저해상도·20초에 한 장면만 보며 소리 위주로 읽습니다.
+- 구간마다 받아쓰기와 번역을 한 번에 합니다. 짧은 문장, 군말 제거, 괄호 영어 최소화. 문장마다 시작 시간이 붙습니다.
+- 그다음 한국어 전문 전체를 한 번 더 보내 화자 이름과 주제를 영상 전체 기준으로 정합니다. 이 단계는 생각을 적게(`SEGMENT_THINKING=low`) 해서 몇 센트로 끝납니다.
+- 44분 영상 기준 약 $0.9 (입력 $3 · 출력 $15 / 100만 토큰, 생각 토큰은 출력으로 청구). 실제 사용량과 금액은 Actions 로그 마지막 줄과 `transcripts/ID.json`의 `usage`에 남습니다.
+- 이미 만든 대본(Opus로 만든 것)은 그대로 둡니다. 다시 만들려면 영상 화면의 **대본 다시 만들기**를 누르세요. 메모는 시간으로 다시 찾아 붙습니다.
 
 ## 구독 채널 추가·삭제
 

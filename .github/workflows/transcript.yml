@@ -21,13 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 패키지 설치
-        run: pip install anthropic==2.16.0 youtube-transcript-api==1.2.5
-      - name: 자막 받기 → 주제 나누기 → 한국어 전문
+      - name: Gemini가 영상을 듣고 한국어 전문 → 주제 나누기
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          YT_PROXY_URL: ${{ secrets.YT_PROXY_URL }}
           VIDEO_ID: ${{ inputs.video_id }}
         run: python3 make_transcript.py "$VIDEO_ID"
       - name: 피드에 '대본 있음' 표시 (실패해도 대본은 저장)
