@@ -1340,8 +1340,11 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   function rawMarkdown() {
     const L = ["# " + T.title, "",
       "- 영상: " + ytUrl(), "- 채널: " + (T.channel || ""), "- 발행: " + kstDate(T.published),
-      "- 원어 자막: " + (T.source.languageName || T.source.language) + (T.source.generated ? " (자동)" : ""),
-      "- 한국어 전문: " + (T.model || "Claude") + "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, " + kstDate(T.createdAt) + ")",
+      ...(T.source.via === "video"
+        ? ["- 원어: " + (T.source.languageName || T.source.language),
+           "- 한국어 전문: " + T.model + " — 영상을 직접 듣고 군말만 걷어 옮긴 뒤 주제별로 나눔 (요약 없음, " + kstDate(T.createdAt) + ")"]
+        : ["- 원어 자막: " + (T.source.languageName || T.source.language) + (T.source.generated ? " (자동)" : ""),
+           "- 한국어 전문: " + (T.model || "Claude") + "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, " + kstDate(T.createdAt) + ")"]),
       "- 화자 표시는 문맥으로 추정", ""];
     const names = {}; (T.speakers || []).forEach(x => names[x.id] = x.name);
     T.topics.forEach((tp, i) => {
