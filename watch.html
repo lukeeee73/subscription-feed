@@ -149,9 +149,8 @@ body.memos-off .memo:not(.force) { display: none; }
 .lref .q { padding: 0 3px; background: var(--h-g); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .lref .q.c-y { background: var(--h-y); } .lref .q.c-b { background: var(--h-b); }
 .lref:hover .q { text-decoration: underline; }
-.lhead { font-size: 12px; font-weight: 700; }
 .lref { width: 100%; }
-.ltext { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
+.memo.link .ltext { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; }
 .memo.link .mfoot { display: flex; }
 .card .lref { color: var(--w); } .card .lref .t { color: var(--g2); } .card .lref .q { color: var(--k); }
 /* 연결 고르는 중: 화면 아래에 붙는 막대 */
@@ -1066,7 +1065,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       if (!owner && !has) return;
       below(sents[r[1]].row, memoBlock(n, has));
     });
-    notes.filter(isLink).forEach(L => { const i = linkSpot(L); if (i != null) below(sents[i].row, linkBlock(L)); });
+    notes.filter(isLink).forEach(L => { const i = linkSpot(L); if (i != null && (owner || (L.text || "").trim())) below(sents[i].row, linkBlock(L)); });
     if (linking) drawLinking();
     if (readUntil != null) {
       let last = -1; sents.forEach((x, i) => { if (x.t < readUntil) last = i; });
@@ -1102,7 +1101,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     box.append(ta, foot);
     return box;
   }
-  // 연결 노트 칸: 이어 준 하이라이트 목록(누르면 그 대목으로) + 내 생각
+  // 이어 준 하이라이트 목록(누르면 그 대목으로). 대본에 자리가 없는 연결의 카드에서만 쓴다
   function refList(L) {
     const box = el("div", { class: "lrefs" });
     linkRefs(L).forEach(x => {
@@ -1116,13 +1115,13 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   function lightLink(L, on) {
     linkRefs(L).forEach(x => { const r = anchorRange(x.anchor); if (r) for (let i = r[0]; i <= r[1]; i++) sents[i].el.classList.toggle("lit", on); });
   }
+  // 대본 안의 연결 칸: 내 생각만 쓴다. 무엇을 이었는지는 칸에 올리거나 쓰는 동안 대본의 대목들에 점선 테두리로 보인다
   function linkBlock(L) {
     const box = el("div", { class: "memo link" + (openIds.has(L.id) ? " force" : ""), id: "memo-" + L.id });
-    box.append(el("div", { class: "lhead" }, "연결 · " + linkRefs(L).length), refList(L));
     box.addEventListener("mouseenter", () => lightLink(L, true));
     box.addEventListener("mouseleave", () => { if (!box.contains(document.activeElement)) lightLink(L, false); });
     if (!owner) { if ((L.text || "").trim()) box.append(el("div", { class: "ltext" }, L.text)); return box; }
-    const ta = el("textarea", { rows: "2", placeholder: "이 대목들을 이어 본 내 생각", "aria-label": "연결한 대목들에 대한 내 생각" });
+    const ta = el("textarea", { rows: "2", placeholder: "이은 대목들에 대한 내 생각", "aria-label": "연결한 대목들에 대한 내 생각" });
     ta.value = L.text || "";
     ta.addEventListener("input", () => { L.text = ta.value; touch(L); });
     ta.addEventListener("focus", () => { setActive(L.id); lightLink(L, true); });
