@@ -1,0 +1,68 @@
+name: 글 가져오기
+run-name: 글 가져오기 ${{ inputs.id || '(새 글)' }}
+
+# reading.json에 글 주소가 더해지면 아직 안 가져온 글을 가져온다. "다시 가져오기"는 id를 주고 직접 부른다.
+# 본문은 비공개 위키(luke-brain)의 raw/web/에, 이 공개 저장소에는 제목·상태(articles/ID.json)만 남긴다.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "글 ID (12자리, 비우면 아직 안 가져온 글 전부)"
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths: [reading.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: articles
+  cancel-in-progress: false
+
+env:
+  BRAIN_TOKEN: ${{ secrets.BRAIN_TOKEN }}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 본문 뽑기 도구 설치
+        run: pip install -q trafilatura pypdf playwright
+      - name: 위키(luke-brain) 받기
+        if: env.BRAIN_TOKEN != ''
+        uses: actions/checkout@v4
+        with:
+          repository: lukeeee73/luke-brain
+          token: ${{ secrets.BRAIN_TOKEN }}
+          path: .brain
+      - name: 글 가져오기 (직접 → 다른 주소 → 브라우저 → jina → 아카이브)
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          [ -d .brain/.git ] && export BRAIN_DIR="$PWD/.brain"
+          if [ -n "$ID" ]; then python3 fetch_article.py --id "$ID"; else python3 fetch_article.py --missing; fi
+      - name: 피드 다시 만들기
+        continue-on-error: true
+        run: python3 build_feed.py
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles/ index.html feed.json
+          if git diff --cached --quiet; then
+            echo "바뀐 내용 없음"
+            exit 0
+          fi
+          git commit -m "글: ${{ inputs.id || '새 글 가져오기' }}"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>글 읽기</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="롱폼 피드">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@400;700&display=swap">
+<style>
+/* 검은 레일(제목·출처·버튼) + 흰 면(본문). 피드·영상 화면과 같은 규칙: 검정과 흰색, 2px 선, 둥근 모서리 없음, 설명 문구는 최소. */
+:root {
+  --k: #0a0a0a; --w: #ffffff; --g: #5c5c5c; --g2: #a8a8a8; --g3: #7d7d7d; --g4: #f2f2f0;
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --serif: "Noto Serif KR", "AppleMyungjo", Georgia, serif;
+  --num: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--w); color: var(--k); font-family: var(--font); font-size: 15px; line-height: 1.6; }
+body.loading .wrap { visibility: hidden; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--g3); outline-offset: 2px; }
+::selection { background: var(--k); color: var(--w); }
+
+.wrap { min-height: 100vh; display: flex; flex-wrap: wrap; align-items: flex-start; }
+.rail { flex: 1 1 260px; max-width: 100%; background: var(--k); color: var(--w); padding: 32px 28px; display: flex; flex-direction: column; gap: 20px; --chip-fg: #ffffff; --chip-bg: #0a0a0a; }
+.rail ::selection { background: var(--w); color: var(--k); }
+.mark { font: 700 28px/0.95 var(--num); letter-spacing: -0.03em; width: fit-content; text-decoration: none; }
+h1 { margin: 0; font-size: 24px; font-weight: 900; line-height: 1.3; overflow-wrap: anywhere; text-wrap: balance; }
+.meta { display: grid; gap: 2px; font-size: 13px; color: var(--g2); overflow-wrap: anywhere; }
+.meta b { color: var(--w); font-weight: 500; }
+.acts { display: grid; justify-items: start; gap: 2px; }
+.acts a, .acts button { min-height: 36px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 700; color: var(--g2); text-decoration: none; }
+.acts a:hover, .acts button:hover { color: var(--w); }
+.acts button:disabled { opacity: .5; cursor: default; }
+.prog { height: 2px; background: #2a2a2a; }
+.prog i { display: block; height: 100%; width: 0; background: var(--w); }
+.railfoot { margin-top: auto; display: grid; gap: 12px; }
+
+.face { flex: 999 1 560px; min-width: 0; padding: 48px 40px 96px; }
+.msg { max-width: 680px; margin: 0 auto 32px; }
+.msg h2 { font-size: 22px; font-weight: 900; margin: 0 0 8px; }
+.msg p { margin: 0 0 12px; color: var(--g); }
+.box { max-width: 680px; margin: 0 auto 28px; border: 2px solid var(--k); }
+.box h3 { margin: 0; padding: 10px 16px; background: var(--k); color: var(--w); font-size: 15px; font-weight: 700; display: flex; gap: 12px; align-items: baseline; }
+.box h3 .no { font: 700 15px var(--num); }
+.box .in { padding: 16px; display: grid; gap: 12px; }
+.box p { margin: 0; color: var(--g); font-size: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; background: var(--k); color: var(--w); font-weight: 700; text-decoration: none; width: fit-content; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn.line { background: var(--w); color: var(--k); box-shadow: inset 0 0 0 2px var(--k); }
+.bm { cursor: grab; }
+input.f, textarea.f { width: 100%; border: 2px solid var(--k); border-radius: 0; padding: 10px 12px; font: inherit; font-size: 15px; background: var(--w); color: var(--k); }
+textarea.f { min-height: 220px; resize: vertical; line-height: 1.6; }
+.row2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.state { font-size: 13px; color: var(--g); }
+.state.err { color: var(--k); font-weight: 700; }
+.tried { margin: 0; padding: 0; list-style: none; font: 500 12px var(--num); color: var(--g); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.tried s { opacity: .7; }
+
+/* 본문 */
+.doc { max-width: 680px; margin: 0 auto; font-family: var(--serif); font-size: 18px; line-height: 1.9; overflow-wrap: break-word; }
+.doc > :first-child { margin-top: 0; }
+.doc p, .doc ul, .doc ol, .doc blockquote, .doc pre, .doc table, .doc figure { margin: 0 0 1.15em; }
+.doc h1, .doc h2, .doc h3, .doc h4, .doc h5, .doc h6 { font-family: var(--font); font-weight: 900; line-height: 1.35; margin: 2em 0 .7em; }
+.doc h1 { font-size: 26px; } .doc h2 { font-size: 23px; } .doc h3 { font-size: 20px; } .doc h4, .doc h5, .doc h6 { font-size: 18px; }
+.doc a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.doc img { display: block; max-width: 100%; height: auto; margin: 1.4em auto; }
+.doc blockquote { padding: 2px 0 2px 18px; box-shadow: inset 3px 0 0 var(--k); color: #2b2b2b; }
+.doc ul, .doc ol { padding-left: 1.4em; }
+.doc li { margin: .25em 0; }
+.doc code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .86em; background: var(--g4); padding: 1px 4px; }
+.doc pre { background: var(--g4); padding: 14px 16px; overflow-x: auto; line-height: 1.5; }
+.doc pre code { background: none; padding: 0; font-size: 14px; }
+.doc hr { border: 0; border-top: 2px solid var(--k); margin: 2em 0; }
+.doc table { border-collapse: collapse; font-family: var(--font); font-size: 14px; line-height: 1.5; display: block; overflow-x: auto; }
+.doc th, .doc td { border: 2px solid var(--k); padding: 6px 10px; text-align: left; vertical-align: top; }
+.doc th { background: var(--k); color: var(--w); }
+.doc .pg { font: 500 12px var(--num); color: var(--g3); margin: 2em 0 .5em; }
+
+@media (min-width: 800px) {
+  .rail { position: sticky; top: 0; height: 100vh; max-width: 320px; overflow-y: auto; }
+}
+@media (max-width: 799px) {
+  .rail { gap: 12px; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); }
+  .mark br { display: none; }
+  .mark { font-size: 20px; }
+  h1 { font-size: 20px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .railfoot { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .prog { position: fixed; left: 0; right: 0; top: 0; z-index: 9; }
+  .face { padding: 28px max(18px, env(safe-area-inset-right, 0px)) 72px max(18px, env(safe-area-inset-left, 0px)); }
+  .doc { font-size: 17px; line-height: 1.85; }
+}
+</style>
+</head>
+<body class="loading">
+<div class="wrap">
+  <aside class="rail">
+    <a class="mark" href="./" aria-label="롱폼 피드로">LONG<br>FORM</a>
+    <h1 id="title">글</h1>
+    <div class="meta" id="meta"></div>
+    <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+    <div class="acts" id="acts"></div>
+    <div class="railfoot"><span id="auth-chip"></span></div>
+  </aside>
+  <main class="face" id="face" aria-live="polite"></main>
+</div>
+<script src="auth.js"></script>
+<script>
+(function () {
+  const OWNER = "lukeeee73", REPO = "subscription-feed", WIKI_REPO = "luke-brain";
+  const ORIGIN = "https://" + OWNER + ".github.io", PAGE = ORIGIN + "/" + REPO + "/";
+  const API = "https://api.github.com";
+  const AID = /^[a-f0-9]{12}$/;
+  const qs = new URLSearchParams(location.search);
+  let id = qs.get("a") || "";
+  const capture = qs.has("capture");
+  const $ = s => document.getElementById(s);
+  const face = $("face");
+  const Auth = window.FeedAuth;
+  let token = Auth.token();
+
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) { if (v == null || v === false) continue; if (k === "on") Object.entries(v).forEach(([n, f]) => e.addEventListener(n, f)); else e.setAttribute(k, v === true ? "" : v); }
+    for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : String(c));
+    return e;
+  }
+  const kstDate = iso => { if (!iso) return ""; const t = new Date(iso); return isNaN(t) ? String(iso).slice(0, 10) : new Date(t.getTime() + 9 * 3600e3).toISOString().slice(0, 10); };
+  const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } };
+
+  // ---------- GitHub ----------
+  async function gh(path, opts) {
+    opts = opts || {};
+    const headers = Object.assign({ Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" }, opts.headers || {});
+    if (token) headers.Authorization = "Bearer " + token;
+    const r = await fetch(API + path, Object.assign({}, opts, { headers, cache: "no-store" }));
+    if (!r.ok && !(opts.okStatus || []).includes(r.status)) {
+      let m = ""; try { m = (await r.json()).message || ""; } catch (e) {}
+      const err = new Error(r.status + " " + m); err.status = r.status; throw err;
+    }
+    return r;
+  }
+  const b64decode = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
+  async function getFile(repo, path, ref) {
+    const r = await gh("/repos/" + OWNER + "/" + repo + "/contents/" + path + (ref ? "?ref=" + encodeURIComponent(ref) : ""), { okStatus: [404] });
+    if (r.status === 404) return null;
+    const j = await r.json();
+    return { sha: j.sha, text: b64decode(j.content || "") };
+  }
+  async function getRaw(repo, path) {
+    const r = await gh("/repos/" + OWNER + "/" + repo + "/contents/" + path, { headers: { Accept: "application/vnd.github.raw+json" }, okStatus: [404] });
+    return r.status === 404 ? null : await r.text();
+  }
+  // 여러 파일을 커밋 하나로 (watch.html과 같은 방식). 그 사이 다른 커밋이 끼면 다시 시도한다.
+  async function commitFiles(repo, build, message) {
+    const branch = (await (await gh("/repos/" + OWNER + "/" + repo)).json()).default_branch;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const head = (await (await gh("/repos/" + OWNER + "/" + repo + "/git/ref/heads/" + encodeURIComponent(branch))).json()).object.sha;
+      const base = (await (await gh("/repos/" + OWNER + "/" + repo + "/git/commits/" + head)).json()).tree.sha;
+      const files = await build(head);
+      if (!files.length) return head;
+      const tree = (await (await gh("/repos/" + OWNER + "/" + repo + "/git/trees", { method: "POST",
+        body: JSON.stringify({ base_tree: base, tree: files.map(f => ({ path: f.path, mode: "100644", type: "blob", content: f.content })) }) })).json()).sha;
+      const commit = (await (await gh("/repos/" + OWNER + "/" + repo + "/git/commits", { method: "POST",
+        body: JSON.stringify({ message, tree, parents: [head] }) })).json()).sha;
+      const r = await gh("/repos/" + OWNER + "/" + repo + "/git/refs/heads/" + encodeURIComponent(branch), { method: "PATCH",
+        body: JSON.stringify({ sha: commit, force: false }), okStatus: [409, 422] });
+      if (r.ok) return commit;
+    }
+    throw new Error("다른 변경과 겹쳐 3번 실패했습니다. 잠시 뒤 다시 해 주세요.");
+  }
+
+  // ---------- 주소 → 글 ID (피드와 같은 규칙) ----------
+  function normUrl(tok) {
+    tok = (tok || "").trim();
+    if (!/^https?:\/\//i.test(tok)) { if (!/^[\w-]+(\.[\w-]+)+(\/|$)/.test(tok)) return null; tok = "https://" + tok; }
+    try {
+      const u = new URL(tok);
+      if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) return null;
+      u.hash = "";
+      [...u.searchParams.keys()].forEach(k => { if (/^(utm_\w+|fbclid|gclid|igshid|mc_cid|mc_eid|_hsenc|_hsmkt|ref_src)$/i.test(k)) u.searchParams.delete(k); });
+      return u.toString();
+    } catch (e) { return null; }
+  }
+  async function sha256hex(text) {
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  const articleId = async url => (await sha256hex(url)).slice(0, 12);
+
+  // ---------- 마크다운 → 화면 (원본은 위키의 마크다운. 글자는 모두 이스케이프하고 링크는 http(s)만) ----------
+  const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  function safeUrl(u, base) {
+    try { const x = new URL(u.replace(/&amp;/g, "&"), base || undefined); return /^https?:$/.test(x.protocol) ? esc(x.href) : null; } catch (e) { return null; }
+  }
+  function inline(s, base) {
+    const codes = [];
+    s = esc(s).replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+    s = s.replace(/!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\s*\)/g, (m, alt, u) => { const h = safeUrl(u, base); return h ? '<img src="' + h + '" alt="' + alt + '" loading="lazy" referrerpolicy="no-referrer">' : ""; });
+    s = s.replace(/\[([^\]]+)\]\(\s*([^)\s]+)(?:\s+&quot;[^)]*&quot;)?\s*\)/g, (m, t, u) => { const h = safeUrl(u, base); return h ? '<a href="' + h + '" target="_blank" rel="noopener noreferrer">' + t + "</a>" : t; });
+    s = s.replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (m, a, b) => "<strong>" + (a || b) + "</strong>");
+    s = s.replace(/(^|[^*\w])\*([^*\n]+)\*(?!\*)|(^|\W)_([^_\n]+)_(?!\w)/g, (m, p1, a, p2, b) => (p1 != null ? p1 : p2) + "<em>" + (a || b) + "</em>");
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => "<code>" + codes[+i] + "</code>");
+  }
+  function markdown(md, base) {
+    const L = md.replace(/\r\n?/g, "\n").split("\n"), out = [];
+    let i = 0;
+    const isBlockStart = l => /^(#{1,6}\s|>|```|\s*([-*+]|\d+[.)])\s+|\s*(---|\*\*\*|___)\s*$|\|)/.test(l) || /^<!--\s*p\.\d+\s*-->$/.test(l.trim());
+    while (i < L.length) {
+      let l = L[i];
+      if (!l.trim()) { i++; continue; }
+      let m;
+      if ((m = l.trim().match(/^<!--\s*p\.(\d+)\s*-->$/))) { out.push('<p class="pg">p. ' + m[1] + "</p>"); i++; continue; }
+      if (/^```/.test(l)) {
+        const buf = []; i++;
+        while (i < L.length && !/^```/.test(L[i])) buf.push(L[i++]);
+        i++; out.push("<pre><code>" + esc(buf.join("\n")) + "</code></pre>"); continue;
+      }
+      if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) { const n = Math.min(6, m[1].length + 1); out.push("<h" + n + ">" + inline(m[2], base) + "</h" + n + ">"); i++; continue; }
+      if (/^\s*(---|\*\*\*|___)\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+      if (/^>/.test(l)) {
+        const buf = [];
+        while (i < L.length && /^>/.test(L[i])) buf.push(L[i++].replace(/^>\s?/, ""));
+        out.push("<blockquote>" + markdown(buf.join("\n"), base) + "</blockquote>"); continue;
+      }
+      if (/^\|/.test(l) && i + 1 < L.length && /^\|?\s*:?-{2,}/.test(L[i + 1])) {
+        const cells = r => r.replace(/^\||\|\s*$/g, "").split("|").map(c => inline(c.trim(), base));
+        const head = cells(l); i += 2; const rows = [];
+        while (i < L.length && /^\|/.test(L[i])) rows.push(cells(L[i++]));
+        out.push("<table><thead><tr>" + head.map(c => "<th>" + c + "</th>").join("") + "</tr></thead><tbody>" +
+          rows.map(r => "<tr>" + r.map(c => "<td>" + c + "</td>").join("") + "</tr>").join("") + "</tbody></table>"); continue;
+      }
+      if ((m = l.match(/^\s*([-*+]|\d+[.)])\s+/))) {
+        const ordered = /\d/.test(m[1]), items = [];
+        while (i < L.length && (L[i].match(/^\s*([-*+]|\d+[.)])\s+/) || (L[i].trim() && /^\s{2,}/.test(L[i]) && items.length))) {
+          if (/^\s*([-*+]|\d+[.)])\s+/.test(L[i])) items.push(L[i].replace(/^\s*([-*+]|\d+[.)])\s+/, ""));
+          else items[items.length - 1] += " " + L[i].trim();
+          i++;
+        }
+        out.push((ordered ? "<ol>" : "<ul>") + items.map(x => "<li>" + inline(x, base) + "</li>").join("") + (ordered ? "</ol>" : "</ul>")); continue;
+      }
+      const buf = [l]; i++;
+      while (i < L.length && L[i].trim() && !isBlockStart(L[i])) buf.push(L[i++]);
+      const html = inline(buf.join("\n"), base).replace(/ {2,}\n|\\\n/g, "<br>").replace(/\n/g, " ");
+      out.push(/^<img [^>]*>$/.test(html) ? html : "<p>" + html + "</p>");
+    }
+    return out.join("\n");
+  }
+  // 위키 원본 = 머리(제목, - 원문: …, - 가져온 방법: …) + "---" + 본문
+  function splitRaw(text) {
+    const cut = text.indexOf("\n---\n");
+    if (!/^# /.test(text) || cut < 0) return { head: {}, body: text };
+    const head = {};
+    text.slice(0, cut).split("\n").forEach(l => { const m = l.match(/^- ([^:]+): (.*)$/); if (m) head[m[1].trim()] = m[2].trim(); });
+    return { head, body: text.slice(cut + 5) };
+  }
+
+  // ---------- 본문 뽑기 (브라우저로 담기·붙여 넣기) ----------
+  // Readability(Firefox 읽기 모드)로 본문만 고르고 Turndown으로 마크다운을 만든다. 둘 다 lib/에 들어 있다 (CDN이 막혀도 된다).
+  const libs = {};
+  function loadScript(src) {
+    return libs[src] || (libs[src] = new Promise((ok, no) => { const s = el("script", { src }); s.onload = ok; s.onerror = () => no(new Error(src + "를 불러오지 못했습니다")); document.head.append(s); }));
+  }
+  async function turndown(html) {
+    await loadScript("lib/turndown.js"); await loadScript("lib/turndown-plugin-gfm.js");
+    const td = new TurndownService({ headingStyle: "atx", codeBlockStyle: "fenced", bulletListMarker: "-", emDelimiter: "*" });
+    td.use(turndownPluginGfm.gfm);
+    td.remove(["script", "style", "noscript", "iframe", "form", "button", "nav", "aside", "footer"]);
+    return td.turndown(html).replace(/\n{3,}/g, "\n\n").trim();
+  }
+  async function fromHtml(html, url, fallbackText) {
+    await loadScript("lib/readability.js");
+    const doc = new DOMParser().parseFromString(html, "text/html");
+    const base = doc.createElement("base"); base.href = url; doc.head.prepend(base);
+    // 늦게 불러오는 이미지(data-src)와 상대 주소를 실제 주소로
+    doc.querySelectorAll("img").forEach(im => {
+      const s = im.getAttribute("data-src") || im.getAttribute("data-original") || im.getAttribute("data-lazy-src") || im.getAttribute("src");
+      if (s) try { im.setAttribute("src", new URL(s, url).href); } catch (e) {}
+      im.removeAttribute("srcset");
+    });
+    const meta = n => (doc.querySelector('meta[property="' + n + '"], meta[name="' + n + '"]') || {}).content || "";
+    let art = null;
+    try { art = new Readability(doc, { charThreshold: 300 }).parse(); } catch (e) {}
+    let md = art && art.content ? await turndown(art.content) : "";
+    if (md.replace(/\s/g, "").length < 300 && fallbackText) md = textToMd(fallbackText);
+    const site = (art && art.siteName) || meta("og:site_name") || "";
+    // "제목 | 사이트" 꼴이면 사이트 이름을 뗀다
+    let title = ((art && art.title) || meta("og:title") || doc.title || "").trim();
+    const cut = title.match(/^(.{8,}?)\s+[|\-–—·:]\s+([^|\-–—·:]{2,60})$/);
+    if (cut && (!site || cut[2].trim().toLowerCase() === site.toLowerCase() || /\.\w{2,}$/.test(cut[2].trim()))) title = cut[1];
+    return {
+      md, title,
+      byline: (art && art.byline) || meta("author") || "", site: site || host(url),
+      published: (art && art.publishedTime) || meta("article:published_time") || ""
+    };
+  }
+  const textToMd = t => (t || "").replace(/\r\n?/g, "\n").split(/\n\s*\n|\n(?=\S)/).map(x => x.trim()).filter(Boolean).join("\n\n");
+
+  // ---------- 저장: 위키(luke-brain, 비공개) raw/web/ + 이 저장소의 읽을 글 목록과 상태 ----------
+  const slug = (s, n) => (s || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, "-").replace(/^-+|-+$/g, "").slice(0, n || 50).replace(/-+$/, "");
+  const METHOD = { direct: "원 사이트에서 직접", alt: "같은 글의 다른 주소", browser: "헤드리스 브라우저로 열어서", jina: "r.jina.ai 읽기 서비스",
+    wayback: "인터넷 아카이브 저장본", "archive.ph": "archive.today 저장본", capture: "내 브라우저에서 담음 (글 담기 버튼)", paste: "직접 붙여 넣음" };
+  function rawText(a) {
+    const L = ["# " + a.title, "", "- 원문: " + a.url];
+    if (a.site) L.push("- 사이트: " + a.site);
+    if (a.byline) L.push("- 글쓴이: " + a.byline);
+    L.push("- 발행: " + (kstDate(a.published) || "모름"), "- 가져온 날: " + kstDate(new Date().toISOString()),
+      "- 가져온 방법: " + (METHOD[a.method] || a.method), "", "---", "", a.md.trim(), "");
+    return L.join("\n");
+  }
+  const chars = md => md.replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\]\([^)]*\)/g, "]").replace(/[#>*_`\[\]|-]|\s/g, "").length;
+  async function saveArticle(a) {
+    a.url = normUrl(a.url);
+    if (!a.url) throw new Error("원문 주소가 올바르지 않습니다");
+    const aid = await articleId(a.url);
+    const text = rawText(a);
+    const base = (kstDate(a.published) || kstDate(new Date().toISOString())) + "-" + (slug(a.title) || slug(host(a.url)));
+    let rawPath = "";
+    // 1) 위키: 원본은 고치지 않으므로 같은 이름이 있으면 -2, -3… 으로 새로 넣고 raw.sha256에 지문을 더한다
+    await commitFiles(WIKI_REPO, async head => {
+      let name = "web/" + base + ".md", k = 2;
+      while (await getFile(WIKI_REPO, "raw/" + name, head)) name = "web/" + base + "-" + (k++) + ".md";
+      rawPath = "raw/" + name;
+      const man = await getFile(WIKI_REPO, "raw.sha256", head);
+      const lines = (man ? man.text : "").split("\n").filter(x => x.trim());
+      lines.push((await sha256hex(text)) + "  " + name);
+      return [{ path: rawPath, content: text }, { path: "raw.sha256", content: lines.join("\n") + "\n" }];
+    }, "web: " + a.title.slice(0, 60) + " (" + a.method + ")");
+    // 2) 이 저장소: 읽을 글 목록에 없으면 더하고, 상태(제목·사이트·위키 경로)를 남긴다. 둘을 커밋 하나로 넣어 서버가 다시 가져오지 않게 한다.
+    const st = { id: aid, url: a.url, title: a.title, site: a.site || host(a.url), byline: a.byline || "", published: a.published || "",
+      fetchedAt: new Date().toISOString(), tried: [{ method: a.method, ok: true, chars: chars(a.md) }],
+      status: "ok", method: a.method, chars: chars(a.md), raw: rawPath };
+    await commitFiles(REPO, async head => {
+      const cur = await getFile(REPO, "reading.json", head);
+      let items = []; try { items = JSON.parse(cur.text).items || []; } catch (e) {}
+      const files = [{ path: "articles/" + aid + ".json", content: JSON.stringify(st, null, 1) + "\n" }];
+      if (!items.some(x => x.id === aid)) {
+        items.push({ id: aid, url: a.url, title: a.title, addedAt: new Date().toISOString() });
+        files.push({ path: "reading.json", content: JSON.stringify({ items }, null, 2) + "\n" });
+      }
+      return files;
+    }, "글: " + aid + " (" + a.method + ")");
+    store.set("feed.apending." + aid, 0);
+    return { aid, st, text };
+  }
+
+  // ---------- 화면 ----------
+  let st = null;       // articles/ID.json
+  let pollTimer = null;
+  function rail(t, metaRows, acts) {
+    $("title").textContent = t;
+    document.title = t + " — 롱폼 피드";
+    $("meta").replaceChildren(...metaRows.filter(Boolean).map(r => el("span", {}, r)));
+    $("acts").replaceChildren(...acts.filter(Boolean));
+  }
+  function railFor(s, extra) {
+    const pub = kstDate(s.published);
+    rail(s.title || host(s.url) || "글", [
+      s.site, s.byline, pub && "발행 " + pub,
+      s.status === "ok" && s.method && "가져온 방법 · " + (METHOD[s.method] || s.method)
+    ], [
+      s.url && el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer" }, "원문 열기 ↗"),
+      ...(extra || [])
+    ]);
+  }
+  function show(...nodes) { face.replaceChildren(...nodes); document.body.classList.remove("loading"); }
+  function msg(h, ...ps) { return el("div", { class: "msg" }, el("h2", {}, h), ...ps.map(p => typeof p === "string" ? el("p", {}, p) : p)); }
+
+  // 글 담기 즐겨찾기 버튼: 원문 페이지에서 누르면 그 페이지의 HTML을 이 화면(?capture)으로 넘긴다.
+  // 로그인해야 보이는 글, 봇을 막는 사이트도 내 브라우저에서 보이면 담긴다. 창 사이 전달이 막히는 사이트를 위해 클립보드에도 복사해 둔다.
+  const BOOKMARKLET = "javascript:(()=>{const O='" + ORIGIN + "',P='" + PAGE + "read.html?capture=1';" +
+    "const d=document.documentElement.cloneNode(true),a=document.images,b=d.querySelectorAll('img');" +
+    "for(let i=0;i<b.length&&i<a.length;i++){const s=a[i].currentSrc||a[i].getAttribute('data-src')||a[i].src;if(s)b[i].setAttribute('src',s)}" +
+    "d.querySelectorAll('script,style,noscript,iframe,template,link[rel=stylesheet]').forEach(e=>e.remove());" +
+    "const m={type:'feed-capture',url:location.href,title:document.title,html:('<!doctype html>'+d.outerHTML).slice(0,4e6),text:(document.body.innerText||'').slice(0,5e5)};" +
+    "try{const t=document.createElement('textarea');t.value=JSON.stringify(m);document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}catch(_){}" +
+    "addEventListener('message',function on(e){if(e.origin===O&&e.data==='feed-capture-ready'){e.source.postMessage(m,O);removeEventListener('message',on)}});" +
+    "window.open(P,'_blank')})()";
+  function bookmarkletLink() {
+    const a = el("a", { class: "btn line bm", href: BOOKMARKLET, title: "즐겨찾기 막대로 끌어다 놓으세요" }, "글 담기");
+    a.addEventListener("click", e => { e.preventDefault(); alert("이 버튼을 즐겨찾기 막대로 끌어다 놓으세요. 원문 페이지에서 그 즐겨찾기를 누르면 본문이 여기로 넘어옵니다."); });
+    return a;
+  }
+
+  // 구해 낼 방법 세 가지: 1 다시 가져오기(서버) 2 브라우저로 담기 3 붙여 넣기
+  function rescue(s) {
+    const boxes = [];
+    if (s && s.url) {
+      const state = el("span", { class: "state" });
+      const btn = el("button", { type: "button", class: "btn", on: { click: () => refetch(btn, state) } }, "다시 가져오기");
+      boxes.push(el("section", { class: "box" }, el("h3", {}, el("span", { class: "no" }, "1"), "서버에서 다시"),
+        el("div", { class: "in" }, el("p", {}, "직접 → 다른 주소 → 헤드리스 브라우저 → r.jina.ai → 인터넷 아카이브 → archive.today"),
+          el("div", { class: "row2" }, btn, state))));
+    }
+    boxes.push(el("section", { class: "box" }, el("h3", {}, el("span", { class: "no" }, "2"), "내 브라우저로 담기"),
+      el("div", { class: "in" },
+        el("p", {}, "내 브라우저에 보이는 글이면 담깁니다(로그인·유료 글 포함). 버튼을 즐겨찾기 막대에 끌어다 두고, 원문에서 누르세요."),
+        el("div", { class: "row2" }, bookmarkletLink(), s && s.url ? el("a", { class: "btn line", href: s.url, target: "_blank", rel: "noopener noreferrer" }, "원문 열기 ↗") : null))));
+    boxes.push(pasteBox(s));
+    return boxes;
+  }
+  function pasteBox(s, capturedNote) {
+    const url = el("input", { class: "f", type: "url", placeholder: "원문 주소", value: (s && s.url) || "" });
+    const title = el("input", { class: "f", type: "text", placeholder: "제목", value: (s && s.title) || "" });
+    const ta = el("textarea", { class: "f", placeholder: "원문 페이지에서 본문을 모두 선택해 복사한 뒤 여기에 붙여 넣으세요. 글 담기 버튼을 누른 뒤라면 그냥 붙여 넣기만 하면 됩니다." });
+    const state = el("span", { class: "state" }, capturedNote || "");
+    let method = "paste", extra = {};
+    ta.addEventListener("paste", async e => {
+      const cd = e.clipboardData; if (!cd) return;
+      const text = cd.getData("text/plain") || "", html = cd.getData("text/html") || "";
+      let cap = null; if (/^\{"type":"feed-capture"/.test(text)) try { cap = JSON.parse(text); } catch (x) {}
+      if (!cap && !html) return;   // 그냥 글자면 기본 붙여 넣기
+      e.preventDefault();
+      state.textContent = "본문 고르는 중…"; state.className = "state";
+      try {
+        if (cap) {
+          const r = await fromHtml(cap.html, cap.url, cap.text);
+          ta.value = r.md; method = "capture"; extra = r;
+          if (!url.value) url.value = cap.url; if (!title.value) title.value = r.title;
+        } else {
+          ta.value = await turndown(html);
+          if (!title.value) { const m = ta.value.match(/^#{1,3}\s+(.+)$/m); if (m) title.value = m[1].trim(); }
+        }
+        state.textContent = "본문 " + chars(ta.value).toLocaleString() + "자. 확인하고 저장하세요.";
+      } catch (x) { ta.value = text; state.textContent = "서식 변환 실패, 글자만 넣었습니다: " + x.message; }
+    });
+    const save = el("button", { type: "button", class: "btn", on: { click: async () => {
+      const md = ta.value.trim();
+      if (!token) { Auth.openDialog(); return; }
+      if (!normUrl(url.value)) { state.textContent = "원문 주소를 넣어 주세요."; state.className = "state err"; return; }
+      if (chars(md) < 50) { state.textContent = "본문이 비어 있습니다."; state.className = "state err"; return; }
+      save.disabled = true; state.textContent = "위키에 넣는 중…"; state.className = "state";
+      try {
+        const r = await saveArticle({ url: url.value, title: title.value.trim() || host(url.value), md, method,
+          site: extra.site || (s && s.site) || "", byline: extra.byline || (s && s.byline) || "", published: extra.published || (s && s.published) || "" });
+        id = r.aid; history.replaceState(null, "", "read.html?a=" + id);
+        st = r.st; renderDoc(r.text);
+      } catch (x) { save.disabled = false; state.textContent = "저장 실패: " + x.message + (x.status === 403 || x.status === 404 ? " (토큰에 luke-brain·subscription-feed 쓰기 권한이 있는지 확인)" : ""); state.className = "state err"; }
+    } } }, "위키에 저장");
+    const box = el("section", { class: "box" }, el("h3", {}, el("span", { class: "no" }, s ? "3" : "·"), s ? "붙여 넣기" : "담은 본문"),
+      el("div", { class: "in" }, url, title, ta, el("div", { class: "row2" }, save, state)));
+    box.fill = (r, u, note) => { ta.value = r.md; url.value = u; title.value = r.title; method = "capture"; extra = r; state.textContent = note; };
+    return box;
+  }
+  async function refetch(btn, state) {
+    if (!token) { Auth.openDialog(); return; }
+    btn.disabled = true; state.textContent = "요청 중…"; state.className = "state";
+    try {
+      await gh("/repos/" + OWNER + "/" + REPO + "/actions/workflows/article.yml/dispatches", { method: "POST", body: JSON.stringify({ ref: "main", inputs: { id } }) });
+      store.set("feed.apending." + id, Date.now());
+      pending();
+    } catch (e) { btn.disabled = false; state.textContent = "요청 실패: " + e.message + (e.status === 403 || e.status === 404 ? " (토큰 Actions 쓰기 권한 확인)" : ""); state.className = "state err"; }
+  }
+  function pending() {
+    railFor(st || { url: "" });
+    show(msg("가져오는 중", "보통 1~3분 걸립니다. 이 화면은 저절로 바뀝니다."));
+    clearTimeout(pollTimer);
+    const since = store.get("feed.apending." + id, 0) || Date.now();
+    pollTimer = setTimeout(async function tick() {
+      const s = await loadStatus();
+      if (s && (!since || new Date(s.fetchedAt || 0).getTime() >= since - 60e3)) { store.set("feed.apending." + id, 0); st = s; return route(); }
+      if (Date.now() - since < 20 * 60e3) pollTimer = setTimeout(tick, 15000);
+      else show(msg("오래 걸립니다", el("a", { href: "https://github.com/" + OWNER + "/" + REPO + "/actions/workflows/article.yml", target: "_blank", rel: "noopener" }, "작업 기록 보기 ↗")), ...rescue(st));
+    }, 15000);
+  }
+  async function loadStatus() {
+    try {
+      if (token) { const t = await getRaw(REPO, "articles/" + id + ".json"); return t ? JSON.parse(t) : null; }
+      const r = await fetch("articles/" + id + ".json?t=" + Date.now(), { cache: "no-store" });
+      return r.ok ? await r.json() : null;
+    } catch (e) { return null; }
+  }
+  async function inReading() {
+    try {
+      const t = token ? await getRaw(REPO, "reading.json") : await (await fetch("reading.json?t=" + Date.now(), { cache: "no-store" })).text();
+      return (JSON.parse(t).items || []).find(x => x.id === id) || null;
+    } catch (e) { return null; }
+  }
+
+  // 읽은 자리: 이 브라우저에만 남긴다
+  const posKey = () => "read.pos." + id;
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    const f = h > 0 ? Math.min(1, scrollY / h) : 1;
+    $("bar").style.width = (f * 100).toFixed(1) + "%";
+    if (id && $("face").querySelector(".doc")) store.set(posKey(), f);
+  }
+  addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+
+  function renderDoc(text) {
+    const { head, body } = splitRaw(text);
+    const s = st || {};
+    const other = el("button", { type: "button", on: { click: () => { show(...rescue(s)); scrollTo(0, 0); } } }, "다른 판 넣기");
+    railFor({ ...s, title: s.title || (text.match(/^# (.+)$/m) || [])[1], url: s.url || head["원문"], status: "ok", method: s.method }, [
+      token && other,
+      s.raw && el("a", { href: "https://github.com/" + OWNER + "/" + WIKI_REPO + "/blob/HEAD/" + s.raw, target: "_blank", rel: "noopener" }, "위키 원본 ↗")
+    ]);
+    const doc = el("article", { class: "doc" });
+    doc.innerHTML = markdown(body, s.url || head["원문"]);
+    doc.querySelectorAll("a[href]").forEach(a => a.setAttribute("rel", "noopener noreferrer"));
+    show(doc);
+    const f = store.get(posKey(), 0);
+    requestAnimationFrame(() => { const h = document.documentElement.scrollHeight - innerHeight; if (f > 0.02 && f < 0.98 && h > 0) scrollTo(0, f * h); onScroll(); });
+    const done = new Set(store.get("feed.read", [])); done.add(id); store.set("feed.read", [...done]);
+  }
+
+  async function route() {
+    clearTimeout(pollTimer);
+    if (capture) return captureMode();
+    if (!AID.test(id)) { rail("글", [], []); return show(msg("글 ID가 없습니다", "피드의 글 목록에서 들어오세요.")); }
+    st = await loadStatus();
+    const p = store.get("feed.apending." + id, 0);
+    if (!st) {
+      const it = await inReading();
+      if (!it) { rail("글", [], []); return show(msg("없는 글입니다")); }
+      st = { url: it.url, title: it.title, site: host(it.url) };
+      return token ? pending() : (railFor(st), show(msg("가져오는 중", "잠시 뒤에 다시 열어 주세요.")));
+    }
+    if (p && Date.now() - p < 20 * 60e3 && new Date(st.fetchedAt || 0).getTime() < p - 60e3) return pending();
+    if (st.status !== "ok") {
+      railFor(st);
+      const tried = el("ul", { class: "tried" }, ...(st.tried || []).map(t => el("li", {}, t.ok ? t.method + " " + (t.chars || 0) + "자" : el("s", {}, t.method))));
+      if (!token) return show(msg("본문을 가져오지 못했습니다", st.message || "", tried));
+      return show(msg("본문을 가져오지 못했습니다", st.message || "", tried), ...rescue(st));
+    }
+    if (!token) {
+      railFor(st);
+      return show(msg("본문은 주인만 봅니다", "글은 비공개 위키에 들어 있습니다. 원문은 왼쪽 링크로 열 수 있습니다."));
+    }
+    let text = null;
+    try { text = await getRaw(WIKI_REPO, st.raw); } catch (e) {
+      railFor(st);
+      return show(msg("위키를 읽지 못했습니다", e.message + (e.status === 401 ? " (토큰 만료)" : e.status === 403 || e.status === 404 ? " (토큰에 luke-brain 읽기 권한이 있는지 확인)" : "")));
+    }
+    if (text == null) { railFor(st); return show(msg("위키에 원본이 없습니다", st.raw), ...rescue(st)); }
+    renderDoc(text);
+  }
+
+  // ?capture: 글 담기 즐겨찾기가 연 창. 원문 페이지가 보내 준 HTML에서 본문을 골라 미리 보여 주고, 저장은 내가 누른다.
+  function captureMode() {
+    rail("글 담기", ["원문 페이지에서 보낸 본문을 기다립니다."], []);
+    const box = pasteBox(null, "원문 페이지에서 넘어오는 중…");
+    const preview = el("article", { class: "doc" });
+    show(box, preview);
+    let got = false;
+    addEventListener("message", async e => {
+      const d = e.data;
+      if (got || !d || d.type !== "feed-capture" || typeof d.html !== "string") return;
+      got = true;
+      try {
+        const r = await fromHtml(d.html, d.url, d.text);
+        rail(r.title || "글 담기", [r.site, r.byline, host(d.url)], [el("a", { href: d.url, target: "_blank", rel: "noopener noreferrer" }, "원문 열기 ↗")]);
+        box.fill(r, d.url, "본문 " + chars(r.md).toLocaleString() + "자. 아래 미리 보기를 확인하고 저장하세요.");
+        preview.innerHTML = markdown(r.md, d.url);
+      } catch (x) { box.fill({ md: textToMd(d.text), title: d.title }, d.url, "본문 고르기 실패, 화면 글자만 넣었습니다."); }
+    });
+    // 여는 창에 준비됐다고 알린다 (내용 없는 신호라 대상 출처를 가리지 않는다). 창 사이가 끊긴 사이트면 클립보드에서 붙여 넣는다.
+    let n = 0;
+    (function ping() { if (got) return; try { if (window.opener) window.opener.postMessage("feed-capture-ready", "*"); } catch (e) {}
+      if (++n < 20) setTimeout(ping, 300);
+      else if (!got) box.querySelector(".state").textContent = "넘어온 본문이 없습니다. 글 담기를 누르면 클립보드에도 복사되니, 위 칸에 붙여 넣으세요."; })();
+  }
+
+  Auth.init({ chip: $("auth-chip"), onChange() { token = Auth.token(); route(); } });
+  route();
+})();
+</script>
+</body>
+</html>

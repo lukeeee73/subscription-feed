@@ -1,11 +1,11 @@
 name: 피드 갱신
 
-# 저장함(saved.json)이나 페이지 틀이 바뀌면 영상 정보를 채워 index.html을 다시 만든다. 정해 둔 시각에 도는 일은 없다.
+# 저장함(saved.json)이나 페이지 틀, 브라우저로 담은 글(articles/)이 바뀌면 영상 정보를 채워 index.html을 다시 만든다. 정해 둔 시각에 도는 일은 없다.
 on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [saved.json, template.html, build_feed.py, "notes/**", .github/workflows/feed.yml]
+    paths: [saved.json, template.html, build_feed.py, "notes/**", "articles/**", .github/workflows/feed.yml]
 
 permissions:
   contents: write

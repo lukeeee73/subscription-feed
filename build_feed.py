@@ -3,6 +3,7 @@
 사용: python3 build_feed.py
 - 저장함: saved.json (피드 페이지에서 URL을 붙여 넣어 저장한 영상). 발행일·설명은 여기서 채워
   feed.json의 saved에 넣는다. saved.json 자체는 브라우저만 고친다 (봇이 고치면 충돌 난다).
+- 읽을 글: reading.json (주소만) + articles/ID.json (글 가져오기 워크플로가 남긴 제목·상태). 본문은 위키에만 있다.
 - feed.json도 같이 쓴다 (영상 상세 페이지 watch.html과 make_transcript.py가 읽는다)
 """
 import datetime
@@ -15,6 +16,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 VID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+AID = re.compile(r"^[a-f0-9]{12}$")
 
 
 def fetch(url, tries=3):
@@ -96,6 +98,37 @@ def saved_videos(previous):
     return out
 
 
+def reading_list():
+    """reading.json(내가 고른 글 주소) + articles/ID.json(가져온 결과) → 화면에 쓸 목록. 인터넷에는 묻지 않는다."""
+    try:
+        items = json.load(open(os.path.join(ROOT, "reading.json"), encoding="utf-8")).get("items", [])
+    except Exception:
+        return []
+    out = []
+    for it in items:
+        aid = it.get("id", "")
+        if not AID.match(aid) or not it.get("url"):
+            continue
+        try:
+            st = json.load(open(os.path.join(ROOT, "articles", aid + ".json"), encoding="utf-8"))
+        except Exception:
+            st = {}
+        host = urllib.parse.urlsplit(it["url"]).netloc.removeprefix("www.")
+        out.append({"id": aid, "url": it["url"],
+                    "title": st.get("title") or it.get("title") or "",
+                    "site": st.get("site") or host,
+                    "byline": st.get("byline") or "",
+                    "published": st.get("published") or "",
+                    "addedAt": it.get("addedAt") or "",
+                    "status": st.get("status") or "pending",
+                    "fetchedAt": st.get("fetchedAt") or "",
+                    "method": st.get("method") or "",
+                    "chars": st.get("chars"),
+                    "raw": st.get("raw") or "",
+                    "message": st.get("message") or ""})
+    return out
+
+
 def main():
     def ids_in(folder):
         d = os.path.join(ROOT, folder)
@@ -107,6 +140,7 @@ def main():
     saved = saved_videos(previous)
     data = {"builtAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "saved": saved,
+            "reading": reading_list(),
             "transcripts": ids_in("transcripts"), "notes": ids_in("notes")}
     with open(os.path.join(ROOT, "feed.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
@@ -115,7 +149,7 @@ def main():
     assert "__FEED_DATA__" in html
     with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
         f.write(html.replace("__FEED_DATA__", blob))
-    print(f"완료: 저장함 {len(saved)}개 → index.html")
+    print(f"완료: 저장함 {len(saved)}개, 글 {len(data['reading'])}편 → index.html")
 
 
 if __name__ == "__main__":

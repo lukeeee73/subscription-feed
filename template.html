@@ -38,7 +38,9 @@ a { color: inherit; text-decoration: none; }
 .rail { flex: 1 1 240px; max-width: 100%; background: var(--k); color: var(--w); padding: 32px 28px; display: flex; flex-direction: column; gap: 28px; --chip-fg: #ffffff; --chip-bg: #0a0a0a; }
 .mark { font: 700 44px/0.95 var(--num); letter-spacing: -0.03em; width: fit-content; }
 .tabs { display: grid; gap: 4px; }
-.tabs .cur { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 52px; margin: 0; font-size: 26px; font-weight: 900; color: var(--w); }
+.tabs .tab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; min-height: 52px; margin: 0; font-size: 26px; font-weight: 900; color: var(--g3); text-align: left; }
+.tabs .tab:hover { color: var(--g2); }
+.tabs .tab[aria-selected="true"] { color: var(--w); }
 .tabs .n { font: 500 14px var(--num); }
 .seg { display: grid; justify-items: start; }
 .seg button { min-height: 36px; font-size: 14px; color: var(--g2); text-align: left; }
@@ -81,6 +83,7 @@ a { color: inherit; text-decoration: none; }
 .pop a:hover, .pop button:hover:not(:disabled) { background: var(--k); color: var(--w); }
 .pop button:disabled { opacity: .5; cursor: default; }
 .empty { margin: 0; padding: 32px 0; color: var(--g); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (min-width: 800px) {
   .rail { position: sticky; top: 0; height: 100vh; max-width: 300px; overflow-y: auto; }
@@ -90,7 +93,7 @@ a { color: inherit; text-decoration: none; }
   .mark { font-size: 28px; }
   .mark br { display: none; }
   .tabs { display: flex; gap: 24px; }
-  .tabs .cur { min-height: 44px; font-size: 22px; gap: 8px; }
+  .tabs .tab { min-height: 44px; font-size: 22px; gap: 8px; }
   .seg { display: flex; flex-wrap: wrap; gap: 0 18px; }
   .railfoot { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .content { padding: 20px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
@@ -108,18 +111,22 @@ a { color: inherit; text-decoration: none; }
 <div class="wrap">
   <aside class="rail">
     <a class="mark" href="./" aria-label="롱폼 피드">LONG<br>FORM</a>
-    <div class="tabs"><h1 class="cur">저장함<span class="n" id="n-saved"></span></h1></div>
+    <h1 class="sr">저장함</h1>
+    <div class="tabs" role="tablist" aria-label="저장함">
+      <button type="button" class="tab" role="tab" id="t-v" data-tab="v">영상<span class="n" id="n-v"></span></button>
+      <button type="button" class="tab" role="tab" id="t-a" data-tab="a">글<span class="n" id="n-a"></span></button>
+    </div>
     <div class="seg" role="group" aria-label="고르기" id="seg"></div>
-    <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> 안 본 것만</label>
+    <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> <span id="unwatched-l">안 본 것만</span></label>
     <div class="railfoot">
-      <div class="tools"><button type="button" class="fa-ic" id="add-open" aria-label="영상 주소 추가" title="영상 주소 추가" hidden></button><span id="auth-chip"></span></div>
+      <div class="tools"><button type="button" class="fa-ic" id="add-open" aria-label="주소 추가" title="주소 추가" hidden></button><span id="auth-chip"></span></div>
       <span class="built" id="built"></span>
     </div>
   </aside>
   <div class="content">
     <div class="focusnote" id="focusnote" hidden></div>
     <form class="savebox" id="savebox" autocomplete="off" hidden>
-      <input type="text" id="url" inputmode="url" placeholder="유튜브 주소" aria-label="유튜브 영상 주소">
+      <input type="text" id="url" inputmode="url" placeholder="유튜브 또는 글 주소" aria-label="유튜브 영상 또는 읽을 글 주소">
       <button type="submit" id="save">저장</button>
       <p class="hint" id="savehint" role="status" hidden></p>
     </form>
@@ -133,6 +140,7 @@ a { color: inherit; text-decoration: none; }
 (function () {
   const DATA = JSON.parse(document.getElementById("feed-data").textContent);
   const VID = /^[A-Za-z0-9_-]{11}$/;
+  const AID = /^[a-f0-9]{12}$/;   // 글 ID: 정리한 주소의 SHA-256 앞 12자리
   const HAS_T = new Set(DATA.transcripts || []);
   const HAS_N = new Set(DATA.notes || []);
   // 주인 판별: 처음 뜨는 인증 창에서 암호나 토큰이 확인되면 저장·자막 생성 버튼을 보여 준다 (auth.js).
@@ -167,6 +175,12 @@ a { color: inherit; text-decoration: none; }
   const SAVED_META = Object.fromEntries((DATA.saved || []).map(v => [v.id, v]));
   let saved = (DATA.saved || []).slice();
   let savedFilter = store.get("feed.savedFilter", "all");
+  // 읽을 글: reading.json이 원본(주소), DATA.reading은 봇이 제목·가져온 결과를 붙여 둔 사본
+  const READ_META = Object.fromEntries((DATA.reading || []).map(a => [a.id, a]));
+  let reading = (DATA.reading || []).slice();
+  let readFilter = store.get("feed.readFilter", "all");
+  const readDone = new Set(store.get("feed.read", []));
+  let tab = store.get("feed.tab", "v") === "a" ? "a" : "v";
   const unwatchedBox = document.getElementById("unwatched");
   unwatchedBox.checked = !!store.get("feed.unwatchedOnly", false);
 
@@ -182,9 +196,17 @@ a { color: inherit; text-decoration: none; }
     more: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
     plus: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg>'
   };
-  // 고르기 버튼: 대본이 있는지
+  // 고르기 버튼: 영상은 대본이 있는지, 글은 본문을 가져왔는지
   const seg = document.getElementById("seg");
-  [["all", "전체"], ["todo", "대본 전"], ["doc", "대본 있음"]].forEach(([k, label]) => seg.append(el("button", { type: "button", id: "s-" + k, "data-s": k }, label)));
+  const SEGS = { v: [["all", "전체"], ["todo", "대본 전"], ["doc", "대본 있음"]], a: [["all", "전체"], ["ok", "본문 있음"], ["todo", "못 가져옴"]] };
+  let segTab = null;
+  function drawSeg() {
+    if (segTab !== tab) { segTab = tab; seg.replaceChildren(...SEGS[tab].map(([k, label]) => el("button", { type: "button", id: "s-" + k, "data-s": k }, label))); }
+    const cur = tab === "a" ? readFilter : savedFilter;
+    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === cur)));
+  }
+  const tabs = [...document.querySelectorAll(".tab")];
+  tabs.forEach(b => b.addEventListener("click", () => { tab = b.dataset.tab; store.set("feed.tab", tab); render(); }));
   document.getElementById("built").textContent = "갱신 " + kst(DATA.builtAt).toISOString().slice(5, 16).replace("-", ".").replace("T", " ");
 
   // 주소 추가 칸은 ＋를 눌렀을 때만 연다
@@ -199,17 +221,27 @@ a { color: inherit; text-decoration: none; }
 
   function render() {
     openMenu = null;
-    document.getElementById("n-saved").textContent = saved.length ? String(saved.length) : "";
+    document.getElementById("n-v").textContent = saved.length ? String(saved.length) : "";
+    document.getElementById("n-a").textContent = reading.length ? String(reading.length) : "";
+    tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tab)));
+    document.getElementById("unwatched-l").textContent = tab === "a" ? "안 읽은 것만" : "안 본 것만";
     addOpen.hidden = !TOKEN;
     addOpen.setAttribute("aria-expanded", String(adding));
     document.getElementById("savebox").hidden = !TOKEN || !adding;
-    seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === savedFilter)));
+    drawSeg();
+    const list = document.getElementById("list");
+    if (tab === "a") {
+      const arts = reading.slice().sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || "")).filter(a =>
+        (readFilter === "all" || (readFilter === "ok") === (status(a) === "ok")) && !(unwatchedBox.checked && readDone.has(a.id)));
+      if (!arts.length) list.replaceChildren(el("p", { class: "empty" }, "글이 없습니다."));
+      else list.replaceChildren(...arts.map(arow));
+      return;
+    }
     // 저장한 날 순서 (최근이 위)
     const pool = saved.slice().sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || ""));
     const vids = pool.filter(v => VID.test(v.id) &&
       (savedFilter === "all" || (savedFilter === "doc") === HAS_T.has(v.id)) &&
       !(unwatchedBox.checked && watched.has(v.id)));
-    const list = document.getElementById("list");
     if (!vids.length) list.replaceChildren(el("p", { class: "empty" }, "영상이 없습니다."));
     else list.replaceChildren(...vids.map(row));
   }
@@ -290,6 +322,68 @@ a { color: inherit; text-decoration: none; }
     return btn;
   }
 
+  // ---------- 읽을 글 ----------
+  // 한 줄 = 번호, 제목(누르면 읽기 화면), 사이트·저장한 날, 상태(가져오는 중·못 가져옴), ⋯ 메뉴
+  const pendKey = id => "feed.apending." + id;
+  function status(a) {
+    const p = store.get(pendKey(a.id), 0);
+    if (p && Date.now() - p < 20 * 60e3 && (!a.fetchedAt || new Date(a.fetchedAt).getTime() < p)) return "pending";
+    return a.status || "pending";
+  }
+  const shortUrl = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); } catch (e) { return u; } };
+  function arow(a, i) {
+    const seen = readDone.has(a.id), st = status(a);
+    const wrap = el("article", { class: "row" + (seen ? " watched" : ""), id: "a-" + a.id });
+    const lnk = el("a", { class: "lnk", href: "read.html?a=" + a.id });
+    lnk.append(el("span", { class: "ttl" }, a.title || shortUrl(a.url)),
+      el("span", { class: "ch" }, [a.site || "", a.addedAt ? dayKey(a.addedAt).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
+    lnk.addEventListener("click", () => { readDone.add(a.id); store.set("feed.read", [...readDone]); });
+    const fls = el("span", { class: "fls" });
+    if (st === "pending") fls.append(el("span", { class: "fl" }, "가져오는 중"));
+    if (st === "failed") fls.append(el("span", { class: "fl" }, "못 가져옴"));
+    wrap.append(el("span", { class: "no", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")), lnk, fls, amenu(a, seen, st));
+    return wrap;
+  }
+  function amenu(a, seen, st) {
+    const box = el("div", { class: "mw" });
+    const btn = el("button", { type: "button", class: "more", "aria-label": (a.title || a.url) + " 더 보기", "aria-haspopup": "true", "aria-expanded": "false" });
+    btn.innerHTML = ICON.more;
+    const pop = el("div", { class: "pop" });
+    pop.hidden = true;
+    btn.addEventListener("click", () => {
+      const was = openMenu && openMenu.pop === pop;
+      closeMenu();
+      if (!was) { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); openMenu = { box, btn, pop }; }
+    });
+    const orig = el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer" }, "원문 열기");
+    const b = el("button", { type: "button" }, seen ? "안 읽은 것으로" : "읽음");
+    b.addEventListener("click", () => { if (readDone.has(a.id)) readDone.delete(a.id); else readDone.add(a.id); store.set("feed.read", [...readDone]); render(); });
+    pop.append(orig, b);
+    if (TOKEN && st !== "pending") {
+      const re = el("button", { type: "button" }, st === "ok" ? "다시 가져오기" : "다시 시도");
+      re.addEventListener("click", () => refetch(a, re));
+      pop.append(re);
+    }
+    if (TOKEN) {
+      const rm = el("button", { type: "button" }, "저장함에서 빼기");
+      rm.addEventListener("click", () => removeReading(a, rm));
+      pop.append(rm);
+    }
+    box.append(btn, pop);
+    return box;
+  }
+  async function refetch(a, btn) {
+    btn.disabled = true; btn.textContent = "요청 중…";
+    try {
+      const r = await fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/actions/workflows/article.yml/dispatches", {
+        method: "POST", headers: gh(), body: JSON.stringify({ ref: "main", inputs: { id: a.id } })
+      });
+      if (!r.ok) throw new Error(r.status + (r.status === 401 ? " 토큰 만료" : r.status === 403 || r.status === 404 ? " 토큰 권한(Actions 쓰기) 확인" : ""));
+      store.set(pendKey(a.id), Date.now());
+      render(); watchPending();
+    } catch (e) { btn.disabled = false; btn.textContent = "다시 시도"; alert("요청 실패: " + e.message); }
+  }
+
   function mark(id, on) {
     if (on) watched.add(id); else watched.delete(id);
     store.set("feed.watched", [...watched]);
@@ -297,14 +391,17 @@ a { color: inherit; text-decoration: none; }
   }
 
   seg.addEventListener("click", e => {
-    const btn = e.target.closest("button"); if (!btn) return;
-    if (btn.dataset.s) { savedFilter = btn.dataset.s; store.set("feed.savedFilter", savedFilter); render(); }
+    const btn = e.target.closest("button"); if (!btn || !btn.dataset.s) return;
+    if (tab === "a") { readFilter = btn.dataset.s; store.set("feed.readFilter", readFilter); }
+    else { savedFilter = btn.dataset.s; store.set("feed.savedFilter", savedFilter); }
+    render();
   });
 
   // ---------- 저장함: saved.json 읽기·쓰기 ----------
   // saved.json = { items: [{ id, title, channel, addedAt, why }] }. 주인 토큰으로 GitHub API에 바로 커밋한다.
   // 커밋되면 피드 갱신 워크플로가 돌아 발행일·설명을 feed.json에 채운다 (몇 분 걸림).
-  const API = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/saved.json";
+  const CONTENTS = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/";
+  const API = CONTENTS + "saved.json";
   const gh = () => ({ Accept: "application/vnd.github+json", Authorization: "Bearer " + TOKEN, "X-GitHub-Api-Version": "2022-11-28" });
   const toB64 = str => { const b = new TextEncoder().encode(str); let x = ""; for (let i = 0; i < b.length; i++) x += String.fromCharCode(b[i]); return btoa(x); };
   const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
@@ -333,8 +430,10 @@ a { color: inherit; text-decoration: none; }
       }
     } catch (e) {}
   }
-  // 최신 saved.json을 읽어 change(items)를 적용하고 커밋. 그사이 다른 기기가 고쳤으면(409) 다시 읽고 한 번 더.
-  async function writeSaved(change, message) {
+  // 최신 saved.json(또는 reading.json)을 읽어 change(items)를 적용하고 커밋. 그사이 다른 기기가 고쳤으면(409) 다시 읽고 한 번 더.
+  function writeSaved(change, message) { return writeList("saved.json", change, message); }
+  async function writeList(file, change, message) {
+    const API = CONTENTS + file;
     for (let attempt = 0; attempt < 3; attempt++) {
       const cur = await fetch(API, { headers: gh(), cache: "no-store" });
       let items = [], sha;
@@ -347,7 +446,31 @@ a { color: inherit; text-decoration: none; }
     }
     throw new Error("다른 곳에서 동시에 고치고 있습니다. 잠시 뒤 다시 해 주세요.");
   }
-  // 주소 글에서 영상 ID 뽑기: watch?v=, youtu.be/, shorts/, live/, embed/, 11자리 ID
+  // 주소 글을 영상과 글로 나누기. 영상: watch?v=, youtu.be/, shorts/, live/, embed/, 11자리 ID. 그 밖의 웹 주소는 읽을 글.
+  function parseInput(text) {
+    const vids = parseIds(text), urls = [];
+    for (const tok of (text || "").split(/\s+/)) {
+      if (!tok || parseIds(tok).length) continue;
+      const u = normUrl(tok.replace(/[),.]+$/, ""));
+      if (u && !urls.includes(u)) urls.push(u);
+    }
+    return { vids, urls };
+  }
+  // 같은 글이 두 번 들어가지 않게: #조각과 광고 추적 꼬리표(utm_… 등)를 뗀다
+  function normUrl(tok) {
+    if (!/^https?:\/\//i.test(tok)) { if (!/^[\w-]+(\.[\w-]+)+(\/|$)/.test(tok)) return null; tok = "https://" + tok; }
+    try {
+      const u = new URL(tok);
+      if (!/^https?:$/.test(u.protocol) || !u.hostname.includes(".")) return null;
+      u.hash = "";
+      [...u.searchParams.keys()].forEach(k => { if (/^(utm_\w+|fbclid|gclid|igshid|mc_cid|mc_eid|_hsenc|_hsmkt|ref_src)$/i.test(k)) u.searchParams.delete(k); });
+      return u.toString();
+    } catch (e) { return null; }
+  }
+  async function articleId(url) {
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(url));
+    return [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 12);
+  }
   function parseIds(text) {
     const out = [];
     for (let tok of (text || "").split(/[\s,]+/)) {
@@ -408,17 +531,91 @@ a { color: inherit; text-decoration: none; }
       saved = withMeta(items); render();
     } catch (e) { btn.disabled = false; alert("빼기 실패: " + e.message); }
   }
+  // 글: reading.json에 주소만 커밋한다. 그 커밋이 '글 가져오기' 워크플로를 깨워 본문을 위키에 넣는다 (1~3분).
+  function withReadMeta(items) {
+    return items.filter(it => it && AID.test(it.id || "") && it.url).map(it => {
+      const m = READ_META[it.id] || {};
+      let site = m.site || ""; if (!site) try { site = new URL(it.url).hostname.replace(/^www\./, ""); } catch (e) {}
+      return { ...m, ...it, title: m.title || it.title || "", site, status: m.status || "pending" };
+    });
+  }
+  async function addArticles(urls) {
+    const ids = await Promise.all(urls.map(articleId));
+    const have = new Set(reading.map(a => a.id));
+    const add = urls.map((url, i) => ({ id: ids[i], url, title: "", addedAt: new Date().toISOString() })).filter(x => !have.has(x.id));
+    if (!add.length) { hint("이미 저장함에 있는 글입니다."); return true; }
+    hint("저장 중…");
+    try {
+      const items = await writeList("reading.json", list => {
+        const ids2 = new Set(list.map(x => x.id));
+        return list.concat(add.filter(x => !ids2.has(x.id)));
+      }, "읽을 글: " + add.map(x => "+" + x.id).join(" "));
+      add.forEach(x => store.set(pendKey(x.id), Date.now()));
+      reading = withReadMeta(items);
+      tab = "a"; store.set("feed.tab", tab);
+      render(); watchPending();
+      hint("저장했습니다. 본문은 1~3분 뒤에 들어옵니다.");
+      return true;
+    } catch (e) {
+      hint("저장 실패: " + e.message, true);
+      if (!adding) alert("저장 실패: " + e.message);
+      return false;
+    }
+  }
+  async function removeReading(a, btn) {
+    if (!confirm("“" + (a.title || a.url) + "”을(를) 저장함에서 뺄까요? 위키에 넣은 원본은 그대로 남습니다.")) return;
+    btn.disabled = true;
+    try {
+      const items = await writeList("reading.json", list => list.filter(x => x.id !== a.id), "읽을 글: -" + a.id);
+      reading = withReadMeta(items); render();
+    } catch (e) { btn.disabled = false; alert("빼기 실패: " + e.message); }
+  }
+  // 주인: reading.json과 가져오는 중인 글의 상태(articles/ID.json)를 저장소에서 바로 읽는다 (피드가 다시 만들어지기 전에도 보이게)
+  async function loadReading() {
+    if (!TOKEN) return;
+    try {
+      const r = await fetch(CONTENTS + "reading.json", { headers: { ...gh(), Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+      if (r.ok) { const next = withReadMeta((await r.json()).items || []); if (JSON.stringify(next) !== JSON.stringify(reading)) { reading = next; render(); } }
+    } catch (e) {}
+    watchPending();
+  }
+  let pendTimer = null, pendSince = 0;
+  function watchPending() {
+    if (!TOKEN || pendTimer) return;
+    pendSince = pendSince || Date.now();
+    pendTimer = setTimeout(async () => {
+      pendTimer = null;
+      const wait = reading.filter(a => status(a) === "pending");
+      if (!wait.length || Date.now() - pendSince > 20 * 60e3) { pendSince = 0; return; }
+      let changed = false;
+      await Promise.all(wait.map(async a => {
+        try {
+          const r = await fetch(CONTENTS + "articles/" + a.id + ".json", { headers: { ...gh(), Accept: "application/vnd.github.raw+json" }, cache: "no-store" });
+          if (!r.ok) return;
+          const st = await r.json();
+          const p = store.get(pendKey(a.id), 0);
+          if (p && new Date(st.fetchedAt || 0).getTime() < p - 60e3) return;   // 다시 가져오기 전의 옛 결과
+          READ_META[a.id] = { ...(READ_META[a.id] || {}), ...st };
+          store.set(pendKey(a.id), 0); changed = true;
+        } catch (e) {}
+      }));
+      if (changed) { reading = withReadMeta(reading.map(({ id, url, title, addedAt }) => ({ id, url, title, addedAt }))); render(); }
+      watchPending();
+    }, 15000);
+  }
   document.getElementById("savebox").addEventListener("submit", async e => {
     e.preventDefault();
     const url = document.getElementById("url"), btn = document.getElementById("save");
-    const ids = parseIds(url.value);
-    if (!ids.length) { hint("유튜브 영상 주소를 찾지 못했습니다.", true); return; }
+    const { vids, urls } = parseInput(url.value);
+    if (!vids.length && !urls.length) { hint("유튜브 영상이나 글 주소를 찾지 못했습니다.", true); return; }
     btn.disabled = true;
-    const ok = await addVideos(ids);
+    let ok = true;
+    if (vids.length) { ok = await addVideos(vids) && ok; if (!urls.length) { tab = "v"; store.set("feed.tab", tab); render(); } }
+    if (urls.length) ok = await addArticles(urls) && ok;
     btn.disabled = false;
     if (ok) url.value = "";
   });
-  // 즐겨찾기 버튼·단축어용: index.html?add=<유튜브 주소> 로 열면 바로 저장한다
+  // 즐겨찾기 버튼·단축어용: index.html?add=<유튜브 또는 글 주소> 로 열면 바로 저장한다
   const addParam = new URLSearchParams(location.search).get("add");
   if (addParam) {
     history.replaceState(null, "", location.pathname);
@@ -434,13 +631,13 @@ a { color: inherit; text-decoration: none; }
       if (!TOKEN) adding = false;
       render();
       if (TOKEN && !was) {
-        loadSaved();
+        loadSaved(); loadReading();
         // 즐겨찾기 버튼으로 들어왔는데 인증 전이었으면, 인증되는 대로 저장한다
         if (addParam && document.getElementById("url").value === addParam) { adding = true; render(); document.getElementById("savebox").requestSubmit(); }
       }
     }
   });
-  loadSaved();
+  loadSaved(); loadReading();
   unwatchedBox.addEventListener("change", () => { store.set("feed.unwatchedOnly", unwatchedBox.checked); render(); });
   render();
 })();
