@@ -141,6 +141,14 @@ body.memos-off .memo:not(.force) { display: none; }
 .selmenu .sw button:hover, .selmenu .sw button[aria-pressed=true] { box-shadow: 0 0 0 2px var(--w); }
 .selmenu .sw .c-g { background: var(--h-g); } .selmenu .sw .c-y { background: var(--h-y); } .selmenu .sw .c-b { background: var(--h-b); }
 .selmenu .sw .c-g:hover { background: var(--h-g); } .selmenu .sw .c-y:hover { background: var(--h-y); } .selmenu .sw .c-b:hover { background: var(--h-b); }
+/* 손가락 화면: 글을 고르면 OS가 고른 곳 바로 위·아래에 자기 메뉴(복사하기·번역)를 띄운다. 그 자리를 피해 메뉴를 화면 맨 아래에 붙인다 */
+.selmenu.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 34; overflow-x: auto; border: 0; border-top: 2px solid var(--w);
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); -webkit-overflow-scrolling: touch; }
+.selmenu.dock button { min-height: 52px; font-size: 14px; flex: none; }
+.selmenu.dock .sw { gap: 10px; padding: 0 14px; flex: none; }
+.selmenu.dock .sw button { width: 32px; height: 32px; min-height: 32px; }
+body.linking .selmenu.dock { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); padding-bottom: 0; border-bottom: 2px solid var(--w); }
+body.menu-docked .notes-tab { visibility: hidden; }
 /* 연결 노트: 떨어진 하이라이트들을 묶어 쓰는 생각. 마지막 하이라이트의 문단 아래에 붙는다 */
 .memo.link { border-style: solid; border-width: 2px 2px 2px 8px; }
 .lrefs { display: grid; gap: 2px; margin-bottom: 4px; }
@@ -1333,9 +1341,12 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   }
   let selTimer = null, lastSel = null;
   let pinned = false;   // 칠한 문장을 눌러 띄운 메뉴: 선택이 없어도 닫지 않는다
-  function hideMenu() { $("selmenu").hidden = true; lastSel = null; pinned = false; }
+  const DOCK = matchMedia("(pointer: coarse)");   // 손가락 화면이면 메뉴를 화면 맨 아래에 붙인다
+  function hideMenu() { $("selmenu").hidden = true; lastSel = null; pinned = false; document.body.classList.remove("menu-docked"); }
   function placeMenu(left, bottom) {
     const m = $("selmenu"); m.hidden = false;
+    m.classList.toggle("dock", DOCK.matches);
+    if (DOCK.matches) { m.style.top = m.style.left = ""; m.scrollLeft = 0; document.body.classList.add("menu-docked"); return; }
     const w = m.offsetWidth;
     m.style.top = Math.round(bottom + scrollY + 8) + "px";
     m.style.left = Math.round(Math.min(Math.max(8, left + scrollX), scrollX + document.documentElement.clientWidth - w - 8)) + "px";
