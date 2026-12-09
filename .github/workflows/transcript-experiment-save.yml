@@ -1,0 +1,63 @@
+name: 번역 모델 실험 결과 건지기
+run-name: 실험 결과 건지기 ${{ inputs.name }} (실행 ${{ inputs.run_id }})
+# "번역 모델 실험" 실행이 아직 돌고 있거나 취소됐을 때, 이미 끝난 조건의 결과만
+# transcript-compare 브랜치의 experiment/<이름>/ 에 커밋한다.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "결과를 건질 실행 번호 (실행 화면 주소의 /actions/runs/ 뒤 숫자)"
+        required: true
+        type: string
+      name:
+        description: "실험 이름 (결과 폴더 이름)"
+        required: false
+        default: "exp1"
+        type: string
+permissions:
+  contents: read
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: captions
+          path: results/captions
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared
+          path: results
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: results/out
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: transcript-compare 브랜치에 커밋
+        env:
+          NAME: ${{ inputs.name }}
+        run: |
+          printf '%s\n' "$NAME" | grep -Eq '^[a-z0-9][a-z0-9-]{0,30}$' || { echo "실험 이름이 틀렸습니다"; exit 1; }
+          ls -R results | head -40
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin transcript-compare >/dev/null; then
+            git fetch -q origin transcript-compare && git checkout -q -B transcript-compare FETCH_HEAD
+          else
+            git checkout -q --orphan transcript-compare && git rm -rqf . && git clean -fdq -e results
+          fi
+          mkdir -p "experiment/$NAME"
+          cp -R results/. "experiment/$NAME/"
+          git add experiment/
+          git commit -m "번역 모델 실험: $NAME (건진 결과)"
+          git push origin transcript-compare
