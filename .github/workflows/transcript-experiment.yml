@@ -110,7 +110,7 @@ jobs:
   run:
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30      # 한 조건이 늘어져 전체가 묶이지 않게 (넘기면 그 조건만 실패)
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -139,7 +139,8 @@ jobs:
 
   save:
     needs: [prepare, run]
-    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    # 실행을 취소해도 그때까지 끝난 조건은 남긴다
+    if: ${{ always() && needs.prepare.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
