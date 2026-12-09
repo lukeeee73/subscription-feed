@@ -1,0 +1,115 @@
+name: 대본 모델 비교
+run-name: 대본 모델 비교 ${{ inputs.video_id }}
+# 같은 자막을 여러 Claude 모델로 옮겨 transcript-compare 브랜치의 compare/<영상ID>/<모델>.json에 남긴다.
+# 페이지가 읽는 transcripts/와 main은 건드리지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: "유튜브 영상 ID (11자리)"
+        required: true
+        type: string
+      models:
+        description: "비교할 모델 (쉼표로 구분)"
+        required: false
+        default: "claude-opus-5-5,claude-sonnet-5-5"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: transcript-compare
+  cancel-in-progress: false
+jobs:
+  captions:
+    runs-on: [self-hosted, macOS, home]
+    timeout-minutes: 10
+    outputs:
+      models: ${{ steps.models.outputs.json }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fetch_captions.py
+          sparse-checkout-cone-mode: false
+      - name: 유튜브 자막 받기 (집 인터넷)
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          VENV="$HOME/.subscription-feed-venv"
+          [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
+          "$VENV/bin/pip" install -q --disable-pip-version-check youtube-transcript-api==1.2.5
+          "$VENV/bin/python" fetch_captions.py "$VIDEO_ID" captions.json
+      - name: 모델 목록
+        id: models
+        env:
+          MODELS: ${{ inputs.models }}
+        run: |
+          python3 -c 'import json,os,re; m=[x.strip() for x in os.environ["MODELS"].split(",") if re.fullmatch(r"claude-[a-z0-9-]+", x.strip())]; print("json=" + json.dumps(m))' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captions
+          path: captions.json
+          retention-days: 1
+
+  make:
+    needs: captions
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(needs.captions.outputs.models) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: captions
+      - run: pip install anthropic==2.16.0
+      - name: ${{ matrix.model }}로 옮기기
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          TRANSCRIPT_MODEL: ${{ matrix.model }}
+          TRANSCRIPT_OUT: out/${{ matrix.model }}.json
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: python3 make_transcript.py "$VIDEO_ID" captions.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.model }}
+          path: out/${{ matrix.model }}.json
+          retention-days: 7
+
+  save:
+    needs: make
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: results
+      - uses: actions/download-artifact@v4
+        with:
+          name: captions
+          path: results
+      - name: transcript-compare 브랜치에 커밋
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin transcript-compare >/dev/null; then
+            git fetch -q origin transcript-compare && git checkout -q -B transcript-compare FETCH_HEAD
+          else
+            git checkout -q --orphan transcript-compare && git rm -rqf . && git clean -fdq -e results
+          fi
+          mkdir -p "compare/$VIDEO_ID"
+          cp results/*.json "compare/$VIDEO_ID/"
+          git add compare/
+          git commit -m "모델 비교: $VIDEO_ID"
+          git push origin transcript-compare

@@ -11,10 +11,37 @@ macOS 기본 python3(3.9)에서도 돌게 쓴다.
 import json
 import re
 import sys
+import urllib.parse
+import urllib.request
 
 from youtube_transcript_api import YouTubeTranscriptApi
 
 VID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+
+
+def title_of(video_id):
+    url = "https://www.youtube.com/oembed?format=json&url=" + urllib.parse.quote(
+        f"https://www.youtube.com/watch?v={video_id}")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20) as r:
+            return json.load(r).get("title", "")
+    except Exception:
+        return ""
+
+
+def pick(tracks, title=""):
+    """고르는 순서: 사람이 단 영어·한국어 → 자동 영어·한국어 → 다른 사람 자막 → 첫 자동 자막.
+    자동 더빙이 켜진 영상은 아랍어 같은 더빙 언어의 자동 자막이 먼저 나와서,
+    '첫 자동 자막 = 원래 말한 언어'로 고르면 더빙 대사를 다시 번역하게 된다.
+    제목에 한글이 있으면 한국어 영상으로 보고 한국어를 영어보다 먼저 고른다."""
+    preferred = ("ko", "en", "en-US", "en-GB") if re.search(r"[가-힣]", title) else ("en", "en-US", "en-GB", "ko")
+    for generated in (False, True):
+        for lang in preferred:
+            for t in tracks:
+                if t.is_generated == generated and t.language_code == lang:
+                    return t
+    human = [t for t in tracks if not t.is_generated]
+    return human[0] if human else tracks[0]
 
 
 def fetch(video_id):
@@ -22,14 +49,8 @@ def fetch(video_id):
     tracks = list(tlist)
     if not tracks:
         raise RuntimeError("이 영상에는 자막이 없습니다.")
-    # 자동 자막의 언어 = 실제로 말한 언어. 그 언어의 사람 자막이 있으면 우선 쓴다.
-    spoken = next((t.language_code for t in tracks if t.is_generated), None)
-    langs = [spoken] if spoken else []
-    langs += [l for l in ("en", "en-US", "en-GB", "ko") if l not in langs]
-    try:
-        track = tlist.find_transcript(langs)
-    except Exception:
-        track = tracks[0]
+    print("자막 목록: " + ", ".join(f"{t.language_code}({'자동' if t.is_generated else '사람'})" for t in tracks))
+    track = pick(tracks, title_of(video_id))
     fetched = track.fetch()
     snippets = [[round(s.start, 2), s.text] for s in fetched.snippets if s.text and s.text.strip()]
     if not snippets:
