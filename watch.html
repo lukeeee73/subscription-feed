@@ -905,6 +905,12 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       const r = state.run;
       if (r.status !== "completed") {
         box.append(el("p", {}, "대본을 만드는 중입니다 (" + (r.status === "queued" ? "대기" : "진행") + "). 끝나면 여기에 바로 나옵니다."));
+        // 집 맥북이 자막을 받는 방식은 맥북이 꺼져 있으면 대기에서 멈춰 있다 → 취소하고 Gemini로 다시
+        if (r.id && /\(home\)/.test(r.display_title || "")) {
+          const alt = el("button", { class: "linkbtn", type: "button" }, "오래 대기 중이면: 맥북이 꺼져 있는 것. Gemini로 다시 만들기");
+          alt.addEventListener("click", () => { if (confirm("집 맥북 작업을 취소하고 Gemini가 영상을 직접 듣게 할까요? (비용이 더 듭니다)")) geminiInstead(r); });
+          box.append(alt);
+        }
       } else {
         box.append(el("p", {}, "대본 만들기가 실패했습니다 (" + r.conclusion + ")."));
         const again = el("button", { class: "btn", type: "button" }, "다시 시도");
@@ -916,7 +922,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       const row = el("div", { class: "row-inline" });
       const go = el("button", { class: "btn", type: "button", id: "make" }, "대본 만들기");
       go.addEventListener("click", dispatch);
-      row.append(go, el("span", { class: "muted" }, "2시간 영상 기준 약 $2~4 · 10~20분"));
+      row.append(go, el("span", { class: "muted" }, "자막이 있으면 집 맥북 + Claude, 1시간 영상 약 $0.5~1"));
       box.append(row);
     }
     box.classList.toggle("compact", !(state && state.run));
@@ -926,13 +932,25 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   async function findRun(since) {
     const r = await gh("/repos/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml/runs?per_page=20");
     const runs = (await r.json()).workflow_runs || [];
-    return runs.find(x => (x.display_title || "").includes(id) && (!since || new Date(x.created_at).getTime() >= since - 120e3)) || null;
+    return runs.find(x => (x.display_title || "").includes(id) && (!since || new Date(x.created_at).getTime() >= since - 120e3)
+      // 'Gemini로 다시 만들기'로 방금 취소한 맥북 작업은 건너뛴다
+      && !(since && x.conclusion === "cancelled" && new Date(x.created_at).getTime() < since)) || null;
   }
-  async function dispatch() {
+  async function geminiInstead(run) {
+    try {
+      await gh("/repos/" + OWNER + "/" + REPO + "/actions/runs/" + run.id + "/cancel", { method: "POST", okStatus: [409] });
+    } catch (e) {
+      alert("취소 실패: " + e.message); return;
+    }
+    dispatch("gemini");
+  }
+  // source: "home" = 집 맥북이 자막을 받고 Claude가 번역 (기본) / "gemini" = Gemini가 영상을 직접 듣기
+  async function dispatch(source) {
+    source = source === "gemini" ? "gemini" : "home";   // 클릭 이벤트로 불리면 기본값
     const b = $("make"); if (b) { b.disabled = true; b.textContent = "요청 중…"; }
     try {
       await gh("/repos/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml/dispatches",
-        { method: "POST", body: JSON.stringify({ ref: "main", inputs: { video_id: id } }) });
+        { method: "POST", body: JSON.stringify({ ref: "main", inputs: { video_id: id, source } }) });
       store.set("feed.pending." + id, Date.now());
       renderMissing({ run: { status: "queued", html_url: "https://github.com/" + OWNER + "/" + REPO + "/actions/workflows/transcript.yml" } });
       poll();
