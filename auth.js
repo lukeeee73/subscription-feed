@@ -155,8 +155,11 @@
   const changed = why => { drawChips(); try { if (cfg.onChange) cfg.onChange(why); } catch (e) {} };
   const lockText = () => { const m = lockMin(); return !m ? "탭을 닫으면" : "탭을 닫거나 " + (m % 60 ? m + "분" : m / 60 + "시간") + " 동안 안 쓰면"; };
   const CSS = `
+/* 창 색: 흰 바탕 검은 글자. 어두운 화면(<html data-theme="dark">, theme.js)에서는 거의 검정 바탕에 회백색 글자 */
+:root { --fa-k: #0a0a0a; --fa-w: #ffffff; --fa-g: #5c5c5c; --fa-hov: #3a3a3a; --fa-ring: #7d7d7d; }
+:root[data-theme="dark"] { --fa-k: #e3e3e3; --fa-w: #171717; --fa-g: #9d9d9d; --fa-hov: #bdbdbd; --fa-ring: #808080; }
 .fa-dlg { position: fixed; inset: 0; margin: auto; width: min(400px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto;
-  overscroll-behavior: contain; padding: 28px; border: 2px solid #0a0a0a; border-radius: 0; background: #ffffff; color: #0a0a0a;
+  overscroll-behavior: contain; padding: 28px; border: 2px solid var(--fa-k); border-radius: 0; background: var(--fa-w); color: var(--fa-k);
   font-family: inherit; font-size: 15px; line-height: 1.6; }
 .fa-dlg:not([open]) { display: none; }
 .fa-dlg::backdrop { background: rgba(10,10,10,.7); }
@@ -164,28 +167,28 @@
 .fa-dlg p { margin: 0; }
 .fa-dlg form, .fa-dlg .fa-body { display: grid; gap: 12px; margin-top: 14px; }
 .fa-dlg > form:first-child { margin-top: 0; }
-.fa-sub, .fa-note { color: #5c5c5c; font-size: 13px; }
+.fa-sub, .fa-note { color: var(--fa-g); font-size: 13px; }
 .fa-label { font-size: 13px; font-weight: 700; margin-bottom: -6px; }
 .fa-dlg input[type=password], .fa-dlg input[type=text], .fa-dlg select { font: inherit; font-size: 16px; width: 100%; min-width: 0; height: 48px; padding: 0 12px;
-  border: 2px solid #0a0a0a; border-radius: 0; background: #ffffff; color: #0a0a0a; }
+  border: 2px solid var(--fa-k); border-radius: 0; background: var(--fa-w); color: var(--fa-k); }
 .fa-check { display: flex; gap: 8px; align-items: center; font-size: 14px; cursor: pointer; min-height: 32px; }
-.fa-check input { width: 16px; height: 16px; flex: none; margin: 0; accent-color: #0a0a0a; }
-.fa-msg { font-size: 13px; color: #5c5c5c; overflow-wrap: anywhere; }
+.fa-check input { width: 16px; height: 16px; flex: none; margin: 0; accent-color: var(--fa-k); }
+.fa-msg { font-size: 13px; color: var(--fa-g); overflow-wrap: anywhere; }
 .fa-msg:empty { display: none; }
-.fa-msg.err { color: #0a0a0a; font-weight: 700; }
-.fa-msg.ok { color: #0a0a0a; }
+.fa-msg.err { color: var(--fa-k); font-weight: 700; }
+.fa-msg.ok { color: var(--fa-k); }
 .fa-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.fa-btn { font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; border: 2px solid #0a0a0a; border-radius: 0; background: #0a0a0a; color: #ffffff; padding: 0 18px; cursor: pointer; transition: background-color .2s, color .2s; }
-.fa-btn:hover { background: #3a3a3a; border-color: #3a3a3a; }
-.fa-btn.fa-ghost { background: transparent; color: #0a0a0a; }
-.fa-btn.fa-ghost:hover { background: #0a0a0a; border-color: #0a0a0a; color: #ffffff; }
+.fa-btn { font: inherit; font-size: 14px; font-weight: 700; min-height: 44px; border: 2px solid var(--fa-k); border-radius: 0; background: var(--fa-k); color: var(--fa-w); padding: 0 18px; cursor: pointer; transition: background-color .2s, color .2s; }
+.fa-btn:hover { background: var(--fa-hov); border-color: var(--fa-hov); }
+.fa-btn.fa-ghost { background: transparent; color: var(--fa-k); }
+.fa-btn.fa-ghost:hover { background: var(--fa-k); border-color: var(--fa-k); color: var(--fa-w); }
 .fa-btn:disabled { opacity: .5; cursor: default; }
-.fa-link { font: inherit; font-size: 13px; color: #5c5c5c; background: none; border: 0; padding: 0; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; width: fit-content; }
-.fa-link:hover { color: #0a0a0a; }
-.fa-dlg details { border-top: 2px solid #0a0a0a; padding-top: 10px; }
+.fa-link { font: inherit; font-size: 13px; color: var(--fa-g); background: none; border: 0; padding: 0; min-height: 32px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; width: fit-content; }
+.fa-link:hover { color: var(--fa-k); }
+.fa-dlg details { border-top: 2px solid var(--fa-k); padding-top: 10px; }
 .fa-dlg summary { cursor: pointer; font-size: 14px; font-weight: 700; }
 .fa-dlg details > div { display: grid; gap: 10px; padding-top: 10px; }
-.fa-dlg :focus-visible { outline: 3px solid #7d7d7d; outline-offset: 2px; }
+.fa-dlg :focus-visible { outline: 3px solid var(--fa-ring); outline-offset: 2px; }
 .fa-chip { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .fa-ic { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; padding: 0; border: 2px solid var(--chip-fg, #0a0a0a); border-radius: 0; background: transparent;
   color: var(--chip-fg, #0a0a0a); cursor: pointer; transition: background-color .2s, color .2s; }
