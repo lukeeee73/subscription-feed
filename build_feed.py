@@ -107,14 +107,17 @@ def reading_list():
     out = []
     for it in items:
         aid = it.get("id", "")
-        if not AID.match(aid) or not it.get("url"):
+        if not AID.match(aid):
             continue
         try:
             st = json.load(open(os.path.join(ROOT, "articles", aid + ".json"), encoding="utf-8"))
         except Exception:
             st = {}
-        host = urllib.parse.urlsplit(it["url"]).netloc.removeprefix("www.")
-        out.append({"id": aid, "url": it["url"],
+        url = it.get("url") or ""
+        if not url and not st:      # 주소 없이 붙여 넣은 글은 저장이 끝나 상태가 있을 때만
+            continue
+        host = urllib.parse.urlsplit(url).netloc.removeprefix("www.")
+        out.append({"id": aid, "url": url,
                     "title": st.get("title") or it.get("title") or "",
                     "site": st.get("site") or host,
                     "byline": st.get("byline") or "",
@@ -125,6 +128,8 @@ def reading_list():
                     "method": st.get("method") or "",
                     "chars": st.get("chars"),
                     "raw": st.get("raw") or "",
+                    "ko": bool(st.get("ko")),
+                    "koTitle": st.get("koTitle") or "",
                     "message": st.get("message") or ""})
     return out
 

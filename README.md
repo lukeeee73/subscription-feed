@@ -28,7 +28,7 @@ flowchart TB
 
 - 읽는 순서: 1에서 시작해 아래로. 2와 2-B는 같은 일을 하는 두 방법(대안), 6-A와 6-B도 영상마다 고르는 대안입니다.
 - 주소는 `youtube.com/watch?v=…`, `youtu.be/…`, `shorts/…`, `live/…`, 11자리 ID 모두 됩니다. 여러 개를 띄어서 한 번에 넣어도 됩니다.
-- 유튜브가 아닌 웹 주소는 **글**로 저장됩니다(아래 [읽을 글](#읽을-글-무조건-가져오기)). 영상과 글을 섞어 넣어도 알아서 나눕니다.
+- 유튜브가 아닌 웹 주소는 **글**로 저장됩니다(아래 [읽을 글](#읽을-글-붙여-넣어-읽기)). 영상과 글을 섞어 넣어도 알아서 나눕니다.
 - 저장·빼기는 토큰이 있는 주인만 합니다. 방문자에게는 목록이 읽기 전용으로 보입니다. 저장함에서 빼도 대본과 노트는 남습니다.
 - `saved.json`은 브라우저만 고치고, 봇은 발행일·설명을 `feed.json`의 `saved`에만 씁니다(두 곳이 같은 파일을 고쳐 충돌하지 않게). 유튜브가 GitHub 서버의 영상 페이지 요청을 막으면 발행일이 비고, 위키로 보낼 때 날짜는 오늘이 됩니다.
 
@@ -42,9 +42,30 @@ javascript:void(window.open('https://lukeeee73.github.io/subscription-feed/?add=
 
 아이폰은 단축어 앱에서 "공유 시트에 표시" → "URL 열기: `https://lukeeee73.github.io/subscription-feed/?add=`[단축어 입력]"으로 같은 일을 할 수 있습니다.
 
-## 읽을 글: 무조건 가져오기
+## 읽을 글: 붙여 넣어 읽기
 
-유튜브가 아닌 웹 주소를 ＋에 넣으면 **글** 칸에 저장되고, 본문이 비공개 위키([luke-brain](https://github.com/lukeeee73/luke-brain))의 `raw/web/`에 원본으로 들어갑니다. 서버가 여섯 가지 방법을 차례로 시도하고, 그래도 막히면 **내 브라우저에서 보이는 화면을 그대로 담는** 길이 남아 있어서, 내가 읽을 수 있는 글이면 결국 들어옵니다.
+X·LinkedIn·Threads 글은 로그인 벽 때문에 서버가 가져오지 못합니다. 그래서 **복사해서 ＋ 칸에 통째로 붙여 넣는 것**이 기본 길입니다. 본문은 비공개 위키([luke-brain](https://github.com/lukeeee73/luke-brain))의 `raw/web/`에 원본으로 들어가고, 영어 글이면 **한국어로** 버튼으로 Gemini 번역을 붙일 수 있습니다.
+
+```mermaid
+flowchart TB
+  A["1 원문에서 본문 선택 → 복사"] --> B["2 피드 ＋ 칸에 붙여 넣기<br/>(원문 주소는 따로 한 줄에, 없어도 됨)"]
+  B --> C{"3 무엇이 들어왔나"}
+  C -->|"3-A 글 (주소 빼고 20자 넘음)<br/>Ctrl/⌘+Enter 또는 저장"| D["4 read.html?paste=1<br/>서식(제목·목록·표·링크)을 마크다운으로"]
+  C -->|"3-B 주소만"| S["서버가 가져오기<br/>(아래 '주소만 넣으면')"]
+  D -->|"바로 저장 (누를 것 없음)"| E["5 위키 raw/web/날짜-제목.md<br/>+ raw.sha256 지문"]
+  E --> F["6 읽기 화면 read.html?a=ID"]
+  F -->|"영어 글이면"| G["7 한국어로 (아래 '한국어로 옮기기')"]
+```
+
+- 읽는 순서: 1에서 시작해 아래로. 3-A와 3-B는 입력에 따라 갈리는 대안입니다.
+- 칸은 여러 줄이 됩니다. 한 줄일 때 Enter는 저장, 여러 줄일 때 Enter는 줄바꿈이고 **Ctrl/⌘+Enter**가 저장입니다.
+- 한 줄을 통째로 차지한 첫 주소가 원문 주소가 됩니다. 글 안에 섞인 주소는 본문에 그대로 남습니다. 주소가 없으면 "붙여 넣은 글"로 저장되고 글 ID는 본문의 SHA-256으로 만듭니다.
+- 제목은 첫 줄(또는 `# 제목`)에서 80자까지 따옵니다. 짧은 글도 됩니다.
+- 저장에 실패하면(토큰 만료 등) 붙여 넣은 글이 지워지지 않고 붙여 넣기 칸에 채워진 채로 이유가 나옵니다.
+
+### 주소만 넣으면: 서버가 무조건 가져오기
+
+유튜브가 아닌 웹 주소만 ＋에 넣으면 **글** 칸에 저장되고, 서버가 여섯 가지 방법을 차례로 시도합니다. 그래도 막히면 **내 브라우저에서 보이는 화면을 그대로 담는** 길이 남아 있어서, 내가 읽을 수 있는 글이면 결국 들어옵니다.
 
 ```mermaid
 flowchart TB
@@ -108,9 +129,40 @@ sequenceDiagram
 - 붙여 넣기(5-C)는 서식을 살립니다: 원문에서 본문을 선택해 복사하면 제목·목록·표·링크가 마크다운으로 바뀝니다.
 - 본문 고르기 도구(Readability, Turndown)는 `lib/`에 들어 있어 CDN이 막혀도 됩니다.
 
+### 한국어로 옮기기
+
+AI 연구소의 모델·정책 글처럼 영어가 어려운 글은 읽기 화면 왼쪽의 **한국어로**를 누릅니다. 대본을 한국어로 만드는 것과 같은 Gemini로, 요약 없이 **문단마다** 옮깁니다.
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor L as 나
+  participant R as 읽기 화면 read.html?a=ID
+  participant A as 글 번역 워크플로 translate.yml
+  participant G as Gemini
+  participant W as luke-brain (비공개)
+  L->>R: 한국어로 누름
+  R->>A: 워크플로 실행 (주인 토큰)
+  A->>W: 원문 raw/web/…md 읽기
+  A->>A: 빈 줄로 문단 나누기 (코드·이미지는 그대로)
+  A->>G: 9,000자씩 나눠 동시에 4개까지
+  G-->>A: 문단별 한국어 + 어려운 표현
+  A->>W: raw/web/…ko.md + raw.sha256
+  A->>R: articles/ID.json 에 번역본 경로 (15초마다 확인)
+  R->>L: 한국어로 바뀜. 문단을 누르면 그 문단의 영어 원문
+```
+
+- 읽는 순서: 1번에서 시작해 위에서 아래로. 보통 1~3분 걸립니다.
+- 옮기는 규칙: 요약·생략 없음, 단정·유보(may, likely, we believe)의 강도 유지, 전문 용어는 처음에 `정렬(alignment)`처럼 영어를 괄호에, 회사·모델·사람 이름은 원문대로, 마크다운 유지.
+- 번역본 끝에 **어려운 표현**(최대 15개씩: 용어, 관용구, 이 글에서 특별한 뜻으로 쓴 단어)이 붙습니다. 각 항목은 원문 표현, 짧은 뜻, 이 글에서의 뜻 한 줄입니다.
+- 왼쪽 **한국어 | 원문**으로 전체를 바꿔 볼 수 있고, 고른 쪽을 기억합니다. 한국어 문단을 누르면 바로 아래에 영어 문단이 열리고 다시 누르면 닫힙니다. 번역본의 `<!-- b:N -->`이 원문의 N번째 문단을 가리켜서 맞춰집니다.
+- 한국어가 더 많은 글에는 버튼이 나오지 않습니다. 번역한 글은 피드 목록에 **번역** 표시가 붙습니다.
+- 원본처럼 번역본도 고치지 않습니다. 다시 옮기면 `.ko-2.md`로 새로 들어갑니다.
+- 비용: 짧은 정책 글(약 1,200단어) 한 편에 약 $0.04였습니다(실제 사용량은 Actions 로그 마지막 줄).
+
 ### 설정: BRAIN_TOKEN 한 번
 
-서버(3번)가 비공개 위키에 쓰려면 비밀값이 하나 더 필요합니다. 브라우저 길(5-B · 5-C)은 이것 없이도 됩니다.
+서버가 비공개 위키에 쓰려면(주소만 넣었을 때 가져오기, 한국어로 옮기기) 비밀값이 하나 더 필요합니다. 붙여 넣기와 브라우저 길(5-B · 5-C)은 이것 없이도 됩니다.
 
 1. GitHub → Settings → Developer settings → Fine-grained tokens → 새 토큰: 저장소 `luke-brain`만, **Contents: 읽기·쓰기**. (주인 인증에 쓰는 토큰을 그대로 넣어도 됩니다.)
 2. 이 레포 Settings → Secrets and variables → Actions → New repository secret: 이름 `BRAIN_TOKEN`.
@@ -237,9 +289,9 @@ flowchart TB
 
 | 무엇 | 어디에 | 이름 | 권한 |
 |---|---|---|---|
-| Gemini API 키 ([Google AI Studio](https://aistudio.google.com/apikey)) | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `GEMINI_API_KEY` | — |
+| Gemini API 키 ([Google AI Studio](https://aistudio.google.com/apikey)) | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `GEMINI_API_KEY` | — (대본과 글 번역에 씀) |
 | GitHub fine-grained 토큰 | 처음 뜨는 "주인 인증" 창 (이 브라우저에만 저장) | — | 저장소: `subscription-feed`, `luke-brain` / Contents: 읽기·쓰기 / Actions: 읽기·쓰기 |
-| GitHub fine-grained 토큰 (위키 쓰기) | 이 레포 Settings → Secrets and variables → Actions | `BRAIN_TOKEN` | 저장소: `luke-brain` / Contents: 읽기·쓰기 ([읽을 글](#설정-brain_token-한-번)) |
+| GitHub fine-grained 토큰 (위키 쓰기) | 이 레포 Settings → Secrets and variables → Actions | `BRAIN_TOKEN` | 저장소: `luke-brain` / Contents: 읽기·쓰기 ([읽을 글](#설정-brain_token-한-번), 글 번역에도 필요) |
 
 ### 주인 인증: 처음 한 번, 그 자리에서
 

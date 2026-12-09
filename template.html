@@ -56,8 +56,9 @@ a { color: inherit; text-decoration: none; }
 .focusnote { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; background: var(--k); color: var(--w); padding: 12px 16px; margin-bottom: 24px; font-size: 14px; }
 .focusnote b { font: 700 20px var(--num); }
 .focusnote a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-.savebox { display: flex; flex-wrap: wrap; margin: 0 0 24px; }
-.savebox input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 2px solid var(--k); border-right: 0; border-radius: 0; font: inherit; font-size: 16px; background: var(--w); color: var(--k); }
+.savebox { display: flex; flex-wrap: wrap; align-items: flex-start; margin: 0 0 24px; }
+.savebox textarea { flex: 1; min-width: 0; height: 48px; min-height: 48px; max-height: 50vh; padding: 11px 14px; border: 2px solid var(--k); border-right: 0; border-radius: 0; font: inherit; font-size: 16px; line-height: 1.5; background: var(--w); color: var(--k); resize: none; overflow-y: hidden; }
+.savebox textarea.tall { overflow-y: auto; }
 .savebox button { height: 48px; padding: 0 20px; background: var(--k); color: var(--w); font-weight: 700; }
 .savebox button:disabled { opacity: .6; cursor: default; }
 .hint { flex-basis: 100%; margin: 8px 0 0; font-size: 13px; color: var(--g); }
@@ -126,7 +127,7 @@ a { color: inherit; text-decoration: none; }
   <div class="content">
     <div class="focusnote" id="focusnote" hidden></div>
     <form class="savebox" id="savebox" autocomplete="off" hidden>
-      <input type="text" id="url" inputmode="url" placeholder="유튜브 또는 글 주소" aria-label="유튜브 영상 또는 읽을 글 주소">
+      <textarea id="url" rows="1" placeholder="유튜브·글 주소, 또는 글을 통째로 붙여 넣기" aria-label="유튜브 영상 주소, 읽을 글 주소, 또는 붙여 넣을 글"></textarea>
       <button type="submit" id="save">저장</button>
       <p class="hint" id="savehint" role="status" hidden></p>
     </form>
@@ -335,12 +336,13 @@ a { color: inherit; text-decoration: none; }
     const seen = readDone.has(a.id), st = status(a);
     const wrap = el("article", { class: "row" + (seen ? " watched" : ""), id: "a-" + a.id });
     const lnk = el("a", { class: "lnk", href: "read.html?a=" + a.id });
-    lnk.append(el("span", { class: "ttl" }, a.title || shortUrl(a.url)),
-      el("span", { class: "ch" }, [a.site || "", a.addedAt ? dayKey(a.addedAt).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
+    lnk.append(el("span", { class: "ttl" }, a.title || shortUrl(a.url) || "붙여 넣은 글"),
+      el("span", { class: "ch" }, [a.site || (a.url ? "" : "붙여 넣음"), a.addedAt ? dayKey(a.addedAt).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
     lnk.addEventListener("click", () => { readDone.add(a.id); store.set("feed.read", [...readDone]); });
     const fls = el("span", { class: "fls" });
     if (st === "pending") fls.append(el("span", { class: "fl" }, "가져오는 중"));
     if (st === "failed") fls.append(el("span", { class: "fl" }, "못 가져옴"));
+    if (st === "ok" && a.ko) fls.append(el("span", { class: "fl" }, "번역"));
     wrap.append(el("span", { class: "no", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")), lnk, fls, amenu(a, seen, st));
     return wrap;
   }
@@ -355,11 +357,11 @@ a { color: inherit; text-decoration: none; }
       closeMenu();
       if (!was) { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); openMenu = { box, btn, pop }; }
     });
-    const orig = el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer" }, "원문 열기");
     const b = el("button", { type: "button" }, seen ? "안 읽은 것으로" : "읽음");
     b.addEventListener("click", () => { if (readDone.has(a.id)) readDone.delete(a.id); else readDone.add(a.id); store.set("feed.read", [...readDone]); render(); });
-    pop.append(orig, b);
-    if (TOKEN && st !== "pending") {
+    if (a.url) pop.append(el("a", { href: a.url, target: "_blank", rel: "noopener noreferrer" }, "원문 열기"));
+    pop.append(b);
+    if (TOKEN && st !== "pending" && a.url) {
       const re = el("button", { type: "button" }, st === "ok" ? "다시 가져오기" : "다시 시도");
       re.addEventListener("click", () => refetch(a, re));
       pop.append(re);
@@ -533,9 +535,9 @@ a { color: inherit; text-decoration: none; }
   }
   // 글: reading.json에 주소만 커밋한다. 그 커밋이 '글 가져오기' 워크플로를 깨워 본문을 위키에 넣는다 (1~3분).
   function withReadMeta(items) {
-    return items.filter(it => it && AID.test(it.id || "") && it.url).map(it => {
+    return items.filter(it => it && AID.test(it.id || "")).map(it => {
       const m = READ_META[it.id] || {};
-      let site = m.site || ""; if (!site) try { site = new URL(it.url).hostname.replace(/^www\./, ""); } catch (e) {}
+      let site = m.site || ""; if (!site && it.url) try { site = new URL(it.url).hostname.replace(/^www\./, ""); } catch (e) {}
       return { ...m, ...it, title: m.title || it.title || "", site, status: m.status || "pending" };
     });
   }
@@ -603,9 +605,47 @@ a { color: inherit; text-decoration: none; }
       watchPending();
     }, 15000);
   }
+  // 붙여 넣기: 주소 말고 글이 20자 넘게 들어오면 '붙여 넣은 글'. 따로 한 줄을 차지한 주소는 원문 주소로 쓰고(없어도 된다),
+  // 본문은 읽기 화면(read.html?paste=1)이 서식을 살려 위키에 넣는다. 서버가 못 가져오는 X·LinkedIn·Threads 글도 이렇게 읽는다.
+  const box = document.getElementById("url");
+  let richPaste = null;   // 마지막으로 서식째 붙여 넣은 내용 (글자 수 비교로 아직 칸에 있는지 본다)
+  const grow = () => { box.style.height = "auto"; box.style.height = Math.max(48, box.scrollHeight + 4) + "px"; box.classList.toggle("tall", box.scrollHeight > innerHeight * 0.5); };
+  box.addEventListener("input", grow);
+  box.addEventListener("paste", e => {
+    const cd = e.clipboardData; if (!cd) return;
+    const html = cd.getData("text/html") || "", text = cd.getData("text/plain") || "";
+    richPaste = html && text.trim() ? { html, text } : null;
+  });
+  box.addEventListener("keydown", e => {
+    if (e.key !== "Enter" || e.isComposing) return;
+    if (e.metaKey || e.ctrlKey || (!e.shiftKey && !box.value.includes("\n"))) { e.preventDefault(); document.getElementById("savebox").requestSubmit(); }
+  });
+  function pasted(text) {
+    const lines = (text || "").replace(/\r\n?/g, "\n").split("\n");
+    let url = "";
+    const rest = lines.filter(l => {
+      const t = l.trim().replace(/^<|>$/g, "");
+      if (!t || /\s/.test(t)) return true;
+      const u = normUrl(t);
+      if (u && !url) { url = u; return false; }
+      return true;
+    }).join("\n").replace(/^\s*\n|\n\s*$/g, "");
+    const n = rest.replace(/\s/g, "").length;
+    if (n < 20) return null;
+    const html = richPaste && richPaste.text.replace(/\s/g, "").length >= n * 0.8 ? richPaste.html : "";
+    return { url, text: rest, html };
+  }
   document.getElementById("savebox").addEventListener("submit", async e => {
     e.preventDefault();
     const url = document.getElementById("url"), btn = document.getElementById("save");
+    const draft = pasted(url.value);
+    if (draft) {
+      try { sessionStorage.setItem("feed.pasteDraft", JSON.stringify(draft)); }
+      catch (x) { hint("글이 너무 커서 넘기지 못했습니다: " + x.message, true); return; }
+      url.value = ""; richPaste = null; grow();
+      location.href = "read.html?paste=1";
+      return;
+    }
     const { vids, urls } = parseInput(url.value);
     if (!vids.length && !urls.length) { hint("유튜브 영상이나 글 주소를 찾지 못했습니다.", true); return; }
     btn.disabled = true;
@@ -613,7 +653,7 @@ a { color: inherit; text-decoration: none; }
     if (vids.length) { ok = await addVideos(vids) && ok; if (!urls.length) { tab = "v"; store.set("feed.tab", tab); render(); } }
     if (urls.length) ok = await addArticles(urls) && ok;
     btn.disabled = false;
-    if (ok) url.value = "";
+    if (ok) { url.value = ""; grow(); }
   });
   // 즐겨찾기 버튼·단축어용: index.html?add=<유튜브 또는 글 주소> 로 열면 바로 저장한다
   const addParam = new URLSearchParams(location.search).get("add");

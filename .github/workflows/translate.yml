@@ -1,0 +1,57 @@
+name: 글 번역
+run-name: 글 번역 ${{ inputs.id }}
+
+# 읽기 화면의 "한국어로" 버튼이 부른다. 위키(luke-brain)의 원문을 Gemini로 문단마다 옮겨 raw/web/<이름>.ko.md 로 넣고,
+# 이 공개 저장소의 articles/ID.json 에는 번역본 경로만 남긴다.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "글 ID (12자리)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate-${{ inputs.id }}
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 위키(luke-brain) 받기
+        uses: actions/checkout@v4
+        with:
+          repository: lukeeee73/luke-brain
+          token: ${{ secrets.BRAIN_TOKEN }}
+          path: .brain
+      - name: Gemini가 문단마다 한국어로 + 어려운 표현
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ID: ${{ inputs.id }}
+        run: BRAIN_DIR="$PWD/.brain" python3 translate_article.py "$ID"
+      - name: 피드에 '번역' 표시 (실패해도 번역은 위키에 들어 있음)
+        continue-on-error: true
+        run: python3 build_feed.py
+      - name: 커밋
+        env:
+          ID: ${{ inputs.id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles/ index.html feed.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "글 번역: $ID"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
