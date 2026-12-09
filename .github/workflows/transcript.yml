@@ -25,6 +25,8 @@ jobs:
     if: ${{ (inputs.source || 'home') == 'home' }}
     runs-on: [self-hosted, macOS, home]
     timeout-minutes: 10
+    permissions:
+      contents: read      # 맥북에서 도는 작업에는 레포 쓰기 권한을 주지 않는다
     outputs:
       ok: ${{ steps.fetch.outputs.ok }}
     steps:
