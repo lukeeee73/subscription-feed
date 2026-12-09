@@ -1,0 +1,177 @@
+name: 번역 모델 실험
+run-name: 번역 모델 실험 ${{ inputs.name }}
+# 여러 영상에서 무작위 구간을 뽑아 모델·추론 수준마다 옮기고, 결과와 비용을
+# transcript-compare 브랜치의 experiment/<이름>/ 에 남긴다. 채점은 따로 한다.
+# 페이지가 읽는 transcripts/와 main은 건드리지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "실험 이름 (결과 폴더 이름, 영문 소문자·숫자·-)"
+        required: false
+        default: "exp1"
+        type: string
+      video_ids:
+        description: "영상 ID (쉼표로 구분). 영어 자막이 없는 영상은 빠진다"
+        required: false
+        default: "-c2zvob2TN0,1NHPDzpfR6Y,f-D4266zN_U,ivoLGbfgwlc,oXqDllZfe5g"
+        type: string
+      conditions:
+        description: "조건 (쉼표로 구분): 모델-추론수준[-old][-r2]"
+        required: false
+        default: "haiku-low,haiku-medium,haiku-high,haiku-max,sonnet-low,sonnet-medium,sonnet-high,haiku-medium-r2,haiku-medium-old,sonnet-medium-old"
+        type: string
+      passages:
+        description: "영상마다 뽑는 구간 수"
+        required: false
+        default: "4"
+        type: string
+      minutes:
+        description: "구간 길이 (분)"
+        required: false
+        default: "4"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: transcript-experiment
+  cancel-in-progress: false
+jobs:
+  captions:
+    runs-on: [self-hosted, macOS, home]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fetch_captions.py
+          sparse-checkout-cone-mode: false
+      - name: 유튜브 자막 받기 (집 인터넷)
+        env:
+          VIDEO_IDS: ${{ inputs.video_ids }}
+        run: |
+          VENV="$HOME/.subscription-feed-venv"
+          [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
+          "$VENV/bin/pip" install -q --disable-pip-version-check youtube-transcript-api==1.2.5
+          rm -rf caps && mkdir caps
+          set -f
+          ok=0
+          for id in $(printf '%s' "$VIDEO_IDS" | tr ',' ' '); do
+            if ! printf '%s\n' "$id" | grep -Eq '^[A-Za-z0-9_-]{11}$'; then
+              echo "::warning::영상 ID가 아닙니다: $id"; continue
+            fi
+            if "$VENV/bin/python" fetch_captions.py "$id" "caps/$id.json"; then
+              ok=$((ok + 1))
+            else
+              echo "::warning::$id: 자막을 못 받았습니다"; rm -f "caps/$id.json"
+            fi
+            sleep 3
+          done
+          [ "$ok" -gt 0 ]
+      - uses: actions/upload-artifact@v4
+        with:
+          name: captions
+          path: caps/
+          retention-days: 1
+
+  prepare:
+    needs: captions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      conditions: ${{ steps.conditions.outputs.json }}
+    steps:
+      - name: 조건 목록
+        id: conditions
+        env:
+          CONDITIONS: ${{ inputs.conditions }}
+        run: |
+          python3 -c 'import json,os,re; c=list(dict.fromkeys(x.strip() for x in os.environ["CONDITIONS"].split(",") if re.fullmatch(r"(haiku|sonnet|opus)-(low|medium|high|xhigh|max)(-old)?(-r\d)?", x.strip()))); assert c, "조건이 없습니다"; print("json=" + json.dumps(c))' >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: captions
+          path: caps
+      - run: pip install anthropic==2.16.0
+      - name: 화자·주제 정하고 구간 뽑기
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          EXP_PASSAGES: ${{ inputs.passages }}
+          EXP_MINUTES: ${{ inputs.minutes }}
+        run: python3 experiment.py prepare caps prep
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prepared
+          path: prep/passages.json
+          retention-days: 7
+
+  run:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        condition: ${{ fromJSON(needs.prepare.outputs.conditions) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared
+          path: prep
+      - run: pip install anthropic==2.16.0
+      - name: ${{ matrix.condition }}
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          CONDITION: ${{ matrix.condition }}
+        run: python3 experiment.py run prep "$CONDITION" "out/$CONDITION.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ matrix.condition }}
+          path: out/${{ matrix.condition }}.json
+          retention-days: 7
+
+  save:
+    needs: [prepare, run]
+    if: ${{ !cancelled() && needs.prepare.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: captions
+          path: results/captions
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared
+          path: results
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: results/out
+      - name: transcript-compare 브랜치에 커밋
+        env:
+          NAME: ${{ inputs.name }}
+        run: |
+          printf '%s\n' "$NAME" | grep -Eq '^[a-z0-9][a-z0-9-]{0,30}$' || { echo "실험 이름이 틀렸습니다"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin transcript-compare >/dev/null; then
+            git fetch -q origin transcript-compare && git checkout -q -B transcript-compare FETCH_HEAD
+          else
+            git checkout -q --orphan transcript-compare && git rm -rqf . && git clean -fdq -e results
+          fi
+          mkdir -p "experiment/$NAME"
+          cp -R results/. "experiment/$NAME/"
+          git add experiment/
+          git commit -m "번역 모델 실험: $NAME"
+          git push origin transcript-compare

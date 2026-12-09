@@ -310,6 +310,7 @@ CLAUDE_PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0
 FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}
 
 _client = None
+usage_hook = None   # experiment.py가 호출마다 쓴 토큰을 구간별로 따로 셀 때 건다
 
 
 def claude_client():
@@ -335,6 +336,8 @@ def ask(system, user, schema, effort, max_tokens):
     usage_total["calls"] += 1
     usage_total["input_tokens"] += msg.usage.input_tokens
     usage_total["output_tokens"] += msg.usage.output_tokens
+    if usage_hook:
+        usage_hook(msg)
     if any(getattr(e, "type", "") == "fallback_message" for e in (getattr(msg.usage, "iterations", None) or [])):
         usage_total["fallbacks"] = usage_total.get("fallbacks", 0) + 1
         print(f"  (거절 후 대체 모델 {msg.model}가 처리)")
