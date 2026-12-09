@@ -1,5 +1,5 @@
 name: 대본 만들기
-run-name: 대본 만들기 ${{ inputs.video_id }}
+run-name: 대본 만들기 ${{ inputs.video_id }} (${{ inputs.source || 'home' }})
 on:
   workflow_dispatch:
     inputs:
@@ -7,13 +7,57 @@ on:
         description: "유튜브 영상 ID (11자리)"
         required: true
         type: string
+      source:
+        description: "home = 집 맥북이 자막을 받고 Claude가 번역 / gemini = Gemini가 영상을 직접 듣기 (맥북이 꺼져 있을 때)"
+        required: false
+        default: home
+        type: choice
+        options: [home, gemini]
 permissions:
   contents: write
 concurrency:
   group: transcript-${{ inputs.video_id }}
   cancel-in-progress: false
 jobs:
+  # 1) 집 맥북(self-hosted runner)에서 유튜브 자막만 받는다. API 키는 맥북에 두지 않는다.
+  #    맥북이 꺼져 있으면 이 작업은 대기열에서 기다린다 → 페이지에서 취소하고 Gemini로 다시 요청.
+  captions:
+    if: ${{ (inputs.source || 'home') == 'home' }}
+    runs-on: [self-hosted, macOS, home]
+    timeout-minutes: 10
+    permissions:
+      contents: read      # 맥북에서 도는 작업에는 레포 쓰기 권한을 주지 않는다
+    outputs:
+      ok: ${{ steps.fetch.outputs.ok }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fetch_captions.py
+          sparse-checkout-cone-mode: false
+      - name: 유튜브 자막 받기 (집 인터넷)
+        id: fetch
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          VENV="$HOME/.subscription-feed-venv"
+          [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
+          "$VENV/bin/pip" install -q --disable-pip-version-check youtube-transcript-api==1.2.5
+          if "$VENV/bin/python" fetch_captions.py "$VIDEO_ID" captions.json; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: steps.fetch.outputs.ok == 'true'
+        with:
+          name: captions
+          path: captions.json
+          retention-days: 1
+
+  # 2) GitHub 서버에서 번역. 자막이 있으면 Claude, 없으면 Gemini가 영상을 직접 듣는다.
   make:
+    needs: captions
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -21,11 +65,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Gemini가 영상을 듣고 한국어 전문 → 주제 나누기
+      - name: 집 맥북이 받은 자막 가져오기
+        if: needs.captions.outputs.ok == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: captions
+      - name: 패키지 설치
+        if: needs.captions.outputs.ok == 'true'
+        run: pip install anthropic==2.16.0
+      - name: 자막 → Claude로 주제 나누기 · 한국어 전문 (자막이 없으면 Gemini가 영상을 듣기)
         env:
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TRANSCRIPT_MODEL: ${{ vars.TRANSCRIPT_MODEL }}
           VIDEO_ID: ${{ inputs.video_id }}
-        run: python3 make_transcript.py "$VIDEO_ID"
+        run: |
+          if [ -f captions.json ]; then
+            python3 make_transcript.py "$VIDEO_ID" captions.json
+          else
+            python3 make_transcript.py "$VIDEO_ID"
+          fi
       - name: 피드에 '대본 있음' 표시 (실패해도 대본은 저장)
         continue-on-error: true
         run: python3 build_feed.py
@@ -33,6 +92,7 @@ jobs:
         env:
           VIDEO_ID: ${{ inputs.video_id }}
         run: |
+          rm -f captions.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add transcripts/ index.html feed.json

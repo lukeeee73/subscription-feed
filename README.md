@@ -74,12 +74,14 @@ sequenceDiagram
   actor L as 나 (브라우저)
   participant P as watch.html
   participant A as GitHub Actions<br/>transcript.yml
-  participant G as Gemini API<br/>gemini-4-neon
+  participant M as 집 맥북<br/>self-hosted runner
+  participant C as Claude API<br/>claude-opus-5-5
   participant W as luke-brain
   L->>P: 대본 만들기 클릭 (피드의 ⋯ 또는 영상 화면)
-  P->>A: workflow_dispatch (video_id)
-  A->>G: 영상 URL을 20분씩 → 듣고 바로 한국어 전문 (문장마다 시간, 군말만 제거, 요약 없음)
-  A->>G: 한국어 전문 전체 → 화자 이름과 주제 경계
+  P->>A: workflow_dispatch (video_id, source=home)
+  M->>A: 일 가져가기 → 집 인터넷으로 유튜브 자막 받기 → 자막 파일 올리기
+  A->>C: 자막 전체 → 화자와 주제 경계
+  A->>C: 주제마다 → 한국어 전문 (문장마다 시간, 군말만 제거, 요약 없음)
   A->>P: transcripts/ID.json 커밋
   L->>P: 대본 문장을 드래그 → 하이라이트 / 메모 / 여기까지 읽음
   L->>P: 대목 메모와 전체 생각 작성 → 저장
@@ -88,6 +90,7 @@ sequenceDiagram
 ```
 
 - 읽는 순서: 1번에서 시작해 위에서 아래로.
+- 3에서 자막을 못 받으면(자막 없는 영상) 4·5 대신 Gemini가 영상을 직접 듣고 옮깁니다. 맥북이 꺼져 있으면 3이 대기에서 멈춰 있으니, 영상 화면의 **Gemini로 다시 만들기**를 누르세요. 자세한 것은 아래 **대본 만드는 길**.
 - 대본(`transcripts/`)과 메모(`notes/`)는 이 공개 레포에 저장되어 누구나 볼 수 있습니다. 토큰이 없는 방문자에게는 메모가 읽기 전용으로 보입니다.
 - **하이라이트와 대목 메모**: 대본에서 문장을 드래그하면 메뉴가 뜹니다. 맨 앞의 **색 세 칸**(회색 · 모래 · 안개, 모두 옅은 색이라 글자는 검정 그대로 읽힘)을 누르면 그 색으로 칠하고, **메모**는 그 문단 바로 아래에 내 생각을 적는 칸을 엽니다(마지막에 고른 색). 메모를 비워 두면 하이라이트만 남습니다. 메모가 붙은 문장에는 검은 밑줄이 붙습니다. 칠한 문장을 누르면 “색 · 메모 · 연결 · 지우기” 메뉴가 뜨고, 같은 범위를 다시 칠하면 색만 바뀝니다. 여러 문장을 드래그했을 때도 겹치는 표시를 “하이라이트 지우기”로 한 번에 지울 수 있습니다.
 - **하이라이트 연결**: 핵심 주장과 그 이유처럼 떨어져 있는 대목을 묶어 생각을 씁니다.
@@ -157,10 +160,11 @@ flowchart TB
 - 흐름 메모는 **저장**을 눌러야 남고, 위키 문서의 `## 내 생각` 끝에 들어갑니다(빼려면 그 카드의 **위키에 넣지 않기**).
 - ⏱ 버튼에서 목표, 시간, 나가면 멈춤, 끝나면 영상 멈춤, 확인 간격(끔·3·5·10분)을 바꿀 수 있습니다.
 
-### 필요한 비밀값 2개
+### 필요한 비밀값 3개
 
 | 무엇 | 어디에 | 이름 | 권한 |
 |---|---|---|---|
+| Claude API 키 ([Claude Console](https://platform.claude.com/settings/keys)) | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `CLAUDE_API_KEY` | — |
 | Gemini API 키 ([Google AI Studio](https://aistudio.google.com/apikey)) | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `GEMINI_API_KEY` | — |
 | GitHub fine-grained 토큰 | 처음 뜨는 "주인 인증" 창 (이 브라우저에만 저장) | — | 저장소: `subscription-feed`, `luke-brain` / Contents: 읽기·쓰기 / Actions: 읽기·쓰기 |
 
@@ -199,15 +203,61 @@ flowchart LR
   T -->|"탭 닫기 · 자동 잠금 · 🔒 잠그기"| X["4. 토큰 사라짐"]
 ```
 
-유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 대부분 막습니다. 그래서 유튜브 자막은 쓰지 않고, Gemini가 영상 URL을 직접 듣고 바로 한국어로 옮깁니다. 구글이 영상을 직접 읽기 때문에 막히지 않습니다.
+## 대본 만드는 길: 집 맥북 + Claude (기본), Gemini (대체)
+
+유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 막습니다. 그래서 **자막 받기만 집 맥북에서** 하고, 번역은 GitHub 서버에서 Claude가 합니다. 맥북은 GitHub Actions의 **self-hosted runner**로 등록해 둡니다.
+
+```mermaid
+flowchart TD
+  A["1 대본 만들기 클릭<br/>source = home"] --> B{"2 집 맥북 runner가 켜져 있나"}
+  B -->|"켜져 있음"| C["3 맥북이 일을 가져가<br/>집 인터넷으로 유튜브 자막 받기"]
+  B -->|"꺼져 있음: 대기에서 멈춤"| G0["2-A 영상 화면에서 Gemini로 다시 만들기<br/>(맥북 작업 취소 → source = gemini)"]
+  C -->|"자막 있음"| D["4 GitHub 서버: Claude가<br/>화자·주제 나누기 → 주제별 한국어 전문"]
+  C -->|"자막 없음"| G["3-A GitHub 서버: Gemini가<br/>영상을 직접 듣고 한국어 전문"]
+  G0 --> G
+  D --> E["5 transcripts/ID.json 커밋"]
+  G --> E
+```
+
+- 읽는 순서: 1에서 시작해 아래로. 2-A와 3-A는 Gemini로 넘어가는 갈래입니다.
+- 맥북이 GitHub에 먼저 연결해 일을 가져갑니다. 공유기 포트를 열거나 원격 접속을 쓰지 않습니다. 사지방 PC는 지금처럼 이 페이지(GitHub)와만 통신합니다.
+- 맥북에는 API 키가 없습니다. 맥북에서 도는 코드는 `fetch_captions.py` 하나입니다.
 
 ### 모델과 비용
 
-- `gemini-4-neon` 하나로 합니다(`GEMINI_MODEL`로 변경). 영상을 20분씩 4개 구간까지 동시에 보내고, 저해상도·20초에 한 장면만 보며 소리 위주로 읽습니다.
-- 구간마다 받아쓰기와 번역을 한 번에 합니다. 짧은 문장, 군말 제거, 괄호 영어 최소화. 문장마다 시작 시간이 붙습니다.
-- 그다음 한국어 전문 전체를 한 번 더 보내 화자 이름과 주제를 영상 전체 기준으로 정합니다. 이 단계는 생각을 적게(`SEGMENT_THINKING=low`) 해서 몇 센트로 끝납니다.
-- 44분 영상 기준 약 $0.9 (입력 $3 · 출력 $15 / 100만 토큰, 생각 토큰은 출력으로 청구). 실제 사용량과 금액은 Actions 로그 마지막 줄과 `transcripts/ID.json`의 `usage`에 남습니다.
-- 이미 만든 대본(Opus로 만든 것)은 그대로 둡니다. 다시 만들려면 영상 화면의 **대본 다시 만들기**를 누르세요. 메모는 시간으로 다시 찾아 붙습니다.
+| 길 | 모델 (100만 토큰당 입력 · 출력) | 44분 영상 | 1~2시간 영상 |
+|---|---|---|---|
+| 집 맥북 + Claude (기본) | `claude-opus-5-5` ($4 · $20) | 약 $0.5 (추정) | 약 $1~1.5 (추정) |
+| 같은 길, 모델만 Sonnet | `claude-sonnet-5-5` ($2 · $10) | 약 $0.25 (추정) | 약 $0.5~0.8 (추정) |
+| Gemini가 영상을 직접 듣기 (대체) | `gemini-4-neon` ($3 · $15) | 약 $0.9 | $1.5~1.7 (실측) |
+
+- 모델 바꾸기: 레포 Settings → Secrets and variables → Actions → **Variables** 탭 → `TRANSCRIPT_MODEL` = `claude-sonnet-5-5`. 비워 두면 `claude-opus-5-5`.
+- Claude 길은 자막 전체를 한 번 보내 화자와 주제를 정하고(`SEGMENT_EFFORT=high`), 주제마다 12분 분량씩 4개를 동시에 한국어로 옮깁니다(`TRANSLATE_EFFORT=medium`). 거절되면 서버가 다른 모델로 다시 돌립니다.
+- Gemini 길은 영상을 20분씩 4개 구간까지 동시에 보내 듣고 바로 옮긴 뒤, 전문 전체로 화자와 주제를 정합니다.
+- 실제 사용량과 금액은 Actions 로그 마지막 줄과 `transcripts/ID.json`의 `usage`에 남습니다. 어느 길로 만들었는지는 `source.via`(`captions` / `video`)와 `model`에 남습니다.
+- 이미 만든 대본은 그대로 둡니다. 다시 만들려면 영상 화면의 **대본 다시 만들기**를 누르세요. 메모는 시간으로 다시 찾아 붙습니다.
+
+### 집 맥북을 runner로 등록하기 (처음 한 번)
+
+1. **python3 준비**: 터미널에서 `python3 --version`. 없으면 `xcode-select --install` (git도 같이 설치됩니다).
+2. **runner 받기**: 이 레포 **Settings → Actions → Runners → New self-hosted runner** → **macOS**, 칩에 맞게 **ARM64**(Apple 칩) 또는 **x64**(Intel). 화면의 Download 명령을 터미널에 그대로 붙여 넣습니다.
+3. **등록**: 화면의 Configure 명령(`./config.sh --url … --token …`) 끝에 ` --labels home --name mac-home`을 붙여 실행합니다. 나머지 질문은 Enter.
+4. **서비스로 켜 두기** (재부팅해도 다시 켜짐): 같은 폴더에서 `./svc.sh install` 다음 `./svc.sh start`.
+5. **확인**: Settings → Actions → Runners에 `mac-home`이 **Idle**로 보이면 끝. 영상 하나로 대본 만들기를 눌러 첫 작업이 맥북에서 도는지 봅니다. 첫 실행 때 `~/.subscription-feed-venv`에 자막 패키지를 설치합니다.
+
+맥북이 잠들면 runner도 멈춥니다.
+
+- 시스템 설정 → 배터리(또는 에너지) → 옵션 → 전원 어댑터에 연결되어 있을 때 **디스플레이가 꺼져 있을 때 자동으로 잠자기 방지** 켜기.
+- 덮개를 닫아 두려면 전원에 연결한 채 터미널에서 `sudo pmset -c disablesleep 1` (되돌리기: `sudo pmset -c disablesleep 0`). 덮개를 열어 두면 필요 없습니다.
+- runner를 멈추거나 지우려면 그 폴더에서 `./svc.sh stop` · `./svc.sh uninstall`, 그다음 Settings → Actions → Runners에서 지웁니다.
+
+### 공개 레포에서 runner를 안전하게
+
+공개 레포의 self-hosted runner에는 **남이 보낸 PR의 워크플로가 내 맥북에서 돌 위험**이 있습니다.
+
+- Settings → Actions → General → **Fork pull request workflows from outside collaborators** → **Require approval for all outside collaborators**를 꼭 켭니다. 남의 PR 워크플로는 내가 승인해야만 돕니다.
+- 맥북 작업(`captions`)은 주인만 누를 수 있는 `workflow_dispatch`로만 돌고, `fetch_captions.py`만 받아 실행합니다. 남의 PR에 `runs-on: [self-hosted, …]`가 보이면 승인하지 마세요.
+- 더 안전하게 하려면 맥에 runner 전용 사용자 계정을 만들어 그 계정에서 등록하세요. 다만 그 계정이 로그인되어 있어야 서비스가 돕니다.
 
 ## 참고
 
