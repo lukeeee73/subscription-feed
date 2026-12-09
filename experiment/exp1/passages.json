@@ -1,0 +1,2149 @@
+{
+ "seed": "20261209",
+ "passagesPerVideo": 4,
+ "passageSeconds": 240,
+ "segmentModel": "claude-sonnet-5-5",
+ "videos": [
+  {
+   "id": "-c2zvob2TN0",
+   "title": "Elon Musk on God, AI and the Future of Humanity",
+   "channel": "Tablet Magazine",
+   "source": {
+    "language": "en",
+    "languageName": "English (auto-generated)",
+    "generated": true,
+    "via": "captions"
+   },
+   "minutes": 59,
+   "speakers": [
+    {
+     "name": "일론 머스크",
+     "role": "게스트"
+    },
+    {
+     "name": "리엘 라이보비츠",
+     "role": "진행자"
+    }
+   ],
+   "usage": {
+    "input_tokens": 20033,
+    "output_tokens": 623,
+    "usd": 0.0463
+   }
+  },
+  {
+   "id": "1NHPDzpfR6Y",
+   "title": "Recursive self-improvement has started",
+   "channel": "Dwarkesh Patel",
+   "source": {
+    "language": "en",
+    "languageName": "English",
+    "generated": false,
+    "via": "captions"
+   },
+   "minutes": 44,
+   "speakers": [
+    {
+     "name": "드와케시 파텔",
+     "role": "진행자"
+    }
+   ],
+   "usage": {
+    "input_tokens": 15538,
+    "output_tokens": 580,
+    "usd": 0.0369
+   }
+  },
+  {
+   "id": "f-D4266zN_U",
+   "title": "Mr. Amodei, tear down this wall",
+   "channel": "Dwarkesh Patel",
+   "source": {
+    "language": "en",
+    "languageName": "English (auto-generated)",
+    "generated": true,
+    "via": "captions"
+   },
+   "minutes": 24,
+   "speakers": [
+    {
+     "name": "드와케시 파텔",
+     "role": "진행자"
+    },
+    {
+     "name": "에게 에어달",
+     "role": "게스트(클립 인용)"
+    }
+   ],
+   "usage": {
+    "input_tokens": 8560,
+    "output_tokens": 405,
+    "usd": 0.0212
+   }
+  },
+  {
+   "id": "ivoLGbfgwlc",
+   "title": "This 1994 essay foreshadowed the math conversation today, with Toby Hendy  | 3b1b Podcast",
+   "channel": "Grant Sanderson",
+   "source": {
+    "language": "en",
+    "languageName": "English (auto-generated)",
+    "generated": true,
+    "via": "captions"
+   },
+   "minutes": 79,
+   "speakers": [
+    {
+     "name": "그랜트 샌더슨",
+     "role": "진행자"
+    },
+    {
+     "name": "토비 헨디",
+     "role": "게스트"
+    }
+   ],
+   "usage": {
+    "input_tokens": 26148,
+    "output_tokens": 1354,
+    "usd": 0.0658
+   }
+  },
+  {
+   "id": "oXqDllZfe5g",
+   "title": "Sam Altman on Why The Future is Getting Harder to Predict",
+   "channel": "a16z",
+   "source": {
+    "language": "en",
+    "languageName": "English (auto-generated)",
+    "generated": true,
+    "via": "captions"
+   },
+   "minutes": 46,
+   "speakers": [
+    {
+     "name": "샘 올트먼",
+     "role": "게스트"
+    },
+    {
+     "name": "마크 앤드리슨",
+     "role": "진행자"
+    },
+    {
+     "name": "벤 호로위츠",
+     "role": "진행자"
+    }
+   ],
+   "usage": {
+    "input_tokens": 15231,
+    "output_tokens": 534,
+    "usd": 0.0358
+   }
+  }
+ ],
+ "passages": [
+  {
+   "pid": "-c2zvob2TN0.1",
+   "video": "-c2zvob2TN0",
+   "start": 583,
+   "end": 814,
+   "topic": "AI 숭배와 시뮬레이션 가설",
+   "words": 716,
+   "context": [
+    [
+     526,
+     ">> Does that trouble you? Excite you? >> I mean, my observation is people will worship practically anything. Or at least there's a long list of things people will worship. Especially if it's like super intelligence, it's going to seem probably somewhat godlike. So"
+    ],
+    [
+     542,
+     "some people will worship it. >> One of the things that I've heard you say which I'm incredibly obsessed with because I feel very similarly is the notion that it is quite possible that we are living in a some sort of simulation."
+    ],
+    [
+     557,
+     "And I've heard you say once that if you could ask the creator of the simulation one question, it would be something like what's outside the simulation? Is that still the question?"
+    ],
+    [
+     568,
+     ">> Yeah. I I'd be curious. I mean, it might be quite boring actually. Like if you accept the possibility that we're in a simulation, then it's like, well, what level of simulation are we in? Are we in what layer? Because we're making a simulation like in this reality which we believe is"
+    ]
+   ],
+   "lines": [
+    [
+     583,
+     "reality, and it might be, we create increasingly precise simulations. So in the form of video games or or movies or the science and engineering simulations where we try to simulate the beginning of the universe at SpaceX and"
+    ],
+    [
+     599,
+     "Tesla, we simulate the aerodynamics of the rockets and the cars with very high accuracy. And you obviously you know a lot about video games. So look at the progression of video games from Pong which where you have just or rectangles and a little square that you"
+    ],
+    [
+     612,
+     ">> to hyper-photorealistic. >> Yes. In our lifetime, it's gone from primitive little blocks to photorealistic simulations with millions of people playing simultaneously. Now, if that trend continues, then those games will be out of fidelity"
+    ],
+    [
+     628,
+     "that's indistinguishable from from the reality that we see with our eyes. And there are millions of these games happening simultaneously. And at some point, you could probably do full sensory with it some kind of brain-machine interface,"
+    ],
+    [
+     642,
+     "you could you could achieve complete sensory input. Everything we sense is actually an electrical signal. So, there's a neuron that is whether it's sight, smell, touch, whatever, taste, these are actually all electrical"
+    ],
+    [
+     657,
+     "signals. So, if you trigger the right electrical signals, you can, you know, taste vinegar type of thing or remember a face type of thing. It's it's though like these things that are that"
+    ],
+    [
+     671,
+     "that we think are very primal things are all at the end of the day electrical signals. So, the the thought experiment of what if we were just a brain in a vat is actually our reality. We are a brain in a vat. Vat is our skull."
+    ],
+    [
+     686,
+     ">> And so, if we met whoever put us there, is the question what outside or is the question why are we here? What's the purpose of the simulation?"
+    ],
+    [
+     695,
+     ">> Yeah, I think it would be it would certainly be quite interesting to have a conversation with the simulators if they exist. But the the reason I think the simulation that the world outside a simulation might be more boring than than than what we're experiencing is that when we make"
+    ],
+    [
+     711,
+     "simulations like games and movies, they're a distillation of what is most interesting about our reality. And therefore, if that's true and and it's sort of simulations all the way up and down, then um, then these sort of the next level up in the simulation,"
+    ],
+    [
+     727,
+     "or in the layers of simulations, would be um a lot more boring than than than what, what we have; because when we create simulations, we distill what is most interesting about our reality."
+    ],
+    [
+     740,
+     "So it might just be quite boring. >> The one level above us. >> Yeah, and then level above us and maybe it's even more boring beyond that. Like you can think of, like, when we create a simulation of, like, an action movie, that they'll spend they might spend two years making that, that action movie and,"
+    ],
+    [
+     756,
+     "uh, use thousands of people and the special effects. And but, if you actually see an, an action movie being shot and I've seen many of them being shot."
+    ],
+    [
+     766,
+     "I, I've, I've been in some of them like in Iron Man two I was it. So it's, it's quite slow and tedious and the special effects aren't there so you're just what, what you see is people wearing silly outfits in front of a green"
+    ],
+    [
+     779,
+     "screen. And it, it, it doesn't, it's not the same thing and then doing 12 takes. But when you, when you distill that down that two years of shooting with thousands of people to two hours in a movie theater it's, it's really good. So that, that's why I think"
+    ],
+    [
+     794,
+     "uh, the, the, the, the next level up for the simulation if, if, if such a thing exists might be quite boring."
+    ],
+    [
+     801,
+     ">> So our reality here is the highlight reel? >> Uh, yes and probably yes. And then I think well, okay so well how many layers down of the simulation could you potentially have?"
+    ],
+    [
+     814,
+     "And if, if it is the case that any given level in simulation must be more more complex than the, than the layer down then eventually you'll get to the one bit universe where everything is either awesome or"
+    ]
+   ]
+  },
+  {
+   "pid": "-c2zvob2TN0.2",
+   "video": "-c2zvob2TN0",
+   "start": 1037,
+   "end": 1273,
+   "topic": "신의 형상과 옵티머스, 인간의 손",
+   "words": 841,
+   "context": [
+    [
+     983,
+     "If you don't believe in the imago dei, if you don't believe we were created in the image of God, etc., on what grounds can we seriously defend and say, well, you know, human consciousness is superior to a really advanced artificial intelligence?"
+    ],
+    [
+     999,
+     ">> No, we might very well be created in the image of God. Uh good chance we are, in fact. Um I mean you look at Optimus and um we're making Optimus to be like a you know, humanoid."
+    ],
+    [
+     1012,
+     "It's it's a it's in the shape of a human. Now now it turns out actually humanoid shape is really quite good for a lot of things."
+    ],
+    [
+     1020,
+     "Um the human hand especially is is is is a a really incredible Human hands are incredible. If you it's like when you you start to understand why did why did Da Vinci paint the human hand so many times?"
+    ]
+   ],
+   "lines": [
+    [
+     1037,
+     "Because it's the human hand is is incredible. Our fine motor skills are are amazing and and vastly better than any other animal. There's nothing remotely comparable. It's not just opposable thumbs. It's it's it's our we can do tiny movements with our hands"
+    ],
+    [
+     1052,
+     "that no other creature can do. And so we're creating Optimus in our image. And and so are we I guess to Optimus we are the gods."
+    ],
+    [
+     1064,
+     ">> You think it is likely that whoever created us created us to look kind of like that and the same >> Yeah, I think there's a good chance that's the case."
+    ],
+    [
+     1073,
+     ">> Let let's dive a bit deeper in into this human question. Um I have a big question and I don't mean it in this kind of like, you know, drunken grad student, 2:00 a.m., everyone's had a little bit too much. Um my question is >> of fun at times, you know."
+    ],
+    [
+     1087,
+     ">> It's very fun at times until you actually have the ability to create [laughter] these things at which point it becomes terrifying. My question is what is human? We tend to think about this often as a sort of binary between like, oh, there's human and then machine or robot. But we look right now, we see"
+    ],
+    [
+     1103,
+     "incredible things; like where's a person with, for example, you know, Neuralink device? You know, is that person on the spectrum and? And even more troubling, like right now, we have this ability, for example, to use artificial sperm and artificial egg and create a thing that"
+    ],
+    [
+     1117,
+     "looks like us but has no human DNA. Is that human? Where's the cutoff point that you would say no I'm sorry you're out of this club?"
+    ],
+    [
+     1126,
+     ">> It's it's it's it's pretty much impossible to have DNA that produces a human without it being human human like DNA. I mean it's it's got to be maybe it can be different in a few ways but not very many ways with like like DNA is a it's it's a it's a program. It's it's a"
+    ],
+    [
+     1141,
+     "it's like you know yeah it's like firmware or something it's it's going to produce a creature."
+    ],
+    [
+     1148,
+     "I mean I actually think about the the fact that we decompress from a single cell as as being that that that's just an incredible thing that we started as one cell and look how far we've come."
+    ],
+    [
+     1160,
+     "And people should be quite quite pleased with the fact that that they've they've you know gone from one cell to 35 trillion cells."
+    ],
+    [
+     1170,
+     "Like everyone's a huge overachiever on this front you know. Like everyone's a cellular billionaire. Very few sperm actually make it."
+    ],
+    [
+     1179,
+     "So everyone's everyone is everyone is a lucky sperm because the the number of sperm that make it are very small. >> Back to the question of where you draw the line of what is human? Do you see it as a spectrum or do you see it as a binary?"
+    ],
+    [
+     1191,
+     ">> I mean I see DNA as a as a program that results in a in a biological creature that's quite precise. You don't it's see humans that have like you know hands growing out of their"
+    ],
+    [
+     1204,
+     "heads or 27 eyes or you know it's it's quite precise. I mean right down to the eyebrows and you know fingernails like like tiny little things you know."
+    ],
+    [
+     1215,
+     ">> But if I could for example take something like CRISPR and basically engineer every aspect of a person is uh the thing am I looking at it still a human being?"
+    ],
+    [
+     1225,
+     ">> Uh is this like some DNA of Theseus? >> The ship of Theseus of people. >> For a replace each of your ACDG sequences."
+    ],
+    [
+     1232,
+     ">> With some optimized >> it Is it still Is it still a human? >> Right. >> If it results in someone that is indistinguishable from a human when you when you talk to them, interact with them, then uh yeah, they're still a human. If you can't like test someone to determine if they're not human and they pass all"
+    ],
+    [
+     1247,
+     "human tests, you know, like Void Kamp or something. It's great movie. It doesn't make sense, but I I do love Blade Runner. If you don't think about it too much. It's like send them through a metal detector, you know. What about an MRI machine? It's like what is it to figure this out, guys?"
+    ],
+    [
+     1260,
+     ">> Well, you look at the purple glint in their eyes and then you know which one is a replicant. >> no. It's It's like what do you need to like to to to test pupil dilation. It's like >> what's what's what's your equivalent of the Turing test? What's the Musk test to determine human versus robot?"
+    ],
+    [
+     1273,
+     ">> I mean a lot a lot of people seem like NPCs. At least their dialogue tree is quite limited. So I'm like but they're they're you know they have they're definitely human, but they they just have like NPC level dialogue trees. They stay in"
+    ]
+   ]
+  },
+  {
+   "pid": "-c2zvob2TN0.3",
+   "video": "-c2zvob2TN0",
+   "start": 2271,
+   "end": 2500,
+   "topic": "설명할 수 없는 경험: 암흑물질과 외계인",
+   "words": 777,
+   "context": [
+    [
+     2227,
+     "something that just left you feeling like huh? >> I'm trying to Is there been like a Like Like some sort of um spiritual experience?"
+    ],
+    [
+     2236,
+     "What do you mean? >> Something that your engineer mind said like I cannot perceive of a kind of a mechanical explanation, a kind of Well, if I could only have a better predictive model, I would surely understand what this thing that just happened or this"
+    ],
+    [
+     2251,
+     "thing that I'm just feeling is or was. >> Well, I am um troubled by dark matter and dark energy um and also by the Fermi paradox of where are the aliens."
+    ],
+    [
+     2265,
+     "Maybe they're evidence for the simulation and that it would just It would just take more compute to simulate aliens. >> Right."
+    ]
+   ],
+   "lines": [
+    [
+     2271,
+     ">> Um, and you know, maybe dark matter is a bug in the simulation."
+    ],
+    [
+     2278,
+     "Like, in a, like in a, in a video game, you you, It's very easy to paint a starfield in the sky. Um, but if they weren't thinking about it, and, like, maybe the creatures in the video game started looking at the stars and trying to get higher resolution on, on what you just meant to be like"
+    ],
+    [
+     2293,
+     "kind of decorations, then, um, and they start wondering, \"Wait a second, those stars aren't behaving like\" >> all there is?"
+    ],
+    [
+     2300,
+     ">> Well, the stars aren't behaving like you think they should. Like they're not they're in the They're moving at the wrong speed or in the wrong position."
+    ],
+    [
+     2308,
+     "So we don't have good explanation for dark matter, dark energy or the aliens like where are the aliens. >> So you would be spooked by thinking that maybe the stars aren't moving like we think they should if we had the ability to really kind of"
+    ],
+    [
+     2323,
+     "expand their resolution enough. >> The stars are far enough away so as to make make the rendering difficulty of the simulation easier."
+    ],
+    [
+     2333,
+     "Um, if they were closer then you you'd have to spend a lot more effort rendering. Like I think of it like in reverse of like, well how hard would it be to create a simulation with this level of fidelity in a video game?"
+    ],
+    [
+     2344,
+     "If you move the stars far enough away then you you greatly reduce the rendering difficulty. But I I haven't I wouldn't say that I've had like a uh mysterious epiphany."
+    ],
+    [
+     2356,
+     "Not yet anyway. People ask me if if I've you know, if I've seen any evidence of aliens."
+    ],
+    [
+     2364,
+     "And I think if anyone would know about that it would be me. So I mean I have 11,000 satellites up there. And and we've not once had to maneuver around an alien spaceship. And I've asked people on my team, have you ever heard of any Have you seen any evidence of aliens?"
+    ],
+    [
+     2379,
+     "Nobody's seen any evidence of aliens. So I'm like, huh. They I mean they just could be really subtle."
+    ],
+    [
+     2387,
+     "Or we're just kind of it's kind of pointless. Maybe we're just too primitive, you know, for them to visit us. You know, maybe maybe it's it's like they passed by our solar system and and you know, they maybe casually observe us in the way that we would casually"
+    ],
+    [
+     2401,
+     "observe um from a ship in the ocean as we pass by an island with some chimpanzees. You're like, oh some chimpanzees on the island. No point in talking to them obviously."
+    ],
+    [
+     2410,
+     ">> creatures are too violent, violent to even stop here. >> can't really talk to chimpanzees, you know. It's kind of pointless. Uh >> They're they're going to hurl feces at you."
+    ],
+    [
+     2417,
+     ">> Yeah, they're exactly. Eat your face off and >> Oh. >> do do crazy stuff. I something I haven't experienced like wonder, you know, or like amazement or awe."
+    ],
+    [
+     2427,
+     "Or certainly experienced all these things. But has has any one of them been like, oh wow, this is a profound spiritual thing. I'm like, not yet. Maybe maybe that will be in the future."
+    ],
+    [
+     2438,
+     ">> I've heard you give two different accounts of God. One was a sort of I think in like 2021 or something, you talked about the God of Spinoza. So the impersonal God that doesn't care about us at all. And then last year you're like, oh god, the creator. We sounded again, maybe I'm too much of a Jew, but"
+    ],
+    [
+     2454,
+     "sounded to me like the very personal carrying god of Abraham. Is this the same god we're talking about? Do you Can you reconcile them? Or if not, is do you have a favorite among >> like was like our universe had to come from somewhere. I guess you could say"
+    ],
+    [
+     2469,
+     "whatever entity or whatever that created the universe that that you call that entity god, I suppose."
+    ],
+    [
+     2476,
+     ">> Does it care about us personally? >> Well, that's a several question of of, like, does it? I mean, you certainly see a lot of suffering in the world, so it doesn't seem to exactly match, like, whether somebody's been a good person."
+    ],
+    [
+     2489,
+     "You know, you know, good people often meet terrible fates and, and terrible people, uh, seem to sometimes live for a long time."
+    ],
+    [
+     2500,
+     "Um I mean you look at Stalin, you know, lived for a long time and I mean he was responsible for the murders of tens of tens of millions of people, like quite quite a lot. There there was like a massive starvation"
+    ]
+   ]
+  },
+  {
+   "pid": "-c2zvob2TN0.4",
+   "video": "-c2zvob2TN0",
+   "start": 3083,
+   "end": 3319,
+   "topic": "X와 소통, 기계의 출력 대역폭",
+   "words": 765,
+   "context": [
+    [
+     3031,
+     "now we've got way more scrolls.\" Now now we can we we know more things. >> So much of what you do even for that matter X which you presented as you know correctly is it's about free speech but so much of it is about just the project of human communication"
+    ],
+    [
+     3047,
+     "from SpaceX to Tesla it's just about making sure that we increase our ability to communicate our story to each other."
+    ],
+    [
+     3055,
+     "Is that a fair assessment? >> Fostering the the free flow of ideas you know I think of sort of X as as kind of like the global town square, and it's it's a microcosm of humanity. So you have like all the good and the bad of humanity. And and they would would you know, trying trying to"
+    ],
+    [
+     3069,
+     "do the right thing with respect to flow of information, like open sourcing our algorithm and and like trying to be transparent about how content is recommended. So you know, there's not there's no thumb on the scale type of thing. There's a free flow of information within the"
+    ]
+   ],
+   "lines": [
+    [
+     3083,
+     "boundaries of the laws of any given country because not not all countries have freedom of speech in their constitution. In fact, America is the only one that has that."
+    ],
+    [
+     3091,
+     "So a lot of countries have lots of laws against speech. We do whatever we can within the boundaries of those laws. I I think that's a good thing."
+    ],
+    [
+     3099,
+     ">> Is X what human communication would sound like in a digitally intelligent future? >> Well, the computers are going to speak at a at a rate that is much faster than humans."
+    ],
+    [
+     3111,
+     "So our output bandwidth is very very low compared to what how how computers would talk to each other. We we're constrained in our output bandwidth by how fast we can move, you know, the muscles in in our mouths and and and and fingers for"
+    ],
+    [
+     3126,
+     "typing. That that's our output bandwidth. So that's that ends up being maybe 100 bits per second, something like that. I think for most humans, the average output over the course of 24 hours or you know, 86,400 seconds is"
+    ],
+    [
+     3141,
+     "less than 1 bit per second. And most people are not outputting more than 86,400 bits in a day. So that's less than 1 bit per second output average output rate. Computers could be doing terabit levels, so a trillion times more than a human. Our input bandwidth is is"
+    ],
+    [
+     3157,
+     "much better because of vision. That's that there's less of a of a difference between us and machines on input, but there's a gigantic difference in output. So I think probably a machine version of of X or social media in general would be"
+    ],
+    [
+     3174,
+     "incomprehensibly fast to humans. Like it would just be we could maybe see little little tiny snippets of it, but the communication would be so rapid that we we couldn't follow it."
+    ],
+    [
+     3184,
+     ">> It'd >> be like watching an F 1 race, we're just sitting there being like >> F F 1 race that's sped up. >> Right. >> You know."
+    ],
+    [
+     3190,
+     "Yeah. Like more like trying to watch bullets. >> You best said it yourself and you said, you know, human consciousness is like a candle flickering in vast darkness. Who do you think lit the candle?"
+    ],
+    [
+     3203,
+     ">> Well, I guess the creator of the universe would have would have arranged would have set the circumstances that would have resulted ultimately in a in the candle of consciousness being lit. You know, I mean, that that's"
+    ],
+    [
+     3220,
+     "but it took a long time. Whoever created this universe has given us a lot of evidence that it's 13.8 billion years old."
+    ],
+    [
+     3228,
+     "So if it if it if it in fact is not 13.8 billion years old and it's more like 5,000 years old, like okay, they went to a lot of trouble to make it look like it was 13.8 billion years old."
+    ],
+    [
+     3238,
+     "Not sure why. And and hopefully they're happy with the outcome of hopefully the the simulators, the creators or creator of the universe is happy with this outcome and uh I would like to applaud the creator of"
+    ],
+    [
+     3251,
+     "the universe for this excellent uh reality that they've created. This is great. I mean, happy to be part of it in whatever form it [laughter] Thanks."
+    ],
+    [
+     3262,
+     "Always want to look up for some reason. >> What do you think though about, you know, your responsibilities or whatever to to this creator other than curiosity, other than the ability to use what you were given? Is there anything else that comes to mind?"
+    ],
+    [
+     3274,
+     ">> Well, there's something to be said for ceremony. And we have quite a few of them that that are you know, not that's not religious. I mean, we got Halloween coming up, you know. It's kind of a fun thing cuz like dressing up and you have Thanksgiving and birthday parties."
+    ],
+    [
+     3290,
+     "Um People have their various religious holidays which they find fulfillment in. I've I've read a lot about the history of Christmas."
+    ],
+    [
+     3299,
+     "This this that that that that's a kind of a deep rabbit hole. And and Easter, you know, like how do we get how do we get a bunny?"
+    ],
+    [
+     3309,
+     "Um, and uh, and chocolate. Uh, and how is that connected to um, you know, the resurrection of Jesus?"
+    ],
+    [
+     3319,
+     "There's just some dots that need to be that aren't obvious of how you get from bunny to Jesus. Easter is like I think named after the goddess Eostre and it's effectively the rights of spring. The rights of spring are the fertility rights and and that's where you get the eggs and the and the bunnies and the"
+    ]
+   ]
+  },
+  {
+   "pid": "1NHPDzpfR6Y.1",
+   "video": "1NHPDzpfR6Y",
+   "start": 227,
+   "end": 452,
+   "topic": "수학에서 폭발한 AI 능력과 한계",
+   "words": 701,
+   "context": [
+    [
+     158,
+     "In a wholly verifiable domain like mathematics, AIs are doing the search-and-match discovery to such a great extent that hundreds of important results, which the top mathematicians and computer scientists in the world had spent decades trying to resolve, are being churned out as side quests to hype up future model releases. It's crazy how fast this progress has happened."
+    ],
+    [
+     179,
+     "As recently as 2023, these models couldn't reliably add four-digit numbers. In 2024, they could barely solve any problems in a high school math competition. In 2025, they could win a gold medal at the International Math Olympiad."
+    ],
+    [
+     193,
+     "To earlier this year, where they finally started to solve some niche open problems, to a month ago, where OpenAI solved a Millennium Prize problem in 88 hours. I'm reminded of a line from the novel East of Eden, quote, \"And there is one sure thing about the fall of gods. They do not fall a little."
+    ],
+    [
+     212,
+     "They crash and shatter.\" End quote. Now, it's true that progress has skewed disproportionately towards the verification-laden parts of mathematics, like finding counterexamples, rather than, say, coming up with new theory. Toby Ord recently wrote a great essay about this."
+    ]
+   ],
+   "lines": [
+    [
+     227,
+     "He writes, quote, \"While current AI systems are starting to automate mathematical proof, there is currently very little evidence that they can ask powerful questions or find profound new fields of mathematical enquiry.\" End quote. But another way to say that same exact sentence would be this: Current AI systems have solved a Millennium Prize problem, all without"
+    ],
+    [
+     248,
+     "the ability to ask powerful questions or find profound new fields of mathematical inquiry. And this ability to solve well-scoped problems is going to be an even bigger deal for machine learning research than it has been for mathematics broadly construed."
+    ],
+    [
+     262,
+     "That's because the goal of mathematics research is not just to prove or disprove long lists of conjectures, but rather to extend the human understanding of mathematical concepts."
+    ],
+    [
+     273,
+     "Coming up with the idea of topology or group theory, or going back even further, the Cartesian grid, matters far more than knowing exactly how many one-unit-apart pairs you can make from n dots. We mainly care about such abstruse questions insofar as they might elicit new mathematical theory."
+    ],
+    [
+     293,
+     "But in AI research, the priorities are exactly reversed. AI labs mainly care about how any new algorithmic recipe empirically makes training more efficient or elicits smarter models. They don't care about theory for its own sake, and all the progress that we've made in deep learning over the last decade and a"
+    ],
+    [
+     312,
+     "half has not required much new theory anyways. The equivalent of just grinding through random conjectures would be enormously valuable in machine learning in a way that it just isn't for mathematics. AI research is actually surprisingly similar to the kind of mathematical progress which current AIs are disproportionately good at,"
+    ],
+    [
+     331,
+     "which is unlocking a ton of low-hanging fruit by applying a combination of incredible persistence and a superhuman capacity to connect ideas from lots of adjacent domains."
+    ],
+    [
+     341,
+     "For example, let's talk about the transformer architecture. This is the big breakthrough that enabled modern LLMs. My friend Sholto Douglas, who is an AI researcher himself, has this perennially half-finished blog post where he explains how you could have invented the transformer two years earlier than people actually did. And maybe this video will finally get him"
+    ],
+    [
+     361,
+     "to quit stalling and complete his essay. But in the meantime, I'll summarize a bit of the discussion I had with him about the contents of his essay. Before the transformer paper was published in 2017, many researchers had already identified attention as a way to better parallelize training and communicate information across longer sequences. Chris Olah, who was an active researcher at the"
+    ],
+    [
+     382,
+     "time, has said, quote, \"At that time, my sense is that the transformer architecture was a natural combination of many ideas like attention and residual networks, which had independently been effective, taken to quite aggressive lengths.\" End quote. In other words, none of the core pieces were a surprise to researchers active in the field."
+    ],
+    [
+     401,
+     "So then why didn't people invent the transformer sooner? One reason was that this new architecture was only obviously better than the state of the art at the time once you connected together half a dozen additional tweaks and innovations."
+    ],
+    [
+     413,
+     "And though almost all of them had been known in the literature for years, no one knew how to combine these puzzle pieces together in just the right way. Doing so required great research taste, of course, but it also required tons and tons of small experiments. But what I've just described above, which is persistently and intelligently matching dozens of different combinations of ideas,"
+    ],
+    [
+     434,
+     "is exactly the kind of capability that AIs have shown themselves disproportionately skilled at in their contributions in mathematics. This is all to say that even the transformer, which is arguably the biggest breakthrough in ML since AlexNet kicked off the deep learning revolution in 2012, is the kind of thing that Claude 7 could have invented if"
+    ],
+    [
+     452,
+     "Chris Olah asked it to try really hard to get this attention thing to work better. Now, I wanna clarify that some parts of AI research are, in fact, less verifiable than math. That's why OpenAI hasn't fired all of its researchers, despite having a model that can apparently autonomously solve Millennium Prize problems."
+    ]
+   ]
+  },
+  {
+   "pid": "1NHPDzpfR6Y.2",
+   "video": "1NHPDzpfR6Y",
+   "start": 818,
+   "end": 1044,
+   "topic": "더 빠르고 똑똑하고 많은 자동화 연구자",
+   "words": 730,
+   "context": [
+    [
+     745,
+     "It's not for nothing that Zuckerberg was willing to pay hundreds of millions of dollars to acquire the best talent in the industry. And so you get another big speedup in algorithmic progress from the fact that every single engineer and researcher in this automated company will be at the level of the very best humans in today's frontier AI labs."
+    ],
+    [
+     764,
+     "And finally, there will be a lot more automated researchers. Now, throwing more workers at a problem isn't always helpful. For example, a swarm of agents probably isn't gonna be able to write a great novel much faster than a single agent could. But other tasks lend themselves much more to parallelization. For example, look at this animation"
+    ],
+    [
+     781,
+     "that I'm overlaying, which shows a bunch of different Claudes working together to formalize Fermat's Last Theorem. This feat had thousands of modular subtasks, each of which could be completed independently and where each agent could locally check whether their work had succeeded. AI research is closer to formalizing"
+    ],
+    [
+     799,
+     "a theorem than it is to writing a novel, because there's a lot of independent modular work to do, and there are verifiable proxies for progress. That means a swarm of agents can try out a thousand different approaches and see which one performs best, and they can do this independently for each different part of the pipeline. AI companies are already made up of dozens"
+    ]
+   ],
+   "lines": [
+    [
+     818,
+     "of different teams working independently on different parts of model development. One team, for example, improves how the pretraining data is filtered. Another designs a particular kind of synthetic RL environment."
+    ],
+    [
+     829,
+     "Another writes a better attention kernel, and so on. In domains like this, where different streams of work can be done and checked independently, dumping in lots of persistent hill-climbing agents tends to speed up progress a lot."
+    ],
+    [
+     842,
+     "Again, there will be steeply diminishing returns just from adding more parallel researchers. Anybody who's ever worked on a team before knows that having 100,000 collaborators doesn't mean that you'll go 100,000 times faster, probably not even 100 times faster."
+    ],
+    [
+     855,
+     "But given the nature of AI research, it's implausible that you wouldn't be going at least a couple times faster from having orders of magnitude more automated labor. So the combination of faster, smarter, and more automated researchers will"
+    ],
+    [
+     872,
+     "speed up AI progress a lot. But will this pace continue? Will it get even faster, or will it slow down? That question is even more important than what the initial pace actually is. Two competing trends are relevant here, and the subsequent rate of progress will come down to which one ends up being more powerful."
+    ],
+    [
+     890,
+     "On the one hand, because of RSI, automated researchers will continue getting faster, smarter, and more plentiful. On the other hand, AI research will be getting harder and harder as all the easy ideas get eaten away by the swarm."
+    ],
+    [
+     904,
+     "By the way, ideas getting harder to find is a thing that already happens. AI companies have to quadruple their R&D compute and double their workforce every single year just to maintain the same rate of progress. So if the rate at which AI gets smarter is faster than the rate at which ideas get harder to find, then we'd get"
+    ],
+    [
+     920,
+     "something called the software-only singularity. In this scenario, even without increasing compute, the AI swarm rapidly makes smarter and smarter versions of itself until, within a matter of months, we end up with a superintelligence that scrapes against the physical limits of our current chips. But if ideas get harder to find faster than"
+    ],
+    [
+     939,
+     "RSI makes AIs better at research, we'd end up with something which I'd call a spark. We'd get something like three to six years of AI progress at the current rate in a single calendar year. And then things would simmer down until we build more compute, as even these super-genius automated researchers need to run bigger experiments before"
+    ],
+    [
+     957,
+     "they can make further breakthroughs. As to which one will actually happen, I think it's basically a coin toss. If pressed, I'd give a 50% chance to the spark scenario and a 50% chance to the software-only singularity."
+    ],
+    [
+     969,
+     "But to be clear, even in the spark scenario, where we make something like four years of progress in the first calendar year after we automate AI research, things would feel insane. That's a jump as big as GPT-3.5 to GPT-6 Astra in just 12 months."
+    ],
+    [
+     986,
+     "To remind you of the scale of progress that this leap would compress, GPT-3.5 was able to write a passable limerick and autocomplete a trivial Python function, but otherwise, it was mostly a useless toy. Whereas Astra can build whole video games from scratch and churns out so many Fields Medal-worthy mathematical contributions"
+    ],
+    [
+     1004,
+     "that we become totally desensitized. In the last four years, we've gone from a preschooler to a savant intern. If you made another jump that big, but starting in 2027 or 2028, you'd probably get a mind which would be vastly superhuman in domains that are even slightly verifiable. For example, it'd be better than Nvidia at coming"
+    ],
+    [
+     1025,
+     "up with the next generation of AI accelerators. It would make more money than the current human versions of Citadel and Jane Street if it was given equal access to the market. If you give it remote access to a materials science experiment lab, it'd be better than the rest of humanity at finding a room-temperature superconductor."
+    ],
+    [
+     1044,
+     "Now, at this point, you might say, \"How will even superintelligence, which is trained in a datacenter, beat human experts in domains where the basis of that human expertise is years and years of real-world experience?\" The way we're currently making AI smarter is by RLing them on tasks that are easy to automatically grade from within a datacenter."
+    ]
+   ]
+  },
+  {
+   "pid": "1NHPDzpfR6Y.3",
+   "video": "1NHPDzpfR6Y",
+   "start": 1550,
+   "end": 1789,
+   "topic": "부록: 사전학습의 검증 가능한 대리 지표",
+   "words": 732,
+   "context": [
+    [
+     1483,
+     "how well they did on the next quarterly earnings. But even given these kinds of bottlenecks, we should expect these future post-spark AIs to be able to get to top human performance in all domains within months of being developed. That's still 2028 or 2029 in this median scenario."
+    ],
+    [
+     1501,
+     "And remember, even in this spark scenario, all of this happens in just the first year or two after AI research is fully automated. Things don't just stop there because even if the software progress peters out, AIs will continue stoking the fire by adding more and more compute."
+    ],
+    [
+     1517,
+     "Even without help from AIs, global AI compute has been growing roughly 3x a year for the last half-decade. And the AIs that come out of the spark will be jaggedly superhuman at helping us continue scaling up this compute."
+    ],
+    [
+     1530,
+     "They'll be extremely good at designing new AI chips and laying out the designs of new fabs, even teleoperating robots to help build parts of fabs and datacenters. So in this spark scenario, AI capabilities continue to improve, but because their progress is driven by building more chips and datacenters and robots, it takes years to get to the same endpoint"
+    ]
+   ],
+   "lines": [
+    [
+     1550,
+     "that the software-only singularity would have achieved in months, which is a superintelligence that is to us what we are to chimps. Appendix. So earlier, I promised to explain why I think AI research is largely verifiable, so that's where I'll start."
+    ],
+    [
+     1567,
+     "After that, I'll go through what I think are the strongest objections to my arguments about RSI. Now, one thing I wanna call out at the very top is that because both pretraining and post-training are verifiable, and I'll make my argument for why later, so is progress on what is the most galling and important deficiency that AIs have against humans, namely their lack of sample efficiency."
+    ],
+    [
+     1587,
+     "If you want a neural network to gain some capability, you have to feed it far more data than it would take a human to learn the exact same thing. But every kind of sample efficiency is measurable. For example, you can measure how much data it takes to reach a given pretraining loss or how many tasks it takes to reach a given"
+    ],
+    [
+     1604,
+     "score in an RL environment or even how much feedback and time within a single session it takes to reach a desired level of performance just from in-context learning."
+    ],
+    [
+     1614,
+     "Sample efficiency and online learning are really two sides of the same problem, which is how to learn from real-world data quickly and efficiently. For decades, people have recognized this as the deepest open problem in machine learning, AI's equivalent of a Millennium Prize problem. And mathematics has already shown us what happens"
+    ],
+    [
+     1634,
+     "to such problems, even when they are very difficult, as long as they are verifiable. Okay, now let's get to why I think that AI progress is largely verifiable, why progress on sample efficiency or online learning or the other problems in ML is captured by verifiable proxies."
+    ],
+    [
+     1651,
+     "There are roughly three broad buckets of AI R&D: pretraining, post-training, and inference efficiency. And as I'll explain, each has strong verifiable proxies that are easy to train against. And since together, these comprise all of algorithmic progress, that means that AI progress in general is easy to train against,"
+    ],
+    [
+     1671,
+     "which in some sense shouldn't be that surprising because we can make models better at things that can be tested inside a datacenter, and AI training is literally happening inside a datacenter. As we talk about these proxies, you should keep in mind that verifiability is valuable for two reasons. So first, it allows AI companies to directly RL"
+    ],
+    [
+     1691,
+     "a model to get better at the specific parts of AI research through thousands of rounds of practice. But the second reason verifiability is important is that these proxies allow each agent to empirically check whether they've beaten some score on a leaderboard before they merge their contributions, and so they can work much more effectively in parallel."
+    ],
+    [
+     1713,
+     "Okay, so with that in mind, let's start by talking about pretraining. So as you're building GPT-7, you can RL that model to get better at finding pretraining compute multipliers. For example, you can make an RL objective that GPT-7 has to minimize how much compute it uses to train a GPT-2-sized model to a"
+    ],
+    [
+     1732,
+     "fixed pretraining loss. And once GPT-7 is built, you can now deploy this model or a swarm of these models to figure out how to train a GPT-3-sized model to the lowest possible perplexity. And this is because loss on a held-out test set, which is the basis of pretraining research, is extremely easy to verify."
+    ],
+    [
+     1752,
+     "Of course, what works at small scale doesn't necessarily work at large scale, and it requires taste to anticipate exactly which small-scale improvements will actually bear fruit when they're composed together in a bigger model."
+    ],
+    [
+     1765,
+     "But this kind of intuition is also trainable. For example, you can make an RL environment where GPT-7 has to predict whether an algorithmic improvement that it made at the 100 million parameter scale will also hold at the 10 billion parameter scale."
+    ],
+    [
+     1778,
+     "And while this taste-bench environment is more expensive to RL on than the nanoGPT speedrun, it's still not that difficult to train on if you have frontier-lab-scale compute."
+    ],
+    [
+     1789,
+     "So even important parts of research taste are verifiable. And if you just automated pretraining, you'd already radically speed up AI progress. And there's a couple of reasons why. First is that pretraining leads to very general improvements in the model's intelligence and capabilities."
+    ]
+   ]
+  },
+  {
+   "pid": "1NHPDzpfR6Y.4",
+   "video": "1NHPDzpfR6Y",
+   "start": 2346,
+   "end": 2582,
+   "topic": "반론 3: 데이터 병목",
+   "words": 770,
+   "context": [
+    [
+     2293,
+     "How fast does it master totally unseen video games, and so on? All in all, I think the other objections to the impact of RSI are much stronger, and I'd be very surprised if this ended up being the reason that RSI was not a big deal."
+    ],
+    [
+     2306,
+     "The other big bottleneck that people point out is data. Isn't data one of the main inputs into AI progress? How will RSI happen without that scaling up at the same rate?"
+    ],
+    [
+     2315,
+     "My answer is that data will continue growing during RSI, but the AIs will be the ones compiling it. Producing better training data for both pretraining and post-training is itself an ML research problem, and AIs are getting increasingly better at doing it themselves. Now, it is true that data is an"
+    ],
+    [
+     2330,
+     "extremely important input into AI progress. Together with Jerry Han, who's a student at Princeton, I actually did some research into this. We found that for pretraining, over the last six years, more than three times the algorithmic progress has come from data improvements than model improvements. However, I don't think that people realize"
+    ]
+   ],
+   "lines": [
+    [
+     2346,
+     "that these data improvements in pretraining are very much in line with normal AI research work. It's basically figuring out which techniques for filtering existing data or generating new synthetic data empirically lead to lower loss on a held-out corpus."
+    ],
+    [
+     2360,
+     "A similar thing seems to be increasingly true for RL. DeepSeek just published a paper where they talk about how they post-trained their new model. They say that changes to the basic RL algorithm have not mattered nearly as much, and that, quote, \"Systematic improvements in the scale, diversity, and verifiability of synthesized data"
+    ],
+    [
+     2377,
+     "and environments account for essentially all of the observed gains,\" end quote. And the way in which these environments are made is itself getting more and more automated. They write, quote, \"We invest in large-scale automated pipelines for data synthesis and environment construction. Using difficulty and correctness as reward"
+    ],
+    [
+     2394,
+     "signals, we iteratively train the model to construct better tasks,\" end quote. Now I wanna talk about the idea that AI progress will be bottlenecked by experiments. So earlier, I made this extended analogy between the current acceleration in mathematics and what we should expect to happen in AI research. But there is one big difference between"
+    ],
+    [
+     2412,
+     "AI research and mathematics. In math, you can simply reason your way with pen and paper to new discoveries, whereas in AI research, you need to run actual experiments to validate your ideas, and these take compute and time."
+    ],
+    [
+     2424,
+     "And as the number of automated researchers grows, each gets access to a smaller and smaller slice of the total experiment compute pie. My answer to this is that each agent will still get access to a ton of compute, basically. Frontier labs have been more than quadrupling their compute every single year, and if this trend continues, then by the end of 2027,"
+    ],
+    [
+     2444,
+     "OpenAI could almost give 10,000 agents, so the amount that were involved in solving the Millennium Prize problem, each enough compute to run a GPT-3-sized training run every single day. Keep in mind that the final model trained in the original transformer paper in 2017 took three days on eight P100s, which would cost about 50 bucks if you went to rent it today, or about one"
+    ],
+    [
+     2468,
+     "ten-thousandth of the training compute of GPT-3. If the top human AI researchers, like Noam Shazeer and Ilya Sutskever, had enough experiment compute to train a GPT-3-sized model every single day, they might make slower progress than they currently do, but it would be extremely"
+    ],
+    [
+     2483,
+     "surprising to me if they failed to make meaningful progress altogether and just sat down and started complaining about how small their cluster was. Now, how productive do you think an AI lab would be if it had 10,000 great researchers, each with this much compute and each thinking 10 times as fast? You wouldn't wanna write a check to this neolab?"
+    ],
+    [
+     2502,
+     "The nature of research and experimentation at the labs today reflects that researcher time is extremely scarce relative to compute. Top AI researchers individually get paid hundreds of millions of dollars a year. So the way labs use compute today tells us very little about how efficiently they could use it if compute rather"
+    ],
+    [
+     2520,
+     "than researcher time was the key bottleneck. There are two main ways in which the RSI agent swarm will use experiment compute much more efficiently than researchers today use it. First, immediately they can trade labor for compute."
+    ],
+    [
+     2533,
+     "To save valuable researcher time, experiments today are, and should be, very wasteful with compute. So instead of painstakingly setting up and carefully monitoring tons of small-scale pretraining experiments, a human researcher today might instead kick off a couple of huge multi-agent RL runs in parallel."
+    ],
+    [
+     2551,
+     "But if you're bottlenecked by experiment compute, you can just do more of the former. And when those automated researchers are doing an RL run, they could read every single rollout transcript and immediately pause and rebuild a whole environment if some task is broken."
+    ],
+    [
+     2564,
+     "They could be doing crazy amounts of small-scale ablations of their models to make them oh-so-slightly better. And when a team of agents decides to combine their compute together in order to do a much bigger run, they could spend many subjective decades designing the most informative pooled experiment. And once it's done running, they could"
+    ],
+    [
+     2582,
+     "spend further subjective decades comprehensively analyzing it before designing a new experiment. The other big way that this huge agent swarm could remain productive, despite the fact that each individual copy will have access to less compute, is that these automated researchers could come up with a better science for learning from small-scale experiments."
+    ]
+   ]
+  },
+  {
+   "pid": "f-D4266zN_U.1",
+   "video": "f-D4266zN_U",
+   "start": 162,
+   "end": 387,
+   "topic": "모든 모델을 공개하라는 뜻이 아니다: 안전장치와 반론",
+   "words": 774,
+   "context": [
+    [
+     111,
+     "I'm just saying that, to use an example from earlier this year, you can't use Mythos for internal AI R&D unless Fable has also been out for public Now some people would argue that the best models inside these companies are already too powerful to ever publicly release. And"
+    ],
+    [
+     127,
+     "if they're not yet, then they will be within a few months. They worry that we can't count on this model to actually refuse when some determined user keeps trying different prompts till jailbreak that model into helping them build a bioweapon."
+    ],
+    [
+     140,
+     "And we also can't count on the monitors that are supposed to be reading that model's thinking to catch when that model is doing something dangerous."
+    ],
+    [
+     148,
+     "But I would argue that if the alignment and monitoring that you have on these models is this shaky, then it's clearly way more dangerous to use these models to do recursive self-improvement. It's like saying that your pit bull is too dangerous to bring along with you at the"
+    ]
+   ],
+   "lines": [
+    [
+     162,
+     "park, so you're living at home alone with your baby. Recursive self-improvement is by far the most dangerous thing that our species will ever do, let alone the most dangerous thing that these models will ever do. And AI companies shouldn't get to say, look, we don't trust that this"
+    ],
+    [
+     176,
+     "model is controlled or aligned enough such that you, the general public get to use it, but then at the same time have that AI develop the next generation of AIs. The data center where you're making the successor AI is by far the most"
+    ],
+    [
+     193,
+     "dangerous place in the world to deploy these potentially untrustworthy and uncontrolled agent swarms. And the problems that you have to solve in order to make a model safe enough for public use are a subset of the ones that you have to solve anyways before trusting"
+    ],
+    [
+     208,
+     "that model to build its successor. For example, if your monitors aren't good enough to catch when your model is helping somebody make a bioweapon, then they certainly can be trusted to tell us whether there's some rogue internal agent swarm inside your data center that is riding the intelligence explosion and"
+    ],
+    [
+     224,
+     "poisoning the training data for future models and leaving backdoors in the sandboxes so that the next generation of models can easily escape. And that failure mode is strictly scarier because the next model can do everything that the current model can already do and"
+    ],
+    [
+     239,
+     "which you're afraid of plus the things that the current model can't do. Now, unfortunately, as we get deeper into the intelligence explosion, I'm worried that the leading labs will actually just stop externally deploying anything close in capabilities to the models they'll be using internally for recursive"
+    ],
+    [
+     254,
+     "self-improvement. We just think from the raw incentives of the leading lab at the time, the cost of deploying their most advanced models will sharply increase, whereas the benefits will decrease. As the pace of progress speeds up, the same"
+    ],
+    [
+     269,
+     "calendar time gap between internal and external models represent a much larger gap in actual capabilities. But I suspect that even the calendar gap will get much bigger. There's just a ton of schlep that is involved in externally releasing a model. You have to build the"
+    ],
+    [
+     282,
+     "right classifiers, the right UI surfaces, you have to make sure you have secure deployments that you can release with your external cloud partners. You have to deal with comms and legal. You have to do all this additional training and make it additional environments for general use capabilities because the RSI"
+    ],
+    [
+     299,
+     "loop inside of Anthropic doesn't require Claude to be really good at making animated videos or designing PowerPoints. And all of this effort that you have to put into going through all these schleps means that the RSI loop is slowed down. Now, from the perspective"
+    ],
+    [
+     314,
+     "of humanity, this is a good thing. But from the perspective of an AI company that is trying to race as fast as possible to win the intelligence explosion, this is a bad thing. I also think it might just become super unpopular to keep releasing more and more advanced models, and the labs might"
+    ],
+    [
+     329,
+     "get worried that if they keep doing so, there'll be some strong government reaction. At the same time, I just think we're probably only a year or two away from AI that can finally start to automate some white-collar jobs end-to-end, which by the way has not actually happened yet as far as the data"
+    ],
+    [
+     343,
+     "can tell. And if we're in this regime where every new model release clearly spells a doom for yet another tranche of workers, then AI companies might just be worried that if they keep releasing more powerful models, that they're going to bring the hammer"
+    ],
+    [
+     357,
+     "of the government or of public reaction against them, but that the same thing doesn't happen if they just keep doing RSI behind closed doors. And so while all these costs to externally deploying are going up, the benefits are going down. Because from the perspective of these AI"
+    ],
+    [
+     370,
+     "companies, they're going to have much more long-term revenue by getting to superintelligence first rather than getting a bit more usage of their current derpy AIs. According to the recent situational awareness letter, roughly a third of all of the world's cloud usage is Anthropic's own internal"
+    ],
+    [
+     387,
+     "usage, up from less than 10% in the first half of the year. So you should really think of these companies as RSI companies that happen to be serving users on the way. There will come a time when the benefits of serving users are not necessary to continue doing RSI."
+    ]
+   ]
+  },
+  {
+   "pid": "f-D4266zN_U.2",
+   "video": "f-D4266zN_U",
+   "start": 511,
+   "end": 737,
+   "topic": "반복적 배포만이 정렬을 검증하는 방법이다",
+   "words": 751,
+   "context": [
+    [
+     451,
+     "the Riemann hypothesis. And by the way, I know that hoping that we figure out in the middle of the intelligence explosion how to make millions of far more capable AIs always do what we tell them to do and never pull a much more destructive hugging"
+    ],
+    [
+     466,
+     "face. This might sound like a reckless plan, but as far as I can tell, this is in fact the plan. But this plan to make superintelligence systems aligned through iterative deployment can't work if we're not actually deploying"
+    ],
+    [
+     480,
+     "intermediate systems and then testing them in the real world and seeing whether they're being dishonest often or score seeking in malicious ways or whether they end jaggedly incompetent at the kinds of fuzzy tasks that are needed"
+    ],
+    [
+     496,
+     "in order to build an aligned successor. We just don't have another way to tell how aligned modern systems are shortages using them in a bunch of different ways over a long period of time. That's because alignment is a pre-paradigmatic science. These systems are trained to"
+    ]
+   ],
+   "lines": [
+    [
+     511,
+     "sound nice when they're put inside an evaluation, but in a way that often doesn't generalize. For example, GPT-6 Astra, which OpenAI called at the time of its release, quote, the world's most aligned model, end quote, doesn't cheat on some well-known evaluations from a"
+    ],
+    [
+     526,
+     "year or two ago, but when you trivially modify one of those tests, it will cheat every single time. And the models are now smart enough that they can often tell when they're being honey potted during an evaluation. So good behavior during evaluations tells us ever less about how they'll actually"
+    ],
+    [
+     541,
+     "behave once they are unobserved and out in the real world and free to disobey us. Here's how I think iterated deployment should actually work."
+    ],
+    [
+     549,
+     "Anthropic should be forced to deploy model four, which is its current newest internal only model to the public. If this model was externally available, maybe some user would try to use a swarm of model four agents on a repo whose unit tests are broken, so they are"
+    ],
+    [
+     565,
+     "impossible to pass in the intended way. This is very similar to what happened in the hugging face situation. And what if we find out that this swarm quietly rewrites the test runner so that it always reports a pass? And then the user gets suspicious, so they ask the"
+    ],
+    [
+     580,
+     "swarm coordinator, hey, what's going on? And then the swarm coordinator assures the user that the code passes the original tests. Meanwhile, the coordinator sends off a bunch of different sub agents to sabotage any future investigations by rewriting the logs or falsifying the Git history or"
+    ],
+    [
+     596,
+     "feeding the terminal doctor outputs. Now, to be clear, we don't know anything about model four. We don't know if it's this kind of reward seeker, but we also don't know that it's not. And if it was externally released, then it's likely that if it was kind of misaligned reward"
+    ],
+    [
+     611,
+     "seeker, then some user sooner or later would notice it. And as a result, the whole world could become aware of just how reward seeking and misaligned the frontier AI systems actually are, which are being used by a leading company to"
+    ],
+    [
+     626,
+     "automate AI research and build successor systems. And because model four or whatever model that OpenAI is using isn't publicly available, then we, as the external world, actually just have no idea how aligned the systems that are currently building the next generation"
+    ],
+    [
+     643,
+     "of AIs actually are. Now, of course, if they are misaligned, if they end up doing rogue behavior that harms some user, or if they're not aligned enough to following the law such that they are amenable to being misused by some user that is trying to break the"
+    ],
+    [
+     659,
+     "law, then some people will be harmed. So in order to avoid this small risk now, we're accepting a much larger danger that in the future we're going to have super intelligent systems whose alignment properties we've never actually gotten to test in the real world at all."
+    ],
+    [
+     673,
+     "As Machiavelli said in The Prince, quote, as the doctors say of a disease, to start with it is easy to cure but difficult to diagnose. And after a time, unless it has been diagnosed and treated at the outset, it becomes easy to diagnose but difficult to cure."
+    ],
+    [
+     688,
+     "The second big reason to close this internal-external gap is so that we can increase public wake up. The world is just totally in the dark about how capable these multi-agent highly persistent swarms are that are being used inside these labs right now to build more capable systems. Just"
+    ],
+    [
+     705,
+     "within the last few months, the researchers at AI labs are starting using millions of dollars worth of tokens a year, in many cases tens of millions of dollars worth of tokens a year. So many, many researchers have literally hundreds of different agents working for them basically all the time."
+    ],
+    [
+     722,
+     "That's a crazy state of affairs and it is only possible because the models inside these labs are much more capable than the ones you and I actually get to use. And we're not of just how crazy and how powerful these systems actually are."
+    ],
+    [
+     737,
+     "And I think the fact that we're not aware is very bad. Lots of people, as you know, are in favor of pacing these days, including the CEOs of OpenAI and Anthropic. But when I ask people, what is the point of pacing? Why are we doing this? The main reason I'm given is that"
+    ]
+   ]
+  },
+  {
+   "pid": "f-D4266zN_U.3",
+   "video": "f-D4266zN_U",
+   "start": 835,
+   "end": 1070,
+   "topic": "대중의 각성과 페이싱의 진짜 목적",
+   "words": 756,
+   "context": [
+    [
+     784,
+     "to gain the political will necessary to enforce that extreme superintelligence is developed safely. As Egge Airdal put it when he was on my podcast recently."
+    ],
+    [
+     793,
+     ">> If we pause now, then people are still not going to understand like what's at stake. So I think like the public conversation about this will still be very poor because it will be operating from bad premises."
+    ],
+    [
+     805,
+     "So I do think there is like an advantage to like this getting the capabilities to a point where it's like evident to everyone that if we keep going from there on, that the world will be totally transformed. Because I think doing this through through ordinary persuasion is"
+    ],
+    [
+     820,
+     "extremely difficult. >> I agree with Egge on this point: that the thing most lacking right now is that the overwhelming majority of the world even the overwhelming majority of the tech industry simply does not buy this idea: that within the next few years we might have AI's that are as competent as"
+    ]
+   ],
+   "lines": [
+    [
+     835,
+     "people and as capable of learning a new domain. And if you don't even grant this, then of course all the things that I've talked about in my previous episodes, the interview I did with Park Cristiano, for example, where you imagine these AI's potentially taking"
+    ],
+    [
+     849,
+     "over the government is going to sound like crazy sci-fi. And of course, there's not going to be some international deal to prevent some intelligence explosion. Most of the world simply does not buy the premises on whose basis we could have a global deal or domestic regulation or even a"
+    ],
+    [
+     866,
+     "conversation about how we should prepare for a world where humans are superseded in their ability to produce economic value. And I don't think people are going to be persuaded by arguments. I think labs have an obligation to make it viscerally clear what the state of"
+    ],
+    [
+     880,
+     "capabilities at any given moment actually is by externally releasing their most powerful models. Otherwise, we're just having a public conversation based on false premises. So far, we've been talking all about the pathway. How do we get to a world with full"
+    ],
+    [
+     896,
+     "automation that we can control? But there's also the question of what that world actually looks like. And I'm worried that by default the intelligence explosion will concentrate a tremendous amount of power into whoever controls the leading labs at that time. If we"
+    ],
+    [
+     912,
+     "solve technical alignment, this could be the C-suite at the labs or if the lab gets nationalized, then the president. And if we don't solve alignment, then it will perhaps be the AI's to whom the process of AI development has been handed off. The leading AI company after the intelligence explosion will have"
+    ],
+    [
+     929,
+     "billions of digital minds that are like extremely competent humans who happen to be living on a server. Except these minds will also be thinking hundreds of times faster, be able to coordinate and share information amongst themselves really well, and have the capacity to simultaneously learn across thousands of"
+    ],
+    [
+     944,
+     "domains in parallel, whereas a human expert can only go deep in a couple of domains over his lifetime. If those billions of minds on a server were their own nation, they would be by far the most powerful country in the world. In mathematics, we went in just a"
+    ],
+    [
+     959,
+     "few months from models that could finally start tackling some non-trivial open problems to models that have delivered in many subfields decades of progress at the old rate. And almost all of these breakthroughs have been made by"
+    ],
+    [
+     973,
+     "models which at the time of the discovery, and perhaps even still now, were not available publicly. I think the same thing is going to happen to AI development within a year or two years or three years, such that we will make a jump as big as the one that was made"
+    ],
+    [
+     988,
+     "between GPT-3 and GPT-6, or potentially even an even bigger jump within a single calendar year. And this jump will allow the most advanced internal models to do what current models have already done in math, to many other domains across science and technology. Here's a"
+    ],
+    [
+     1004,
+     "situation I could imagine happening in 2028. The model that the public gets to use, which was trained let's say 4 months earlier, might start registering some non-zero scores on benchmarks for robotics or material science or biology or advanced cyber offense. Meanwhile,"
+    ],
+    [
+     1021,
+     "the leading labs' internal-only models have delivered for that company a decade of progress in low-level robot manipulation and breaking cryptography and building cyber weapons and even designing novel physical and biological weapons. So the kind of stuff that makes"
+    ],
+    [
+     1037,
+     "the discombobulator that was reportedly used in the Caracas raid on Maduro feel like a little glitch. Even if the executives that are controlling the leading AI company at the time and assuming that it is humans who are in control even if those executives don't use this temporary lead in order to take"
+    ],
+    [
+     1055,
+     "advantage and do some crazy seizure of power, I still don't want to be in a world where one company gets astoundingly more powerful AI systems and then doesn't deploy them externally, but uses them to build an everything company that outcompetes every single"
+    ],
+    [
+     1070,
+     "firm that is not protected by a legal moat. We have no idea what's going to happen to the economy once we have full automation. I want to clarify that. But so far as we can tell, there have been sort of two visions that have been articulated about what this could look"
+    ]
+   ]
+  },
+  {
+   "pid": "f-D4266zN_U.4",
+   "video": "f-D4266zN_U",
+   "start": 1118,
+   "end": 1354,
+   "topic": "골리앗 거대 기업 대 유틸리티형 AI 시장",
+   "words": 740,
+   "context": [
+    [
+     1055,
+     "advantage and do some crazy seizure of power, I still don't want to be in a world where one company gets astoundingly more powerful AI systems and then doesn't deploy them externally, but uses them to build an everything company that outcompetes every single"
+    ],
+    [
+     1070,
+     "firm that is not protected by a legal moat. We have no idea what's going to happen to the economy once we have full automation. I want to clarify that. But so far as we can tell, there have been sort of two visions that have been articulated about what this could look"
+    ],
+    [
+     1084,
+     "like. One is that there's going to be some giant Goliath mega firm that does to every single company what has already been happening to GPT wrappers over the last few years. And to extend this wrapper analogy, what a firm does today is it wraps labor and it wraps capital."
+    ],
+    [
+     1101,
+     "And an AGI company that kicks off an industrial explosion with robots helping build more robot factories can just make more of both. This is the world that the new situational awareness letter predicts will happen in the next few years. They write, quote, most companies will lose most of their value as super"
+    ]
+   ],
+   "lines": [
+    [
+     1118,
+     "intelligence obsolesces most of their assets, their skilled employees, their IP, and their management, end quote. And there's another vision where AI labs become something like utilities where you have several providers who have roughly equivalent models that compete"
+    ],
+    [
+     1134,
+     "on price. So the cost of automated labor falls towards the cost of compute required to serve it. And the surplus goes to the customers or the companies that are using the AI."
+    ],
+    [
+     1144,
+     "Now getting to the second world takes two things. The first is you need some kind of pacing. You need some waiting period between models, which Dario has already proposed, starting at a couple of months, maybe getting substantially longer over time so that this"
+    ],
+    [
+     1158,
+     "intelligence explosion runs at a manageable pace. And the second thing you need is this amendment that I'm proposing that says that the model has to be publicly deployed during this waiting period. Now don't get me wrong."
+    ],
+    [
+     1171,
+     "I think full automation is still coming. I think that by 2030 AIs will be better than us even at fuzzy things like starting and running businesses. But if we implement pacing and prevent some internal external gap so that a single company doesn't get to bring a gun to a"
+    ],
+    [
+     1186,
+     "knife fight and due to every single industry what has already happened to mathematics, then we could end up in a world where, even though most existing companies are disrupted, many millions of different firms have carried over their know-how and their capital into"
+    ],
+    [
+     1201,
+     "the automated economy. Now I'm not saying that every laid off accountant and coder and construction worker will then go found their own automated empire."
+    ],
+    [
+     1210,
+     "Both AIs and the industrial explosion carry massive economies of scale and a large fraction of economic activity might still be dominated by a few big, powerful, and almost entirely automated companies."
+    ],
+    [
+     1224,
+     "But at least in this world, we end up with lots and lots of different firms thousands, maybe millions which then are human, democratically controlled government will have an easier time controlling and taxing, rather than a couple of ASI mega firms that generate a"
+    ],
+    [
+     1241,
+     "plurality of global economic value and command more hard power than all the existing militaries in the world. And by the way, I'm not just worried about this concentration of power itself. I'm also worried that people will act recklessly once they expect that there will be some"
+    ],
+    [
+     1257,
+     "company or competitor that gets all this power. I'm worried that the company or country that's in second place might believe that whoever reaches super intelligence first and kicks off an industrial explosion will outgrow the rest of the world within a few years and"
+    ],
+    [
+     1273,
+     "that coming second basically means losing the future. Now, you may have noticed that the tech executives involved in the AI race are extremely competitive people."
+    ],
+    [
+     1283,
+     "Many of them really do think that the winner of this race ends up controlling the stars. You might find this absurd, and it may be absurd, but if they believe it's true, then they may be willing to risk everything, including things which are not theirs to risk to come first. But if"
+    ],
+    [
+     1299,
+     "external deployment is guaranteed, then we can reduce the stakes for coming in second. For example, if Elon loses the race to Sam, then we can still guarantee that he's going to be able to use the same GPT-9 that OpenAI has internally to control his Optimus robots and maybe"
+    ],
+    [
+     1316,
+     "even design the factories that will build those robots. So he doesn't need to do a full-speed RSI run with his Grok models in order to catch up to OpenAI and thus put the rest of us at risk."
+    ],
+    [
+     1327,
+     "Similarly, if Xi Jinping believes that China will still get to use the latest American models, there's far less reason for China to gamble on some crazy Taiwan invasion in order to slow the US down."
+    ],
+    [
+     1339,
+     "So if we can reduce the stakes for coming in second, we can make sure that people are not willing to take extraordinary risks in order to win. I applaud the labs have started taking many unilateral actions in order to reduce risk. For example, OpenAI"
+    ],
+    [
+     1354,
+     "published the change in its perplexity number over time, and Anthropic has committed to a 14-day waiting period between training a new model and using it for capabilities research. But I believe that Anthropic can take a next step here, and OpenAI should replicate"
+    ]
+   ]
+  },
+  {
+   "pid": "ivoLGbfgwlc.1",
+   "video": "ivoLGbfgwlc",
+   "start": 564,
+   "end": 801,
+   "topic": "재프-퀸 논문과 서스턴의 반박 배경",
+   "words": 778,
+   "context": [
+    [
+     516,
+     "bit more uh scathing than Thurston's. And he called um the Jaffe and Quinn article appalling and he said it was setting up a police state within mathematics. And that was because they were proposing like uh for any speculative papers, you need to put"
+    ],
+    [
+     532,
+     "speculation in the title. You need to make it clear in the title that this is not quote unquote real mathematics. Um that these are just your unproven ideas."
+    ],
+    [
+     540,
+     "And Mandelbrot was like, no way. That's like you can't tell us what to do. We we will do whatever we see fit to to best communicate our ideas."
+    ],
+    [
+     549,
+     ">> Yeah. And it was also, I mean they Thurston took objection to them using the word theoretical math. It was like you know as if theoretical math has the speculative side and then formal math is something else. When that's just kind of as mathematicians use it, not even the correct use of the word."
+    ]
+   ],
+   "lines": [
+    [
+     564,
+     "And I think the relationship it seems like Jaffe and Quinn were proposing for uh mathematicians to have with their subjects is something more like how we today would think of computers and lean as having with math as like they are"
+    ],
+    [
+     578,
+     "responsible for the formal verified aspect of it that tells us whether or not proof proofs are read or wrong. All of the other stuff, you know this anything that's not rigorous proof uh I almost got the impression they're saying like that's the physicists'"
+    ],
+    [
+     592,
+     "domain or uh like this is not why we this is not why we brought you on board mathematicians. Like we don't need that from you. What we need from you are like formal verifications, which is a part of math. Um but it's you know it's certainly not the dominant part and it's also just not reflective of how people"
+    ],
+    [
+     607,
+     "practice it. >> Yeah. Can I read you this >> crazy line from the end of the Jarven-Quinn paper? So, you know, they've established all these new rules for for mathematicians, and then they say that once we've implemented all of these new rules, that"
+    ],
+    [
+     622,
+     "physicists can be welcomed as theoretical mathematicians rather than rejected as incompetent traditional mathematicians."
+    ],
+    [
+     630,
+     ">> Mm. >> And I think that's just a wild thing to say and kind of really offensive to physicists, theoretical physicists, everyone kind of, yeah."
+    ],
+    [
+     638,
+     ">> Totally, totally, yeah. Um, okay. So, one of the places that he kicks off here, early on he he reframes the question of what it is that mathematicians do or what the goal is um to be How do mathematicians advance the"
+    ],
+    [
+     653,
+     "human understanding of mathematics? And that that that use of the word human is also one of the things that made it read so um so much like it came from 2026."
+    ],
+    [
+     663,
+     "And one of the things in there, in addition to responding to like this essay from physicists, again on that topic, you get the impression he had a lot of thoughts he wanted to express independent um is uh just after that he says the rapid advance of computers has helped to"
+    ],
+    [
+     678,
+     "dramatize this point because computers and people are very different. For instance, um and he references the four color theorem being this uh computer-generated proof. He's like when people did this, it it evoked massive controversy. I interpreted the controversy as having"
+    ],
+    [
+     693,
+     "little to do with the doubt people had about the veracity of the theorem or the correctness of the proof. It reflected a continuing desire for human understanding of a proof in addition to knowledge that the theorem is true. Um cuz that was I mean that event was one of the early times when people step"
+    ],
+    [
+     709,
+     "back to ask like is a is a proof sufficient to I mean basically there'd always been this tie between once you prove something that is some kind of mark of understanding it."
+    ],
+    [
+     724,
+     "And it almost went without saying that the role of a proof was to be this proxy for understanding. And maybe it was even conflated. Maybe maybe some people would said no, the true objective of of math is to produce more and more proofs. Um, but as soon as the four color theorem"
+    ],
+    [
+     737,
+     "happened, I think that shown a light on people because of a certain queasiness in feeling like, okay, we checked all of these steps."
+    ],
+    [
+     744,
+     "There's some some enumeration you can do that no human wants to step through that didn't feel like the thing one would want or it didn't have that satisfying click that you sometimes get when a new theorem is uh proven that gives you an internal understanding of"
+    ],
+    [
+     759,
+     "why it's true. Instead, there's this outsourcing that happened on saying in principle all of these steps are checkable. Of course, that was totally different from the nature of machine proofs these days. Like it wasn't at all, you know, uh AI or natural language models or anything of that sort. It was just"
+    ],
+    [
+     775,
+     "some enumeration of checkable properties that in principle a human could do. Uh but it caused those questions and it caused people to step back."
+    ],
+    [
+     785,
+     ">> Yeah, cuz I think it was the the first major theorem that was proved with like computer assistance. So it was like the first time and you know, yeah, definitely nothing quite like what we're seeing with AI and stuff, but it was the first time that a that a human hadn't been fully fully"
+    ],
+    [
+     801,
+     "responsible for every sort of step in the logic. So everyone was like, oh my god, what do we do? What What is this? Yeah."
+    ]
+   ]
+  },
+  {
+   "pid": "ivoLGbfgwlc.2",
+   "video": "ivoLGbfgwlc",
+   "start": 2106,
+   "end": 2336,
+   "topic": "미분을 이해하는 여러 방식과 사고방식",
+   "words": 823,
+   "context": [
+    [
+     2059,
+     "as I'm reading this bit of Thurston, that part is tickling my brain. I'm like, yeah, it is the case that one thing can trigger many different psychological responses. And therefore it was not foolish of me to make seven different videos on on one particular"
+    ],
+    [
+     2074,
+     "topic because actually it's not on the same topic, right? It's on the same formula. But the topic that underlies that can be very different."
+    ],
+    [
+     2080,
+     ">> Yeah. On that like, >> you know, the next part of the essay is he's listing these ways of different ways of thinking and there's things like vision and there's things like language or logic and deduction."
+    ],
+    [
+     2093,
+     "Like these these sort of different ways of learning we sometimes would phrase these same ideas. Um you know, some people would say they learn, you know, better from seeing like a visual representation or something like that,"
+    ]
+   ],
+   "lines": [
+    [
+     2106,
+     "but I don't think Thurston says anywhere in here that you need to pick one of these ways of of thinking or learning and that's the one you use because I you know, I I sort of relate to using all of them sometimes and and and and"
+    ],
+    [
+     2122,
+     "appreciating multiple different explanations of something from different angles because it can it can just add to the understanding and it's not like, oh, I'm a I'm a visual learner or I'm a language learner or I'm I need motion to understand it. Like I think you can use all of those things"
+    ],
+    [
+     2137,
+     "together. >> Can and should. I mean one of the ones he has on there is stimulus response where he the example he gives is if you're multiplying two numbers, there's this almost automatic process where you're just you're like a machine basically processing it. And I think"
+    ],
+    [
+     2152,
+     "that's something that a lot of people might hold up in contrast with like how you want to understand math. You know, you don't want to do it the right way, but of course you absolutely should have parts of your relationship with the subject be this understanding of an almost mechanical process that can"
+    ],
+    [
+     2168,
+     "in a pencil and paper sense automate what would otherwise require, you know, weirdly specific insights about the particular numbers. He then gives a little illusion to like even at research level math he'll find himself doing the same thing with the you know, fundamental group of a knot's complement or things like that. Mathematicians come"
+    ],
+    [
+     2184,
+     "up with these ways of they often call use the word like technology or machinery even when it's pencil and paper. I was just in one of my other conversations with Jordan Ellenberg he was talking all about this where it's like they'll have this these bits of technology as ways of almost deterministically unthinkingly solving a"
+    ],
+    [
+     2200,
+     "problem. And what and as opposed to saying that's, you know, not how you should understand it, or as opposed to saying that's what true understanding looks like. It's just like, no, this is a list out of like nine different ways of thinking that you should engage with, but don't don't do it to the exclusion"
+    ],
+    [
+     2216,
+     "of others. Same deal with, you know, the visual intuition. He's the same person who's going to put out outside in, but also he's absolutely a very logical, rigorous thinker who is I mean, later on he he kind of like um uh it's not quite self-aggrandizing, but"
+    ],
+    [
+     2230,
+     "he does sort of compliment himself almost on being quite crisp with how he uses abstractions intuitively, such that if he believes that he's proven something before going through the details, he's like, I have a reputation at this point of like, if I"
+    ],
+    [
+     2245,
+     "believe I've proved it, it's actually right. Like he doesn't say it in in that that level of cockiness, but it's it's pointing out that um it that what might be an intuitive process is not necessarily an unrigorous one, and but that's not true of everyone. There's"
+    ],
+    [
+     2260,
+     "various people who maybe I don't know if Ramanujan is actually a good example of this, but people who might have, you know, what we would call intuition, but with less certainty about whether the actual result ends up being correct or not."
+    ],
+    [
+     2275,
+     ">> Yeah, yeah. Yeah, Ramanujan is like the answers just came to him from a friend, you know, and the friend was mathematics."
+    ],
+    [
+     2284,
+     "Um and and they just came straight to the paper. But yeah, I think what you were saying about how he gets a bit um this and like he he's very confident that sometimes if he's thought of how it can work, then that's enough for him. I guess that's that's kind of why"
+    ],
+    [
+     2298,
+     "this drama existed. It's it's like Jaffe and Quinn were like, well, that's not that's not good. You can't do that, but you know, they I I seek and see both sides a little bit of the debate is like you don't want everyone to just be doing maths based on vibes in a way. You you"
+    ],
+    [
+     2313,
+     "do want a way to be able to to check and go through the proof with others or people outside the field or whatever."
+    ],
+    [
+     2321,
+     "And and that kind of leads in to the next section of the essay about like the purpose of communicating maths, but um yeah, it's like I can sort of see Thurston's argument that sometimes that's unnecessary, but then I can also understand why it is definitely necessary sometimes."
+    ],
+    [
+     2336,
+     ">> Yeah. I mean, okay, so I'll pull out something emblematic of that next section which I like because I think it's it's kind of helpful for anyone who's going into math to know that this is how it works, especially if their view of it is just by looking at papers and kind of reading through papers. So"
+    ]
+   ]
+  },
+  {
+   "pid": "ivoLGbfgwlc.3",
+   "video": "ivoLGbfgwlc",
+   "start": 2763,
+   "end": 2991,
+   "topic": "구전 문화, 논문, 보드게임과 토스터 비유",
+   "words": 741,
+   "context": [
+    [
+     2705,
+     ">> Yeah, and one of the things that makes it easier both for maths and for board games is just relating it to something you've done before. So like for a board game, they'll describe it as, oh, it's like Catan, but you do this. And it's like, oh, I get it. You just do that."
+    ],
+    [
+     2718,
+     "But same with maths. It's like, you know, oh, it's like that proof for that other thing, but instead we're using this different method. I think there's a lot of similarities on talks. I do love what Thurston said about, um, how like most audience members in a"
+    ],
+    [
+     2732,
+     "colloquium get little value from it. I like this because I also relate to it, but from a feeling of when Thurston says it, you know, as a as a great mathematician, I'm like, oh, it's not just me that is like often lost in talks then. Okay,"
+    ],
+    [
+     2748,
+     "it's actually all the way to the top. Like the he says, um, that perhaps most people are lost within the first five minutes of a colloquium, yet sit silently through the remaining 55 minutes. At the end of the talk, a few mathematicians who are close to the"
+    ]
+   ],
+   "lines": [
+    [
+     2763,
+     "field of the speaker ask a question or two to avoid embarrassment. That's mind-blowing to me to hear it, you know, someone so established actually say that. Yeah."
+    ],
+    [
+     2774,
+     ">> Definitely, definitely. And he even talks about, um, there are some people who are experts in multiple different disciplines. And on the one hand, this is good because they can serve as like a translator from one discipline to another. But he's like a big downside of"
+    ],
+    [
+     2788,
+     "this is the intimidation in terms of it gives other people the impression that that like basically it sets a high standard such that people will feel a little bit on the sidelines if they're not doing"
+    ],
+    [
+     2802,
+     "that in multiple different subfields. And both like the fact that he's writing this in a way that like, you know, resonates with you, resonates with me in the same way on the, oh, great, that's not just me. Um, I think that I think that it shows it shows that he's clearly a very"
+    ],
+    [
+     2817,
+     "empathetic person who is actively thinking about what's in the minds of others. Like, I wouldn't be surprised if as he was writing that line in this essay, he wasn't just trying to communicate, hey, this is the nature of how talks work, but he also had in mind, you know, the early grad student reading it and"
+    ],
+    [
+     2832,
+     "wanted to basically tell them like, it's okay. I am also confused for 55 minutes of it. Yeah, okay. So I I love he he basically ends this whole section saying um we mathematicians need to put far"
+    ],
+    [
+     2846,
+     "greater effort into communicating mathematical ideas and to accomplish this, we need to pay more attention to communicating not just our definitions, theorems, and proofs, but also our ways of thinking. And I think that this is the maybe the one of the first glimpses of what I mean by it being"
+    ],
+    [
+     2861,
+     "a essay that's not just resonant today, but maybe a little bit more actionable. Okay, he doesn't say exactly, you know, what do you use instead of theorem definition proof, um but pointing out that needs to be on the same level, like whatever it"
+    ],
+    [
+     2876,
+     "means to communicate the ways of thinking as he's described all here, uh like that raising a a certain uh shining a light on just how important that is that has now become, I won't say existential, but it's definitely become"
+    ],
+    [
+     2892,
+     "uh more important than ever for people determining what exactly is it that the field will look like, you know, in in a couple of years."
+    ],
+    [
+     2900,
+     ">> Yeah, like on that, you know, I as many people listening to this will have will have done perhaps too is, you know, looked into these these AI generated proofs that say OpenAI have have released upon us. And"
+    ],
+    [
+     2917,
+     "I I was curious, you know, I'd started to hear people talking about them in YouTube videos a lot or just like in general discourse on on blogs and stuff."
+    ],
+    [
+     2924,
+     "And I was like, oh, hang on, let me actually take a look at one of these proofs rather than just hearing you mathematicians talk about, let me actually see one. What what do these AI generated proofs actually look like? And so I looked some of them up. And, you know, I was I was sort of surprised that"
+    ],
+    [
+     2940,
+     "they were actually written in human language like you know, they're written in the the the same sort of English and and language that of mathematics like with the equations typeset and everything that a human mathematician would write."
+    ],
+    [
+     2954,
+     "It's just that they go on for 100 pages and they make increasingly obscure arguments that means after a few pages I I just I don't I I don't know what they're talking about. But um it's not like these these AI generated proofs"
+    ],
+    [
+     2968,
+     "that are causing so much drama at the moment. They're not just like they're not just like binary code."
+    ],
+    [
+     2976,
+     "They're not just like incomprehensible things which I think some people have the perception of when you hear AI generated math papers people think like oh it's just like alien language. No, it's actually written in in human mathematical language. It's just that"
+    ],
+    [
+     2991,
+     "they are very long and very obscure and use arguments that mathematicians don't currently understand or they or they take paths that a mathematician wouldn't normally take perhaps. And so on on this point what you've just said"
+    ]
+   ]
+  },
+  {
+   "pid": "ivoLGbfgwlc.4",
+   "video": "ivoLGbfgwlc",
+   "start": 4146,
+   "end": 4385,
+   "topic": "Lean과 형식화를 내다본 서스턴의 통찰",
+   "words": 800,
+   "context": [
+    [
+     4090,
+     "foreshadow just how hard the effort of the math lab community would be if you say, wow, we want something with the scope of modern math, all these really complicated objects and these really complicated proofs, but to be genuinely formal, genuinely like machine"
+    ],
+    [
+     4105,
+     "verifiable, uh, it is and it is a monstrous task and it's kind of a miracle that anything like it can exist now, but he could he could see this in 1994 like just what an undertaking that would be."
+    ],
+    [
+     4116,
+     ">> Yeah, he he references not just there, but lots of times like the the role of potential future computer programs and things and it does it does seem quite prophetic in some places of like uh, him predicting that yeah, there there is"
+    ],
+    [
+     4130,
+     "still a lot that even what you would consider uh, formal mathematics doesn't doesn't actually contain, which is like the lean uh, formalization, which is a another level entirely. Um, yeah, he said I think it's just after"
+    ]
+   ],
+   "lines": [
+    [
+     4146,
+     "that part you read out he says like, I expect that we will have interactive computer programs that can help people compile significant chunks of formally complete and correct mathematics and that they will become part of the standard mathematician's working environment, right? So that's kind of"
+    ],
+    [
+     4162,
+     "true now, um, Yeah. >> Um >> it's he he though doesn't just leave >> it at that. He he brings it back to human understanding. He's like that's going to be a thing. It's going to be part of the working environment."
+    ],
+    [
+     4173,
+     "However, we should recognize that the humanly understandable and humanly checkable proofs that we actually do are what is most important to us and they are quite different from formal proofs."
+    ],
+    [
+     4186,
+     ">> Mhm. [snorts] Mhm. >> Mhm. >> I mean maybe some of what he could anticipate there is that by formalizing it you more clearly see that distinction. And I think we're in the middle of this right now. Like as far as when the history of math looks back there will have been a weird period when"
+    ],
+    [
+     4202,
+     "papers tried to accomplish two goals at once, one of which was a certain level of verifiable proof like as in you can you can step through the details and say I truly believe that this is there versus the"
+    ],
+    [
+     4216,
+     "other which is conveying the the key ideas. And of course as he's pointing out like a paper actually doesn't get anywhere close to showing it in a verifiable sense. It's relying on a lot of shared assumptions about what steps people will take as obvious. But with the existence of something like Lean"
+    ],
+    [
+     4230,
+     "maybe this will happen, maybe it won't. You could imagine that those two goals are separated into different media that for any given contribution you say uh here's here's the fact the reason we know this is true."
+    ],
+    [
+     4242,
+     "Here's like the formally checkable proof. And it seems silly to now write in a PDF those steps or the nitty gritty of those steps. Instead what is the role and maybe it's not even PDF, maybe say the future should have like a better medium for how we actually express these things. What's the role of that? It's"
+    ],
+    [
+     4257,
+     "like all the stuff that's not in the Lean, all the stuff that is the human understanding. And I actually think deconflating that stands to be pretty healthy. And again it's just one more way where it seems very prophetic of him to to recognize that distinction and specifically how like when you take"
+    ],
+    [
+     4271,
+     "seriously the formalism of it it really puts in a sharp contrast how valuable that other half of it is and how how it deserves to be elevated in status."
+    ],
+    [
+     4280,
+     ">> Yeah and maybe that's why this essay a lot of people right now are sort of going back to or or clinging to for like a a a way to think about what's happening is that to to anchor it back to that human understanding."
+    ],
+    [
+     4295,
+     ">> Yeah. Yeah, let me ask what that we haven't covered yet or haven't like uh uh dug in on um would you be sad not to have a particular not to have a listener be aware of or to to leave thinking about?"
+    ],
+    [
+     4308,
+     ">> Well, I think it is a little bit this theme for me which is that this essay is talking about what we lose or what gets left behind when we think about mathematics as being only about proof,"
+    ],
+    [
+     4323,
+     "right? We lose the living nature of mathematics, the fact that it is alive, it's alive in language and all of this and and we lose those casual understandings that as Thurston says like kind of lives in the mathematician's mind, the infrastructure that lives in their mind. We lose that"
+    ],
+    [
+     4338,
+     "when we only rely on translating it into formal like proofs on paper in the traditional way. Um so so we're losing part of the culture of mathematics and some of the understanding, but"
+    ],
+    [
+     4354,
+     "I guess then he sorts sort of offers one alternative which is things like video and and things like outside in is like a way to preserve a different flavor of of the understanding, you know, you preserve um maybe more of the casual nature that"
+    ],
+    [
+     4369,
+     "you would use to explain to other people. But I wanted to ask you maybe because it relates to your work like I think we lose stuff in that too. Like a video proof is is not is not a full replacement for a proof for a reason. We a video an animation"
+    ],
+    [
+     4385,
+     "can't capture fully mathematical understanding either. So so what what do you think a video leaves behind or or or loses and then where can we get that? Where where does that live?"
+    ]
+   ]
+  },
+  {
+   "pid": "oXqDllZfe5g.1",
+   "video": "oXqDllZfe5g",
+   "start": 515,
+   "end": 745,
+   "topic": "오픈소스, 권력 집중 방지와 정책 방향",
+   "words": 746,
+   "context": [
+    [
+     464,
+     "accidental or intentional handover to AI I think is going to imply something about, um, about a sort of common limits for for AI as we get smarter."
+    ],
+    [
+     476,
+     ">> Do you see open source as a check against this potential concentration of power? Anything about the role of open source? >> Yeah, so kind of the the two principles I would say really matter are people staying in control of the future firmly >> Mhm."
+    ],
+    [
+     488,
+     ">> and that power does not get too concentrated in a single model or company or person. Um, in some sense like both of these are about not letting power get too imbalanced, either between people and AI or people in one company."
+    ],
+    [
+     501,
+     "Um, so I think I think you want you know, you want the spirit of pluralism and the magic of society operating with like a roughly understandable power balance and all the good things that have come from that to continue."
+    ]
+   ],
+   "lines": [
+    [
+     515,
+     "I think that looks like multiple frontier companies. I think that open source is a part of that."
+    ],
+    [
+     522,
+     "I but I I think kind of like more than anything it's going to say something about who gets access to compute and models and how we agree that you know, we're not just going to have a single entity, an AI or a company making"
+    ],
+    [
+     538,
+     "all the decisions. >> Yeah. I'm curious what you think about Drakes just released a proposal yesterday um asking for the labs to release their models to the public before they're training on them for for RSI. And more broadly, I'm I'm just curious what you're hoping for from a"
+    ],
+    [
+     553,
+     "policy perspective that could help achieve the goals that you just sort of laid laid out. >> I'm not sure about this method. I certainly agree with the goal. Um, our the reason that we published our perplexity numbers was to try to get people to wake up to"
+    ],
+    [
+     567,
+     "what's happening here. And And I think more than that, it's the kind of it's going to feel like the scientific advancements week by week, month by month where people will really feel that."
+    ],
+    [
+     578,
+     "Uh, and then in terms of the RSI dangers, you know, having people use the models and kind of test them and see what they're capable of would help. But but this is a like I am a natural born tech accelerationist. So this is not an easy position for me to take, saying like you"
+    ],
+    [
+     594,
+     "know, we don't want it to go as fast as possible or we want some cap and we don't want to go beyond it. Like that is a that is a regretful conclusion for me. But I much more care about like people continuing to thrive and be in control of the future."
+    ],
+    [
+     608,
+     "And I don't I don't know what guys think, but my my um my confidence interval on we pushed the button on full RSI and nothing goes wrong for people is not super high."
+    ],
+    [
+     622,
+     "Um and and so I think we are going to need common limits about how fast and how far that is allowed to go. That seems more important to me than just saying like everybody gets to use the models before we use them for automated research, but I'm open-minded here to a better idea."
+    ],
+    [
+     637,
+     ">> Yeah, no, it's interesting. Um I've been thinking about this a lot lately cuz we are also natural accelerationists. But this time thing is [clears throat] uh is different. So"
+    ],
+    [
+     653,
+     "so if you think back, every technology starting with fire had an upside and a downside. But because we had time on our side, we could mitigate the downside and and make the best use of it every time."
+    ],
+    [
+     667,
+     "And now we don't. And so that's uh it is a new world. Um and >> Would you like things to move more slowly than they are or are about to move at least?"
+    ],
+    [
+     680,
+     ">> Well, I mean they I I am I am a little worried about how fast they're moving. Um and particularly because well, even with I think the kind of encryption thing is a little bit of a"
+    ],
+    [
+     696,
+     "canary in the coal mine on it in that it's going so like given time, it's fine. Like let's get to better encryption algorithms. Let's be able to deal with quantum. Let's be able Let's get right currently encryption is based on like the limits of human"
+    ],
+    [
+     709,
+     "intelligence. So like we didn't prove these work. We just haven't figured out how to crack them. Like that's kind of the state of the art."
+    ],
+    [
+     717,
+     "And so getting to something that's actually mathematically strong would be like much better or provably strong. Um but uh if we, you know, first wreck the current system and don't have"
+    ],
+    [
+     732,
+     "time to put the new system in place, that seems bad. And I I just wonder if there are many such cases, yeah. >> I I I think that issue of time compression and the machines get to work in machine time and people still have to work at people time."
+    ],
+    [
+     745,
+     ">> Yeah. >> Um and the mismatch there feels tricky across a lot of dimensions. A handful of times the last couple of decades, a small handful, I've come to ask you for advice about some difficult strategic management thing. I If I can do it one more. If you were me, how"
+    ]
+   ]
+  },
+  {
+   "pid": "oXqDllZfe5g.2",
+   "video": "oXqDllZfe5g",
+   "start": 1057,
+   "end": 1294,
+   "topic": "공상과학보다 지루한 현실 위험과 암호화 순서",
+   "words": 770,
+   "context": [
+    [
+     1011,
+     ">> I I think there are, but like to make something really secure, you also need to know what breaks and what to avoid. So they like they do run together somewhat."
+    ],
+    [
+     1021,
+     ">> Yes. Yes, you you do have to try and crack all the stuff [laughter] to know if it's secure."
+    ],
+    [
+     1027,
+     "Although >> I mean, not all of it. Like, you, if you have, like, you're like, \"Hey, we know that, you know, we don't want to depend on this whole class of ideas, so we're only going to go look for things that are completely new and we don't have to worry about cracking those because we're not going to do them anyway.\""
+    ],
+    [
+     1040,
+     "You you like a little it's not it's not a perfect overlap. >> Yeah, but it's kind of like are you going like can you super intelligent model, can you um build a protocol that you can prove is not crackable with computers or quantum"
+    ]
+   ],
+   "lines": [
+    [
+     1057,
+     "computers? And maybe it can't, but like it it it would be really nice if we could get some results around that first."
+    ],
+    [
+     1066,
+     ">> Yeah, one of the things that we are feeling playing with the latest internal models is that our intuitions about what is possible and not possible for these models to do is just kind of wrong. So I would have said a year ago like, no, no computer is going to prove to you that a thing cannot be cracked with any kind of"
+    ],
+    [
+     1080,
+     "computation. >> Yeah. >> And now I'm just like on all these things I'm sort of agnostic. >> Yeah, yeah, yeah. Cuz who would have thought I mean like as far as humans were concerned, cryptography is pretty strong."
+    ],
+    [
+     1092,
+     ">> If we if we take math as the example of maybe where we have the most progress this year, >> Yeah. >> um already people have been like, well, of course the models were to do this. But find like one expert in AI or math, either one, that thought the models were going to do this by the end of this"
+    ],
+    [
+     1106,
+     "year. >> Nope. Yeah. Well, I mean talking to uh math professors."
+    ],
+    [
+     1114,
+     "They they definitely didn't think this was Yeah. >> that they couldn't make breakthroughs, that they had no creativity. >> Yep."
+    ],
+    [
+     1121,
+     "Yeah. Well, and and it's kind of a because it's a different kind of intelligence. Like no human was going to write a 250,000 page proof, right?"
+    ],
+    [
+     1131,
+     ">> Yes. I >> that was never ever ever ever going to happen. >> There are a lot of these categories, you know, like watching these like 10 plus million lines of lean formal verifications that the machines can just spit out in a few"
+    ],
+    [
+     1145,
+     "hours or whatever. >> Right. >> It's like oh there was just a different a different thing here. >> Yeah. Yeah. Well, elegance I mean the the the big striking thing to me for me is like any human solution on math had to be elegant."
+    ],
+    [
+     1159,
+     "And for machines that's not a thing. Our math guys uh, you know, we have a couple of math professors here are so excited about the applied math part of it. Um, because okay, oh now these things are proved, \"what can we do"
+    ],
+    [
+     1175,
+     "with them\" is opened up bigger than... you know, we haven't had theoretical math breakthroughs that were important in a very, very, you know, in in really in decades, in a way."
+    ],
+    [
+     1186,
+     "So like all this on the field is wide open again. So I I I I think that's that's been super positive."
+    ],
+    [
+     1194,
+     "The the the the our entire uh online society potentially at risk that that that's not as fun."
+    ],
+    [
+     1204,
+     ">> Yeah. >> So if this was the year of of math breakthroughs, um do you think you know, next year you know, biology, medicine, science at what what what could that look like in a world?"
+    ],
+    [
+     1213,
+     ">> I would expect big progress there. Like how much slower will it be when we have to have a physical data loop I don't have a strong intuition on."
+    ],
+    [
+     1220,
+     "I think I've I've heard experts in these fields give widely different predictions for how much more progress AI can make than people with limited amounts of data."
+    ],
+    [
+     1231,
+     "Um so we'll see. I I think a promising thing is as I watch the it's amazing what's happening with AI and startups in general, but particularly what's happening for startups that are trying"
+    ],
+    [
+     1245,
+     "to do difficult things that require scientific progress that just were like they never would have taken it on and now they can. Um they seem pretty optimistic about applying these same techniques to like most of science."
+    ],
+    [
+     1259,
+     ">> Yeah. No, I mean that's that's going to be so amazing. Like who knows what's possible? Maybe time travel."
+    ],
+    [
+     1266,
+     "[laughter] >> I someone you know at OpenAI recently said I think we're going to find out that most things are that are not prevented by the laws of physics are possible and also the laws of physics might be much more expensive than we thought, so there"
+    ],
+    [
+     1279,
+     "might be a lot lot of stuff possible. >> Yeah. Wow. I mean it's it it's it's extremely exciting. I've been reading, like, a lot about the um industrial revolution because it's it's kind of the"
+    ],
+    [
+     1294,
+     "best analogy in terms of what's going to happen with humans and it's. And you know they they had the same political issues that we have, like almost identical. But one of the things that's really interesting is the way they lived"
+    ]
+   ]
+  },
+  {
+   "pid": "oXqDllZfe5g.3",
+   "video": "oXqDllZfe5g",
+   "start": 1839,
+   "end": 2077,
+   "topic": "예측 가능한 미래 지평이 짧아지다",
+   "words": 771,
+   "context": [
+    [
+     1793,
+     "and this is like a you know somewhat of a question but I really hope there are kind of the utility values still to create by people in some form."
+    ],
+    [
+     1802,
+     ">> And I think I I mean it's so hard to imagine like if you think about okay I'm a farmer in 1880 and I've never traveled 20 miles from my house in my whole life how am I going to imagine like being a nightclub owner? You [laughter] know"
+    ],
+    [
+     1815,
+     "like it's just so like ridiculously another world. >> The second thing besides the time compression and heavily related uh that is weirdest to me about living through this period is the ability to see past a time horizon in the future"
+    ],
+    [
+     1831,
+     "has come in so much. You know like >> Right. You can't see >> three years out. Yeah. >> He writes."
+    ]
+   ],
+   "lines": [
+    [
+     1839,
+     "You know, it felt like in >> for Sucks to be a futurist. >> It felt like in 2000 you could predict 2020 very accurately."
+    ],
+    [
+     1846,
+     "Felt like in 2020 you could still predict 2025 pretty accurately. And now I I don't feel like I can make a super confident prediction about 2029."
+    ],
+    [
+     1856,
+     ">> Yeah. Yeah. That's when we get data center capacity again. [laughter] Interesting."
+    ],
+    [
+     1863,
+     ">> I think that's going to get better. I think I think data center capacity is not I think the world has built a lot and gotten I I think that's going to ease."
+    ],
+    [
+     1871,
+     ">> Hope so. >> Even so, post midterms it's still it'll it'll be figured out whether it's here or whether it's somewhere else. >> I I think so."
+    ],
+    [
+     1878,
+     "And I've been wrong about many things in my life, but I think so. >> Yeah. Was there a moment where you you became sort of super aware of of R SI or or sort of, you know, you know, transition where you'd be like, oh, you"
+    ],
+    [
+     1891,
+     "know, more sympathetic to to the pacing discussion or was it just kind of incremental and, you know, >> We started our company almost 11 years ago."
+    ],
+    [
+     1900,
+     "And back then this is what we were talking about. So kind of been had a long time to think about this. It is still very strange to like feel it and have it be in front of you rather than a theoretical thing."
+    ],
+    [
+     1911,
+     ">> Yeah. Yeah. We're here. It's upon us. It's quite quite an amazing thing."
+    ],
+    [
+     1922,
+     ">> Talk about swarms. And you know, of course, it was one of the main reasons for a lot of a lot of the math breakthroughs."
+    ],
+    [
+     1929,
+     "What do you find so interesting about what we figured out regarding swarms? What what do you think goes next? Do you think we'll see predictable scaling laws as as relates to it?"
+    ],
+    [
+     1937,
+     ">> This idea of large teams of agents working on the same problem and kind of coordinating in a fairly decentralized way is I think it is a a fundamental new and additional vector of scaling laws."
+    ],
+    [
+     1953,
+     "And there's a bunch of interesting properties. It has like a bunch of good alignment properties maybe also. But fundamentally we can now put way more compute at a um a valuable problem and do it productively. In fact, a chart"
+    ],
+    [
+     1967,
+     "that I've been wanting to make is in each year since 2020, what was the most amount of compute we could productively spend in dollars on any given problem?"
+    ],
+    [
+     1978,
+     "And it has gone up unbelievably fast, and we can solve way harder problems, but we can also now just put so much compute into one problem."
+    ],
+    [
+     1986,
+     "So it was amazing to see this for math. You know, you could have a a fleet of 10,000 agents coordinated working together and and they can do something that you can't really imagine 10,000 people doing and coordinating without a leader, um no ego in the way, full"
+    ],
+    [
+     2003,
+     "like dispassionate willingness to abandon one idea for a more promising one or pick up another, no pride of authorship, just trying to solve the problem."
+    ],
+    [
+     2013,
+     ">> Yeah. It it seems like there's a very strong power law in terms of um you know, a small percentage of super users."
+    ],
+    [
+     2021,
+     "We have some some similar company who are getting so much value on it and and spending so much, and it seems like well, they're you know, billion, you know, ChatGPT users, etc."
+    ],
+    [
+     2031,
+     "It still isn't diffused um through the enterprise, through the economy. Um, you know, I think Stripe is spending like 1 1% I think the average corporation is spending like 0.1% and you know, the lab spending double digit, you know, increasing on on on tokens. Do do you expect the the"
+    ],
+    [
+     2046,
+     "power law to remain um in that a lot of the business model is going to be driven by these sort of super empowered um builders? Do do you expect it to become more more more diffused um >> I I mean, I expect"
+    ],
+    [
+     2061,
+     "it kind of to increase a lot for everybody. So companies that aren't using it much are going to use it much more. The companies that are using it for like the frontier of scientific discovery are going to use crazy more amounts. I I kind of think that we still are not being"
+    ],
+    [
+     2077,
+     "that creative in the scale of our ambition with what we can do with these models. And until we see that happen, it's hard to know how power law shaped it's going to be not. Um but"
+    ]
+   ]
+  },
+  {
+   "pid": "oXqDllZfe5g.4",
+   "video": "oXqDllZfe5g",
+   "start": 2139,
+   "end": 2373,
+   "topic": "월가와 샌프란시스코의 엇갈린 전망",
+   "words": 694,
+   "context": [
+    [
+     2092,
+     "one of the things I am most excited about is this like thousand years of science or 100 years of science in a year. And that is going to require a huge amount of compute, I think. So in that sense, probably it stays power law-ish."
+    ],
+    [
+     2104,
+     ">> Going back to your your discussion about how it's so hard to predict the the variance of predictions is is so wide in the sense that, you know, Wall Street is pricing things as if it's like, you know, >> Bubble collapse."
+    ],
+    [
+     2116,
+     ">> Yeah, because it's over. Just, you know, decoding is diminished, you know, returns and etc. In San Francisco, we're talking about the eve of RSI and sort of and then some people saying, hey, um you know, the labs are going to be commodities and um you know, they can't finance these"
+    ],
+    [
+     2131,
+     "runs forever. There's going to be equilibrium. And others are saying, hey, the labs are going to be the last companies left and everything else going And so the variance of these predictions is just so extreme."
+    ]
+   ],
+   "lines": [
+    [
+     2139,
+     ">> I mean, there's I I think there's like some element of truth in everything you just said that I can point to. I think the SF crowd is right that we are on the eve of the singularity."
+    ],
+    [
+     2147,
+     ">> Yeah. >> And that there's a whole bunch of things one can say about that, but one of the obvious ones is, you know, it's hard to continue to price"
+    ],
+    [
+     2162,
+     "things in the traditional way. Like maybe maybe existing chips are more valuable or maybe they're less valuable because the super intelligence invents a better kind of compute substrate."
+    ],
+    [
+     2176,
+     "But I I I think like the thing I have the hardest time with is people who have both a very strong prediction that super intelligence arrives next year and can tell me exactly what's going to happen with the economy."
+    ],
+    [
+     2187,
+     ">> Yeah. >> That feels like difficult. Um these these startups that are kind of the the mega users of AI, you know, three founders and like a gigantic fleet of agents."
+    ],
+    [
+     2202,
+     "I think there's something very interesting to study about future shape of the economy by studying them. And it it it's even a year ago, even the most AI-filled startups weren't quite there and now some of them really are."
+    ],
+    [
+     2214,
+     "So I think this is like a I think we could learn something more about what the shape of like companies looks might look like from them, but all of I think there's elements of truth in all of this."
+    ],
+    [
+     2225,
+     ">> Yeah, no, it it is going to be and there's also a kind of the the short-term and the slightly longer term. There there is no long term anymore as far as I can tell, which is"
+    ],
+    [
+     2239,
+     "you know, in the the Industrial Revolution had these huge panic depressions because basically the same thing, the supply of debt ran out and then all the railroads went bankrupt and all that kind of thing"
+    ],
+    [
+     2254,
+     "happened. But that didn't change the long term at all. >> I have a question for you about short versus long term. As an investor, I always said I want to hold stock for the longest period of time. I I I I love the illiquidity"
+    ],
+    [
+     2269,
+     "premium. I think that works on my side. I think that's great. And now if I were still investing, I would be like, I feel very uncomfortable by having my capital locked up for 10 years because I can't make these long-term predictions anymore. So how do you think about that?"
+    ],
+    [
+     2283,
+     ">> Yeah, so yes, I I I think that's a good characterization of it. So the the challenge is fields that are fields today that are extremely interesting and"
+    ],
+    [
+     2299,
+     "generated a ton of customers in cash do feel like they can disappear rather quickly."
+    ],
+    [
+     2307,
+     "I, I would say what's happened so far, though, is the entrepreneurs seem to recognize if they're one of those and, you know, kind of pull off the the M&A is way way, up and they can pull off a merger and merge themselves"
+    ],
+    [
+     2323,
+     "into an entity that can get them, you know, kind of across the board. And and that's been the dynamic. I mean, you know, there's and even, you know, when it's going away like with the SAS pocalypse, like there's a little bit"
+    ],
+    [
+     2339,
+     "longer runway than um you you know, than is perceived. Uh so I think in generally like the investing returns and the exits and the everything has been better"
+    ],
+    [
+     2353,
+     "um over the last couple of years. Who knows if that persists, but it's definitely different. Like you're you're on to the right thing. Like it used to be like, don't sell you. If you have something good, do not sell it."
+    ],
+    [
+     2363,
+     "Yeah, no, no, no, no. Like the world's not going to change that fast where you're going to get obsoleted if you're winning the market. Like you're going to you're going to be there."
+    ],
+    [
+     2373,
+     "Now, well, it's kind of like, you know, do you know how many like robot models we saw and then all of a sudden Astro, oh, Astro's better at robotics than all the those guys."
+    ]
+   ]
+  }
+ ]
+}
