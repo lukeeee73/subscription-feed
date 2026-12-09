@@ -25,6 +25,7 @@ B. 자막 파일이 없을 때 (노트북이 꺼져 있거나 자막이 없는 �
   GEMINI_API_KEY      B에 필수 (Google AI Studio 키)
   GEMINI_MODEL        B의 모델, 기본 gemini-4-neon
   TRANSCRIPT_MAX_SEC  B 시험용. 이 초까지만 만든다
+  TRANSCRIPT_OUT      결과 파일 경로를 바꿀 때 (모델 비교용). 기본 transcripts/<video_id>.json
 """
 import concurrent.futures
 import datetime
@@ -629,8 +630,9 @@ def main():
         "topics": [{"id": f"t{n + 1}", **t} for n, t in enumerate(topics)],
         "usage": usage_total,
     }
-    os.makedirs(os.path.join(ROOT, "transcripts"), exist_ok=True)
-    path = os.path.join(ROOT, "transcripts", f"{video_id}.json")
+    # TRANSCRIPT_OUT: 모델 비교처럼 페이지가 읽는 대본을 덮지 않고 다른 곳에 남길 때
+    path = os.environ.get("TRANSCRIPT_OUT") or os.path.join(ROOT, "transcripts", f"{video_id}.json")
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     thinking = f"(생각 {usage_total['thinking_tokens']:,} 포함)" if "thinking_tokens" in usage_total else "(생각 포함)"
