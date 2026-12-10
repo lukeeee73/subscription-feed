@@ -322,7 +322,7 @@ flowchart TD
 | Gemini가 영상을 직접 듣기 (대체) | `gemini-4-neon` ($3 · $15) | 59분에 $1.52, 79분에 $1.73 |
 
 - 모델 바꾸기: 레포 Settings → Secrets and variables → Actions → **Variables** 탭 → `TRANSCRIPT_MODEL` = `claude-sonnet-5-5`. 비워 두면 `claude-opus-5-5`.
-- Claude 길은 자막 전체를 한 번 보내 화자와 주제를 정하고(`SEGMENT_EFFORT=high`), 주제마다 12분 분량씩 4개를 동시에 한국어로 옮깁니다(`TRANSLATE_EFFORT=medium`). 거절되면 서버가 다른 모델로 다시 돌립니다.
+- Claude 길은 자막 전체를 한 번 보내 화자와 주제를 정하고(`SEGMENT_EFFORT=high`), 주제마다 12분 분량씩 4개를 동시에 한국어로 옮깁니다(`TRANSLATE_EFFORT=medium`). 영어 자막이면 번역하지 않고 영어 그대로 다듬습니다(화자 구분, 군말·깨진 단어 정리). 모르는 대목은 아이폰에서 꾹 눌러 나오는 번역·찾아보기로 봅니다. 주제 제목과 화자 이름은 한국어로 둡니다. 같은 분량에서 한국어 번역보다 비용은 약 30% 적고 시간은 절반입니다(exp2). 거절되면 서버가 다른 모델로 다시 돌립니다.
 - Gemini 길은 영상을 20분씩 4개 구간까지 동시에 보내 듣고 바로 옮긴 뒤, 전문 전체로 화자와 주제를 정합니다.
 - 실제 사용량과 금액은 Actions 로그 마지막 줄과 `transcripts/ID.json`의 `usage`에 남습니다. 어느 길로 만들었는지는 `source.via`(`captions` / `video`)와 `model`에 남습니다.
 - 이미 만든 대본은 그대로 둡니다. 다시 만들려면 영상 화면의 **대본 다시 만들기**를 누르세요. 메모는 시간으로 다시 찾아 붙습니다.

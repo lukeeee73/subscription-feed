@@ -947,6 +947,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
           row.append(who);
         }
         const para = el(p.kind === "h3" ? "h3" : "p");
+        if (TEXT_EN()) para.lang = "en";   // 영어 대본: 기기 번역·사전이 영어로 알아보게
         const list = p.sentences && p.sentences.length ? p.sentences : (p.kind === "pre" ? [{ text: p.text }] : splitSentences(p.text).map(x => ({ text: x })));
         let lastAnchor = null;
         list.forEach((x, k) => {
@@ -1776,7 +1777,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   }
 
   // ---- 위키(luke-brain)로 보내기 ----
-  // 영상 하나 = 원본 raw/youtube/날짜-영상.md(한국어 전문, 한 번 넣으면 고치지 않음) + 원문 카드 sources/날짜-영상.md
+  // 영상 하나 = 원본 raw/youtube/날짜-영상.md(한국어 또는 영어 전문, 한 번 넣으면 고치지 않음) + 원문 카드 sources/날짜-영상.md
   //           + 노트 한 장 notes/날짜-영상-note.md
   // 노트의 ## 사실: 내가 표시한 대목을 앞뒤 문단과 함께(표시한 문장은 ==이렇게==), 주제 순서대로.
   // 노트의 ## 내 생각: 전체 생각, 그리고 대목마다 적은 메모(어느 문장에 대한 것인지 함께).
@@ -1802,6 +1803,10 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     if (!text || !text.includes(a) || !text.includes(b)) return null;
     return text.slice(0, text.indexOf(a)) + block + text.slice(text.indexOf(b) + b.length);
   }
+  // 대본 본문 언어: 영어 자막이면 영어 그대로 다듬은 대본(textLanguage "en"), 아니면 한국어로 옮긴 대본
+  function TEXT_EN() { return !ART && !!T && T.textLanguage === "en"; }
+  function fullName() { return TEXT_EN() ? "영어 전문" : "한국어 전문"; }
+  function fullHow() { return TEXT_EN() ? "자막을 Claude가 영어 그대로 다듬음" : "자막을 Claude가 옮김"; }
   function rawMarkdown() {
     const L = ["# " + T.title, "",
       "- 영상: " + ytUrl(), "- 채널: " + (T.channel || ""), "- 발행: " + kstDate(T.published),
@@ -1809,7 +1814,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
         ? ["- 원어: " + (T.source.languageName || T.source.language),
            "- 한국어 전문: " + T.model + " — 영상을 직접 듣고 군말만 걷어 옮긴 뒤 주제별로 나눔 (요약 없음, " + kstDate(T.createdAt) + ")"]
         : ["- 원어 자막: " + (T.source.languageName || T.source.language) + (T.source.generated ? " (자동)" : ""),
-           "- 한국어 전문: " + (T.model || "Claude") + "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, " + kstDate(T.createdAt) + ")"]),
+           "- " + fullName() + ": " + (T.model || "Claude") + (TEXT_EN() ? "가 주제별로 나누고 군말만 걷어 영어 그대로 다듬음 (요약 없음, " : "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, ") + kstDate(T.createdAt) + ")"]),
       "- 화자 표시는 문맥으로 추정", ""];
     const names = {}; (T.speakers || []).forEach(x => names[x.id] = x.name);
     T.topics.forEach((tp, i) => {
@@ -1832,17 +1837,17 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     if (swapped) {
       // 처음엔 대본 없이 넣었다가 나중에 대본이 생겼으면 원본 경로를 대본으로 바꾼다
       if (T && /^raw: .*-info\.md\s*$/m.test(swapped))
-        swapped = swapped.replace(/^raw: .*$/m, "raw: " + rawPath).replace(/^- 원본: .*$/m, "- 원본: " + rawPath + " (한국어 전문)")
-          .replace("대본 없이 영상을 보며 노트를 썼다. 노트의 사실은 내가 받아 적은 것이다.", "처음엔 대본 없이 보며 노트를 썼고, 나중에 한국어 전문(자막을 Claude가 옮김, 요약 없음)을 원본으로 더했다.")
-          .replace(/^- 보던 페이지: /m, "- 한국어 전문 페이지: ");
+        swapped = swapped.replace(/^raw: .*$/m, "raw: " + rawPath).replace(/^- 원본: .*$/m, "- 원본: " + rawPath + " (" + fullName() + ")")
+          .replace("대본 없이 영상을 보며 노트를 썼다. 노트의 사실은 내가 받아 적은 것이다.", "처음엔 대본 없이 보며 노트를 썼고, 나중에 " + fullName() + "(" + fullHow() + ", 요약 없음)을 원본으로 더했다.")
+          .replace(/^- 보던 페이지: /m, "- " + fullName() + " 페이지: ");
       return swapped;
     }
     const v = V(), tags = ["youtube"]; const ch = slug(v.channel, 30); if (ch) tags.push(ch);
     return ["---", "title: " + yq(v.title), "kind: video", "author: " + yq(v.channel), "url: " + yq(ytUrl()),
       "published: " + yq(kstDate(v.published)), "collected: " + today(), "origin: primary", "raw: " + rawPath,
       "tags: [" + tags.join(", ") + "]", "---", "", "# " + v.title, "",
-      (v.channel || "") + "의 유튜브 영상. " + (T ? "원본은 한국어 전문(자막을 Claude가 옮김, 요약 없음)이고, 화면 내용은 들어 있지 않다." : "대본 없이 영상을 보며 노트를 썼다. 노트의 사실은 내가 받아 적은 것이다."), "",
-      "- 원본: " + rawPath, "- " + (T ? "한국어 전문 페이지: " : "보던 페이지: ") + pageUrl(), noteLinks(stems), ""].join("\n");
+      (v.channel || "") + "의 유튜브 영상. " + (T ? "원본은 " + fullName() + "(" + fullHow() + ", 요약 없음)이고, 화면 내용은 들어 있지 않다." : "대본 없이 영상을 보며 노트를 썼다. 노트의 사실은 내가 받아 적은 것이다."), "",
+      "- 원본: " + rawPath, "- " + (T ? fullName() + " 페이지: " : "보던 페이지: ") + pageUrl(), noteLinks(stems), ""].join("\n");
   }
   // 위키에 들어갈 표시: 읽은 곳 앞, "위키에 넣지 않기"가 아닌 것
   const wikiItems = () => notes.filter(n => !n.skip && inRead(n));
@@ -1905,7 +1910,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     const items = wikiItems(), v = V();
     const L = [START, "# " + v.title, "", "## 사실", ""];
     L.push(...factLines(items));
-    L.push("- 위치: [[" + base + "]]" + (T ? " · [한국어 전문](" + pageUrl() + ")" : " · 영상 시점 (대본 없음)"));
+    L.push("- 위치: [[" + base + "]]" + (T ? " · [" + fullName() + "](" + pageUrl() + ")" : " · 영상 시점 (대본 없음)"));
     L.push("- 읽은 곳: " + (readUntil == null ? "표시 없음 (표시한 대목 전부)" : "처음부터 " + fmt(readUntil) + "까지. 그 뒤는 아직 읽지 않았다."));
     L.push("", "## 내 생각", "");
     if (overall.trim()) L.push(overall.trim(), "");
