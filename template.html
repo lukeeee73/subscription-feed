@@ -151,6 +151,7 @@ a { color: inherit; text-decoration: none; }
     <div class="seg cats" role="group" aria-label="카테고리" id="cats"></div>
     <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> 안 본 것만</label>
     <a class="flink" href="focus.html" id="focus-link">집중 기록 <span id="focus-today"></span></a>
+    <a class="flink" href="vocab.html" id="vocab-link">단어장 <span id="vocab-n"></span></a>
     <div class="railfoot">
       <div class="tools"><button type="button" class="fa-ic" id="add-open" aria-label="영상·글 주소 추가" title="영상·글 주소 추가" hidden></button><button type="button" class="fa-ic" data-theme-btn></button><span id="auth-chip"></span></div>
       <span class="built" id="built"></span>
@@ -201,6 +202,8 @@ a { color: inherit; text-decoration: none; }
       fn.hidden = false;
     };
     drawFocus(); setInterval(drawFocus, 1000);
+    // 단어장에 모은 단어 수 (이 브라우저에 있는 것 기준, vocab.js)
+    try { const vn = (JSON.parse(localStorage.getItem("feed.vocab") || "[]") || []).filter(x => !x.del && !x.known).length; document.getElementById("vocab-n").textContent = vn ? vn + "개" : ""; } catch (e) {}
   }
   const OWNER = "lukeeee73", REPO = "subscription-feed";
 
