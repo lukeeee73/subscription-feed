@@ -70,22 +70,31 @@ a { color: inherit; text-decoration: none; }
 .hint { flex-basis: 100%; margin: 8px 0 0; font-size: 13px; color: var(--g); }
 .hint.err { color: var(--k); font-weight: 700; }
 
-#list { border-top: 2px solid var(--k); }
-.row { display: flex; align-items: center; gap: 12px 20px; padding-right: 12px; border-bottom: 2px solid var(--k); transition: background-color .2s, color .2s; }
-.row:hover, .row:focus-within { background: var(--k); color: var(--w); }
-.no { flex: none; width: 72px; text-align: center; font: 700 34px var(--num); }
-.lnk { flex: 1; min-width: 0; display: grid; gap: 2px; padding: 20px 0; }
-.ttl { font-size: 19px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
-.ch, .why { font-size: 13px; opacity: .72; overflow-wrap: anywhere; }
-.row.watched .ttl { font-weight: 400; }
-.row.watched .no { opacity: .3; }
-.fls { flex: none; display: flex; gap: 6px; }
-.fls:empty { display: none; }
-.fl { font-size: 11px; font-weight: 700; border: 2px solid currentColor; padding: 2px 8px; white-space: nowrap; }
-.mw { position: relative; flex: none; }
-.more { width: 44px; height: 44px; display: grid; place-items: center; }
-.more:hover, .more[aria-expanded="true"] { background: var(--w); color: var(--k); }
-.pop { position: absolute; right: 0; top: 46px; z-index: 5; min-width: 176px; padding: 6px; display: grid; background: var(--w); color: var(--k); border: 2px solid var(--k); }
+/* 목록 = 유튜브처럼 썸네일 카드. 썸네일(16:9) 위에 표시(대본·메모)를 얹고, 아래에 제목 두 줄과 채널·날짜. 본 것은 썸네일을 흐리게 하고 아래에 막대를 긋는다 */
+#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 32px 20px; }
+#list > .empty { grid-column: 1 / -1; }
+.card { min-width: 0; display: grid; gap: 10px; align-content: start; }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--k); color: var(--w); border-radius: 10px; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s; }
+.card:hover .thumb img { transform: scale(1.03); }
+.thumb.art { display: grid; align-content: end; padding: 16px 18px; }
+.thumb.art .site { font: 700 13px var(--num); letter-spacing: .02em; opacity: .7; overflow-wrap: anywhere; }
+.thumb.art .big { overflow-wrap: anywhere; font-size: 22px; font-weight: 900; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.thumb .fls { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; }
+.fl { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(0,0,0,.82); color: #fff; white-space: nowrap; }
+.card.watched .thumb img { opacity: .45; }
+.card.watched .thumb::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #fff; box-shadow: 0 -1px 0 rgba(0,0,0,.4); }
+.card.watched .thumb .seen { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: rgba(0,0,0,.82); color: #fff; }
+.info { display: grid; grid-template-columns: minmax(0, 1fr) 40px; gap: 0 4px; align-items: start; }
+.lnk { min-width: 0; display: grid; gap: 4px; }
+.ttl { font-size: 16px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card:hover .ttl { text-decoration: underline; text-underline-offset: 3px; }
+.ch, .why { font-size: 13px; color: var(--g); overflow-wrap: anywhere; }
+.card.watched .ttl { font-weight: 500; color: var(--g); }
+.mw { position: relative; }
+.more { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; margin-top: -6px; }
+.more:hover, .more[aria-expanded="true"] { background: var(--k); color: var(--w); }
+.pop { position: absolute; right: 0; top: 40px; z-index: 5; min-width: 176px; padding: 6px; display: grid; background: var(--w); color: var(--k); border: 2px solid var(--k); }
 .pop a, .pop button { display: flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 700; text-align: left; white-space: nowrap; }
 .pop a:hover, .pop button:hover:not(:disabled) { background: var(--k); color: var(--w); }
 .pop button:disabled { opacity: .5; cursor: default; }
@@ -103,12 +112,10 @@ a { color: inherit; text-decoration: none; }
   .seg { display: flex; flex-wrap: wrap; gap: 0 18px; }
   .railfoot { margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
   .content { padding: 20px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
-  .row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 0 10px; padding-right: 0; }
-  .no { width: 44px; font-size: 24px; }
-  .lnk { padding: 16px 0; }
-  .ttl { font-size: 17px; }
-  .fls { grid-column: 2; padding-bottom: 14px; margin-top: -8px; }
-  .mw { grid-column: 3; grid-row: 1; }
+  #list { grid-template-columns: 1fr; gap: 24px; }
+  .content #list { margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); }
+  .thumb { border-radius: 0; }
+  .info { padding: 0 max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -125,7 +132,8 @@ a { color: inherit; text-decoration: none; }
 [data-theme="dark"] body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 [data-theme="dark"] .content { --k: var(--ink); --w: var(--paper); --g: var(--g-paper); }
 [data-theme="dark"] .rail { box-shadow: inset -1px 0 0 #2a2a2a; }
-[data-theme="dark"] .row:hover, [data-theme="dark"] .row:focus-within { background: var(--lift); color: var(--ink); }
+[data-theme="dark"] .thumb { background: var(--lift); }
+[data-theme="dark"] .more:hover, [data-theme="dark"] .more[aria-expanded="true"] { background: var(--lift); color: var(--ink); }
 [data-theme="dark"] .pop a:hover, [data-theme="dark"] .pop button:hover:not(:disabled) { background: var(--lift); color: var(--ink); }
 [data-theme="dark"] .focusnote { background: var(--lift); color: var(--ink); }
 /* 밝은 글자는 어두운 바탕에서 실제보다 굵어 보인다: 가장 굵은 900을 700으로 한 단 낮춘다 */
@@ -290,22 +298,31 @@ a { color: inherit; text-decoration: none; }
   document.addEventListener("click", e => { if (openMenu && !openMenu.box.contains(e.target)) closeMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && openMenu) { const b = openMenu.btn; closeMenu(); b.focus(); } });
 
-  // 한 줄 = 번호, 제목(누르면 영상 화면), 채널·저장한 날, 표시(대본·메모), ⋯ 메뉴
-  function row(v, i) {
+  // 카드 하나 = 썸네일(누르면 영상 화면, 표시는 썸네일 위), 제목 두 줄, 카테고리·채널·저장한 날, ⋯ 메뉴
+  function row(v) {
     const seen = watched.has(v.id);
-    const wrap = el("article", { class: "row" + (seen ? " watched" : ""), id: "v-" + v.id });
+    const wrap = el("article", { class: "card" + (seen ? " watched" : ""), id: "v-" + v.id });
     const when = v.addedAt || v.published;
     const art = isArt(v);
-    const lnk = el("a", { class: "lnk", href: art ? "watch.html?a=" + v.id : "watch.html?v=" + v.id });
-    lnk.append(el("span", { class: "ttl" }, v.title),
-      el("span", { class: "ch" }, [v.category || "", v.channel || "", when ? dayKey(when).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
-    if (v.why) lnk.append(el("span", { class: "why" }, v.why));
-    lnk.addEventListener("click", () => { watched.add(v.id); store.set("feed.watched", [...watched]); });
+    const href = art ? "watch.html?a=" + v.id : "watch.html?v=" + v.id;
+    const thumb = el("a", { class: "thumb" + (art ? " art" : ""), href, tabindex: "-1", "aria-hidden": "true" });
+    // 글은 썸네일이 없으니 사이트 이름과 제목을 크게 쓴 표지를 만든다 (제목을 아직 못 가져왔으면 사이트 이름만)
+    if (art) { const bare = !v.title || /^https?:/.test(v.title); thumb.append(el("span", { class: "site" }, bare ? "글 · 본문 전" : (v.channel || "글")), el("span", { class: "big" }, bare ? (v.channel || "글") : v.title)); }
+    else thumb.append(el("img", { src: "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg", alt: "", loading: "lazy", decoding: "async", onerror: "this.remove()" }));
+    if (seen) thumb.append(el("span", { class: "seen" }, art ? "읽음" : "봤음"));
     const fls = el("span", { class: "fls" });
     if (art) fls.append(el("span", { class: "fl" }, HAS_A.has(v.id) ? "글" : "글 · 본문 전"));
     if (HAS_T.has(v.id)) fls.append(el("span", { class: "fl" }, "대본"));
     if (HAS_N.has(v.id)) fls.append(el("span", { class: "fl" }, "메모"));
-    wrap.append(el("span", { class: "no", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")), lnk, fls, menu(v, seen));
+    if (fls.childNodes.length) thumb.append(fls);
+    const lnk = el("a", { class: "lnk", href });
+    lnk.append(el("span", { class: "ttl" }, v.title || v.id),
+      el("span", { class: "ch" }, [v.category || "", v.channel || "", when ? dayKey(when).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
+    if (v.why) lnk.append(el("span", { class: "why" }, v.why));
+    [thumb, lnk].forEach(a => a.addEventListener("click", () => { watched.add(v.id); store.set("feed.watched", [...watched]); }));
+    const info = el("div", { class: "info" });
+    info.append(lnk, menu(v, seen));
+    wrap.append(thumb, info);
     return wrap;
   }
   function menu(v, seen) {
