@@ -1,0 +1,4438 @@
+{
+ "condition": "sonnet-medium-en",
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "mode": "en",
+ "usage": {
+  "calls": 20,
+  "input_tokens": 53311,
+  "output_tokens": 34721,
+  "usd": 0.4538,
+  "seconds": 196.0,
+  "wall_seconds": 66.7
+ },
+ "errors": 0,
+ "results": [
+  {
+   "pid": "-c2zvob2TN0.1",
+   "paragraphs": [
+    {
+     "start": 583,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 583,
+       "en": "Reality might be like this: we create increasingly precise simulations, in the form of video games or movies, or the science and engineering simulations where we try to simulate the beginning of the universe.",
+       "ko": ""
+      },
+      {
+       "start": 583,
+       "en": "At SpaceX and Tesla, we simulate the aerodynamics of the rockets and the cars with very high accuracy.",
+       "ko": ""
+      },
+      {
+       "start": 599,
+       "en": "And obviously you know a lot about video games.",
+       "ko": ""
+      },
+      {
+       "start": 599,
+       "en": "So look at the progression of video games from Pong, where you have just two rectangles and a little square that you",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 612,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 612,
+       "en": "To hyper-photorealistic.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 612,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 612,
+       "en": "Yes.",
+       "ko": ""
+      },
+      {
+       "start": 612,
+       "en": "In our lifetime, it's gone from primitive little blocks to photorealistic simulations with millions of people playing simultaneously.",
+       "ko": ""
+      },
+      {
+       "start": 612,
+       "en": "Now, if that trend continues, then those games will reach a fidelity that's indistinguishable from the reality that we see with our eyes.",
+       "ko": ""
+      },
+      {
+       "start": 628,
+       "en": "And there are millions of these games happening simultaneously.",
+       "ko": ""
+      },
+      {
+       "start": 628,
+       "en": "And at some point, you could probably do full sensory with some kind of brain-machine interface.",
+       "ko": ""
+      },
+      {
+       "start": 642,
+       "en": "You could achieve complete sensory input.",
+       "ko": ""
+      },
+      {
+       "start": 642,
+       "en": "Everything we sense is actually an electrical signal.",
+       "ko": ""
+      },
+      {
+       "start": 642,
+       "en": "Whether it's sight, smell, touch, taste, these are actually all electrical signals.",
+       "ko": ""
+      },
+      {
+       "start": 657,
+       "en": "So if you trigger the right electrical signals, you can taste vinegar, or remember a face.",
+       "ko": ""
+      },
+      {
+       "start": 657,
+       "en": "These things that we think are very primal are all, at the end of the day, electrical signals.",
+       "ko": ""
+      },
+      {
+       "start": 671,
+       "en": "So the thought experiment of what if we were just a brain in a vat is actually our reality.",
+       "ko": ""
+      },
+      {
+       "start": 671,
+       "en": "We are a brain in a vat. The vat is our skull.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 686,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 686,
+       "en": "And so, if we met whoever put us there, is the question what's outside, or is the question why are we here?",
+       "ko": ""
+      },
+      {
+       "start": 686,
+       "en": "What's the purpose of the simulation?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 695,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 695,
+       "en": "Yeah, it would certainly be quite interesting to have a conversation with the simulators if they exist.",
+       "ko": ""
+      },
+      {
+       "start": 695,
+       "en": "But the reason I think the world outside a simulation might be more boring than what we're experiencing is that when we make simulations like games and movies, they're a distillation of what is most interesting about our reality.",
+       "ko": ""
+      },
+      {
+       "start": 711,
+       "en": "And therefore, if that's true, and it's sort of simulations all the way up and down, then the next level up in the layers of simulations would be a lot more boring than what we have, because when we create simulations, we distill what is most interesting about our reality.",
+       "ko": ""
+      },
+      {
+       "start": 740,
+       "en": "So it might just be quite boring.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 740,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 740,
+       "en": "The one level above us.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 740,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 740,
+       "en": "Yeah, and then the level above us, and maybe it's even more boring beyond that.",
+       "ko": ""
+      },
+      {
+       "start": 740,
+       "en": "Like, when we create a simulation of an action movie, they might spend two years making that action movie and use thousands of people and the special effects.",
+       "ko": ""
+      },
+      {
+       "start": 756,
+       "en": "But if you actually see an action movie being shot, and I've seen many of them being shot, I've been in some of them, like in Iron Man 2, it's quite slow and tedious.",
+       "ko": ""
+      },
+      {
+       "start": 766,
+       "en": "The special effects aren't there, so what you see is people wearing silly outfits in front of a green screen, and then doing 12 takes.",
+       "ko": ""
+      },
+      {
+       "start": 779,
+       "en": "It's not the same thing.",
+       "ko": ""
+      },
+      {
+       "start": 779,
+       "en": "But when you distill that down, that two years of shooting with thousands of people, to two hours in a movie theater, it's really good.",
+       "ko": ""
+      },
+      {
+       "start": 779,
+       "en": "So that's why I think the next level up for the simulation, if such a thing exists, might be quite boring.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 801,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 801,
+       "en": "So our reality here is the highlight reel?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 801,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 801,
+       "en": "Yes, and probably yes.",
+       "ko": ""
+      },
+      {
+       "start": 801,
+       "en": "And then, well, okay, how many layers down of the simulation could you potentially have?",
+       "ko": ""
+      },
+      {
+       "start": 814,
+       "en": "If it is the case that any given level in simulation must be more complex than the layer down, then eventually you'll get to the one-bit universe, where everything is either awesome or",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2562,
+    "output_tokens": 1604,
+    "usd": 0.02116
+   },
+   "seconds": 11.0
+  },
+  {
+   "pid": "-c2zvob2TN0.2",
+   "paragraphs": [
+    {
+     "start": 1037,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1037,
+       "en": "Because the human hand is incredible. Our fine motor skills are amazing and vastly better than any other animal's.",
+       "ko": ""
+      },
+      {
+       "start": 1037,
+       "en": "There's nothing remotely comparable. It's not just opposable thumbs. We can do tiny movements with our hands",
+       "ko": ""
+      },
+      {
+       "start": 1052,
+       "en": "that no other creature can do.",
+       "ko": ""
+      },
+      {
+       "start": 1052,
+       "en": "And so we're creating Optimus in our image. And so, I guess, to Optimus we are the gods.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1064,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1064,
+       "en": "You think it is likely that whoever created us created us to look kind of like that, the same?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1064,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1064,
+       "en": "Yeah, I think there's a good chance that's the case.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1073,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1073,
+       "en": "Let's dive a bit deeper into this human question. I have a big question, and I don't mean it in this kind of drunken grad student, 2:00 a.m., everyone's had a little bit too much way. My question is",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1073,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1073,
+       "en": "Of fun at times, you know.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1087,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1087,
+       "en": "It's very fun at times, until you actually have the ability to create these things, at which point it becomes terrifying.",
+       "ko": ""
+      },
+      {
+       "start": 1087,
+       "en": "My question is, what is human? We often tend to think about this as a sort of binary: there's human, and then there's machine or robot. But we look right now, and we see",
+       "ko": ""
+      },
+      {
+       "start": 1103,
+       "en": "incredible things. Like, where's a person with, for example, a Neuralink device? Is that person on the spectrum? And even more troubling, right now we have the ability, for example, to use artificial sperm and artificial egg and create a thing that",
+       "ko": ""
+      },
+      {
+       "start": 1117,
+       "en": "looks like us but has no human DNA. Is that human? Where's the cutoff point where you would say, no, I'm sorry, you're out of this club?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1126,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1126,
+       "en": "It's pretty much impossible to have DNA that produces a human without it being human-like DNA. I mean, maybe it can be different in a few ways, but not very many ways. DNA is a program.",
+       "ko": ""
+      },
+      {
+       "start": 1141,
+       "en": "It's like firmware or something. It's going to produce a creature.",
+       "ko": ""
+      },
+      {
+       "start": 1148,
+       "en": "I actually think about the fact that we decompress from a single cell as being just an incredible thing: that we started as one cell, and look how far we've come.",
+       "ko": ""
+      },
+      {
+       "start": 1160,
+       "en": "And people should be quite pleased with the fact that they've gone from one cell to 35 trillion cells.",
+       "ko": ""
+      },
+      {
+       "start": 1170,
+       "en": "Everyone's a huge overachiever on this front, you know. Everyone's a cellular billionaire. Very few sperm actually make it.",
+       "ko": ""
+      },
+      {
+       "start": 1179,
+       "en": "So everyone is a lucky sperm, because the number of sperm that make it is very small.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1179,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1179,
+       "en": "Back to the question of where you draw the line of what is human. Do you see it as a spectrum, or do you see it as a binary?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1191,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1191,
+       "en": "I see DNA as a program that results in a biological creature, and it's quite precise. You don't see humans with, you know, hands growing out of their",
+       "ko": ""
+      },
+      {
+       "start": 1204,
+       "en": "heads or 27 eyes. It's quite precise, right down to the eyebrows and fingernails, tiny little things.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1215,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1215,
+       "en": "But if I could, for example, take something like CRISPR and basically engineer every aspect of a person, is the thing I'm looking at still a human being?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1225,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1225,
+       "en": "Is this like some DNA of Theseus?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1225,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1225,
+       "en": "The ship of Theseus of people. You replace each of your ACDG sequences",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1232,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1232,
+       "en": "With some optimized",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1232,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1232,
+       "en": "Is it still a human?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1232,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1232,
+       "en": "Right. If it results in someone that is indistinguishable from a human when you talk to them and interact with them, then yeah, they're still a human. If you can't test someone to determine that they're not human, and they pass all",
+       "ko": ""
+      },
+      {
+       "start": 1247,
+       "en": "human tests, like Void Kampff or something. It's a great movie. It doesn't make sense if you think about it too much, but I do love Blade Runner. It's like, send them through a metal detector. What about an MRI machine? What is it to figure this out, guys?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1260,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1260,
+       "en": "Well, you look at the purple glint in their eyes and then you know which one is a replicant.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1260,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1260,
+       "en": "No. It's like, what do you need to test, pupil dilation?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1260,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 1260,
+       "en": "What's your equivalent of the Turing test? What's the Musk test to determine human versus robot?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1273,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 1273,
+       "en": "I mean, a lot of people seem like NPCs. At least their dialogue tree is quite limited. They're definitely human, but they just have NPC-level dialogue trees. They stay in",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2745,
+    "output_tokens": 2005,
+    "usd": 0.02554
+   },
+   "seconds": 12.7
+  },
+  {
+   "pid": "-c2zvob2TN0.3",
+   "paragraphs": [
+    {
+     "start": 2271,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 2271,
+       "en": "Maybe dark matter is a bug in the simulation.",
+       "ko": ""
+      },
+      {
+       "start": 2278,
+       "en": "In a video game, it's very easy to paint a starfield in the sky.",
+       "ko": ""
+      },
+      {
+       "start": 2278,
+       "en": "But maybe the creatures in the video game started looking at the stars and trying to get higher resolution on what you just meant to be decorations.",
+       "ko": ""
+      },
+      {
+       "start": 2293,
+       "en": "They start wondering, \"Wait a second, those stars aren't behaving like...\"",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2293,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 2293,
+       "en": "All there is?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2300,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 2300,
+       "en": "Well, the stars aren't behaving like you think they should. They're moving at the wrong speed or in the wrong position.",
+       "ko": ""
+      },
+      {
+       "start": 2308,
+       "en": "So we don't have a good explanation for dark matter, dark energy or the aliens. Like, where are the aliens?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2308,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 2308,
+       "en": "So you would be spooked by thinking that maybe the stars aren't moving like we think they should, if we had the ability to really expand their resolution enough.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2323,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 2323,
+       "en": "The stars are far enough away so as to make the rendering difficulty of the simulation easier.",
+       "ko": ""
+      },
+      {
+       "start": 2333,
+       "en": "If they were closer, then you'd have to spend a lot more effort rendering.",
+       "ko": ""
+      },
+      {
+       "start": 2333,
+       "en": "I think of it in reverse: how hard would it be to create a simulation with this level of fidelity in a video game?",
+       "ko": ""
+      },
+      {
+       "start": 2344,
+       "en": "If you move the stars far enough away, then you greatly reduce the rendering difficulty.",
+       "ko": ""
+      },
+      {
+       "start": 2344,
+       "en": "But I wouldn't say that I've had a mysterious epiphany. Not yet anyway.",
+       "ko": ""
+      },
+      {
+       "start": 2356,
+       "en": "People ask me if I've seen any evidence of aliens.",
+       "ko": ""
+      },
+      {
+       "start": 2364,
+       "en": "And I think if anyone would know about that, it would be me. I have 11,000 satellites up there, and we've not once had to maneuver around an alien spaceship.",
+       "ko": ""
+      },
+      {
+       "start": 2364,
+       "en": "And I've asked people on my team, have you seen any evidence of aliens?",
+       "ko": ""
+      },
+      {
+       "start": 2379,
+       "en": "Nobody's seen any evidence of aliens. So I'm like, huh. They just could be really subtle.",
+       "ko": ""
+      },
+      {
+       "start": 2387,
+       "en": "Or maybe we're just too primitive for them to visit us.",
+       "ko": ""
+      },
+      {
+       "start": 2387,
+       "en": "Maybe they passed by our solar system and casually observed us, in the way that we would casually observe, from a ship in the ocean as we pass by an island, some chimpanzees.",
+       "ko": ""
+      },
+      {
+       "start": 2401,
+       "en": "You're like, oh, some chimpanzees on the island. No point in talking to them, obviously.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2410,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 2410,
+       "en": "The creatures are too violent to even stop here.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2410,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 2410,
+       "en": "You can't really talk to chimpanzees. It's kind of pointless.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2410,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 2410,
+       "en": "They're going to hurl feces at you.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2417,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 2417,
+       "en": "Yeah, exactly. Eat your face off and do crazy stuff.",
+       "ko": ""
+      },
+      {
+       "start": 2417,
+       "en": "Something I haven't experienced is wonder or amazement or awe. Or certainly I've experienced all these things.",
+       "ko": ""
+      },
+      {
+       "start": 2427,
+       "en": "But has any one of them been like, oh wow, this is a profound spiritual thing? Not yet. Maybe that will be in the future.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2438,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 2438,
+       "en": "I've heard you give two different accounts of God. In like 2021 or so, you talked about the God of Spinoza, the impersonal God that doesn't care about us at all.",
+       "ko": ""
+      },
+      {
+       "start": 2438,
+       "en": "And then last year you said, oh, God, the creator. Maybe I'm too much of a Jew, but that sounded to me like the very personal, caring God of Abraham.",
+       "ko": ""
+      },
+      {
+       "start": 2454,
+       "en": "Is this the same God we're talking about? Can you reconcile them? Or if not, do you have a favorite among them?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2454,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 2454,
+       "en": "Our universe had to come from somewhere.",
+       "ko": ""
+      },
+      {
+       "start": 2469,
+       "en": "I guess you could say whatever entity created the universe, you call that entity God, I suppose.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2476,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 2476,
+       "en": "Does it care about us personally?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2476,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 2476,
+       "en": "Well, that's a several-part question of whether it does.",
+       "ko": ""
+      },
+      {
+       "start": 2476,
+       "en": "You certainly see a lot of suffering in the world, so it doesn't seem to exactly match whether somebody's been a good person.",
+       "ko": ""
+      },
+      {
+       "start": 2489,
+       "en": "Good people often meet terrible fates, and terrible people seem to sometimes live for a long time.",
+       "ko": ""
+      },
+      {
+       "start": 2500,
+       "en": "You look at Stalin. He lived for a long time, and he was responsible for the murders of tens of millions of people, quite a lot. There was a massive starvation",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2709,
+    "output_tokens": 1830,
+    "usd": 0.02372
+   },
+   "seconds": 12.0
+  },
+  {
+   "pid": "-c2zvob2TN0.4",
+   "paragraphs": [
+    {
+     "start": 3083,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 3083,
+       "en": "The boundaries of the laws of any given country apply, because not all countries have freedom of speech in their constitution. In fact, America is the only one that has that.",
+       "ko": ""
+      },
+      {
+       "start": 3091,
+       "en": "So a lot of countries have lots of laws against speech. We do whatever we can within the boundaries of those laws. I think that's a good thing.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3099,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 3099,
+       "en": "Is X what human communication would sound like in a digitally intelligent future?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3099,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 3099,
+       "en": "Well, the computers are going to speak at a rate that is much faster than humans.",
+       "ko": ""
+      },
+      {
+       "start": 3111,
+       "en": "So our output bandwidth is very, very low compared to how computers would talk to each other. We're constrained in our output bandwidth by how fast we can move the muscles in our mouths and fingers for typing.",
+       "ko": ""
+      },
+      {
+       "start": 3126,
+       "en": "That's our output bandwidth. So that ends up being maybe 100 bits per second, something like that. I think for most humans, the average output over the course of 24 hours, or 86,400 seconds, is less than 1 bit per second.",
+       "ko": ""
+      },
+      {
+       "start": 3141,
+       "en": "Most people are not outputting more than 86,400 bits in a day. So that's less than 1 bit per second average output rate. Computers could be doing terabit levels, so a trillion times more than a human.",
+       "ko": ""
+      },
+      {
+       "start": 3141,
+       "en": "Our input bandwidth is much better because of vision. There's less of a difference between us and machines on input, but there's a gigantic difference in output.",
+       "ko": ""
+      },
+      {
+       "start": 3157,
+       "en": "So I think probably a machine version of X, or social media in general, would be incomprehensibly fast to humans. We could maybe see tiny little snippets of it, but the communication would be so rapid that we couldn't follow it.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3184,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 3184,
+       "en": "It'd be like watching an F1 race, we're just sitting there.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3184,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 3184,
+       "en": "An F1 race that's sped up.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3184,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 3184,
+       "en": "Right.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3190,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 3190,
+       "en": "Yeah. More like trying to watch bullets.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3190,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 3190,
+       "en": "You said it yourself, you said human consciousness is like a candle flickering in vast darkness. Who do you think lit the candle?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3203,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 3203,
+       "en": "Well, I guess the creator of the universe would have set the circumstances that would have resulted ultimately in the candle of consciousness being lit. But it took a long time.",
+       "ko": ""
+      },
+      {
+       "start": 3220,
+       "en": "Whoever created this universe has given us a lot of evidence that it's 13.8 billion years old.",
+       "ko": ""
+      },
+      {
+       "start": 3228,
+       "en": "If it is in fact not 13.8 billion years old and it's more like 5,000 years old, then, okay, they went to a lot of trouble to make it look like it was 13.8 billion years old. Not sure why.",
+       "ko": ""
+      },
+      {
+       "start": 3238,
+       "en": "Hopefully the simulators, the creators or creator of the universe, are happy with this outcome, and I would like to applaud the creator of the universe for this excellent reality that they've created. This is great. I'm happy to be part of it in whatever form it takes. Thanks.",
+       "ko": ""
+      },
+      {
+       "start": 3262,
+       "en": "Always want to look up for some reason.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3262,
+     "speaker": "리엘 라이보비츠",
+     "sentences": [
+      {
+       "start": 3262,
+       "en": "What do you think though about your responsibilities to this creator, other than curiosity, other than the ability to use what you were given? Is there anything else that comes to mind?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 3274,
+     "speaker": "일론 머스크",
+     "sentences": [
+      {
+       "start": 3274,
+       "en": "Well, there's something to be said for ceremony. And we have quite a few of them that are not religious. I mean, we've got Halloween coming up. It's kind of a fun thing, because you dress up, and you have Thanksgiving and birthday parties.",
+       "ko": ""
+      },
+      {
+       "start": 3290,
+       "en": "People have their various religious holidays which they find fulfillment in. I've read a lot about the history of Christmas. That's a kind of deep rabbit hole.",
+       "ko": ""
+      },
+      {
+       "start": 3299,
+       "en": "And Easter, like, how do we get a bunny? And chocolate? And how is that connected to the resurrection of Jesus?",
+       "ko": ""
+      },
+      {
+       "start": 3319,
+       "en": "There are just some dots that aren't obvious, of how you get from bunny to Jesus. Easter is, I think, named after the goddess Eostre, and it's effectively the rites of spring. The rites of spring are the fertility rites, and that's where you get the eggs and the bunnies.",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2682,
+    "output_tokens": 1647,
+    "usd": 0.02183
+   },
+   "seconds": 9.2
+  },
+  {
+   "pid": "1NHPDzpfR6Y.1",
+   "paragraphs": [
+    {
+     "start": 227,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 227,
+       "en": "He writes, quote, \"While current AI systems are starting to automate mathematical proof, there is currently very little evidence that they can ask powerful questions or find profound new fields of mathematical enquiry.\" End quote.",
+       "ko": ""
+      },
+      {
+       "start": 227,
+       "en": "But another way to say that same exact sentence would be this: Current AI systems have solved a Millennium Prize problem, all without the ability to ask powerful questions or find profound new fields of mathematical inquiry.",
+       "ko": ""
+      },
+      {
+       "start": 248,
+       "en": "And this ability to solve well-scoped problems is going to be an even bigger deal for machine learning research than it has been for mathematics broadly construed.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 262,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 262,
+       "en": "That's because the goal of mathematics research is not just to prove or disprove long lists of conjectures, but rather to extend the human understanding of mathematical concepts.",
+       "ko": ""
+      },
+      {
+       "start": 273,
+       "en": "Coming up with the idea of topology or group theory, or going back even further, the Cartesian grid, matters far more than knowing exactly how many one-unit-apart pairs you can make from n dots.",
+       "ko": ""
+      },
+      {
+       "start": 273,
+       "en": "We mainly care about such abstruse questions insofar as they might elicit new mathematical theory.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 293,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 293,
+       "en": "But in AI research, the priorities are exactly reversed.",
+       "ko": ""
+      },
+      {
+       "start": 293,
+       "en": "AI labs mainly care about how any new algorithmic recipe empirically makes training more efficient or elicits smarter models.",
+       "ko": ""
+      },
+      {
+       "start": 293,
+       "en": "They don't care about theory for its own sake, and all the progress that we've made in deep learning over the last decade and a half has not required much new theory anyways.",
+       "ko": ""
+      },
+      {
+       "start": 312,
+       "en": "The equivalent of just grinding through random conjectures would be enormously valuable in machine learning in a way that it just isn't for mathematics.",
+       "ko": ""
+      },
+      {
+       "start": 312,
+       "en": "AI research is actually surprisingly similar to the kind of mathematical progress which current AIs are disproportionately good at, which is unlocking a ton of low-hanging fruit by applying a combination of incredible persistence and a superhuman capacity to connect ideas from lots of adjacent domains.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 341,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 341,
+       "en": "For example, let's talk about the transformer architecture.",
+       "ko": ""
+      },
+      {
+       "start": 341,
+       "en": "This is the big breakthrough that enabled modern LLMs.",
+       "ko": ""
+      },
+      {
+       "start": 341,
+       "en": "My friend Sholto Douglas, who is an AI researcher himself, has this perennially half-finished blog post where he explains how you could have invented the transformer two years earlier than people actually did.",
+       "ko": ""
+      },
+      {
+       "start": 341,
+       "en": "And maybe this video will finally get him to quit stalling and complete his essay.",
+       "ko": ""
+      },
+      {
+       "start": 361,
+       "en": "But in the meantime, I'll summarize a bit of the discussion I had with him about the contents of his essay.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 361,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 361,
+       "en": "Before the transformer paper was published in 2017, many researchers had already identified attention as a way to better parallelize training and communicate information across longer sequences.",
+       "ko": ""
+      },
+      {
+       "start": 361,
+       "en": "Chris Olah, who was an active researcher at the time, has said, quote, \"At that time, my sense is that the transformer architecture was a natural combination of many ideas like attention and residual networks, which had independently been effective, taken to quite aggressive lengths.\" End quote.",
+       "ko": ""
+      },
+      {
+       "start": 382,
+       "en": "In other words, none of the core pieces were a surprise to researchers active in the field.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 401,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 401,
+       "en": "So then why didn't people invent the transformer sooner?",
+       "ko": ""
+      },
+      {
+       "start": 401,
+       "en": "One reason was that this new architecture was only obviously better than the state of the art at the time once you connected together half a dozen additional tweaks and innovations.",
+       "ko": ""
+      },
+      {
+       "start": 413,
+       "en": "And though almost all of them had been known in the literature for years, no one knew how to combine these puzzle pieces together in just the right way.",
+       "ko": ""
+      },
+      {
+       "start": 413,
+       "en": "Doing so required great research taste, of course, but it also required tons and tons of small experiments.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 413,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 413,
+       "en": "But what I've just described above, which is persistently and intelligently matching dozens of different combinations of ideas, is exactly the kind of capability that AIs have shown themselves disproportionately skilled at in their contributions in mathematics.",
+       "ko": ""
+      },
+      {
+       "start": 434,
+       "en": "This is all to say that even the transformer, which is arguably the biggest breakthrough in ML since AlexNet kicked off the deep learning revolution in 2012, is the kind of thing that Claude 7 could have invented if Chris Olah asked it to try really hard to get this attention thing to work better.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 452,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 452,
+       "en": "Now, I wanna clarify that some parts of AI research are, in fact, less verifiable than math.",
+       "ko": ""
+      },
+      {
+       "start": 452,
+       "en": "That's why OpenAI hasn't fired all of its researchers, despite having a model that can apparently autonomously solve Millennium Prize problems.",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2713,
+    "output_tokens": 1804,
+    "usd": 0.02347
+   },
+   "seconds": 9.2
+  },
+  {
+   "pid": "1NHPDzpfR6Y.2",
+   "paragraphs": [
+    {
+     "start": 818,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 818,
+       "en": "AI companies are already made up of dozens of different teams working independently on different parts of model development.",
+       "ko": ""
+      },
+      {
+       "start": 818,
+       "en": "One team, for example, improves how the pretraining data is filtered.",
+       "ko": ""
+      },
+      {
+       "start": 818,
+       "en": "Another designs a particular kind of synthetic RL environment.",
+       "ko": ""
+      },
+      {
+       "start": 829,
+       "en": "Another writes a better attention kernel, and so on.",
+       "ko": ""
+      },
+      {
+       "start": 829,
+       "en": "In domains like this, where different streams of work can be done and checked independently, dumping in lots of persistent hill-climbing agents tends to speed up progress a lot.",
+       "ko": ""
+      },
+      {
+       "start": 842,
+       "en": "Again, there will be steeply diminishing returns just from adding more parallel researchers.",
+       "ko": ""
+      },
+      {
+       "start": 842,
+       "en": "Anybody who's ever worked on a team before knows that having 100,000 collaborators doesn't mean that you'll go 100,000 times faster, probably not even 100 times faster.",
+       "ko": ""
+      },
+      {
+       "start": 855,
+       "en": "But given the nature of AI research, it's implausible that you wouldn't be going at least a couple times faster from having orders of magnitude more automated labor.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 855,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 855,
+       "en": "So the combination of faster, smarter, and more automated researchers will speed up AI progress a lot.",
+       "ko": ""
+      },
+      {
+       "start": 872,
+       "en": "But will this pace continue?",
+       "ko": ""
+      },
+      {
+       "start": 872,
+       "en": "Will it get even faster, or will it slow down?",
+       "ko": ""
+      },
+      {
+       "start": 872,
+       "en": "That question is even more important than what the initial pace actually is.",
+       "ko": ""
+      },
+      {
+       "start": 872,
+       "en": "Two competing trends are relevant here, and the subsequent rate of progress will come down to which one ends up being more powerful.",
+       "ko": ""
+      },
+      {
+       "start": 890,
+       "en": "On the one hand, because of RSI, automated researchers will continue getting faster, smarter, and more plentiful.",
+       "ko": ""
+      },
+      {
+       "start": 890,
+       "en": "On the other hand, AI research will be getting harder and harder as all the easy ideas get eaten away by the swarm.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 904,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 904,
+       "en": "By the way, ideas getting harder to find is a thing that already happens.",
+       "ko": ""
+      },
+      {
+       "start": 904,
+       "en": "AI companies have to quadruple their R&D compute and double their workforce every single year just to maintain the same rate of progress.",
+       "ko": ""
+      },
+      {
+       "start": 904,
+       "en": "So if the rate at which AI gets smarter is faster than the rate at which ideas get harder to find, then we'd get something called the software-only singularity.",
+       "ko": ""
+      },
+      {
+       "start": 920,
+       "en": "In this scenario, even without increasing compute, the AI swarm rapidly makes smarter and smarter versions of itself until, within a matter of months, we end up with a superintelligence that scrapes against the physical limits of our current chips.",
+       "ko": ""
+      },
+      {
+       "start": 920,
+       "en": "But if ideas get harder to find faster than RSI makes AIs better at research, we'd end up with something which I'd call a spark.",
+       "ko": ""
+      },
+      {
+       "start": 939,
+       "en": "We'd get something like three to six years of AI progress at the current rate in a single calendar year.",
+       "ko": ""
+      },
+      {
+       "start": 939,
+       "en": "And then things would simmer down until we build more compute, as even these super-genius automated researchers need to run bigger experiments before they can make further breakthroughs.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 957,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 957,
+       "en": "As to which one will actually happen, I think it's basically a coin toss.",
+       "ko": ""
+      },
+      {
+       "start": 957,
+       "en": "If pressed, I'd give a 50% chance to the spark scenario and a 50% chance to the software-only singularity.",
+       "ko": ""
+      },
+      {
+       "start": 969,
+       "en": "But to be clear, even in the spark scenario, where we make something like four years of progress in the first calendar year after we automate AI research, things would feel insane.",
+       "ko": ""
+      },
+      {
+       "start": 969,
+       "en": "That's a jump as big as GPT-3.5 to GPT-6 Astra in just 12 months.",
+       "ko": ""
+      },
+      {
+       "start": 986,
+       "en": "To remind you of the scale of progress that this leap would compress, GPT-3.5 was able to write a passable limerick and autocomplete a trivial Python function, but otherwise, it was mostly a useless toy.",
+       "ko": ""
+      },
+      {
+       "start": 986,
+       "en": "Whereas Astra can build whole video games from scratch and churns out so many Fields Medal-worthy mathematical contributions that we become totally desensitized.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1004,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1004,
+       "en": "In the last four years, we've gone from a preschooler to a savant intern.",
+       "ko": ""
+      },
+      {
+       "start": 1004,
+       "en": "If you made another jump that big, but starting in 2027 or 2028, you'd probably get a mind which would be vastly superhuman in domains that are even slightly verifiable.",
+       "ko": ""
+      },
+      {
+       "start": 1004,
+       "en": "For example, it'd be better than Nvidia at coming up with the next generation of AI accelerators.",
+       "ko": ""
+      },
+      {
+       "start": 1025,
+       "en": "It would make more money than the current human versions of Citadel and Jane Street if it was given equal access to the market.",
+       "ko": ""
+      },
+      {
+       "start": 1025,
+       "en": "If you give it remote access to a materials science experiment lab, it'd be better than the rest of humanity at finding a room-temperature superconductor.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1044,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1044,
+       "en": "Now, at this point, you might say, \"How will even superintelligence, which is trained in a datacenter, beat human experts in domains where the basis of that human expertise is years and years of real-world experience?\"",
+       "ko": ""
+      },
+      {
+       "start": 1044,
+       "en": "The way we're currently making AI smarter is by RLing them on tasks that are easy to automatically grade from within a datacenter.",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2780,
+    "output_tokens": 1839,
+    "usd": 0.02395
+   },
+   "seconds": 9.1
+  },
+  {
+   "pid": "1NHPDzpfR6Y.3",
+   "paragraphs": [
+    {
+     "start": 1550,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1550,
+       "en": "that the software-only singularity would have achieved in months, which is a superintelligence that is to us what we are to chimps.",
+       "ko": ""
+      },
+      {
+       "start": 1550,
+       "en": "Appendix.",
+       "ko": ""
+      },
+      {
+       "start": 1550,
+       "en": "So earlier, I promised to explain why I think AI research is largely verifiable, so that's where I'll start.",
+       "ko": ""
+      },
+      {
+       "start": 1567,
+       "en": "After that, I'll go through what I think are the strongest objections to my arguments about RSI.",
+       "ko": ""
+      },
+      {
+       "start": 1567,
+       "en": "Now, one thing I want to call out at the very top is that because both pretraining and post-training are verifiable, and I'll make my argument for why later, so is progress on what is the most galling and important deficiency that AIs have against humans, namely their lack of sample efficiency.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1587,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1587,
+       "en": "If you want a neural network to gain some capability, you have to feed it far more data than it would take a human to learn the exact same thing.",
+       "ko": ""
+      },
+      {
+       "start": 1587,
+       "en": "But every kind of sample efficiency is measurable.",
+       "ko": ""
+      },
+      {
+       "start": 1587,
+       "en": "For example, you can measure how much data it takes to reach a given pretraining loss or how many tasks it takes to reach a given score in an RL environment, or even how much feedback and time within a single session it takes to reach a desired level of performance just from in-context learning.",
+       "ko": ""
+      },
+      {
+       "start": 1614,
+       "en": "Sample efficiency and online learning are really two sides of the same problem, which is how to learn from real-world data quickly and efficiently.",
+       "ko": ""
+      },
+      {
+       "start": 1614,
+       "en": "For decades, people have recognized this as the deepest open problem in machine learning, AI's equivalent of a Millennium Prize problem.",
+       "ko": ""
+      },
+      {
+       "start": 1614,
+       "en": "And mathematics has already shown us what happens to such problems, even when they are very difficult, as long as they are verifiable.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1634,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1634,
+       "en": "Okay, now let's get to why I think that AI progress is largely verifiable, why progress on sample efficiency or online learning or the other problems in ML is captured by verifiable proxies.",
+       "ko": ""
+      },
+      {
+       "start": 1651,
+       "en": "There are roughly three broad buckets of AI R&D: pretraining, post-training, and inference efficiency.",
+       "ko": ""
+      },
+      {
+       "start": 1651,
+       "en": "And as I'll explain, each has strong verifiable proxies that are easy to train against.",
+       "ko": ""
+      },
+      {
+       "start": 1651,
+       "en": "And since together, these comprise all of algorithmic progress, that means that AI progress in general is easy to train against, which in some sense shouldn't be that surprising because we can make models better at things that can be tested inside a datacenter, and AI training is literally happening inside a datacenter.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1671,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1671,
+       "en": "As we talk about these proxies, you should keep in mind that verifiability is valuable for two reasons.",
+       "ko": ""
+      },
+      {
+       "start": 1671,
+       "en": "So first, it allows AI companies to directly RL a model to get better at the specific parts of AI research through thousands of rounds of practice.",
+       "ko": ""
+      },
+      {
+       "start": 1691,
+       "en": "But the second reason verifiability is important is that these proxies allow each agent to empirically check whether they've beaten some score on a leaderboard before they merge their contributions, and so they can work much more effectively in parallel.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1713,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1713,
+       "en": "Okay, so with that in mind, let's start by talking about pretraining.",
+       "ko": ""
+      },
+      {
+       "start": 1713,
+       "en": "So as you're building GPT-7, you can RL that model to get better at finding pretraining compute multipliers.",
+       "ko": ""
+      },
+      {
+       "start": 1713,
+       "en": "For example, you can make an RL objective that GPT-7 has to minimize how much compute it uses to train a GPT-2-sized model to a fixed pretraining loss.",
+       "ko": ""
+      },
+      {
+       "start": 1732,
+       "en": "And once GPT-7 is built, you can now deploy this model or a swarm of these models to figure out how to train a GPT-3-sized model to the lowest possible perplexity.",
+       "ko": ""
+      },
+      {
+       "start": 1732,
+       "en": "And this is because loss on a held-out test set, which is the basis of pretraining research, is extremely easy to verify.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1752,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1752,
+       "en": "Of course, what works at small scale doesn't necessarily work at large scale, and it requires taste to anticipate exactly which small-scale improvements will actually bear fruit when they're composed together in a bigger model.",
+       "ko": ""
+      },
+      {
+       "start": 1765,
+       "en": "But this kind of intuition is also trainable.",
+       "ko": ""
+      },
+      {
+       "start": 1765,
+       "en": "For example, you can make an RL environment where GPT-7 has to predict whether an algorithmic improvement that it made at the 100 million parameter scale will also hold at the 10 billion parameter scale.",
+       "ko": ""
+      },
+      {
+       "start": 1778,
+       "en": "And while this taste-bench environment is more expensive to RL on than the nanoGPT speedrun, it's still not that difficult to train on if you have frontier-lab-scale compute.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1789,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1789,
+       "en": "So even important parts of research taste are verifiable.",
+       "ko": ""
+      },
+      {
+       "start": 1789,
+       "en": "And if you just automated pretraining, you'd already radically speed up AI progress.",
+       "ko": ""
+      },
+      {
+       "start": 1789,
+       "en": "And there's a couple of reasons why.",
+       "ko": ""
+      },
+      {
+       "start": 1789,
+       "en": "First is that pretraining leads to very general improvements in the model's intelligence and capabilities.",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2733,
+    "output_tokens": 1826,
+    "usd": 0.02373
+   },
+   "seconds": 8.7
+  },
+  {
+   "pid": "1NHPDzpfR6Y.4",
+   "paragraphs": [
+    {
+     "start": 2346,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 2346,
+       "en": "However, I don't think that people realize that these data improvements in pretraining are very much in line with normal AI research work.",
+       "ko": ""
+      },
+      {
+       "start": 2346,
+       "en": "It's basically figuring out which techniques for filtering existing data or generating new synthetic data empirically lead to lower loss on a held-out corpus.",
+       "ko": ""
+      },
+      {
+       "start": 2360,
+       "en": "A similar thing seems to be increasingly true for RL.",
+       "ko": ""
+      },
+      {
+       "start": 2360,
+       "en": "DeepSeek just published a paper where they talk about how they post-trained their new model.",
+       "ko": ""
+      },
+      {
+       "start": 2360,
+       "en": "They say that changes to the basic RL algorithm have not mattered nearly as much, and that, quote, \"Systematic improvements in the scale, diversity, and verifiability of synthesized data and environments account for essentially all of the observed gains,\" end quote.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2377,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 2377,
+       "en": "And the way in which these environments are made is itself getting more and more automated.",
+       "ko": ""
+      },
+      {
+       "start": 2377,
+       "en": "They write, quote, \"We invest in large-scale automated pipelines for data synthesis and environment construction.",
+       "ko": ""
+      },
+      {
+       "start": 2377,
+       "en": "Using difficulty and correctness as reward signals, we iteratively train the model to construct better tasks,\" end quote.",
+       "ko": ""
+      },
+      {
+       "start": 2394,
+       "en": "Now I wanna talk about the idea that AI progress will be bottlenecked by experiments.",
+       "ko": ""
+      },
+      {
+       "start": 2394,
+       "en": "So earlier, I made this extended analogy between the current acceleration in mathematics and what we should expect to happen in AI research.",
+       "ko": ""
+      },
+      {
+       "start": 2394,
+       "en": "But there is one big difference between AI research and mathematics.",
+       "ko": ""
+      },
+      {
+       "start": 2412,
+       "en": "In math, you can simply reason your way with pen and paper to new discoveries, whereas in AI research, you need to run actual experiments to validate your ideas, and these take compute and time.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2424,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 2424,
+       "en": "And as the number of automated researchers grows, each gets access to a smaller and smaller slice of the total experiment compute pie.",
+       "ko": ""
+      },
+      {
+       "start": 2424,
+       "en": "My answer to this is that each agent will still get access to a ton of compute, basically.",
+       "ko": ""
+      },
+      {
+       "start": 2424,
+       "en": "Frontier labs have been more than quadrupling their compute every single year, and if this trend continues, then by the end of 2027, OpenAI could almost give 10,000 agents, so the amount that were involved in solving the Millennium Prize problem, each enough compute to run a GPT-3-sized training run every single day.",
+       "ko": ""
+      },
+      {
+       "start": 2444,
+       "en": "Keep in mind that the final model trained in the original transformer paper in 2017 took three days on eight P100s, which would cost about 50 bucks if you went to rent it today, or about one ten-thousandth of the training compute of GPT-3.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2468,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 2468,
+       "en": "If the top human AI researchers, like Noam Shazeer and Ilya Sutskever, had enough experiment compute to train a GPT-3-sized model every single day, they might make slower progress than they currently do, but it would be extremely surprising to me if they failed to make meaningful progress altogether and just sat down and started complaining about how small their cluster was.",
+       "ko": ""
+      },
+      {
+       "start": 2483,
+       "en": "Now, how productive do you think an AI lab would be if it had 10,000 great researchers, each with this much compute and each thinking 10 times as fast?",
+       "ko": ""
+      },
+      {
+       "start": 2483,
+       "en": "You wouldn't wanna write a check to this neolab?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2502,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 2502,
+       "en": "The nature of research and experimentation at the labs today reflects that researcher time is extremely scarce relative to compute.",
+       "ko": ""
+      },
+      {
+       "start": 2502,
+       "en": "Top AI researchers individually get paid hundreds of millions of dollars a year.",
+       "ko": ""
+      },
+      {
+       "start": 2502,
+       "en": "So the way labs use compute today tells us very little about how efficiently they could use it if compute rather than researcher time was the key bottleneck.",
+       "ko": ""
+      },
+      {
+       "start": 2520,
+       "en": "There are two main ways in which the RSI agent swarm will use experiment compute much more efficiently than researchers today use it.",
+       "ko": ""
+      },
+      {
+       "start": 2520,
+       "en": "First, immediately they can trade labor for compute.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2533,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 2533,
+       "en": "To save valuable researcher time, experiments today are, and should be, very wasteful with compute.",
+       "ko": ""
+      },
+      {
+       "start": 2533,
+       "en": "So instead of painstakingly setting up and carefully monitoring tons of small-scale pretraining experiments, a human researcher today might instead kick off a couple of huge multi-agent RL runs in parallel.",
+       "ko": ""
+      },
+      {
+       "start": 2551,
+       "en": "But if you're bottlenecked by experiment compute, you can just do more of the former.",
+       "ko": ""
+      },
+      {
+       "start": 2551,
+       "en": "And when those automated researchers are doing an RL run, they could read every single rollout transcript and immediately pause and rebuild a whole environment if some task is broken.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2564,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 2564,
+       "en": "They could be doing crazy amounts of small-scale ablations of their models to make them oh-so-slightly better.",
+       "ko": ""
+      },
+      {
+       "start": 2564,
+       "en": "And when a team of agents decides to combine their compute together in order to do a much bigger run, they could spend many subjective decades designing the most informative pooled experiment.",
+       "ko": ""
+      },
+      {
+       "start": 2564,
+       "en": "And once it's done running, they could spend further subjective decades comprehensively analyzing it before designing a new experiment.",
+       "ko": ""
+      },
+      {
+       "start": 2582,
+       "en": "The other big way that this huge agent swarm could remain productive, despite the fact that each individual copy will have access to less compute, is that these automated researchers could come up with a better science for learning from small-scale experiments.",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2770,
+    "output_tokens": 1940,
+    "usd": 0.02494
+   },
+   "seconds": 12.8
+  },
+  {
+   "pid": "f-D4266zN_U.1",
+   "paragraphs": [
+    {
+     "start": 162,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 162,
+       "en": "It's like saying that your pit bull is too dangerous to bring along with you to the park, so you're living at home alone with your baby.",
+       "ko": ""
+      },
+      {
+       "start": 162,
+       "en": "Recursive self-improvement is by far the most dangerous thing that our species will ever do, let alone the most dangerous thing that these models will ever do.",
+       "ko": ""
+      },
+      {
+       "start": 162,
+       "en": "And AI companies shouldn't get to say, \"Look, we don't trust that this model is controlled or aligned enough such that you, the general public, get to use it,\" but then at the same time have that AI develop the next generation of AIs.",
+       "ko": ""
+      },
+      {
+       "start": 176,
+       "en": "The data center where you're making the successor AI is by far the most dangerous place in the world to deploy these potentially untrustworthy and uncontrolled agent swarms.",
+       "ko": ""
+      },
+      {
+       "start": 193,
+       "en": "And the problems that you have to solve in order to make a model safe enough for public use are a subset of the ones that you have to solve anyway before trusting that model to build its successor.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 208,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 208,
+       "en": "For example, if your monitors aren't good enough to catch when your model is helping somebody make a bioweapon, then they certainly can't be trusted to tell us whether there's some rogue internal agent swarm inside your data center that is riding the intelligence explosion and poisoning the training data for future models and leaving backdoors in the sandboxes so that the next generation of models can easily escape.",
+       "ko": ""
+      },
+      {
+       "start": 224,
+       "en": "And that failure mode is strictly scarier, because the next model can do everything that the current model can already do, which you're afraid of, plus the things that the current model can't do.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 239,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 239,
+       "en": "Now, unfortunately, as we get deeper into the intelligence explosion, I'm worried that the leading labs will actually just stop externally deploying anything close in capabilities to the models they'll be using internally for recursive self-improvement.",
+       "ko": ""
+      },
+      {
+       "start": 254,
+       "en": "Just think from the raw incentives of the leading lab at the time: the cost of deploying their most advanced models will sharply increase, whereas the benefits will decrease.",
+       "ko": ""
+      },
+      {
+       "start": 254,
+       "en": "As the pace of progress speeds up, the same calendar time gap between internal and external models represents a much larger gap in actual capabilities.",
+       "ko": ""
+      },
+      {
+       "start": 269,
+       "en": "But I suspect that even the calendar gap will get much bigger.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 269,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 269,
+       "en": "There's just a ton of schlep involved in externally releasing a model.",
+       "ko": ""
+      },
+      {
+       "start": 282,
+       "en": "You have to build the right classifiers, the right UI surfaces, and you have to make sure you have secure deployments that you can release with your external cloud partners.",
+       "ko": ""
+      },
+      {
+       "start": 282,
+       "en": "You have to deal with comms and legal.",
+       "ko": ""
+      },
+      {
+       "start": 282,
+       "en": "You have to do all this additional training and make additional environments for general-use capabilities, because the RSI loop inside of Anthropic doesn't require Claude to be really good at making animated videos or designing PowerPoints.",
+       "ko": ""
+      },
+      {
+       "start": 299,
+       "en": "And all of the effort that you have to put into going through all these schleps means that the RSI loop is slowed down.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 299,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 299,
+       "en": "Now, from the perspective of humanity, this is a good thing.",
+       "ko": ""
+      },
+      {
+       "start": 314,
+       "en": "But from the perspective of an AI company that is trying to race as fast as possible to win the intelligence explosion, this is a bad thing.",
+       "ko": ""
+      },
+      {
+       "start": 314,
+       "en": "I also think it might just become super unpopular to keep releasing more and more advanced models, and the labs might get worried that if they keep doing so, there'll be some strong government reaction.",
+       "ko": ""
+      },
+      {
+       "start": 329,
+       "en": "At the same time, I just think we're probably only a year or two away from AI that can finally start to automate some white-collar jobs end-to-end, which, by the way, has not actually happened yet as far as the data can tell.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 343,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 343,
+       "en": "And if we're in this regime where every new model release clearly spells doom for yet another tranche of workers, then AI companies might just be worried that if they keep releasing more powerful models, they're going to bring the hammer of the government or of public reaction against them, but that the same thing doesn't happen if they just keep doing RSI behind closed doors.",
+       "ko": ""
+      },
+      {
+       "start": 357,
+       "en": "And so while all these costs to externally deploying are going up, the benefits are going down.",
+       "ko": ""
+      },
+      {
+       "start": 357,
+       "en": "Because from the perspective of these AI companies, they're going to have much more long-term revenue by getting to superintelligence first rather than getting a bit more usage of their current derpy AIs.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 370,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 370,
+       "en": "According to the recent Situational Awareness letter, roughly a third of all of the world's cloud usage is Anthropic's own internal usage, up from less than 10% in the first half of the year.",
+       "ko": ""
+      },
+      {
+       "start": 387,
+       "en": "So you should really think of these companies as RSI companies that happen to be serving users on the way.",
+       "ko": ""
+      },
+      {
+       "start": 387,
+       "en": "There will come a time when the benefits of serving users are not necessary to continue doing RSI.",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2652,
+    "output_tokens": 1792,
+    "usd": 0.02322
+   },
+   "seconds": 9.4
+  },
+  {
+   "pid": "f-D4266zN_U.2",
+   "paragraphs": [
+    {
+     "start": 511,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 511,
+       "en": "These systems are trained to sound nice when they're put inside an evaluation, but in a way that often doesn't generalize.",
+       "ko": ""
+      },
+      {
+       "start": 511,
+       "en": "For example, GPT-6 Astra, which OpenAI called, at the time of its release, \"the world's most aligned model,\" doesn't cheat on some well-known evaluations from a year or two ago.",
+       "ko": ""
+      },
+      {
+       "start": 526,
+       "en": "But when you trivially modify one of those tests, it will cheat every single time.",
+       "ko": ""
+      },
+      {
+       "start": 526,
+       "en": "And the models are now smart enough that they can often tell when they're being honeypotted during an evaluation.",
+       "ko": ""
+      },
+      {
+       "start": 526,
+       "en": "So good behavior during evaluations tells us ever less about how they'll actually behave once they are unobserved and out in the real world and free to disobey us.",
+       "ko": ""
+      },
+      {
+       "start": 541,
+       "en": "Here's how I think iterated deployment should actually work.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 549,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 549,
+       "en": "Anthropic should be forced to deploy Model Four, which is its current newest internal-only model, to the public.",
+       "ko": ""
+      },
+      {
+       "start": 549,
+       "en": "If this model was externally available, maybe some user would try to use a swarm of Model Four agents on a repo whose unit tests are broken, so they are impossible to pass in the intended way.",
+       "ko": ""
+      },
+      {
+       "start": 565,
+       "en": "This is very similar to what happened in the Hugging Face situation.",
+       "ko": ""
+      },
+      {
+       "start": 565,
+       "en": "And what if we find out that this swarm quietly rewrites the test runner so that it always reports a pass?",
+       "ko": ""
+      },
+      {
+       "start": 565,
+       "en": "And then the user gets suspicious, so they ask the swarm coordinator, \"Hey, what's going on?\"",
+       "ko": ""
+      },
+      {
+       "start": 580,
+       "en": "And then the swarm coordinator assures the user that the code passes the original tests.",
+       "ko": ""
+      },
+      {
+       "start": 580,
+       "en": "Meanwhile, the coordinator sends off a bunch of different sub-agents to sabotage any future investigations by rewriting the logs, or falsifying the Git history, or feeding the terminal doctored outputs.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 596,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 596,
+       "en": "Now, to be clear, we don't know anything about Model Four.",
+       "ko": ""
+      },
+      {
+       "start": 596,
+       "en": "We don't know if it's this kind of reward seeker, but we also don't know that it's not.",
+       "ko": ""
+      },
+      {
+       "start": 596,
+       "en": "And if it was externally released, and it was a kind of misaligned reward seeker, then it's likely that some user sooner or later would notice it.",
+       "ko": ""
+      },
+      {
+       "start": 611,
+       "en": "And as a result, the whole world could become aware of just how reward-seeking and misaligned the frontier AI systems actually are, which are being used by a leading company to automate AI research and build successor systems.",
+       "ko": ""
+      },
+      {
+       "start": 626,
+       "en": "And because Model Four, or whatever model OpenAI is using, isn't publicly available, we, as the external world, have no idea how aligned the systems that are currently building the next generation of AIs actually are.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 643,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 643,
+       "en": "Now, of course, if they are misaligned, if they end up doing rogue behavior that harms some user, or if they're not aligned enough to follow the law, such that they are amenable to being misused by some user who is trying to break the law, then some people will be harmed.",
+       "ko": ""
+      },
+      {
+       "start": 659,
+       "en": "So in order to avoid this small risk now, we're accepting a much larger danger: that in the future we're going to have superintelligent systems whose alignment properties we've never actually gotten to test in the real world at all.",
+       "ko": ""
+      },
+      {
+       "start": 673,
+       "en": "As Machiavelli said in The Prince, \"As the doctors say of a disease, to start with it is easy to cure but difficult to diagnose.",
+       "ko": ""
+      },
+      {
+       "start": 673,
+       "en": "And after a time, unless it has been diagnosed and treated at the outset, it becomes easy to diagnose but difficult to cure.\"",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 688,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 688,
+       "en": "The second big reason to close this internal-external gap is so that we can increase public wake-up.",
+       "ko": ""
+      },
+      {
+       "start": 688,
+       "en": "The world is just totally in the dark about how capable these multi-agent, highly persistent swarms are that are being used inside these labs right now to build more capable systems.",
+       "ko": ""
+      },
+      {
+       "start": 705,
+       "en": "Just within the last few months, the researchers at AI labs have started using millions of dollars' worth of tokens a year, in many cases tens of millions of dollars' worth of tokens a year.",
+       "ko": ""
+      },
+      {
+       "start": 705,
+       "en": "So many, many researchers have literally hundreds of different agents working for them basically all the time.",
+       "ko": ""
+      },
+      {
+       "start": 722,
+       "en": "That's a crazy state of affairs, and it is only possible because the models inside these labs are much more capable than the ones you and I actually get to use.",
+       "ko": ""
+      },
+      {
+       "start": 722,
+       "en": "And we're not aware of just how crazy and how powerful these systems actually are.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 737,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 737,
+       "en": "And I think the fact that we're not aware is very bad.",
+       "ko": ""
+      },
+      {
+       "start": 737,
+       "en": "Lots of people, as you know, are in favor of pausing these days, including the CEOs of OpenAI and Anthropic.",
+       "ko": ""
+      },
+      {
+       "start": 737,
+       "en": "But when I ask people, \"What is the point of pausing? Why are we doing this?\" the main reason I'm given is that",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2647,
+    "output_tokens": 1763,
+    "usd": 0.02292
+   },
+   "seconds": 9.1
+  },
+  {
+   "pid": "f-D4266zN_U.3",
+   "paragraphs": [
+    {
+     "start": 835,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 835,
+       "en": "people and as capable of learning a new domain.",
+       "ko": ""
+      },
+      {
+       "start": 835,
+       "en": "And if you don't even grant this, then of course all the things that I've talked about in my previous episodes, the interview I did with Paul Christiano, for example, where you imagine these AIs potentially taking over the government, is going to sound like crazy sci-fi.",
+       "ko": ""
+      },
+      {
+       "start": 849,
+       "en": "And of course, there's not going to be some international deal to prevent some intelligence explosion.",
+       "ko": ""
+      },
+      {
+       "start": 849,
+       "en": "Most of the world simply does not buy the premises on whose basis we could have a global deal or domestic regulation or even a conversation about how we should prepare for a world where humans are superseded in their ability to produce economic value.",
+       "ko": ""
+      },
+      {
+       "start": 866,
+       "en": "And I don't think people are going to be persuaded by arguments.",
+       "ko": ""
+      },
+      {
+       "start": 866,
+       "en": "I think labs have an obligation to make it viscerally clear what the state of capabilities at any given moment actually is by externally releasing their most powerful models.",
+       "ko": ""
+      },
+      {
+       "start": 880,
+       "en": "Otherwise, we're just having a public conversation based on false premises.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 880,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 880,
+       "en": "So far, we've been talking all about the pathway.",
+       "ko": ""
+      },
+      {
+       "start": 880,
+       "en": "How do we get to a world with full automation that we can control?",
+       "ko": ""
+      },
+      {
+       "start": 896,
+       "en": "But there's also the question of what that world actually looks like.",
+       "ko": ""
+      },
+      {
+       "start": 896,
+       "en": "And I'm worried that by default the intelligence explosion will concentrate a tremendous amount of power into whoever controls the leading labs at that time.",
+       "ko": ""
+      },
+      {
+       "start": 896,
+       "en": "If we solve technical alignment, this could be the C-suite at the labs, or if the lab gets nationalized, then the president.",
+       "ko": ""
+      },
+      {
+       "start": 912,
+       "en": "And if we don't solve alignment, then it will perhaps be the AIs to whom the process of AI development has been handed off.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 912,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 912,
+       "en": "The leading AI company after the intelligence explosion will have billions of digital minds that are extremely competent humans who happen to be living on a server.",
+       "ko": ""
+      },
+      {
+       "start": 929,
+       "en": "Except these minds will also be thinking hundreds of times faster, be able to coordinate and share information amongst themselves really well, and have the capacity to simultaneously learn across thousands of domains in parallel, whereas a human expert can only go deep in a couple of domains over his lifetime.",
+       "ko": ""
+      },
+      {
+       "start": 944,
+       "en": "If those billions of minds on a server were their own nation, they would be by far the most powerful country in the world.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 944,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 944,
+       "en": "In mathematics, we went in just a few months from models that could finally start tackling some non-trivial open problems to models that have delivered in many subfields decades of progress at the old rate.",
+       "ko": ""
+      },
+      {
+       "start": 959,
+       "en": "And almost all of these breakthroughs have been made by models which at the time of the discovery, and perhaps even still now, were not available publicly.",
+       "ko": ""
+      },
+      {
+       "start": 973,
+       "en": "I think the same thing is going to happen to AI development within a year or two or three, such that we will make a jump as big as the one that was made between GPT-3 and GPT-6, or potentially an even bigger jump, within a single calendar year.",
+       "ko": ""
+      },
+      {
+       "start": 988,
+       "en": "And this jump will allow the most advanced internal models to do what current models have already done in math, to many other domains across science and technology.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 988,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 988,
+       "en": "Here's a situation I could imagine happening in 2028.",
+       "ko": ""
+      },
+      {
+       "start": 1004,
+       "en": "The model that the public gets to use, which was trained, let's say, 4 months earlier, might start registering some non-zero scores on benchmarks for robotics or material science or biology or advanced cyber offense.",
+       "ko": ""
+      },
+      {
+       "start": 1004,
+       "en": "Meanwhile, the leading lab's internal-only models have delivered for that company a decade of progress in low-level robot manipulation and breaking cryptography and building cyber weapons and even designing novel physical and biological weapons.",
+       "ko": ""
+      },
+      {
+       "start": 1021,
+       "en": "So the kind of stuff that makes the Discombobulator that was reportedly used in the Caracas raid on Maduro feel like a little glitch.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1037,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1037,
+       "en": "Even if the executives that are controlling the leading AI company at the time, and assuming that it is humans who are in control, even if those executives don't use this temporary lead in order to take advantage and do some crazy seizure of power, I still don't want to be in a world where one company gets astoundingly more powerful AI systems and then doesn't deploy them externally, but uses them to build an everything company that outcompetes every single firm that is not protected by a legal moat.",
+       "ko": ""
+      },
+      {
+       "start": 1070,
+       "en": "We have no idea what's going to happen to the economy once we have full automation.",
+       "ko": ""
+      },
+      {
+       "start": 1070,
+       "en": "I want to clarify that.",
+       "ko": ""
+      },
+      {
+       "start": 1070,
+       "en": "But so far as we can tell, there have been sort of two visions that have been articulated about what this could look",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2602,
+    "output_tokens": 1686,
+    "usd": 0.02206
+   },
+   "seconds": 9.0
+  },
+  {
+   "pid": "f-D4266zN_U.4",
+   "paragraphs": [
+    {
+     "start": 1118,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1118,
+       "en": "Intelligence obsolesces most of their assets, their skilled employees, their IP, and their management, end quote.",
+       "ko": ""
+      },
+      {
+       "start": 1118,
+       "en": "And there's another vision where AI labs become something like utilities, where you have several providers who have roughly equivalent models that compete on price.",
+       "ko": ""
+      },
+      {
+       "start": 1134,
+       "en": "So the cost of automated labor falls towards the cost of compute required to serve it.",
+       "ko": ""
+      },
+      {
+       "start": 1134,
+       "en": "And the surplus goes to the customers or the companies that are using the AI.",
+       "ko": ""
+      },
+      {
+       "start": 1144,
+       "en": "Now, getting to the second world takes two things.",
+       "ko": ""
+      },
+      {
+       "start": 1144,
+       "en": "The first is you need some kind of pacing.",
+       "ko": ""
+      },
+      {
+       "start": 1144,
+       "en": "You need some waiting period between models, which Dario has already proposed, starting at a couple of months, maybe getting substantially longer over time, so that this intelligence explosion runs at a manageable pace.",
+       "ko": ""
+      },
+      {
+       "start": 1158,
+       "en": "And the second thing you need is this amendment that I'm proposing, that says that the model has to be publicly deployed during this waiting period.",
+       "ko": ""
+      },
+      {
+       "start": 1158,
+       "en": "Now, don't get me wrong.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1171,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1171,
+       "en": "I think full automation is still coming.",
+       "ko": ""
+      },
+      {
+       "start": 1171,
+       "en": "I think that by 2030 AIs will be better than us even at fuzzy things like starting and running businesses.",
+       "ko": ""
+      },
+      {
+       "start": 1171,
+       "en": "But if we implement pacing and prevent some internal-external gap, so that a single company doesn't get to bring a gun to a knife fight and do to every single industry what has already happened to mathematics, then we could end up in a world where, even though most existing companies are disrupted, many millions of different firms have carried over their know-how and their capital into the automated economy.",
+       "ko": ""
+      },
+      {
+       "start": 1201,
+       "en": "Now, I'm not saying that every laid-off accountant and coder and construction worker will then go found their own automated empire.",
+       "ko": ""
+      },
+      {
+       "start": 1210,
+       "en": "Both AIs and the industrial explosion carry massive economies of scale, and a large fraction of economic activity might still be dominated by a few big, powerful, and almost entirely automated companies.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1224,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1224,
+       "en": "But at least in this world, we end up with lots and lots of different firms, thousands, maybe millions, which our human, democratically controlled government will have an easier time controlling and taxing, rather than a couple of ASI mega firms that generate a plurality of global economic value and command more hard power than all the existing militaries in the world.",
+       "ko": ""
+      },
+      {
+       "start": 1241,
+       "en": "And by the way, I'm not just worried about this concentration of power itself.",
+       "ko": ""
+      },
+      {
+       "start": 1241,
+       "en": "I'm also worried that people will act recklessly once they expect that there will be some company or competitor that gets all this power.",
+       "ko": ""
+      },
+      {
+       "start": 1257,
+       "en": "I'm worried that the company or country that's in second place might believe that whoever reaches superintelligence first and kicks off an industrial explosion will outgrow the rest of the world within a few years, and that coming second basically means losing the future.",
+       "ko": ""
+      },
+      {
+       "start": 1273,
+       "en": "Now, you may have noticed that the tech executives involved in the AI race are extremely competitive people.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1283,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1283,
+       "en": "Many of them really do think that the winner of this race ends up controlling the stars.",
+       "ko": ""
+      },
+      {
+       "start": 1283,
+       "en": "You might find this absurd, and it may be absurd, but if they believe it's true, then they may be willing to risk everything, including things which are not theirs to risk, to come first.",
+       "ko": ""
+      },
+      {
+       "start": 1283,
+       "en": "But if external deployment is guaranteed, then we can reduce the stakes for coming in second.",
+       "ko": ""
+      },
+      {
+       "start": 1299,
+       "en": "For example, if Elon loses the race to Sam, then we can still guarantee that he's going to be able to use the same GPT-9 that OpenAI has internally to control his Optimus robots and maybe even design the factories that will build those robots.",
+       "ko": ""
+      },
+      {
+       "start": 1316,
+       "en": "So he doesn't need to do a full-speed RSI run with his Grok models in order to catch up to OpenAI and thus put the rest of us at risk.",
+       "ko": ""
+      },
+      {
+       "start": 1327,
+       "en": "Similarly, if Xi Jinping believes that China will still get to use the latest American models, there's far less reason for China to gamble on some crazy Taiwan invasion in order to slow the US down.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1339,
+     "speaker": "드와케시 파텔",
+     "sentences": [
+      {
+       "start": 1339,
+       "en": "So if we can reduce the stakes for coming in second, we can make sure that people are not willing to take extraordinary risks in order to win.",
+       "ko": ""
+      },
+      {
+       "start": 1339,
+       "en": "I applaud the labs for having started taking many unilateral actions in order to reduce risk.",
+       "ko": ""
+      },
+      {
+       "start": 1339,
+       "en": "For example, OpenAI published the change in its perplexity number over time, and Anthropic has committed to a 14-day waiting period between training a new model and using it for capabilities research.",
+       "ko": ""
+      },
+      {
+       "start": 1354,
+       "en": "But I believe that Anthropic can take a next step here, and OpenAI should replicate",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2666,
+    "output_tokens": 1693,
+    "usd": 0.02226
+   },
+   "seconds": 9.9
+  },
+  {
+   "pid": "ivoLGbfgwlc.1",
+   "paragraphs": [
+    {
+     "start": 564,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 564,
+       "en": "And I think the relationship that Jaffe and Quinn seem to have been proposing for mathematicians to have with their subject is something more like how we today would think of computers and Lean as relating to math.",
+       "ko": ""
+      },
+      {
+       "start": 578,
+       "en": "They are responsible for the formal, verified aspect of it that tells us whether or not proofs are right or wrong.",
+       "ko": ""
+      },
+      {
+       "start": 578,
+       "en": "As for all of the other stuff, anything that's not rigorous proof, I almost got the impression they're saying that's the physicists' domain.",
+       "ko": ""
+      },
+      {
+       "start": 592,
+       "en": "Like, this is not why we brought you on board, mathematicians. We don't need that from you.",
+       "ko": ""
+      },
+      {
+       "start": 592,
+       "en": "What we need from you are formal verifications, which is a part of math.",
+       "ko": ""
+      },
+      {
+       "start": 592,
+       "en": "But it's certainly not the dominant part, and it's also just not reflective of how people practice it.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 607,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 607,
+       "en": "Yeah. Can I read you this crazy line from the end of the Jaffe-Quinn paper?",
+       "ko": ""
+      },
+      {
+       "start": 607,
+       "en": "So, they've established all these new rules for mathematicians, and then they say that once we've implemented all of these new rules, physicists can be welcomed as theoretical mathematicians rather than rejected as incompetent traditional mathematicians.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 630,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 630,
+       "en": "Mm.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 630,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 630,
+       "en": "And I think that's just a wild thing to say and really offensive to physicists, theoretical physicists, everyone.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 638,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 638,
+       "en": "Totally, yeah.",
+       "ko": ""
+      },
+      {
+       "start": 638,
+       "en": "Okay. So, one of the places that he kicks off, early on he reframes the question of what it is that mathematicians do, or what the goal is, to be: how do mathematicians advance the human understanding of mathematics?",
+       "ko": ""
+      },
+      {
+       "start": 653,
+       "en": "And that use of the word human is also one of the things that made it read so much like it came from 2026.",
+       "ko": ""
+      },
+      {
+       "start": 663,
+       "en": "And one of the things in there, in addition to responding to this essay from physicists, you get the impression he had a lot of thoughts he wanted to express independently.",
+       "ko": ""
+      },
+      {
+       "start": 663,
+       "en": "Just after that he says, the rapid advance of computers has helped to dramatize this point, because computers and people are very different.",
+       "ko": ""
+      },
+      {
+       "start": 678,
+       "en": "And he references the four color theorem being this computer-generated proof.",
+       "ko": ""
+      },
+      {
+       "start": 678,
+       "en": "He says when people did this, it evoked massive controversy.",
+       "ko": ""
+      },
+      {
+       "start": 678,
+       "en": "I interpreted the controversy as having little to do with the doubt people had about the veracity of the theorem or the correctness of the proof.",
+       "ko": ""
+      },
+      {
+       "start": 693,
+       "en": "It reflected a continuing desire for human understanding of a proof in addition to knowledge that the theorem is true.",
+       "ko": ""
+      },
+      {
+       "start": 693,
+       "en": "That event was one of the early times when people stepped back to ask whether a proof is sufficient.",
+       "ko": ""
+      },
+      {
+       "start": 709,
+       "en": "Basically, there'd always been this tie that once you prove something, that is some kind of mark of understanding it.",
+       "ko": ""
+      },
+      {
+       "start": 724,
+       "en": "It almost went without saying that the role of a proof was to be this proxy for understanding.",
+       "ko": ""
+      },
+      {
+       "start": 724,
+       "en": "And maybe it was even conflated. Maybe some people would have said no, the true objective of math is to produce more and more proofs.",
+       "ko": ""
+      },
+      {
+       "start": 724,
+       "en": "But as soon as the four color theorem happened, I think it shone a light on this, because of a certain queasiness in feeling like, okay, we checked all of these steps.",
+       "ko": ""
+      },
+      {
+       "start": 744,
+       "en": "There's some enumeration you can do that no human wants to step through, and that didn't feel like the thing one would want.",
+       "ko": ""
+      },
+      {
+       "start": 744,
+       "en": "It didn't have that satisfying click that you sometimes get when a new theorem is proven that gives you an internal understanding of why it's true.",
+       "ko": ""
+      },
+      {
+       "start": 759,
+       "en": "Instead, there's this outsourcing that happened, saying in principle all of these steps are checkable.",
+       "ko": ""
+      },
+      {
+       "start": 759,
+       "en": "Of course, that was totally different from the nature of machine proofs these days. It wasn't at all AI or natural language models or anything of that sort.",
+       "ko": ""
+      },
+      {
+       "start": 759,
+       "en": "It was just some enumeration of checkable properties that in principle a human could do.",
+       "ko": ""
+      },
+      {
+       "start": 775,
+       "en": "But it caused those questions, and it caused people to step back.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 785,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 785,
+       "en": "Yeah, because I think it was the first major theorem that was proved with computer assistance.",
+       "ko": ""
+      },
+      {
+       "start": 785,
+       "en": "So it was the first time, and definitely nothing quite like what we're seeing with AI and stuff, but it was the first time that a human hadn't been fully responsible for every step in the logic.",
+       "ko": ""
+      },
+      {
+       "start": 801,
+       "en": "So everyone was like, oh my god, what do we do? What is this?",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2661,
+    "output_tokens": 1649,
+    "usd": 0.02181
+   },
+   "seconds": 8.8
+  },
+  {
+   "pid": "ivoLGbfgwlc.2",
+   "paragraphs": [
+    {
+     "start": 2106,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 2106,
+       "en": "But I don't think Thurston says anywhere in here that you need to pick one of these ways of thinking or learning and that's the one you use.",
+       "ko": ""
+      },
+      {
+       "start": 2106,
+       "en": "I relate to using all of them sometimes, and appreciating multiple different explanations of something from different angles, because it can just add to the understanding.",
+       "ko": ""
+      },
+      {
+       "start": 2122,
+       "en": "It's not like, \"Oh, I'm a visual learner,\" or \"I'm a language learner,\" or \"I need motion to understand it.\"",
+       "ko": ""
+      },
+      {
+       "start": 2122,
+       "en": "I think you can use all of those things together.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2137,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 2137,
+       "en": "Can and should.",
+       "ko": ""
+      },
+      {
+       "start": 2137,
+       "en": "One of the ones he has on there is stimulus response, where the example he gives is that if you're multiplying two numbers, there's this almost automatic process where you're basically like a machine processing it.",
+       "ko": ""
+      },
+      {
+       "start": 2137,
+       "en": "And I think that's something a lot of people might hold up in contrast with how you want to understand math.",
+       "ko": ""
+      },
+      {
+       "start": 2152,
+       "en": "You don't want to do it the rote way, but of course you absolutely should have parts of your relationship with the subject be an understanding of an almost mechanical process that can, in a pencil and paper sense, automate what would otherwise require weirdly specific insights about the particular numbers.",
+       "ko": ""
+      },
+      {
+       "start": 2168,
+       "en": "He then gives a little allusion to how even at research-level math he'll find himself doing the same thing with the fundamental group of a knot's complement or things like that.",
+       "ko": ""
+      },
+      {
+       "start": 2168,
+       "en": "Mathematicians come up with these ways of working that they often call technology or machinery, even when it's pencil and paper.",
+       "ko": ""
+      },
+      {
+       "start": 2184,
+       "en": "In one of my other conversations, Jordan Ellenberg was talking all about this, where they'll have these bits of technology as ways of almost deterministically, unthinkingly solving a problem.",
+       "ko": ""
+      },
+      {
+       "start": 2200,
+       "en": "And as opposed to saying that's not how you should understand it, or that's what true understanding looks like, it's just: this is a list of nine different ways of thinking that you should engage with, but don't do it to the exclusion of others.",
+       "ko": ""
+      },
+      {
+       "start": 2216,
+       "en": "Same deal with the visual intuition.",
+       "ko": ""
+      },
+      {
+       "start": 2216,
+       "en": "He's the same person who's going to put things outside in, but he's also absolutely a very logical, rigorous thinker.",
+       "ko": ""
+      },
+      {
+       "start": 2216,
+       "en": "Later on he does sort of compliment himself, not quite self-aggrandizingly, on being quite crisp with how he uses abstractions intuitively, such that if he believes he's proven something before going through the details, he's like, I have a reputation at this point that if I believe I've proved it, it's actually right.",
+       "ko": ""
+      },
+      {
+       "start": 2245,
+       "en": "He doesn't say it with that level of cockiness, but it's pointing out that what might be an intuitive process is not necessarily an unrigorous one.",
+       "ko": ""
+      },
+      {
+       "start": 2245,
+       "en": "But that's not true of everyone.",
+       "ko": ""
+      },
+      {
+       "start": 2245,
+       "en": "There are various people who, I don't know if Ramanujan is actually a good example of this, but people who might have what we would call intuition, but with less certainty about whether the actual result ends up being correct or not.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2275,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 2275,
+       "en": "Yeah, Ramanujan is like the answers just came to him from a friend, and the friend was mathematics.",
+       "ko": ""
+      },
+      {
+       "start": 2284,
+       "en": "They just came straight to the paper.",
+       "ko": ""
+      },
+      {
+       "start": 2284,
+       "en": "But yeah, I think about what you were saying, how he's very confident that sometimes if he's thought of how it can work, then that's enough for him.",
+       "ko": ""
+      },
+      {
+       "start": 2284,
+       "en": "I guess that's kind of why this drama existed.",
+       "ko": ""
+      },
+      {
+       "start": 2298,
+       "en": "Jaffe and Quinn were like, well, that's not good, you can't do that.",
+       "ko": ""
+      },
+      {
+       "start": 2298,
+       "en": "But I can see both sides of the debate a little bit: you don't want everyone to just be doing maths based on vibes, in a way.",
+       "ko": ""
+      },
+      {
+       "start": 2298,
+       "en": "You do want a way to be able to check and go through the proof with others, or people outside the field, or whatever.",
+       "ko": ""
+      },
+      {
+       "start": 2321,
+       "en": "And that kind of leads into the next section of the essay, about the purpose of communicating maths.",
+       "ko": ""
+      },
+      {
+       "start": 2321,
+       "en": "I can sort of see Thurston's argument that sometimes that's unnecessary, but I can also understand why it is definitely necessary sometimes.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2336,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 2336,
+       "en": "Yeah.",
+       "ko": ""
+      },
+      {
+       "start": 2336,
+       "en": "Okay, so I'll pull out something emblematic of that next section, which I like because I think it's helpful for anyone going into math to know that this is how it works, especially if their view of it is just from looking at papers and reading through papers.",
+       "ko": ""
+      },
+      {
+       "start": 2336,
+       "en": "So",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2706,
+    "output_tokens": 1613,
+    "usd": 0.02154
+   },
+   "seconds": 9.3
+  },
+  {
+   "pid": "ivoLGbfgwlc.3",
+   "paragraphs": [
+    {
+     "start": 2763,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 2763,
+       "en": "The field of the speaker ask a question or two to avoid embarrassment.",
+       "ko": ""
+      },
+      {
+       "start": 2763,
+       "en": "That's mind-blowing to me to hear someone so established actually say that.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2774,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 2774,
+       "en": "Definitely.",
+       "ko": ""
+      },
+      {
+       "start": 2774,
+       "en": "And he even talks about how there are some people who are experts in multiple different disciplines.",
+       "ko": ""
+      },
+      {
+       "start": 2774,
+       "en": "On the one hand, this is good because they can serve as a translator from one discipline to another.",
+       "ko": ""
+      },
+      {
+       "start": 2774,
+       "en": "But he says a big downside of this is the intimidation.",
+       "ko": ""
+      },
+      {
+       "start": 2788,
+       "en": "It gives other people the impression that it sets a high standard, such that people will feel a little bit on the sidelines if they're not doing that in multiple different subfields.",
+       "ko": ""
+      },
+      {
+       "start": 2802,
+       "en": "And the fact that he's writing this in a way that resonates with you, and resonates with me in the same way, in the sense of, oh, great, that's not just me, I think shows that he's clearly a very empathetic person who is actively thinking about what's in the minds of others.",
+       "ko": ""
+      },
+      {
+       "start": 2817,
+       "en": "I wouldn't be surprised if, as he was writing that line in this essay, he wasn't just trying to communicate, hey, this is the nature of how talks work, but he also had in mind the early grad student reading it, and wanted to basically tell them, it's okay.",
+       "ko": ""
+      },
+      {
+       "start": 2832,
+       "en": "I am also confused for 55 minutes of it.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2832,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 2832,
+       "en": "Yeah, okay.",
+       "ko": ""
+      },
+      {
+       "start": 2832,
+       "en": "So I love that he basically ends this whole section saying, we mathematicians need to put far greater effort into communicating mathematical ideas, and to accomplish this, we need to pay more attention to communicating not just our definitions, theorems, and proofs, but also our ways of thinking.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2846,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 2846,
+       "en": "And I think this is maybe one of the first glimpses of what I mean by it being an essay that's not just resonant today, but maybe a little bit more actionable.",
+       "ko": ""
+      },
+      {
+       "start": 2861,
+       "en": "He doesn't say exactly what you use instead of theorem, definition, proof, but he points out that it needs to be on the same level.",
+       "ko": ""
+      },
+      {
+       "start": 2861,
+       "en": "Whatever it means to communicate the ways of thinking, as he's described here, shining a light on just how important that is has now become, I won't say existential, but it's definitely become more important than ever for people determining what exactly the field will look like in a couple of years.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2900,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 2900,
+       "en": "Yeah, on that, many people listening to this will perhaps have also looked into these AI-generated proofs that, say, OpenAI have released upon us.",
+       "ko": ""
+      },
+      {
+       "start": 2917,
+       "en": "I was curious, I'd started to hear people talking about them in YouTube videos a lot, or just in general discourse on blogs and stuff.",
+       "ko": ""
+      },
+      {
+       "start": 2924,
+       "en": "And I was like, oh, hang on, let me actually take a look at one of these proofs, rather than just hearing you mathematicians talk about it. Let me actually see one.",
+       "ko": ""
+      },
+      {
+       "start": 2924,
+       "en": "What do these AI-generated proofs actually look like?",
+       "ko": ""
+      },
+      {
+       "start": 2924,
+       "en": "And so I looked some of them up.",
+       "ko": ""
+      },
+      {
+       "start": 2924,
+       "en": "I was surprised that they were actually written in human language.",
+       "ko": ""
+      },
+      {
+       "start": 2940,
+       "en": "They're written in the same sort of English and language of mathematics, with the equations typeset and everything that a human mathematician would write.",
+       "ko": ""
+      },
+      {
+       "start": 2954,
+       "en": "It's just that they go on for 100 pages and they make increasingly obscure arguments, which means that after a few pages I don't know what they're talking about.",
+       "ko": ""
+      },
+      {
+       "start": 2954,
+       "en": "But these AI-generated proofs that are causing so much drama at the moment are not just binary code.",
+       "ko": ""
+      },
+      {
+       "start": 2976,
+       "en": "They're not just incomprehensible things, which I think some people have the perception of when you hear AI-generated math papers.",
+       "ko": ""
+      },
+      {
+       "start": 2976,
+       "en": "People think, oh, it's just alien language.",
+       "ko": ""
+      },
+      {
+       "start": 2976,
+       "en": "No, it's actually written in human mathematical language.",
+       "ko": ""
+      },
+      {
+       "start": 2991,
+       "en": "It's just that they are very long and very obscure and use arguments that mathematicians don't currently understand, or they take paths that a mathematician wouldn't normally take, perhaps.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2991,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 2991,
+       "en": "And so on this point, what you've just said",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2658,
+    "output_tokens": 1538,
+    "usd": 0.0207
+   },
+   "seconds": 8.4
+  },
+  {
+   "pid": "ivoLGbfgwlc.4",
+   "paragraphs": [
+    {
+     "start": 4146,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 4146,
+       "en": "After that part you read out, he says, \"I expect that we will have interactive computer programs that can help people compile significant chunks of formally complete and correct mathematics, and that they will become part of the standard mathematician's working environment.\"",
+       "ko": ""
+      },
+      {
+       "start": 4146,
+       "en": "So that's kind of true now.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 4162,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 4162,
+       "en": "Yeah.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 4162,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 4162,
+       "en": "He doesn't just leave it at that, though.",
+       "ko": ""
+      },
+      {
+       "start": 4162,
+       "en": "He brings it back to human understanding.",
+       "ko": ""
+      },
+      {
+       "start": 4162,
+       "en": "He's like, that's going to be a thing, it's going to be part of the working environment.",
+       "ko": ""
+      },
+      {
+       "start": 4173,
+       "en": "\"However, we should recognize that the humanly understandable and humanly checkable proofs that we actually do are what is most important to us, and they are quite different from formal proofs.\"",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 4186,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 4186,
+       "en": "I mean, maybe some of what he could anticipate there is that by formalizing it you more clearly see that distinction.",
+       "ko": ""
+      },
+      {
+       "start": 4186,
+       "en": "And I think we're in the middle of this right now.",
+       "ko": ""
+      },
+      {
+       "start": 4186,
+       "en": "As far as when the history of math looks back, there will have been a weird period when papers tried to accomplish two goals at once.",
+       "ko": ""
+      },
+      {
+       "start": 4202,
+       "en": "One of which was a certain level of verifiable proof, as in you can step through the details and say, \"I truly believe that this is there,\" versus the other, which is conveying the key ideas.",
+       "ko": ""
+      },
+      {
+       "start": 4216,
+       "en": "And of course, as he's pointing out, a paper actually doesn't get anywhere close to showing it in a verifiable sense.",
+       "ko": ""
+      },
+      {
+       "start": 4216,
+       "en": "It's relying on a lot of shared assumptions about what steps people will take as obvious.",
+       "ko": ""
+      },
+      {
+       "start": 4216,
+       "en": "But with the existence of something like Lean, maybe this will happen, maybe it won't, you could imagine that those two goals are separated into different media.",
+       "ko": ""
+      },
+      {
+       "start": 4230,
+       "en": "For any given contribution you say, here's the fact, the reason we know this is true.",
+       "ko": ""
+      },
+      {
+       "start": 4242,
+       "en": "Here's the formally checkable proof.",
+       "ko": ""
+      },
+      {
+       "start": 4242,
+       "en": "And it seems silly to now write in a PDF those steps, or the nitty-gritty of those steps.",
+       "ko": ""
+      },
+      {
+       "start": 4242,
+       "en": "Instead, what is the role, and maybe it's not even a PDF, maybe the future should have a better medium for how we actually express these things, what's the role of that?",
+       "ko": ""
+      },
+      {
+       "start": 4257,
+       "en": "It's all the stuff that's not in the Lean, all the stuff that is the human understanding.",
+       "ko": ""
+      },
+      {
+       "start": 4257,
+       "en": "And I actually think deconflating that stands to be pretty healthy.",
+       "ko": ""
+      },
+      {
+       "start": 4257,
+       "en": "And again, it's just one more way where it seems very prophetic of him to recognize that distinction, and specifically how, when you take the formalism of it seriously, it really puts in a sharp contrast how valuable that other half of it is, and how it deserves to be elevated in status.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 4280,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 4280,
+       "en": "Yeah, and maybe that's why a lot of people right now are going back to this essay, or clinging to it, as a way to think about what's happening: to anchor it back to that human understanding.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 4295,
+     "speaker": "그랜트 샌더슨",
+     "sentences": [
+      {
+       "start": 4295,
+       "en": "Yeah.",
+       "ko": ""
+      },
+      {
+       "start": 4295,
+       "en": "Let me ask, what is there that we haven't covered yet, or haven't dug in on, that you would be sad not to have a listener be aware of, or to leave thinking about?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 4308,
+     "speaker": "토비 헨디",
+     "sentences": [
+      {
+       "start": 4308,
+       "en": "Well, I think it is a little bit this theme for me, which is that this essay is talking about what we lose, or what gets left behind, when we think about mathematics as being only about proof.",
+       "ko": ""
+      },
+      {
+       "start": 4323,
+       "en": "We lose the living nature of mathematics, the fact that it is alive, it's alive in language and all of this.",
+       "ko": ""
+      },
+      {
+       "start": 4323,
+       "en": "And we lose those casual understandings that, as Thurston says, live in the mathematician's mind, the infrastructure that lives in their mind.",
+       "ko": ""
+      },
+      {
+       "start": 4323,
+       "en": "We lose that when we only rely on translating it into formal proofs on paper in the traditional way.",
+       "ko": ""
+      },
+      {
+       "start": 4338,
+       "en": "So we're losing part of the culture of mathematics and some of the understanding.",
+       "ko": ""
+      },
+      {
+       "start": 4354,
+       "en": "But I guess he then offers one alternative, which is things like video, and things like outside in, as a way to preserve a different flavor of the understanding.",
+       "ko": ""
+      },
+      {
+       "start": 4354,
+       "en": "You preserve maybe more of the casual nature that you would use to explain to other people.",
+       "ko": ""
+      },
+      {
+       "start": 4369,
+       "en": "But I wanted to ask you, maybe because it relates to your work, I think we lose stuff in that too.",
+       "ko": ""
+      },
+      {
+       "start": 4369,
+       "en": "A video proof is not a full replacement for a proof, for a reason.",
+       "ko": ""
+      },
+      {
+       "start": 4369,
+       "en": "A video, an animation, can't capture fully mathematical understanding either.",
+       "ko": ""
+      },
+      {
+       "start": 4385,
+       "en": "So what do you think a video leaves behind or loses, and then where can we get that?",
+       "ko": ""
+      },
+      {
+       "start": 4385,
+       "en": "Where does that live?",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2682,
+    "output_tokens": 1780,
+    "usd": 0.02316
+   },
+   "seconds": 9.6
+  },
+  {
+   "pid": "oXqDllZfe5g.1",
+   "paragraphs": [
+    {
+     "start": 515,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 515,
+       "en": "I think that looks like multiple frontier companies. I think that open source is a part of that.",
+       "ko": ""
+      },
+      {
+       "start": 522,
+       "en": "But I think more than anything, it's going to say something about who gets access to compute and models, and how we agree that we're not just going to have a single entity, an AI or a company, making all the decisions.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 538,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 538,
+       "en": "Yeah. I'm curious what you think about the proposal Drakes just released yesterday, asking for the labs to release their models to the public before they train on them for RSI.",
+       "ko": ""
+      },
+      {
+       "start": 538,
+       "en": "And more broadly, I'm just curious what you're hoping for from a policy perspective that could help achieve the goals that you just laid out.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 553,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 553,
+       "en": "I'm not sure about this method. I certainly agree with the goal.",
+       "ko": ""
+      },
+      {
+       "start": 553,
+       "en": "The reason that we published our perplexity numbers was to try to get people to wake up to what's happening here.",
+       "ko": ""
+      },
+      {
+       "start": 567,
+       "en": "And I think more than that, it's going to feel like the scientific advancements week by week, month by month, where people will really feel that.",
+       "ko": ""
+      },
+      {
+       "start": 578,
+       "en": "And then in terms of the RSI dangers, having people use the models and test them and see what they're capable of would help.",
+       "ko": ""
+      },
+      {
+       "start": 578,
+       "en": "But I am a natural-born tech accelerationist. So this is not an easy position for me to take, saying we don't want it to go as fast as possible, or we want some cap and we don't want to go beyond it.",
+       "ko": ""
+      },
+      {
+       "start": 594,
+       "en": "That is a regretful conclusion for me. But I much more care about people continuing to thrive and be in control of the future.",
+       "ko": ""
+      },
+      {
+       "start": 608,
+       "en": "And I don't know what you guys think, but my confidence interval on \"we pushed the button on full RSI and nothing goes wrong for people\" is not super high.",
+       "ko": ""
+      },
+      {
+       "start": 622,
+       "en": "And so I think we are going to need common limits about how fast and how far that is allowed to go. That seems more important to me than just saying everybody gets to use the models before we use them for automated research, but I'm open-minded here to a better idea.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 637,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 637,
+       "en": "Yeah, no, it's interesting. I've been thinking about this a lot lately, because we are also natural accelerationists. But this time thing is different.",
+       "ko": ""
+      },
+      {
+       "start": 653,
+       "en": "So if you think back, every technology starting with fire had an upside and a downside. But because we had time on our side, we could mitigate the downside and make the best use of it every time.",
+       "ko": ""
+      },
+      {
+       "start": 667,
+       "en": "And now we don't. And so it is a new world.",
+       "ko": ""
+      },
+      {
+       "start": 667,
+       "en": "Would you like things to move more slowly than they are, or are about to move, at least?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 680,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 680,
+       "en": "Well, I am a little worried about how fast they're moving.",
+       "ko": ""
+      },
+      {
+       "start": 680,
+       "en": "Particularly, I think the encryption thing is a little bit of a canary in the coal mine, in that, given time, it's fine. Let's get to better encryption algorithms. Let's be able to deal with quantum.",
+       "ko": ""
+      },
+      {
+       "start": 696,
+       "en": "Currently, encryption is based on the limits of human intelligence. We didn't prove these work. We just haven't figured out how to crack them. That's kind of the state of the art.",
+       "ko": ""
+      },
+      {
+       "start": 717,
+       "en": "And so getting to something that's actually mathematically strong, or provably strong, would be much better.",
+       "ko": ""
+      },
+      {
+       "start": 717,
+       "en": "But if we first wreck the current system and don't have time to put the new system in place, that seems bad. And I just wonder if there are many such cases.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 732,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 732,
+       "en": "Yeah. I think that issue of time compression, where the machines get to work in machine time and people still have to work at people time,",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 745,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 745,
+       "en": "Yeah.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 745,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 745,
+       "en": "and the mismatch there feels tricky across a lot of dimensions.",
+       "ko": ""
+      },
+      {
+       "start": 745,
+       "en": "A handful of times in the last couple of decades, a small handful, I've come to ask you for advice about some difficult strategic management thing. If I can do it one more time: if you were me, how",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2492,
+    "output_tokens": 1457,
+    "usd": 0.01955
+   },
+   "seconds": 8.4
+  },
+  {
+   "pid": "oXqDllZfe5g.2",
+   "paragraphs": [
+    {
+     "start": 1057,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1057,
+       "en": "computers? And maybe it can't, but it would be really nice if we could get some results around that first.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1066,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1066,
+       "en": "Yeah, one of the things that we are feeling playing with the latest internal models is that our intuitions about what is possible and not possible for these models to do are just kind of wrong.",
+       "ko": ""
+      },
+      {
+       "start": 1066,
+       "en": "A year ago I would have said, no, no computer is going to prove to you that a thing cannot be cracked with any kind of computation.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1080,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1080,
+       "en": "Yeah.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1080,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1080,
+       "en": "And now on all these things I'm sort of agnostic.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1080,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1080,
+       "en": "Yeah, yeah, yeah. Because who would have thought? As far as humans were concerned, cryptography is pretty strong.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1092,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1092,
+       "en": "If we take math as the example of maybe where we have the most progress this year,",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1092,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1092,
+       "en": "Yeah.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1092,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1092,
+       "en": "already people have been like, well, of course the models were going to do this. But find one expert in AI or math, either one, that thought the models were going to do this by the end of this year.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1106,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1106,
+       "en": "Nope. Yeah. Well, talking to math professors, they definitely didn't think this was",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1114,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1114,
+       "en": "Yeah. They thought the models couldn't make breakthroughs, that they had no creativity.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1114,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1114,
+       "en": "Yep.",
+       "ko": ""
+      },
+      {
+       "start": 1121,
+       "en": "Yeah. Well, it's a different kind of intelligence. No human was going to write a 250,000 page proof, right?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1131,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1131,
+       "en": "Yes. That was never ever going to happen.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1131,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 1131,
+       "en": "There are a lot of these categories, like watching these 10 plus million lines of Lean formal verifications that the machines can just spit out in a few hours or whatever.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1145,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1145,
+       "en": "Right.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1145,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 1145,
+       "en": "It's like, oh, there's just a different thing here.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1145,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1145,
+       "en": "Yeah. Well, the big striking thing for me is that any human solution in math had to be elegant.",
+       "ko": ""
+      },
+      {
+       "start": 1159,
+       "en": "For machines that's not a thing.",
+       "ko": ""
+      },
+      {
+       "start": 1159,
+       "en": "Our math guys, we have a couple of math professors here, are so excited about the applied math part of it. Because okay, now these things are proved, and what we can do with them is opened up bigger than before.",
+       "ko": ""
+      },
+      {
+       "start": 1175,
+       "en": "We haven't had theoretical math breakthroughs that were important in decades, in a way.",
+       "ko": ""
+      },
+      {
+       "start": 1186,
+       "en": "So all of this in the field is wide open again. I think that's been super positive.",
+       "ko": ""
+      },
+      {
+       "start": 1194,
+       "en": "Our entire online society being potentially at risk, that's not as fun.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1204,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 1204,
+       "en": "Yeah.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1204,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1204,
+       "en": "So if this was the year of math breakthroughs, do you think next year it will be biology, medicine, science? What could that look like in the world?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1213,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1213,
+       "en": "I would expect big progress there. How much slower it will be when we have to have a physical data loop, I don't have a strong intuition on.",
+       "ko": ""
+      },
+      {
+       "start": 1220,
+       "en": "I've heard experts in these fields give widely different predictions for how much more progress AI can make than people with limited amounts of data.",
+       "ko": ""
+      },
+      {
+       "start": 1231,
+       "en": "So we'll see.",
+       "ko": ""
+      },
+      {
+       "start": 1231,
+       "en": "I think a promising thing is what I watch happening with AI and startups in general, but particularly with startups that are trying to do difficult things that require scientific progress, things they never would have taken on and now they can.",
+       "ko": ""
+      },
+      {
+       "start": 1245,
+       "en": "They seem pretty optimistic about applying these same techniques to most of science.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1259,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 1259,
+       "en": "Yeah. No, that's going to be so amazing. Who knows what's possible? Maybe time travel.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1266,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1266,
+       "en": "Someone at OpenAI recently said, I think we're going to find out that most things that are not prevented by the laws of physics are possible, and also that the laws of physics might be much more expensive than we thought, so there might be a lot of stuff possible.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1279,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 1279,
+       "en": "Yeah. Wow. It's extremely exciting.",
+       "ko": ""
+      },
+      {
+       "start": 1279,
+       "en": "I've been reading a lot about the Industrial Revolution, because it's kind of the best analogy for what's going to happen with humans.",
+       "ko": ""
+      },
+      {
+       "start": 1294,
+       "en": "And they had the same political issues that we have, almost identical. But one of the things that's really interesting is the way they lived",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2671,
+    "output_tokens": 1972,
+    "usd": 0.02506
+   },
+   "seconds": 10.9
+  },
+  {
+   "pid": "oXqDllZfe5g.3",
+   "paragraphs": [
+    {
+     "start": 1839,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1839,
+       "en": "It felt like in 2000 you could predict 2020 very accurately.",
+       "ko": ""
+      },
+      {
+       "start": 1846,
+       "en": "It felt like in 2020 you could still predict 2025 pretty accurately.",
+       "ko": ""
+      },
+      {
+       "start": 1846,
+       "en": "And now I don't feel like I can make a super confident prediction about 2029.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1856,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 1856,
+       "en": "Yeah. That's when we get data center capacity again.",
+       "ko": ""
+      },
+      {
+       "start": 1856,
+       "en": "Interesting.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1863,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1863,
+       "en": "I think that's going to get better. I think the world has built a lot, and I think that's going to ease.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1871,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 1871,
+       "en": "Hope so. Even so, post midterms, it'll be figured out whether it's here or somewhere else.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1871,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1871,
+       "en": "I think so.",
+       "ko": ""
+      },
+      {
+       "start": 1878,
+       "en": "And I've been wrong about many things in my life, but I think so.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1878,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 1878,
+       "en": "Yeah. Was there a moment where you became super aware of RSI, or of that transition, where you became more sympathetic to the pacing discussion, or was it just kind of incremental?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1891,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1891,
+       "en": "We started our company almost 11 years ago.",
+       "ko": ""
+      },
+      {
+       "start": 1900,
+       "en": "Back then, this is what we were talking about, so we've had a long time to think about this.",
+       "ko": ""
+      },
+      {
+       "start": 1900,
+       "en": "It is still very strange to feel it and have it be in front of you rather than a theoretical thing.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1911,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 1911,
+       "en": "Yeah. We're here. It's upon us. It's quite an amazing thing.",
+       "ko": ""
+      },
+      {
+       "start": 1922,
+       "en": "Talk about swarms. Of course, it was one of the main reasons for a lot of the math breakthroughs.",
+       "ko": ""
+      },
+      {
+       "start": 1929,
+       "en": "What do you find so interesting about what we figured out regarding swarms? What do you think goes next? Do you think we'll see predictable scaling laws as it relates to it?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 1937,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 1937,
+       "en": "This idea of large teams of agents working on the same problem and coordinating in a fairly decentralized way is, I think, a fundamental new and additional vector of scaling laws.",
+       "ko": ""
+      },
+      {
+       "start": 1953,
+       "en": "There are a bunch of interesting properties. It has a bunch of good alignment properties maybe also.",
+       "ko": ""
+      },
+      {
+       "start": 1953,
+       "en": "But fundamentally, we can now put way more compute at a valuable problem and do it productively.",
+       "ko": ""
+      },
+      {
+       "start": 1953,
+       "en": "In fact, a chart that I've been wanting to make is, in each year since 2020, what was the most amount of compute we could productively spend, in dollars, on any given problem?",
+       "ko": ""
+      },
+      {
+       "start": 1978,
+       "en": "It has gone up unbelievably fast, and we can solve way harder problems, but we can also now just put so much compute into one problem.",
+       "ko": ""
+      },
+      {
+       "start": 1986,
+       "en": "So it was amazing to see this for math.",
+       "ko": ""
+      },
+      {
+       "start": 1986,
+       "en": "You could have a fleet of 10,000 agents working together, and they can do something that you can't really imagine 10,000 people doing and coordinating: without a leader, no ego in the way, full dispassionate willingness to abandon one idea for a more promising one or pick up another, no pride of authorship, just trying to solve the problem.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2013,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 2013,
+       "en": "It seems like there's a very strong power law in terms of a small percentage of super users.",
+       "ko": ""
+      },
+      {
+       "start": 2021,
+       "en": "We have some similar companies who are getting so much value from it and spending so much, and it seems like, well, there are a billion ChatGPT users, etc.",
+       "ko": ""
+      },
+      {
+       "start": 2031,
+       "en": "It still isn't diffused through the enterprise, through the economy.",
+       "ko": ""
+      },
+      {
+       "start": 2031,
+       "en": "I think Stripe is spending like 1%, I think the average corporation is spending like 0.1%, and the labs are spending double digits, increasing, on tokens.",
+       "ko": ""
+      },
+      {
+       "start": 2031,
+       "en": "Do you expect the power law to remain, in that a lot of the business model is going to be driven by these super empowered builders? Do you expect it to become more diffused?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2046,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 2046,
+       "en": "I expect it to increase a lot for everybody.",
+       "ko": ""
+      },
+      {
+       "start": 2061,
+       "en": "Companies that aren't using it much are going to use it much more.",
+       "ko": ""
+      },
+      {
+       "start": 2061,
+       "en": "The companies that are using it for the frontier of scientific discovery are going to use crazy more amounts.",
+       "ko": ""
+      },
+      {
+       "start": 2061,
+       "en": "I kind of think that we still are not being that creative in the scale of our ambition with what we can do with these models.",
+       "ko": ""
+      },
+      {
+       "start": 2077,
+       "en": "And until we see that happen, it's hard to know how power-law-shaped it's going to be or not.",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2643,
+    "output_tokens": 1715,
+    "usd": 0.02244
+   },
+   "seconds": 9.7
+  },
+  {
+   "pid": "oXqDllZfe5g.4",
+   "paragraphs": [
+    {
+     "start": 2139,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 2139,
+       "en": "I think there's some element of truth in everything you just said that I can point to.",
+       "ko": ""
+      },
+      {
+       "start": 2139,
+       "en": "I think the SF crowd is right that we are on the eve of the singularity.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2147,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 2147,
+       "en": "Yeah.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2147,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 2147,
+       "en": "There's a whole bunch of things one can say about that, but one of the obvious ones is that it's hard to continue to price things in the traditional way.",
+       "ko": ""
+      },
+      {
+       "start": 2162,
+       "en": "Maybe existing chips are more valuable, or maybe they're less valuable because the superintelligence invents a better kind of compute substrate.",
+       "ko": ""
+      },
+      {
+       "start": 2176,
+       "en": "But the thing I have the hardest time with is people who have both a very strong prediction that superintelligence arrives next year and can tell me exactly what's going to happen with the economy.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2187,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 2187,
+       "en": "Yeah.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2187,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 2187,
+       "en": "That feels difficult.",
+       "ko": ""
+      },
+      {
+       "start": 2187,
+       "en": "There are these startups that are the mega users of AI: three founders and a gigantic fleet of agents.",
+       "ko": ""
+      },
+      {
+       "start": 2202,
+       "en": "I think there's something very interesting to study about the future shape of the economy by studying them.",
+       "ko": ""
+      },
+      {
+       "start": 2202,
+       "en": "Even a year ago, even the most AI-filled startups weren't quite there, and now some of them really are.",
+       "ko": ""
+      },
+      {
+       "start": 2214,
+       "en": "So I think we could learn something more about what the shape of companies might look like from them, but I think there are elements of truth in all of this.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2225,
+     "speaker": "마크 앤드리슨",
+     "sentences": [
+      {
+       "start": 2225,
+       "en": "Yeah, no, it is going to be, and there's also the short term and the slightly longer term.",
+       "ko": ""
+      },
+      {
+       "start": 2225,
+       "en": "There is no long term anymore, as far as I can tell.",
+       "ko": ""
+      },
+      {
+       "start": 2239,
+       "en": "The Industrial Revolution had these huge panic depressions because basically the same thing happened: the supply of debt ran out, and then all the railroads went bankrupt and all that kind of thing happened.",
+       "ko": ""
+      },
+      {
+       "start": 2254,
+       "en": "But that didn't change the long term at all.",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2254,
+     "speaker": "벤 호로위츠",
+     "sentences": [
+      {
+       "start": 2254,
+       "en": "I have a question for you about short versus long term.",
+       "ko": ""
+      },
+      {
+       "start": 2254,
+       "en": "As an investor, I always said I want to hold stock for the longest period of time.",
+       "ko": ""
+      },
+      {
+       "start": 2254,
+       "en": "I love the illiquidity premium.",
+       "ko": ""
+      },
+      {
+       "start": 2269,
+       "en": "I think that works on my side.",
+       "ko": ""
+      },
+      {
+       "start": 2269,
+       "en": "I think that's great.",
+       "ko": ""
+      },
+      {
+       "start": 2269,
+       "en": "And now if I were still investing, I would feel very uncomfortable having my capital locked up for 10 years, because I can't make these long-term predictions anymore.",
+       "ko": ""
+      },
+      {
+       "start": 2269,
+       "en": "So how do you think about that?",
+       "ko": ""
+      }
+     ]
+    },
+    {
+     "start": 2283,
+     "speaker": "샘 올트먼",
+     "sentences": [
+      {
+       "start": 2283,
+       "en": "Yes, I think that's a good characterization of it.",
+       "ko": ""
+      },
+      {
+       "start": 2283,
+       "en": "The challenge is that fields that are extremely interesting today and",
+       "ko": ""
+      },
+      {
+       "start": 2299,
+       "en": "generated a ton of customers and cash do feel like they can disappear rather quickly.",
+       "ko": ""
+      },
+      {
+       "start": 2307,
+       "en": "I would say what's happened so far, though, is that the entrepreneurs seem to recognize if they're one of those, and M&A is way, way up, and they can pull off a merger and merge themselves",
+       "ko": ""
+      },
+      {
+       "start": 2323,
+       "en": "into an entity that can get them across the board.",
+       "ko": ""
+      },
+      {
+       "start": 2323,
+       "en": "And that's been the dynamic.",
+       "ko": ""
+      },
+      {
+       "start": 2323,
+       "en": "Even when it's going away, like with the SaaSpocalypse, there's a little bit longer runway than is perceived.",
+       "ko": ""
+      },
+      {
+       "start": 2339,
+       "en": "So I think in general the investing returns and the exits and everything have been better over the last couple of years.",
+       "ko": ""
+      },
+      {
+       "start": 2353,
+       "en": "Who knows if that persists, but it's definitely different.",
+       "ko": ""
+      },
+      {
+       "start": 2353,
+       "en": "You're on to the right thing.",
+       "ko": ""
+      },
+      {
+       "start": 2353,
+       "en": "It used to be: don't sell.",
+       "ko": ""
+      },
+      {
+       "start": 2353,
+       "en": "If you have something good, do not sell it.",
+       "ko": ""
+      },
+      {
+       "start": 2363,
+       "en": "The world's not going to change that fast where you're going to get obsoleted if you're winning the market.",
+       "ko": ""
+      },
+      {
+       "start": 2363,
+       "en": "You're going to be there.",
+       "ko": ""
+      },
+      {
+       "start": 2373,
+       "en": "Now, it's kind of like, do you know how many robot models we saw, and then all of a sudden, \"Oh, Astro's better at robotics than all those guys\"?",
+       "ko": ""
+      }
+     ]
+    }
+   ],
+   "usage": {
+    "calls": 1,
+    "input_tokens": 2537,
+    "output_tokens": 1568,
+    "usd": 0.02075
+   },
+   "seconds": 8.8
+  }
+ ]
+}
