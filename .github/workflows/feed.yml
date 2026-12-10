@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [saved.json, template.html, build_feed.py, "notes/**", .github/workflows/feed.yml]
+    paths: [saved.json, template.html, build_feed.py, "notes/**", "articles/**", .github/workflows/feed.yml]
 
 permissions:
   contents: write
@@ -18,7 +18,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # 푸시된 시점이 아니라 지금의 main을 받는다: 그사이 글 본문 봇이 커밋한 articles/를 놓치지 않게
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: 저장함 정보 채워 index.html 만들기
         run: python3 build_feed.py
       - name: 바뀐 내용 커밋

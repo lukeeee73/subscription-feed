@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>집중 기록 · 롱폼 피드</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script src="theme.js"></script>
+<script src="focus.js"></script>
+<style>
+/* 집중 기록: 피드와 같은 검은 레일 + 흰 면. 그래프는 한 가지 잉크(글자색)로만 그린다 — 계열이 하나뿐이라 색으로 나눌 것이 없다.
+   막대는 24px을 넘지 않게, 끝은 4px 둥글게, 기준선은 1px 회색. 모든 막대에 마우스·키보드로 값이 뜨고, 같은 값은 '표로 보기'에도 있다. */
+:root {
+  --k: #0a0a0a; --w: #ffffff; --g: #5c5c5c; --g2: #a8a8a8; --g3: #7d7d7d; --grid: #e2e2e2; --soft: #c9c9c9;
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --num: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--w); color: var(--k); font-family: var(--font); font-size: 15px; line-height: 1.6; }
+button { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--g3); outline-offset: 2px; }
+.mono { font-family: var(--num); font-variant-numeric: tabular-nums; }
+
+.wrap { min-height: 100vh; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; }
+.rail { flex: 1 1 240px; max-width: 100%; background: var(--k); color: var(--w); padding: 32px 28px; display: flex; flex-direction: column; gap: 24px; --chip-fg: var(--w); --chip-bg: var(--k); }
+.mark { font: 700 44px/0.95 var(--num); letter-spacing: -0.03em; text-decoration: none; width: fit-content; }
+h1 { margin: 0; font-size: 26px; font-weight: 900; line-height: 1.3; }
+.seg { display: grid; justify-items: start; }
+.seg button { min-height: 36px; font-size: 14px; color: var(--g2); }
+.seg button:hover { color: var(--w); }
+.seg button[aria-pressed="true"] { color: var(--w); font-weight: 700; box-shadow: inset 0 -2px 0 var(--w); }
+.railnote { font-size: 13px; color: var(--g2); margin: 0; }
+.railfoot { margin-top: auto; display: grid; gap: 10px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rbtn { min-height: 36px; padding: 0 12px; border: 2px solid var(--w); font-size: 13px; font-weight: 700; }
+.rbtn:hover { background: var(--w); color: var(--k); }
+.fa-ic { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; border: 2px solid var(--chip-fg); text-decoration: none; }
+.fa-ic:hover { background: var(--chip-fg); color: var(--chip-bg); }
+
+.content { flex: 999 1 560px; min-width: 0; padding: 32px 40px 80px; display: grid; gap: 40px; align-content: start; max-width: 1100px; }
+section { display: grid; gap: 14px; min-width: 0; }
+h2 { margin: 0; font-size: 20px; font-weight: 900; border-top: 2px solid var(--k); padding-top: 12px; }
+.sub { margin: -8px 0 0; font-size: 13px; color: var(--g); }
+.empty { border: 2px solid var(--k); padding: 18px 20px; display: grid; gap: 8px; }
+.empty p { margin: 0; }
+
+/* 숫자 칸: 이름 · 값 · 한 줄 설명 */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0; border-top: 2px solid var(--k); border-left: 2px solid var(--k); }
+.tile { border-right: 2px solid var(--k); border-bottom: 2px solid var(--k); padding: 14px 16px; display: grid; gap: 2px; align-content: start; }
+.tile .lab { font-size: 13px; color: var(--g); }
+.tile .val { font: 700 30px/1.15 var(--num); letter-spacing: -0.01em; }
+.tile .val small { font-size: 15px; font-weight: 500; margin-left: 2px; }
+.tile .note { font-size: 12px; color: var(--g); }
+
+.insights { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.insights li { padding-left: 18px; position: relative; }
+.insights li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; background: var(--k); }
+
+/* 날마다: 세로 막대 */
+.cols { position: relative; height: 180px; margin-left: 44px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; border-bottom: 1px solid var(--soft); }
+.col { height: 100%; display: flex; align-items: flex-end; justify-content: center; outline-offset: -2px; }
+.col i { display: block; width: min(24px, 70%); min-height: 0; background: var(--k); border-radius: 4px 4px 0 0; }
+.col.legacy i { background: var(--g3); }
+.col.today i { box-shadow: 0 0 0 2px var(--w), 0 0 0 3px var(--k); }
+.col:hover i, .col:focus-visible i { background: var(--g); }
+.xaxis { margin-left: 44px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); font: 500 11px var(--num); color: var(--g); text-align: center; margin-top: 4px; }
+.gridl { position: absolute; left: 0; right: 0; border-top: 1px solid var(--grid); pointer-events: none; }
+.gridl span { position: absolute; right: calc(100% + 6px); top: -9px; font: 500 11px var(--num); color: var(--g); white-space: nowrap; }
+
+/* 가로 막대: 이름 · 막대 · 값 */
+.hbars { display: grid; gap: 6px; }
+.hb { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 10px; align-items: center; font-size: 13px; min-height: 28px; outline-offset: 2px; }
+.hb .nm { color: var(--g); white-space: nowrap; }
+.hb .track { height: 18px; display: flex; align-items: center; border-left: 1px solid var(--soft); }
+.hb .track i { display: block; height: 18px; background: var(--k); border-radius: 0 4px 4px 0; min-width: 0; }
+.hb .v { font: 500 13px var(--num); white-space: nowrap; min-width: 4ch; }
+.hb:hover .track i, .hb:focus-visible .track i { background: var(--g); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px 40px; }
+
+/* 세션 한 줄: 끊기지 않고 이어 간 구간마다 한 칸, 딴 데 간 곳은 2px 틈 */
+.sess { display: grid; gap: 10px; }
+.srow { display: grid; grid-template-columns: 120px minmax(0, 1fr) 28px; gap: 10px; align-items: center; }
+.srow .when { font: 500 12px var(--num); color: var(--g); line-height: 1.3; }
+.srow .when b { display: block; color: var(--k); font-size: 13px; }
+.srow .body { min-width: 0; display: grid; gap: 4px; }
+.srow .ttl { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.srow .ttl a { text-decoration: none; }
+.srow .ttl a:hover { text-decoration: underline; }
+.line { position: relative; display: flex; gap: 2px; height: 14px; align-items: stretch; }
+.line i { display: block; background: var(--k); min-width: 2px; }
+.line i:first-child { border-radius: 4px 0 0 4px; }
+.line i:last-child { border-radius: 0 4px 4px 0; }
+.line i:only-child { border-radius: 4px; }
+.line i:hover, .line i:focus-visible { background: var(--g); }
+.line .goal { position: absolute; top: -4px; bottom: -4px; width: 0; border-left: 2px dotted var(--g); margin-left: -1px; pointer-events: none; }
+.srow .meta { font: 500 12px var(--num); color: var(--g); }
+.srow .del { width: 28px; height: 28px; color: var(--g); font-size: 16px; }
+.srow .del:hover { color: var(--k); }
+.more { justify-self: start; min-height: 36px; padding: 0 14px; border: 2px solid var(--k); font-size: 13px; font-weight: 700; }
+
+details.tbl summary { cursor: pointer; font-size: 13px; color: var(--g); width: fit-content; }
+details.tbl table { border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+details.tbl th, details.tbl td { border-bottom: 1px solid var(--grid); padding: 4px 14px 4px 0; text-align: left; }
+details.tbl td.n { font-family: var(--num); text-align: right; }
+
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--k); color: var(--w); padding: 6px 10px; font-size: 12px; line-height: 1.45; max-width: 260px; }
+.tip b { display: block; font: 700 15px var(--num); }
+.howto { font-size: 13px; color: var(--g); margin: 0; }
+
+@media (min-width: 800px) {
+  .rail { position: sticky; top: 0; height: 100vh; max-width: 300px; overflow-y: auto; }
+}
+@media (max-width: 799px) {
+  .rail { gap: 12px; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); padding-top: max(20px, env(safe-area-inset-top, 0px)); }
+  .mark { font-size: 28px; } .mark br { display: none; }
+  .seg { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .railfoot { margin-top: 0; }
+  .content { padding: 20px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); gap: 32px; }
+  .srow { grid-template-columns: 84px minmax(0, 1fr) 28px; }
+  .hb { grid-template-columns: 76px minmax(0, 1fr) auto; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+:root[data-theme="dark"] {
+  --k: #0d0d0d; --w: #e3e3e3; --g2: #a0a0a0; --g3: #808080;
+  --paper: #171717; --ink: #e3e3e3; --g-paper: #9d9d9d;
+  --chip-fg: var(--ink); --chip-bg: var(--paper);
+  color-scheme: dark;
+}
+[data-theme="dark"] body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+[data-theme="dark"] .content, [data-theme="dark"] .tip { --k: var(--ink); --w: var(--paper); --g: var(--g-paper); --grid: #2c2c2c; --soft: #4a4a4a; --g3: #8a8a8a; }
+[data-theme="dark"] .tip { background: #2a2a2a; color: var(--ink); }
+[data-theme="dark"] h1 { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="rail">
+    <a class="mark" href="./" aria-label="롱폼 피드로">LONG<br>FORM</a>
+    <h1>집중 기록</h1>
+    <div class="seg" role="group" aria-label="기간" id="seg"></div>
+    <p class="railnote">이 브라우저에 쌓인 기록입니다. 다른 기기의 기록은 내보내기 → 가져오기로 합칩니다.</p>
+    <div class="railfoot">
+      <div class="tools">
+        <button type="button" class="rbtn" id="export">내보내기</button>
+        <button type="button" class="rbtn" id="import">가져오기</button>
+        <input type="file" id="importfile" accept="application/json,.json" hidden>
+      </div>
+      <div class="tools"><a class="fa-ic" href="./" aria-label="피드로" title="피드로"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><button type="button" class="fa-ic" data-theme-btn></button></div>
+    </div>
+  </aside>
+  <main class="content" id="main" aria-live="polite"></main>
+</div>
+<div class="tip" id="tip" hidden role="tooltip"></div>
+
+<script>
+(function () {
+  const F = window.Focus, $ = s => document.getElementById(s), main = $("main");
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  // 분·시간을 읽기 쉽게: 47분, 1시간 12분, 40초
+  const dur = ms => { const m = Math.round(ms / 60000); if (ms < 60000) return Math.round(ms / 1000) + "초"; return m < 60 ? m + "분" : Math.floor(m / 60) + "시간" + (m % 60 ? " " + m % 60 + "분" : ""); };
+  const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+  const PERIODS = [["7", "최근 7일"], ["30", "최근 30일"], ["all", "전체"]];
+  let period = store.get("focus.view", "7");
+  if (!PERIODS.some(p => p[0] === period)) period = "7";
+
+  // ---- 값 보여 주기: 막대에 마우스를 올리거나 키보드로 가면 뜬다 ----
+  const tip = $("tip");
+  function tipFor(node, head, lines) {
+    node.tabIndex = 0;
+    node.setAttribute("aria-label", head + ". " + lines.join(". "));
+    const show = (x, y) => {
+      tip.replaceChildren(el("b", {}, head), ...lines.map(l => el("div", {}, l)));
+      tip.hidden = false;
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, x + 12)) + "px";
+      tip.style.top = (y - h - 12 < 8 ? y + 16 : y - h - 12) + "px";
+    };
+    node.addEventListener("pointermove", e => show(e.clientX, e.clientY));
+    node.addEventListener("pointerleave", () => { tip.hidden = true; });
+    node.addEventListener("focus", () => { const r = node.getBoundingClientRect(); show(r.left + r.width / 2, r.top); });
+    node.addEventListener("blur", () => { tip.hidden = true; });
+  }
+  function table(head, rows) {
+    const d = el("details", { class: "tbl" }); d.append(el("summary", {}, "표로 보기"));
+    const t = el("table"), tr = el("tr"); head.forEach(h => tr.append(el("th", {}, h))); t.append(tr);
+    rows.forEach(r => { const x = el("tr"); r.forEach((c, i) => x.append(el("td", i ? { class: "n" } : {}, c))); t.append(x); });
+    d.append(t); return d;
+  }
+  // 가로 막대 묶음: [{ name, value, label, tip: [줄…] }]
+  function hbars(items) {
+    const box = el("div", { class: "hbars" }), max = Math.max(1, ...items.map(x => x.value));
+    items.forEach(x => {
+      const r = el("div", { class: "hb" }), tr = el("span", { class: "track" }), i = el("i");
+      i.style.width = (100 * x.value / max).toFixed(1) + "%";
+      tr.append(i);
+      r.append(el("span", { class: "nm" }, x.name), tr, el("span", { class: "v" }, x.label));
+      tipFor(r, x.name, x.tip || [x.label]);
+      box.append(r);
+    });
+    return box;
+  }
+  function section(title, sub) {
+    const s = el("section"); s.append(el("h2", {}, title)); if (sub) s.append(el("p", { class: "sub" }, sub)); return s;
+  }
+
+  function inPeriod(list) {
+    if (period === "all") return list;
+    const from = Date.now() - Number(period) * 864e5;
+    return list.filter(s => Date.parse(s.start) >= from);
+  }
+
+  function render() {
+    $("seg").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.p === period)));
+    const all = F.sessions().slice().sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+    const list = inPeriod(all), st = F.stats(list), label = PERIODS.find(p => p[0] === period)[1];
+    main.replaceChildren();
+
+    if (!list.length) {
+      const box = el("div", { class: "empty" });
+      box.append(el("p", {}, all.length ? label + "에는 기록이 없습니다." : "아직 집중 기록이 없습니다."),
+        el("p", { class: "howto" }, "영상이나 글 화면의 ‘집중’ 버튼으로 타이머를 켜세요. 0부터 목표 시간을 향해 늘어나고, 끝내면 여기 쌓입니다. 다른 탭·앱으로 나가 있던 시간은 집중에서 빼고, 언제 나갔는지를 남겨 패턴을 그립니다."),
+        el("a", { href: "./" }, "피드로"));
+      main.append(box);
+      if (all.length) main.append(daySection());
+      return;
+    }
+
+    // 1) 숫자
+    const s1 = section(label);
+    const tiles = el("div", { class: "tiles" });
+    const tile = (lab, val, unit, note) => { const t = el("div", { class: "tile" }); const v = el("div", { class: "val" }, val); if (unit) v.append(el("small", {}, unit)); t.append(el("div", { class: "lab" }, lab), v); if (note) t.append(el("div", { class: "note" }, note)); tiles.append(t); };
+    const mins = ms => String(Math.round(ms / 60000));
+    tile("집중한 시간", st.totalMs >= 3600e3 ? (st.totalMs / 3600e3).toFixed(1) : mins(st.totalMs), st.totalMs >= 3600e3 ? "시간" : "분", st.n + "번 집중");
+    tile("평균 집중 지속", mins(st.avgMs), "분", "한 번 켜서 끝낼 때까지 · 중간값 " + dur(st.medianMs));
+    tile("한 번에 버틴 시간", mins(st.stretchAvg), "분", "딴 데 가기 전까지 이어 간 평균 · 최장 " + dur(st.stretchLongest));
+    tile("처음 흔들리기까지", st.firstLeaveMedian ? mins(st.firstLeaveMedian) : "–", st.firstLeaveMedian ? "분" : "", "시작 후 첫 이탈 (중간값)");
+    tile("딴 데 간 횟수", st.per30.toFixed(1), "번", "집중 30분마다 · 전부 " + st.leaves + "번");
+    tile("안 흔들린 집중", String(Math.round(100 * st.clean / st.n)), "%", st.clean + " / " + st.n + "번은 한 번도 안 나감");
+    if (st.goalSet) tile("목표 달성", String(Math.round(100 * st.goalHit / st.goalSet)), "%", st.goalHit + " / " + st.goalSet + "번 목표 시간까지 감");
+    s1.append(tiles);
+    // 패턴을 한 줄씩
+    const ins = insights(st);
+    if (ins.length) { const ul = el("ul", { class: "insights" }); ins.forEach(t => ul.append(el("li", {}, t))); s1.append(ul); }
+    main.append(s1);
+
+    // 2) 날마다
+    main.append(daySection());
+
+    // 3) 흔들리는 패턴
+    const s3 = section("주의가 흩어지는 패턴", "다른 탭·앱으로 나간 때를 모았습니다. 같은 사이트 안(피드·다른 영상)으로 옮긴 것은 세지 않습니다.");
+    const two = el("div", { class: "two" });
+    const a = el("div", { class: "sec" }); a.append(el("h3", { class: "sub" }, "집중을 시작하고 몇 분쯤 나가나"));
+    a.append(hbars(st.byMinute.map(b => ({ name: b.label, value: b.n, label: b.n + "번",
+      tip: [b.n + "번 나감", b.reach ? "이 구간까지 이어 간 집중 " + b.reach + "번 중 " + Math.round(100 * Math.min(b.n, b.reach) / b.reach) + "%에서" : "이 구간까지 간 집중 없음"] }))));
+    a.append(table(["구간", "나간 횟수", "이 구간까지 간 집중"], st.byMinute.map(b => [b.label, String(b.n), String(b.reach)])));
+    const b2 = el("div", { class: "sec" }); b2.append(el("h3", { class: "sub" }, "시간대별: 집중 30분마다 나간 횟수"));
+    const blocks = st.byBlock.filter(x => x.ms > 0);
+    b2.append(hbars(blocks.map(x => ({ name: x.label + " " + x.range.replace("시", ""), value: x.per30, label: x.per30.toFixed(1) + "번",
+      tip: [x.per30.toFixed(1) + "번 / 집중 30분", "집중 " + dur(x.ms) + " · " + x.sessions + "번", "한 번에 버틴 시간 평균 " + dur(x.stretch)] }))));
+    b2.append(table(["시간대", "30분마다", "집중", "한 번에 버틴 시간"], blocks.map(x => [x.label + " " + x.range, x.per30.toFixed(1), dur(x.ms), dur(x.stretch)])));
+    const c = el("div", { class: "sec" }); c.append(el("h3", { class: "sub" }, "나가면 얼마나 있다 오나"));
+    c.append(hbars(st.byAway.map(x => ({ name: x.label, value: x.n, label: x.n + "번" }))));
+    c.append(table(["머문 시간", "횟수"], st.byAway.map(x => [x.label, String(x.n)])));
+    two.append(a, b2, c);
+    s3.append(two);
+    main.append(s3);
+
+    // 4) 세션들
+    main.append(sessionSection(list));
+  }
+
+  // 날마다 집중한 분 (최근 14일, 30일 보기면 30일)
+  function daySection() {
+    const n = period === "30" || period === "all" ? 30 : 14, d = F.daily();
+    const days = []; for (let i = n - 1; i >= 0; i--) { const ms = Date.now() - i * 864e5, k = F.kstDay(ms); days.push({ k, ms, x: d[k] || { ms: 0, n: 0 } }); }
+    const s = section("날마다 집중한 시간", "최근 " + n + "일 · 진한 막대는 세션 기록, 옅은 막대는 예전 하루 합계");
+    const maxMin = Math.max(30, ...days.map(x => x.x.ms / 60000));
+    const step = maxMin > 180 ? 60 : maxMin > 90 ? 30 : 15, top = Math.ceil(maxMin / step) * step;
+    const cols = el("div", { class: "cols", role: "list", "aria-label": "날마다 집중한 분" });
+    for (let v = step; v <= top; v += step) { const g = el("div", { class: "gridl" }); g.style.bottom = (100 * v / top) + "%"; g.append(el("span", {}, v + "분")); cols.append(g); }
+    days.forEach((x, i) => {
+      const c = el("div", { class: "col" + (x.x.legacy ? " legacy" : "") + (i === days.length - 1 ? " today" : ""), role: "listitem" }), bar = el("i");
+      bar.style.height = (100 * x.x.ms / 60000 / top) + "%";
+      c.append(bar);
+      const dow = DAYS[new Date(x.k + "T00:00:00+09:00").getDay()];
+      tipFor(c, Math.round(x.x.ms / 60000) + "분", [x.k.slice(5).replace("-", ".") + " (" + dow + ")", x.x.n ? x.x.n + "번 집중" + (x.x.leaves != null ? " · 딴 데 " + x.x.leaves + "번" : "") : "기록 없음"]);
+      cols.append(c);
+    });
+    const ax = el("div", { class: "xaxis", "aria-hidden": "true" });
+    days.forEach((x, i) => ax.append(el("span", {}, i % (n > 14 ? 5 : 2) === (n - 1) % (n > 14 ? 5 : 2) ? x.k.slice(8).replace(/^0/, "") : "")));
+    s.append(cols, ax, table(["날짜", "집중(분)", "횟수"], days.slice().reverse().filter(x => x.x.ms).map(x => [x.k, String(Math.round(x.x.ms / 60000)), String(x.x.n)])));
+    return s;
+  }
+
+  // 한 번 한 번의 집중: 끊기지 않고 이어 간 구간마다 한 칸, 딴 데 간 곳에서 끊긴다. 점선은 목표 시간
+  let showAll = false;
+  function sessionSection(list) {
+    const s = section("한 번 한 번", "막대 하나가 한 번의 집중입니다. 끊긴 곳이 딴 데 간 때, 점선이 목표 시간. 길이는 이 목록에서 가장 긴 집중에 맞춥니다.");
+    const rows = list.slice().reverse(), shown = showAll ? rows : rows.slice(0, 20);
+    const max = Math.max(...shown.map(x => Math.max(x.focusMs, x.goalMs || 0)));
+    const box = el("div", { class: "sess" });
+    shown.forEach(x => {
+      const r = el("div", { class: "srow" }), t0 = Date.parse(x.start), k = F.kstDay(t0), h = F.kstHour(t0);
+      const mm = String(new Date(t0 + 9 * 3600e3).getUTCMinutes()).padStart(2, "0");
+      const when = el("div", { class: "when" }); when.append(el("b", {}, k.slice(5).replace("-", ".") + " " + DAYS[new Date(k + "T00:00:00+09:00").getDay()]), h + ":" + mm);
+      const body = el("div", { class: "body" });
+      const ttl = el("div", { class: "ttl" });
+      if (x.page && x.page.href) { const a = el("a", { href: x.page.href.replace(/^.*\/(watch\.html\?.*)$/, "$1") }, x.page.title || "(제목 없음)"); ttl.append(a); }
+      else ttl.append(x.page && x.page.title || "");
+      if (x.goal) ttl.append(el("span", { class: "meta" }, " · " + x.goal));
+      const line = el("div", { class: "line" });
+      line.style.width = (100 * Math.max(x.focusMs, x.goalMs || 0) / max).toFixed(1) + "%";
+      const parts = F.stretches(x), total = Math.max(x.focusMs, x.goalMs || 0);
+      let acc = 0;
+      parts.forEach((ms, i) => {
+        const seg = el("i"); seg.style.flex = "0 0 calc(" + (100 * ms / total).toFixed(3) + "% - 2px)";
+        tipFor(seg, dur(ms) + " 이어 감", [(i + 1) + "번째 구간 · 시작 후 " + dur(acc) + "부터", i < parts.length - 1 ? "그 뒤 딴 데 " + dur((x.leaves.slice().sort((a, b) => a.at - b.at)[i] || {}).away || 0) : "여기서 끝"]);
+        line.append(seg); acc += ms;
+      });
+      if (x.goalMs) { const g = el("span", { class: "goal", title: "목표 " + dur(x.goalMs) }); g.style.left = (100 * x.goalMs / total).toFixed(2) + "%"; line.append(g); }
+      const meta = el("div", { class: "meta" }, dur(x.focusMs) + (x.goalMs ? (x.reached ? " · 목표 " + dur(x.goalMs) + " 달성" : " · 목표 " + dur(x.goalMs)) : " · 목표 없이") +
+        (x.leaves.length ? " · 딴 데 " + x.leaves.length + "번(" + dur(x.leaves.reduce((a, l) => a + l.away, 0)) + ")" : " · 한 번도 안 나감") + (x.pauses ? " · 멈춤 " + x.pauses + "번" : ""));
+      body.append(ttl, line, meta);
+      const del = el("button", { type: "button", class: "del", "aria-label": "이 기록 지우기", title: "이 기록 지우기" }, "×");
+      del.addEventListener("click", () => { if (confirm("이 집중 기록을 지울까요?")) { F.removeSession(x.start); render(); } });
+      r.append(when, body, del);
+      box.append(r);
+    });
+    s.append(box);
+    if (rows.length > shown.length) { const m = el("button", { type: "button", class: "more" }, "모두 보기 (" + rows.length + ")"); m.addEventListener("click", () => { showAll = true; render(); }); s.append(m); }
+    return s;
+  }
+
+  // 숫자를 문장으로: 가장 눈에 띄는 패턴 몇 개
+  function insights(st) {
+    const out = [];
+    if (st.leaves) {
+      const peak = st.byMinute.reduce((a, b) => b.n > a.n ? b : a);
+      out.push("딴 데로 가는 때는 시작 후 " + peak.label + " 사이가 가장 많습니다 (" + peak.n + "번)." + (st.firstLeaveMedian ? " 처음 흔들리는 건 보통 " + dur(st.firstLeaveMedian) + "쯤." : ""));
+      out.push("나가면 평균 " + dur(st.awayAvg) + " 있다 돌아옵니다. 집중에서 뺀 시간은 모두 " + dur(st.awayTotal) + ".");
+    } else out.push("이 기간에는 한 번도 다른 탭·앱으로 나가지 않았습니다.");
+    const blocks = st.byBlock.filter(x => x.ms >= 20 * 60000);
+    if (blocks.length >= 2) {
+      const best = blocks.reduce((a, b) => b.per30 < a.per30 ? b : a), worst = blocks.reduce((a, b) => b.per30 > a.per30 ? b : a);
+      if (best !== worst) out.push(best.label + "(" + best.range + ")에 가장 덜 흔들리고(30분마다 " + best.per30.toFixed(1) + "번), " + worst.label + "에 가장 많이 흔들립니다(" + worst.per30.toFixed(1) + "번).");
+    }
+    if (st.goalSet >= 3) out.push("목표를 정한 " + st.goalSet + "번 중 " + st.goalHit + "번 목표 시간까지 갔습니다.");
+    return out;
+  }
+
+  PERIODS.forEach(([k, t]) => { const b = el("button", { type: "button", "data-p": k }, t); b.addEventListener("click", () => { period = k; store.set("focus.view", k); render(); }); $("seg").append(b); });
+
+  // 다른 기기와 합치기: 기록을 파일로 내보내고, 받은 파일의 세션을 시작 시각으로 합친다
+  $("export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify({ kind: "focus-sessions", exportedAt: new Date().toISOString(), sessions: F.sessions(), days: store.get("focus.days", {}) }, null, 1)], { type: "application/json" });
+    const a = el("a", { href: URL.createObjectURL(blob), download: "focus-" + F.kstDay(Date.now()) + ".json" }); document.body.append(a); a.click(); a.remove();
+  });
+  $("import").addEventListener("click", () => $("importfile").click());
+  $("importfile").addEventListener("change", async e => {
+    const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text()), add = Array.isArray(j) ? j : j.sessions;
+      if (!Array.isArray(add)) throw new Error("집중 기록 파일이 아닙니다");
+      const have = F.sessions(), keys = new Set(have.map(s => s.start));
+      const fresh = add.filter(s => s && s.start && typeof s.focusMs === "number" && !keys.has(s.start));
+      store.set(F.SKEY, have.concat(fresh).sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).slice(-1000));
+      alert(fresh.length + "개를 합쳤습니다" + (add.length - fresh.length ? " (" + (add.length - fresh.length) + "개는 이미 있음)" : "") + ".");
+      render();
+    } catch (err) { alert("가져오기 실패: " + err.message); }
+  });
+  addEventListener("storage", e => { if (e.key === F.SKEY) render(); });
+  render();
+})();
+</script>
+</body>
+</html>
