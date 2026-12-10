@@ -996,5 +996,13 @@
   "fallbacks": 0,
   "gemini_input_tokens": 42191,
   "gemini_output_tokens": 8869
- }
+ },
+ "keyTopics": [
+  "재귀적 자기개선",
+  "AI 모델 외부 배포",
+  "AI 정렬",
+  "AI 권력 집중",
+  "AI 속도 조절 정책"
+ ],
+ "category": "AI"
 }

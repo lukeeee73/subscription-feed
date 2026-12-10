@@ -2136,5 +2136,13 @@
   "fallbacks": 0,
   "gemini_input_tokens": 75850,
   "gemini_output_tokens": 25091
- }
+ },
+ "keyTopics": [
+  "재귀적 자기개선",
+  "AI 연구 자동화",
+  "초지능",
+  "검증 가능한 영역",
+  "지속 학습"
+ ],
+ "category": "AI"
 }

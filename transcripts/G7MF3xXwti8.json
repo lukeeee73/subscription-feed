@@ -2651,5 +2651,13 @@
   "output_tokens": 29634,
   "calls": 14,
   "usd": 0.391
- }
+ },
+ "keyTopics": [
+  "AGI",
+  "AI 안전과 위험",
+  "AlphaFold와 신약 개발",
+  "AI와 학계의 역할",
+  "구글 딥마인드"
+ ],
+ "category": "AI"
 }

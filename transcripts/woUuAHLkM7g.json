@@ -4936,5 +4936,13 @@
   "output_tokens": 54365,
   "calls": 20,
   "usd": 1.567
- }
+ },
+ "keyTopics": [
+  "RSI",
+  "AGI",
+  "frontier lab",
+  "강화학습",
+  "AI 칩·메모리 수급"
+ ],
+ "category": "AI"
 }

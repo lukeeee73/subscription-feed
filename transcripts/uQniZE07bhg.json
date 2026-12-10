@@ -183,5 +183,13 @@
   "fallbacks": 0,
   "gemini_input_tokens": 13846,
   "gemini_output_tokens": 3663
- }
+ },
+ "keyTopics": [
+  "CapCut ChatGPT 플러그인",
+  "AI 영상 편집",
+  "앱 광고 제작",
+  "프롬프트 수정 요청",
+  "재사용 스킬"
+ ],
+ "category": "AI"
 }
