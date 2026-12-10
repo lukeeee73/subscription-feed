@@ -7,6 +7,7 @@ exp1과 같은 구간(passages.json: 영상 5개 × 4분 구간 4개 = 20구간)
 
 조건 이름: <haiku|sonnet|opus>-<low|medium|high>-<ko|bi>
   ko  지금 운영 중인 지시문 그대로 (한국어 전문만). 대조군
+  en  영어 원문을 다듬기만 한다 (번역 없음)
   bi  영어 원문을 다듬어(화자 구분, 군말·깨진 단어 걷기) 문장마다 한국어 번역을 짝지어 낸다
 """
 import concurrent.futures
@@ -19,8 +20,9 @@ import time
 import make_transcript as mt
 
 MODELS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
-CONDITION = re.compile(r"^(haiku|sonnet|opus)-(low|medium|high)-(ko|bi)$")
+CONDITION = re.compile(r"^(haiku|sonnet|opus)-(low|medium|high)-(ko|bi|en)$")
 WORKERS = 3
+MODE = "bi"
 
 BI_SCHEMA = {
     "type": "object",
@@ -59,12 +61,24 @@ Speakers and paragraphs
 Lines under "Context" are only there so you know what was just said. Do not render them."""
 
 
+EN_SCHEMA = json.loads(json.dumps(BI_SCHEMA))
+_s = EN_SCHEMA["properties"]["paragraphs"]["items"]["properties"]["sentences"]["items"]
+del _s["properties"]["ko"]
+_s["required"] = ["start", "en"]
+
+EN_SYSTEM = (BI_SYSTEM
+             .replace(", with a Korean translation of every sentence that they can reveal when they get stuck", "")
+             .split("Korean translation (shown")[0]
+             + "Speakers and paragraphs" + BI_SYSTEM.split("Speakers and paragraphs", 1)[1])
+
+
 def render_bi(meta, speakers, topic_title, context, part):
     names = ", ".join(f"{s['name']} ({s['role']})" for s in speakers) or "(unknown)"
     user = (f"Video: {meta['title']} — {meta['channel']}\nSpeakers: {names}\nCurrent topic: {topic_title}\n\n"
             f"Context (do not render):\n{mt.render_lines(context) or '(start of video)'}\n\n"
             f"Render these lines:\n{mt.render_lines(part)}")
-    out = mt.ask(BI_SYSTEM, user, BI_SCHEMA, mt.TRANSLATE_EFFORT, 64000)
+    sysp, schema = (EN_SYSTEM, EN_SCHEMA) if MODE == "en" else (BI_SYSTEM, BI_SCHEMA)
+    out = mt.ask(sysp, user, schema, mt.TRANSLATE_EFFORT, 64000)
     if out is None:
         raise RuntimeError("응답이 잘렸습니다")
     valid = {s["name"] for s in speakers}
@@ -73,7 +87,7 @@ def render_bi(meta, speakers, topic_title, context, part):
     for p in out["paragraphs"]:
         sents = []
         for x in p["sentences"]:
-            en, ko = re.sub(r"\s+", " ", x["en"]).strip(), re.sub(r"\s+", " ", x["ko"]).strip()
+            en, ko = re.sub(r"\s+", " ", x["en"]).strip(), re.sub(r"\s+", " ", x.get("ko", "")).strip()
             if not en:
                 continue
             st = int(x["start"])
@@ -90,7 +104,9 @@ def run(passages_path, name, out_path):
     m = CONDITION.match(name)
     if not m:
         raise SystemExit(f"조건 이름이 틀렸습니다: {name}")
+    global MODE
     model, effort, mode = MODELS[m.group(1)], m.group(2), m.group(3)
+    MODE = mode
     data = json.load(open(passages_path, encoding="utf-8"))
     videos = {v["id"]: v for v in data["videos"]}
     mt.CLAUDE_MODEL, mt.TRANSLATE_EFFORT = model, effort

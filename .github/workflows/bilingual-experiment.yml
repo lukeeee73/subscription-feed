@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        condition: [sonnet-medium-ko, sonnet-medium-bi, sonnet-low-bi]
+        condition: [sonnet-medium-en]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
