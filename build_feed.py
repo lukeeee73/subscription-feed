@@ -3,7 +3,7 @@
 사용: python3 build_feed.py
 - 저장함: saved.json (피드 페이지에서 URL을 붙여 넣어 저장한 영상과 글). 영상의 발행일·설명은 여기서 채우고,
   글({kind: "article", id: "art-…", url})의 제목·사이트·날짜는 articles/ID.json(fetch_article.py가 만든 본문)에서 읽어
-  feed.json의 saved에 넣는다. saved.json 자체는 브라우저만 고친다 (봇이 고치면 충돌 난다).
+  feed.json의 saved에 넣는다. 대본·글 파일에 붙은 카테고리·핵심 주제(classify.py)도 함께 넣는다. saved.json 자체는 브라우저만 고친다 (봇이 고치면 충돌 난다).
 - feed.json도 같이 쓴다 (영상 상세 페이지 watch.html과 make_transcript.py가 읽는다)
 """
 import datetime
@@ -68,6 +68,15 @@ def transcript_published(vid):
         return ""
 
 
+def labels(folder, item_id):
+    """대본·글 파일에 classify.py가 붙여 둔 카테고리와 핵심 주제. 없으면 빈 값 (저장함에서 '분류 전'으로 보인다)."""
+    try:
+        d = json.load(open(os.path.join(ROOT, folder, item_id + ".json"), encoding="utf-8"))
+    except Exception:
+        return {"category": "", "keyTopics": []}
+    return {"category": d.get("category") or "", "keyTopics": d.get("keyTopics") or []}
+
+
 def saved_videos(previous):
     """saved.json(내가 고른 영상) + 예전에 채워 둔 정보(previous) → 화면에 쓸 목록. 새 영상만 유튜브에 묻는다."""
     path = os.path.join(ROOT, "saved.json")
@@ -97,7 +106,8 @@ def saved_videos(previous):
                     "desc": meta.get("desc") or "",
                     "views": meta.get("views"),
                     "addedAt": it.get("addedAt") or "",
-                    "why": it.get("why") or ""})
+                    "why": it.get("why") or "",
+                    **labels("transcripts", vid)})
     return out
 
 
@@ -118,7 +128,8 @@ def saved_article(it):
             "desc": a.get("excerpt") or "",
             "views": None,
             "addedAt": it.get("addedAt") or "",
-            "why": it.get("why") or ""}
+            "why": it.get("why") or "",
+            **labels("articles", it["id"])}
 
 
 def main():

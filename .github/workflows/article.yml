@@ -1,7 +1,7 @@
 name: 글 본문 가져오기
 run-name: 글 본문 가져오기 ${{ inputs.article_id }}
 # 피드에 글 주소를 저장하면 브라우저가 이 워크플로를 부른다. GitHub 서버가 원문 페이지를 받아 본문만 골라
-# articles/ID.json으로 커밋한다 (fetch_article.py). API 키도 비용도 들지 않는다.
+# articles/ID.json으로 커밋한다 (fetch_article.py). 카테고리를 붙이는 짧은 Claude 호출 하나만 비용이 든다 (글 한 편에 1센트 안팎).
 on:
   workflow_dispatch:
     inputs:
@@ -28,11 +28,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: 패키지 설치
-        run: pip install trafilatura==2.4.0
+        run: pip install trafilatura==2.4.0 anthropic==2.16.0
       - name: 원문 받아 본문 고르기
         env:
           ARTICLE_ID: ${{ inputs.article_id }}
           ARTICLE_URL: ${{ inputs.url }}
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          TRANSCRIPT_MODEL: ${{ vars.TRANSCRIPT_MODEL }}
         run: python3 fetch_article.py "$ARTICLE_ID" "$ARTICLE_URL"
       - name: 피드에 제목·'본문 있음' 표시 (실패해도 본문은 저장)
         continue-on-error: true

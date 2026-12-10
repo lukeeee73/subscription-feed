@@ -14,6 +14,8 @@ B. 자막 파일이 없을 때 (노트북이 꺼져 있거나 자막이 없는 �
   2. 옮긴 한국어 전문 전체를 한 번 더 보내 화자 이름과 주제 경계를 정한다.          (1회)
      구간을 따로 옮겼으므로, 주제는 여기서 영상 전체를 보고 정해야 구간 경계에서 끊기지 않는다.
 
+끝으로 classify.py가 핵심 주제와 카테고리를 붙인다 (피드 저장함에서만 쓴다, Claude 1회, ANTHROPIC_API_KEY가 있을 때).
+
 두 길 모두 요약하지 않는다. 군말·말 더듬기·반복만 걷어 내고, 문장마다 시작 시간을 붙인다
 (재생 중인 문장을 굵게 표시하는 데 쓴다). 원래 한국어로 말한 영상은 번역하지 않고 다듬기만 한다.
 
@@ -633,6 +635,10 @@ def main():
         "topics": [{"id": f"t{n + 1}", **t} for n, t in enumerate(topics)],
         "usage": usage_total,
     }
+    # 피드 저장함에서 묶어 보기 위한 핵심 주제·카테고리 (위키로는 보내지 않는다). 실패해도 대본은 저장한다
+    if not os.environ.get("TRANSCRIPT_OUT"):
+        from classify import label
+        label(out)
     # TRANSCRIPT_OUT: 모델 비교처럼 페이지가 읽는 대본을 덮지 않고 다른 곳에 남길 때
     path = os.environ.get("TRANSCRIPT_OUT") or os.path.join(ROOT, "transcripts", f"{video_id}.json")
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)

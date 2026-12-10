@@ -49,6 +49,24 @@ javascript:void(window.open('https://lukeeee73.github.io/subscription-feed/?add=
 
 아이폰은 단축어 앱에서 "공유 시트에 표시" → "URL 열기: `https://lukeeee73.github.io/subscription-feed/?add=`[단축어 입력]"으로 같은 일을 할 수 있습니다.
 
+### 카테고리 (자동 분류)
+
+영상을 보기 전에는 무슨 내용인지 모르므로, 대본을 만들거나 글 본문을 가져올 때 AI가 **핵심 주제**를 순서대로 고르고 1순위로 **카테고리**를 정합니다. 1번에서 시작해 아래로 읽습니다.
+
+```mermaid
+flowchart TB
+  A["1 대본 만들기 (make_transcript.py)<br/>또는 본문 가져오기 (fetch_article.py)"] --> B["2 classify.py<br/>소제목과 각 소제목 앞부분을 Claude에 보냄 (한 편에 1센트 안팎)"]
+  B --> C["3 핵심 주제 1~5개 (자유, 중요한 순)<br/>예: 진로 선택 › AI › 박사 과정"]
+  C --> D["4 1순위 주제 → 고정 카테고리 하나<br/>AI · 경제·투자 · 비즈니스·창업 · 과학·수학 · 커리어·교육 · 사회·철학 · 기타"]
+  D --> E["5 transcripts/ID.json · articles/ID.json에 keyTopics · category"]
+  E --> F["6-A 저장함 왼쪽 카테고리 버튼으로 거르기"]
+  E --> G["6-B 대본 화면 제목 아래에 카테고리와 핵심 주제"]
+```
+
+- **카테고리는 피드에서만 씁니다. 위키(luke-brain)로 보내는 원본·카드·노트에는 넣지 않습니다.** 위키에서 찾을 때 카테고리에 묶이지 않게 하려는 것입니다.
+- 분류가 실패해도 대본·본문은 그대로 저장되고 저장함에 **분류 전**으로 보입니다. 직접 붙여 넣은 글도 분류 전으로 남습니다.
+- 분류 전인 것을 채우거나 카테고리 목록을 바꾼 뒤 다시 매기려면 Actions의 **카테고리 채우기**를 돌립니다 (비우면 빈 것만, `--all`이면 전부, ID를 띄어 쓰면 그것만). 목록은 `classify.py`의 `CATEGORIES`입니다.
+
 ## 글 저장하고 읽기
 
 블로그·뉴스·뉴스레터 같은 글도 영상처럼 저장하고, 대본 화면과 같은 곳에서 읽으며 하이라이트·메모·연결·여기까지 읽음을 씁니다. 1번에서 시작해 아래로 읽습니다.
@@ -56,8 +74,8 @@ javascript:void(window.open('https://lukeeee73.github.io/subscription-feed/?add=
 ```mermaid
 flowchart TB
   A["1 ＋에 글 주소 붙여 넣기<br/>(즐겨찾기 버튼 ?add=도 됨)"] --> B["2 브라우저: saved.json에 글 항목 커밋<br/>{kind: article, id: art-주소지문, url}"]
-  B --> C["3 브라우저가 article.yml을 부름<br/>(GitHub 서버, API 비용 없음)"]
-  C --> D{"4 fetch_article.py<br/>원문 HTML을 받아 본문만 고르기 (trafilatura)"}
+  B --> C["3 브라우저가 article.yml을 부름<br/>(GitHub 서버, 카테고리 분류에만 1센트 안팎)"]
+  C --> D{"4 fetch_article.py<br/>원문 HTML을 받아 본문만 고르기 (trafilatura), 카테고리 붙이기"}
   D -->|"4-A 글을 찾음"| E["5 articles/ID.json 커밋<br/>제목·사이트·글쓴이·날짜 + 소제목·문단·목록·인용·코드·그림"]
   D -->|"4-B 막힘 · 로그인 글 · 너무 짧음"| F["4-B 글 화면에서 '직접 붙여 넣기'<br/>원문을 복사해 넣으면 브라우저가 같은 모양으로 커밋"]
   F --> E

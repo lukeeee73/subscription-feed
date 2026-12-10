@@ -1,0 +1,49 @@
+name: 카테고리 채우기
+run-name: 카테고리 채우기 ${{ inputs.ids || '(빈 것만)' }}
+# 이미 만든 대본·글에 핵심 주제와 카테고리를 붙인다 (classify.py). 새 대본·글은 만들 때 바로 붙으므로
+# 처음 한 번, 또는 카테고리 목록을 바꿨을 때만 손으로 돌린다. 한 편에 1센트 안팎.
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "비우면 카테고리가 없는 것만 / --all 이면 전부 다시 / 영상·글 ID를 띄어 써서 지정"
+        required: false
+        default: ""
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: classify
+  cancel-in-progress: false
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 패키지 설치
+        run: pip install anthropic==2.16.0
+      - name: 핵심 주제 · 카테고리 붙이기
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          TRANSCRIPT_MODEL: ${{ vars.TRANSCRIPT_MODEL }}
+          IDS: ${{ inputs.ids }}
+        run: python3 classify.py $IDS
+      - name: 피드 다시 만들기
+        run: python3 build_feed.py
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add transcripts/ index.html feed.json
+          if [ -d articles ]; then git add articles/; fi
+          git diff --cached --quiet && exit 0
+          git commit -m "카테고리 채우기"
+          for i in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep $((i * 5))
+          done
+          exit 1
