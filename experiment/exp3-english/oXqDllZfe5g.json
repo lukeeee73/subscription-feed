@@ -1,0 +1,3235 @@
+{
+ "videoId": "oXqDllZfe5g",
+ "title": "Sam Altman on Why The Future is Getting Harder to Predict",
+ "channel": "a16z",
+ "published": "",
+ "source": {
+  "language": "en",
+  "languageName": "English (auto-generated)",
+  "generated": true,
+  "via": "captions"
+ },
+ "textLanguage": "en",
+ "model": "claude-sonnet-5-5",
+ "createdAt": "2026-12-10T13:32:23+00:00",
+ "speakers": [
+  {
+   "name": "샘 올트먼",
+   "role": "게스트"
+  },
+  {
+   "name": "마크 안드리슨",
+   "role": "진행자"
+  },
+  {
+   "name": "벤 호로위츠",
+   "role": "진행자"
+  }
+ ],
+ "topics": [
+  {
+   "id": "t1",
+   "start": 0,
+   "title": "양자 이후 암호화 전환과 정부의 역할",
+   "paragraphs": [
+    {
+     "start": 0,
+     "speaker": "샘 올트먼",
+     "text": "We are on the eve of the singularity.",
+     "sentences": [
+      {
+       "start": 0,
+       "text": "We are on the eve of the singularity."
+      }
+     ]
+    },
+    {
+     "start": 0,
+     "speaker": "마크 안드리슨",
+     "text": "All right, everybody. It's showtime.",
+     "sentences": [
+      {
+       "start": 0,
+       "text": "All right, everybody. It's showtime."
+      }
+     ]
+    },
+    {
+     "start": 0,
+     "speaker": "벤 호로위츠",
+     "text": "Sam Altman. Sam Altman. Sam Altman. Sam Altman.",
+     "sentences": [
+      {
+       "start": 0,
+       "text": "Sam Altman."
+      },
+      {
+       "start": 5,
+       "text": "Sam Altman. Sam Altman. Sam Altman."
+      }
+     ]
+    },
+    {
+     "start": 5,
+     "speaker": "마크 안드리슨",
+     "text": "Sam Altman is one of the most influential voices in technology today.",
+     "sentences": [
+      {
+       "start": 5,
+       "text": "Sam Altman is one of the most influential voices in technology today."
+      }
+     ]
+    },
+    {
+     "start": 5,
+     "speaker": "샘 올트먼",
+     "text": "About a year ago, November 30th, we shipped ChatGPT as a low-key research preview. And that went pretty well. Our intuitions about what is possible and not possible for these models to do is just kind of wrong.",
+     "sentences": [
+      {
+       "start": 5,
+       "text": "About a year ago, November 30th, we shipped ChatGPT as a low-key research preview."
+      },
+      {
+       "start": 19,
+       "text": "And that went pretty well."
+      },
+      {
+       "start": 19,
+       "text": "Our intuitions about what is possible and not possible for these models to do is just kind of wrong."
+      }
+     ]
+    },
+    {
+     "start": 19,
+     "speaker": "마크 안드리슨",
+     "text": "How do we stop the big labs from cracking encryption until they give us some nice new protocols?",
+     "sentences": [
+      {
+       "start": 19,
+       "text": "How do we stop the big labs from cracking encryption until they give us some nice new protocols?"
+      }
+     ]
+    },
+    {
+     "start": 30,
+     "speaker": "샘 올트먼",
+     "text": "This is the kind of decision that the government correctly has decided they get to make. Like in 2000, you could have predicted 2020 very accurately. And now I don't feel like I can make a super confident prediction about 2029.",
+     "sentences": [
+      {
+       "start": 30,
+       "text": "This is the kind of decision that the government correctly has decided they get to make."
+      },
+      {
+       "start": 30,
+       "text": "Like in 2000, you could have predicted 2020 very accurately."
+      },
+      {
+       "start": 30,
+       "text": "And now I don't feel like I can make a super confident prediction about 2029."
+      }
+     ]
+    },
+    {
+     "start": 42,
+     "speaker": "벤 호로위츠",
+     "text": "That's when we get data center capacity again.",
+     "sentences": [
+      {
+       "start": 42,
+       "text": "That's when we get data center capacity again."
+      }
+     ]
+    },
+    {
+     "start": 42,
+     "speaker": "샘 올트먼",
+     "text": "We still are not being that creative in the scale of our ambition with what we can do with these models. And until we see that happen, it's hard to know how power law shaped it's going to be or not.",
+     "sentences": [
+      {
+       "start": 42,
+       "text": "We still are not being that creative in the scale of our ambition with what we can do with these models."
+      },
+      {
+       "start": 52,
+       "text": "And until we see that happen, it's hard to know how power law shaped it's going to be or not."
+      }
+     ]
+    },
+    {
+     "start": 52,
+     "speaker": "마크 안드리슨",
+     "text": "All these new technologies have an upside and a downside. What is the process of adoption so that we don't blow ourselves to bits?",
+     "sentences": [
+      {
+       "start": 52,
+       "text": "All these new technologies have an upside and a downside."
+      },
+      {
+       "start": 52,
+       "text": "What is the process of adoption so that we don't blow ourselves to bits?"
+      }
+     ]
+    },
+    {
+     "start": 65,
+     "speaker": "샘 올트먼",
+     "text": "This principle that people always need to be in control of the future and we don't want an accidental or intentional handover to AI, I think is going to imply something about",
+     "sentences": [
+      {
+       "start": 65,
+       "text": "This principle that people always need to be in control of the future and we don't want an accidental or intentional handover to AI, I think is going to imply something about"
+      }
+     ]
+    },
+    {
+     "start": 77,
+     "speaker": "마크 안드리슨",
+     "text": "Sam, welcome back to the podcast.",
+     "sentences": [
+      {
+       "start": 77,
+       "text": "Sam, welcome back to the podcast."
+      }
+     ]
+    },
+    {
+     "start": 77,
+     "speaker": "샘 올트먼",
+     "text": "Thank you.",
+     "sentences": [
+      {
+       "start": 77,
+       "text": "Thank you."
+      }
+     ]
+    },
+    {
+     "start": 77,
+     "speaker": "마크 안드리슨",
+     "text": "So OpenAI just joined seven other companies in calling for a faster shift to post-quantum encryption. Why now and what do you want people to take away from that statement?",
+     "sentences": [
+      {
+       "start": 77,
+       "text": "So OpenAI just joined seven other companies in calling for a faster shift to post-quantum encryption."
+      },
+      {
+       "start": 77,
+       "text": "Why now and what do you want people to take away from that statement?"
+      }
+     ]
+    },
+    {
+     "start": 87,
+     "speaker": "샘 올트먼",
+     "text": "Other than panic and jump out the window, that's what I was going to do. Clearly the models have been getting better at math very rapidly and I expect that to continue. And I expect lots of models around the world to get very good at math. And I expect models that are very good at math to find serious flaws in current cryptographic systems. I don't know of an impending immediate crisis. I don't know of something where the whole world needs to jump out the window or whatever. But I do think that this is going to be a hard move. And doing it starting now with urgency is great. I also think people with very advanced AI mathematics models should be working with the government, using these models to develop new forms of encryption that we think will be more robust for even longer.",
+     "sentences": [
+      {
+       "start": 87,
+       "text": "Other than panic and jump out the window, that's what I was going to do."
+      },
+      {
+       "start": 87,
+       "text": "Clearly the models have been getting better at math very rapidly and I expect that to continue."
+      },
+      {
+       "start": 87,
+       "text": "And I expect lots of models around the world to get very good at math."
+      },
+      {
+       "start": 101,
+       "text": "And I expect models that are very good at math to find serious flaws in current cryptographic systems."
+      },
+      {
+       "start": 101,
+       "text": "I don't know of an impending immediate crisis."
+      },
+      {
+       "start": 101,
+       "text": "I don't know of something where the whole world needs to jump out the window or whatever."
+      },
+      {
+       "start": 116,
+       "text": "But I do think that this is going to be a hard move."
+      },
+      {
+       "start": 123,
+       "text": "And doing it starting now with urgency is great."
+      },
+      {
+       "start": 123,
+       "text": "I also think people with very advanced AI mathematics models should be working with the government, using these models to develop new forms of encryption that we think will be more robust for even longer."
+      }
+     ]
+    },
+    {
+     "start": 139,
+     "speaker": "마크 안드리슨",
+     "text": "That would be great. And what does it take to get all the big labs to do that? Because this has been an open question. Okay, now we're talking about the singularity being here and us moving into this world that we're not familiar with. But how do we get there in an orderly way? How do we stop the big labs from cracking encryption until they give us some nice new protocols and algorithms to use?",
+     "sentences": [
+      {
+       "start": 139,
+       "text": "That would be great."
+      },
+      {
+       "start": 139,
+       "text": "And what does it take to get all the big labs to do that?"
+      },
+      {
+       "start": 139,
+       "text": "Because this has been an open question."
+      },
+      {
+       "start": 139,
+       "text": "Okay, now we're talking about the singularity being here and us moving into this world that we're not familiar with."
+      },
+      {
+       "start": 154,
+       "text": "But how do we get there in an orderly way?"
+      },
+      {
+       "start": 154,
+       "text": "How do we stop the big labs from cracking encryption until they give us some nice new protocols and algorithms to use?"
+      }
+     ]
+    },
+    {
+     "start": 173,
+     "speaker": "샘 올트먼",
+     "text": "Yeah. Encryption is a little bit of a special case just because the government has such a strong interest here.",
+     "sentences": [
+      {
+       "start": 173,
+       "text": "Yeah."
+      },
+      {
+       "start": 173,
+       "text": "Encryption is a little bit of a special case just because the government has such a strong interest here."
+      }
+     ]
+    },
+    {
+     "start": 183,
+     "speaker": "벤 호로위츠",
+     "text": "They do a lot of stuff.",
+     "sentences": [
+      {
+       "start": 183,
+       "text": "They do a lot of stuff."
+      }
+     ]
+    },
+    {
+     "start": 183,
+     "speaker": "샘 올트먼",
+     "text": "We can maybe talk about encryption first and then the more general thing. On encryption I think the government is going to have strong opinions about where the work is done, how it's done. And even when you're developing new algorithms, part of the way you make those resistant is you still need to figure out where attacks are, and those attacks can probably be applied to older algorithms in many ways. But it will require a new level of closeness in partnership between the government and the companies. The order that this happens, how this is rolled out, how the algorithms get verified, and who sees what when, I think this is the kind of decision that the government correctly has decided they get to make. Cryptography is such a huge national security issue that I believe they're going to drive this one, and they will set the plan and the rules of",
+     "sentences": [
+      {
+       "start": 183,
+       "text": "We can maybe talk about encryption first and then the more general thing."
+      },
+      {
+       "start": 183,
+       "text": "On encryption I think the government is going to have strong opinions about where the work is done, how it's done."
+      },
+      {
+       "start": 198,
+       "text": "And even when you're developing new algorithms, part of the way you make those resistant is you still need to figure out where attacks are, and those attacks can probably be applied to older algorithms in many ways."
+      },
+      {
+       "start": 198,
+       "text": "But it will require a new level of closeness in partnership between the government and the companies."
+      },
+      {
+       "start": 213,
+       "text": "The order that this happens, how this is rolled out, how the algorithms get verified, and who sees what when, I think this is the kind of decision that the government correctly has decided they get to make."
+      },
+      {
+       "start": 226,
+       "text": "Cryptography is such a huge national security issue that I believe they're going to drive this one, and they will set the plan and the rules of"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "start": 239,
+   "title": "특이점을 살아가는 법과 시간의 압축",
+   "paragraphs": [
+    {
+     "start": 239,
+     "speaker": "샘 올트먼",
+     "text": "But this points to something much broader, which is how are we supposed to live through the singularity?",
+     "sentences": [
+      {
+       "start": 239,
+       "text": "But this points to something much broader, which is how are we supposed to live through the singularity?"
+      }
+     ]
+    },
+    {
+     "start": 247,
+     "speaker": "마크 안드리슨",
+     "text": "Yes.",
+     "sentences": [
+      {
+       "start": 247,
+       "text": "Yes."
+      }
+     ]
+    },
+    {
+     "start": 247,
+     "speaker": "샘 올트먼",
+     "text": "Not literally how do we stop disaster. I mean, even if things go well, what is our day-to-day life going to be like? What is our experience going to be now that AI can do discovery at this incredible rate? Even the current models are obviously capable of net new discovery. The upcoming generation of models, I think one of their defining characteristics is going to be that you can use these models with a ton of compute and a data loop of some sort to invent things that were just impossible to invent or discover before. And this can be small things. This can be making amazing new video games, or medium things like designing a new chip or writing new kernels. And then this can be very big things, like maybe space elevators or nanobots or some other sci-fi sounding thing is all of a sudden possible. And maybe the order will be very unpredictable, but the trend seems certain at this point.",
+     "sentences": [
+      {
+       "start": 247,
+       "text": "Not literally how do we stop disaster."
+      },
+      {
+       "start": 247,
+       "text": "I mean, even if things go well, what is our day-to-day life going to be like?"
+      },
+      {
+       "start": 256,
+       "text": "What is our experience going to be now that AI can do discovery at this incredible rate?"
+      },
+      {
+       "start": 256,
+       "text": "Even the current models are obviously capable of net new discovery."
+      },
+      {
+       "start": 256,
+       "text": "The upcoming generation of models, I think one of their defining characteristics is going to be that you can use these models with a ton of compute and a data loop of some sort to invent things that were just impossible to invent or discover before."
+      },
+      {
+       "start": 287,
+       "text": "And this can be small things."
+      },
+      {
+       "start": 287,
+       "text": "This can be making amazing new video games, or medium things like designing a new chip or writing new kernels."
+      },
+      {
+       "start": 287,
+       "text": "And then this can be very big things, like maybe space elevators or nanobots or some other sci-fi sounding thing is all of a sudden possible."
+      },
+      {
+       "start": 302,
+       "text": "And maybe the order will be very unpredictable, but the trend seems certain at this point."
+      }
+     ]
+    },
+    {
+     "start": 314,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah, and the speed is the thing that's very new, in that when we were relying on human intelligence, we could at least expect a pace. And all these new technologies have an upside and a downside. But how do you think about, okay, we're going to compress a thousand years of invention into a year or whatever that's going to be? What is the process of adoption so that we don't blow ourselves to bits?",
+     "sentences": [
+      {
+       "start": 314,
+       "text": "Yeah, and the speed is the thing that's very new, in that when we were relying on human intelligence, we could at least expect a pace."
+      },
+      {
+       "start": 314,
+       "text": "And all these new technologies have an upside and a downside."
+      },
+      {
+       "start": 328,
+       "text": "But how do you think about, okay, we're going to compress a thousand years of invention into a year or whatever that's going to be?"
+      },
+      {
+       "start": 328,
+       "text": "What is the process of adoption so that we don't blow ourselves to bits?"
+      }
+     ]
+    },
+    {
+     "start": 343,
+     "speaker": "벤 호로위츠",
+     "text": "Before answering the question, you touched on something that has really hit me recently, which is that the strangest experiential part so far of living through the singularity is how weird time has gotten.",
+     "sentences": [
+      {
+       "start": 343,
+       "text": "Before answering the question, you touched on something that has really hit me recently, which is that the strangest experiential part so far of living through the singularity is how weird time has gotten."
+      }
+     ]
+    },
+    {
+     "start": 357,
+     "speaker": "마크 안드리슨",
+     "text": "Yes. Very weird.",
+     "sentences": [
+      {
+       "start": 357,
+       "text": "Yes."
+      },
+      {
+       "start": 357,
+       "text": "Very weird."
+      }
+     ]
+    },
+    {
+     "start": 357,
+     "speaker": "벤 호로위츠",
+     "text": "I really feel that much more than I feel any single change to life from this so far.",
+     "sentences": [
+      {
+       "start": 357,
+       "text": "I really feel that much more than I feel any single change to life from this so far."
+      }
+     ]
+    },
+    {
+     "start": 368,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah, because history is no longer a guide.",
+     "sentences": [
+      {
+       "start": 368,
+       "text": "Yeah, because history is no longer a guide."
+      }
+     ]
+    },
+    {
+     "start": 368,
+     "speaker": "벤 호로위츠",
+     "text": "Right. Nothing that happened before actually is indicative of what's going to happen now. Because the speed of time is so different.",
+     "sentences": [
+      {
+       "start": 368,
+       "text": "Right."
+      },
+      {
+       "start": 368,
+       "text": "Nothing that happened before actually is indicative of what's going to happen now."
+      },
+      {
+       "start": 377,
+       "text": "Because the speed of time is so different."
+      }
+     ]
+    },
+    {
+     "start": 377,
+     "speaker": "샘 올트먼",
+     "text": "In terms of how we do it, first of all, we've started sharing the perplexity of our models, so people have a sense for just how quickly these models are getting smarter.",
+     "sentences": [
+      {
+       "start": 377,
+       "text": "In terms of how we do it, first of all, we've started sharing the perplexity of our models, so people have a sense for just how quickly these models are getting smarter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "start": 390,
+   "title": "AI 지능 상한선과 인간의 통제권",
+   "paragraphs": [
+    {
+     "start": 390,
+     "speaker": "샘 올트먼",
+     "text": "And I think that is helpful, but it's mostly helpful in terms of trying to predict what... well, it's good to know how smart the models are getting. As the models get much smarter than people, it's hard to have a strong intuition about what they'll be capable of doing and how quickly. Is that a thousand years or a hundred years or something else?",
+     "sentences": [
+      {
+       "start": 390,
+       "text": "And I think that is helpful, but it's mostly helpful in terms of trying to predict what... well, it's good to know how smart the models are getting."
+      },
+      {
+       "start": 390,
+       "text": "As the models get much smarter than people, it's hard to have a strong intuition about what they'll be capable of doing and how quickly."
+      },
+      {
+       "start": 404,
+       "text": "Is that a thousand years or a hundred years or something else?"
+      }
+     ]
+    },
+    {
+     "start": 404,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 404,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 404,
+     "speaker": "샘 올트먼",
+     "text": "The reason we've started talking about this is that I think we will want a limit for society on how smart models can be relative to people, so that we can still understand what's happening and make good predictions about the future. Things that we can't fully understand may also be harder for us to control. I don't think this has to be a forever limit, because I think people will get smarter, either in the obvious ways, like the machines can explain things better to us and we're incredible at understanding things, or we'll make great biological discoveries or neural interfaces or whatever. But I think it's not a fixed",
+     "sentences": [
+      {
+       "start": 404,
+       "text": "The reason we've started talking about this is that I think we will want a limit for society on how smart models can be relative to people, so that we can still understand what's happening and make good predictions about the future."
+      },
+      {
+       "start": 419,
+       "text": "Things that we can't fully understand may also be harder for us to control."
+      },
+      {
+       "start": 419,
+       "text": "I don't think this has to be a forever limit, because I think people will get smarter, either in the obvious ways, like the machines can explain things better to us and we're incredible at understanding things, or we'll make great biological discoveries or neural interfaces or whatever."
+      },
+      {
+       "start": 434,
+       "text": "But I think it's not a fixed"
+      }
+     ]
+    },
+    {
+     "start": 451,
+     "speaker": "마크 안드리슨",
+     "text": "Right.",
+     "sentences": [
+      {
+       "start": 451,
+       "text": "Right."
+      }
+     ]
+    },
+    {
+     "start": 451,
+     "speaker": "샘 올트먼",
+     "text": "cap forever, but this delta does seem important. And in a world where space probes are launching and who knows what other crazy things are happening, this principle that people always need to be in control of the future, and that we don't want an accidental or intentional handover to AI, I think is going to imply something about common limits for AI as we get smarter.",
+     "sentences": [
+      {
+       "start": 451,
+       "text": "cap forever, but this delta does seem important."
+      },
+      {
+       "start": 451,
+       "text": "And in a world where space probes are launching and who knows what other crazy things are happening, this principle that people always need to be in control of the future, and that we don't want an accidental or intentional handover to AI, I think is going to imply something about common limits for AI as we get smarter."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "start": 476,
+   "title": "권력 집중 방지와 오픈소스의 역할",
+   "paragraphs": [
+    {
+     "start": 476,
+     "speaker": "마크 안드리슨",
+     "text": "Do you see open source as a check against this potential concentration of power? Anything about the role of open source?",
+     "sentences": [
+      {
+       "start": 476,
+       "text": "Do you see open source as a check against this potential concentration of power?"
+      },
+      {
+       "start": 476,
+       "text": "Anything about the role of open source?"
+      }
+     ]
+    },
+    {
+     "start": 476,
+     "speaker": "샘 올트먼",
+     "text": "Yeah, so the two principles that I would say really matter are people staying in control of the future firmly, and that power does not get too concentrated in a single model or company or person. In some sense, both of these are about not letting power get too imbalanced, either between people and AI or between people and one company. So I think you want the spirit of pluralism and the magic of society operating with a roughly understandable power balance, and all the good things that have come from that, to continue. I think that looks like multiple frontier companies. I think that open source is a part of that. But I think more than anything, it's going to say something about who gets access to compute and models, and how we agree that we're not just going to have a single entity, an AI or a company, making all the decisions.",
+     "sentences": [
+      {
+       "start": 476,
+       "text": "Yeah, so the two principles that I would say really matter are people staying in control of the future firmly, and that power does not get too concentrated in a single model or company or person."
+      },
+      {
+       "start": 488,
+       "text": "In some sense, both of these are about not letting power get too imbalanced, either between people and AI or between people and one company."
+      },
+      {
+       "start": 501,
+       "text": "So I think you want the spirit of pluralism and the magic of society operating with a roughly understandable power balance, and all the good things that have come from that, to continue."
+      },
+      {
+       "start": 515,
+       "text": "I think that looks like multiple frontier companies."
+      },
+      {
+       "start": 515,
+       "text": "I think that open source is a part of that."
+      },
+      {
+       "start": 522,
+       "text": "But I think more than anything, it's going to say something about who gets access to compute and models, and how we agree that we're not just going to have a single entity, an AI or a company, making all the decisions."
+      }
+     ]
+    },
+    {
+     "start": 538,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah. I'm curious what you think about Drakes just released a proposal yesterday asking for the labs to release their models to the public before they're training on them for RSI. And more broadly, I'm just curious what you're hoping for from a",
+     "sentences": [
+      {
+       "start": 538,
+       "text": "Yeah."
+      },
+      {
+       "start": 538,
+       "text": "I'm curious what you think about Drakes just released a proposal yesterday asking for the labs to release their models to the public before they're training on them for RSI."
+      },
+      {
+       "start": 538,
+       "text": "And more broadly, I'm just curious what you're hoping for from a"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "start": 553,
+   "title": "RSI 위험과 정책 제안에 대한 입장",
+   "paragraphs": [
+    {
+     "start": 553,
+     "speaker": "샘 올트먼",
+     "text": "I'm not sure about this method, though I certainly agree with the goal. The reason that we published our perplexity numbers was to try to get people to wake up to what's happening here. And I think more than that, it's going to feel like the scientific advancements week by week, month by month, where people will really feel that. And then in terms of the RSI dangers, having people use the models and test them and see what they're capable of would help. But I am a natural-born tech accelerationist, so this is not an easy position for me to take, saying we don't want it to go as fast as possible, or we want some cap and we don't want to go beyond it. That is a regretful conclusion for me. But I much more care about people continuing to thrive and be in control of the future. And I don't know what you guys think, but my confidence interval on \"we pushed the button on full RSI and nothing goes wrong for people\" is not super high. And so I think we are going to need common limits on how fast and how far that is allowed to go. That seems more important to me than just saying everybody gets to use the models before we use them for automated research, but I'm open-minded here to a better idea.",
+     "sentences": [
+      {
+       "start": 553,
+       "text": "I'm not sure about this method, though I certainly agree with the goal."
+      },
+      {
+       "start": 553,
+       "text": "The reason that we published our perplexity numbers was to try to get people to wake up to what's happening here."
+      },
+      {
+       "start": 567,
+       "text": "And I think more than that, it's going to feel like the scientific advancements week by week, month by month, where people will really feel that."
+      },
+      {
+       "start": 578,
+       "text": "And then in terms of the RSI dangers, having people use the models and test them and see what they're capable of would help."
+      },
+      {
+       "start": 578,
+       "text": "But I am a natural-born tech accelerationist, so this is not an easy position for me to take, saying we don't want it to go as fast as possible, or we want some cap and we don't want to go beyond it."
+      },
+      {
+       "start": 594,
+       "text": "That is a regretful conclusion for me."
+      },
+      {
+       "start": 594,
+       "text": "But I much more care about people continuing to thrive and be in control of the future."
+      },
+      {
+       "start": 608,
+       "text": "And I don't know what you guys think, but my confidence interval on \"we pushed the button on full RSI and nothing goes wrong for people\" is not super high."
+      },
+      {
+       "start": 622,
+       "text": "And so I think we are going to need common limits on how fast and how far that is allowed to go."
+      },
+      {
+       "start": 622,
+       "text": "That seems more important to me than just saying everybody gets to use the models before we use them for automated research, but I'm open-minded here to a better idea."
+      }
+     ]
+    },
+    {
+     "start": 637,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah, no, it's interesting. I've been thinking about this a lot lately, because we are also natural accelerationists, but this time thing is different. If you think back, every technology starting with fire had an upside and a downside. But because we had time on our side, we could mitigate the downside and make the best use of it every time. And now we don't. And so it is a new world.",
+     "sentences": [
+      {
+       "start": 637,
+       "text": "Yeah, no, it's interesting."
+      },
+      {
+       "start": 637,
+       "text": "I've been thinking about this a lot lately, because we are also natural accelerationists, but this time thing is different."
+      },
+      {
+       "start": 653,
+       "text": "If you think back, every technology starting with fire had an upside and a downside."
+      },
+      {
+       "start": 653,
+       "text": "But because we had time on our side, we could mitigate the downside and make the best use of it every time."
+      },
+      {
+       "start": 667,
+       "text": "And now we don't."
+      },
+      {
+       "start": 667,
+       "text": "And so it is a new world."
+      }
+     ]
+    },
+    {
+     "start": 667,
+     "speaker": "벤 호로위츠",
+     "text": "Would you like things to move more slowly than they are, or are about to move, at least?",
+     "sentences": [
+      {
+       "start": 667,
+       "text": "Would you like things to move more slowly than they are, or are about to move, at least?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "start": 680,
+   "title": "속도에 대한 우려와 공통 한도 논의",
+   "paragraphs": [
+    {
+     "start": 680,
+     "speaker": "샘 올트먼",
+     "text": "Well, I am a little worried about how fast they're moving. Particularly, I think the encryption thing is a little bit of a canary in the coal mine. Given time, it's fine. Let's get to better encryption algorithms. Let's be able to deal with quantum. Currently, encryption is based on the limits of human intelligence. We didn't prove these work. We just haven't figured out how to crack them. That's the state of the art. Getting to something that's actually mathematically strong, or provably strong, would be much better. But if we first wreck the current system and don't have time to put the new system in place, that seems bad. And I just wonder if there are many such cases.",
+     "sentences": [
+      {
+       "start": 680,
+       "text": "Well, I am a little worried about how fast they're moving."
+      },
+      {
+       "start": 680,
+       "text": "Particularly, I think the encryption thing is a little bit of a canary in the coal mine."
+      },
+      {
+       "start": 696,
+       "text": "Given time, it's fine. Let's get to better encryption algorithms. Let's be able to deal with quantum."
+      },
+      {
+       "start": 696,
+       "text": "Currently, encryption is based on the limits of human intelligence."
+      },
+      {
+       "start": 709,
+       "text": "We didn't prove these work. We just haven't figured out how to crack them. That's the state of the art."
+      },
+      {
+       "start": 717,
+       "text": "Getting to something that's actually mathematically strong, or provably strong, would be much better."
+      },
+      {
+       "start": 717,
+       "text": "But if we first wreck the current system and don't have time to put the new system in place, that seems bad."
+      },
+      {
+       "start": 732,
+       "text": "And I just wonder if there are many such cases."
+      }
+     ]
+    },
+    {
+     "start": 732,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah. I think that issue is time compression: the machines get to work in machine time and people still have to work at people time.",
+     "sentences": [
+      {
+       "start": 732,
+       "text": "Yeah. I think that issue is time compression: the machines get to work in machine time and people still have to work at people time."
+      }
+     ]
+    },
+    {
+     "start": 745,
+     "speaker": "샘 올트먼",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 745,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 745,
+     "speaker": "마크 안드리슨",
+     "text": "The mismatch there feels tricky across a lot of dimensions.",
+     "sentences": [
+      {
+       "start": 745,
+       "text": "The mismatch there feels tricky across a lot of dimensions."
+      }
+     ]
+    },
+    {
+     "start": 745,
+     "speaker": "벤 호로위츠",
+     "text": "A handful of times in the last couple of decades, a small handful, I've come to ask you for advice about some difficult strategic management thing. If I can do it one more time: if you were me, how would you make the decision, and what would you want to see before saying, okay, we can pursue RSI now?",
+     "sentences": [
+      {
+       "start": 745,
+       "text": "A handful of times in the last couple of decades, a small handful, I've come to ask you for advice about some difficult strategic management thing. If I can do it one more time: if you were me, how would you make the decision, and what would you want to see before saying, okay, we can pursue RSI now?"
+      }
+     ]
+    },
+    {
+     "start": 769,
+     "speaker": "샘 올트먼",
+     "text": "So I think that's a good question. I had this conversation with Demis, and he was saying we kind of invented that idea and then we backed off of it, because there was so much good stuff you could get without going down that path. So why go down that path now? That surprised me a little, because he's obviously been the accelerationist in some ways of the whole field. But it definitely made me think. His thing, which you've said as well, is: first we'll solve intelligence, and then we can solve everything else using intelligence. I think that's a great way to think about it. Pushing intelligence way, way further before we've solved the current set of things with the current intelligence does increasingly seem a little worrisome to me. I would just say so. But the challenge is you can't just stop. It would have to be you and Anthropic and all the labs all around the world, I would guess. So how do you think about that? That's the tricky bit.",
+     "sentences": [
+      {
+       "start": 769,
+       "text": "So I think that's a good question."
+      },
+      {
+       "start": 769,
+       "text": "I had this conversation with Demis, and he was saying we kind of invented that idea and then we backed off of it, because there was so much good stuff you could get without going down that path. So why go down that path now?"
+      },
+      {
+       "start": 798,
+       "text": "That surprised me a little, because he's obviously been the accelerationist in some ways of the whole field."
+      },
+      {
+       "start": 808,
+       "text": "But it definitely made me think. His thing, which you've said as well, is: first we'll solve intelligence, and then we can solve everything else using intelligence. I think that's a great way to think about it."
+      },
+      {
+       "start": 823,
+       "text": "Pushing intelligence way, way further before we've solved the current set of things with the current intelligence does increasingly seem a little worrisome to me. I would just say so."
+      },
+      {
+       "start": 837,
+       "text": "But the challenge is you can't just stop."
+      },
+      {
+       "start": 848,
+       "text": "It would have to be you and Anthropic and all the labs all around the world, I would guess. So how do you think about that? That's the tricky bit."
+      }
+     ]
+    },
+    {
+     "start": 862,
+     "speaker": "벤 호로위츠",
+     "text": "So, a couple of weeks ago we put out this proposal. Well, we shared our perplexity metrics and talked about why that's good. Earlier this week, we put out something saying that a perplexity cap, gated relative to safety concerns and also these questions about the human-AI differential, you think makes sense? We are not talking about that with other labs. We're also working on formulating a more specific proposal.",
+     "sentences": [
+      {
+       "start": 862,
+       "text": "So, a couple of weeks ago we put out this proposal. Well, we shared our perplexity metrics and talked about why that's good."
+      },
+      {
+       "start": 862,
+       "text": "Earlier this week, we put out something saying that a perplexity cap, gated relative to safety concerns and also these questions about the human-AI differential, you think makes sense?"
+      },
+      {
+       "start": 886,
+       "text": "We are not talking about that with other labs. We're also working on formulating a more specific proposal."
+      }
+     ]
+    },
+    {
+     "start": 886,
+     "speaker": "샘 올트먼",
+     "text": "Mhm.",
+     "sentences": [
+      {
+       "start": 886,
+       "text": "Mhm."
+      }
+     ]
+    },
+    {
+     "start": 894,
+     "speaker": "벤 호로위츠",
+     "text": "I kind of think there have been many floated proposals and this won't be the only thing that works. There are a lot of other accidents that can happen with human-level intelligence and they're very bad, and you'll need people to be responsible in other ways.",
+     "sentences": [
+      {
+       "start": 894,
+       "text": "I kind of think there have been many floated proposals and this won't be the only thing that works."
+      },
+      {
+       "start": 894,
+       "text": "There are a lot of other accidents that can happen with human-level intelligence and they're very bad, and you'll need people to be responsible in other ways."
+      }
+     ]
+    },
+    {
+     "start": 907,
+     "speaker": "샘 올트먼",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 907,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 907,
+     "speaker": "벤 호로위츠",
+     "text": "But on this one, the whole thing we're doing here, I am reasonably optimistic that we can get to agreement. I think a lot of people feel the thing you're saying here.",
+     "sentences": [
+      {
+       "start": 907,
+       "text": "But on this one, the whole thing we're doing here, I am reasonably optimistic that we can get to agreement. I think a lot of people feel the thing you're saying here."
+      }
+     ]
+    },
+    {
+     "start": 921,
+     "speaker": "샘 올트먼",
+     "text": "Yeah. I think that would be good. I also think one of the things that's been difficult in the conversation is that a lot of the panic predictions have been kind of off the track of what's happening. The common person is most worried about sentience and the AI having a will. But the AI doesn't have to have a will of its own for some person to take the super intelligent thing and have it do something really stupid.",
+     "sentences": [
+      {
+       "start": 921,
+       "text": "Yeah. I think that would be good."
+      },
+      {
+       "start": 921,
+       "text": "I also think one of the things that's been difficult in the conversation is that a lot of the panic predictions have been kind of off the track of what's happening."
+      },
+      {
+       "start": 937,
+       "text": "The common person is most worried about sentience and the AI having a will. But the AI doesn't have to have a will of its own for some person to take the super intelligent thing and have it do something really stupid."
+      }
+     ]
+    },
+    {
+     "start": 950,
+     "speaker": "마크 안드리슨",
+     "text": "Yes. I think the public discourse has mostly been too sci-fi and not enough boring.",
+     "sentences": [
+      {
+       "start": 950,
+       "text": "Yes. I think the public discourse has mostly been too sci-fi and not enough boring."
+      }
+     ]
+    },
+    {
+     "start": 962,
+     "speaker": "샘 올트먼",
+     "text": "Yeah, and the boring stuff is actually much more real.",
+     "sentences": [
+      {
+       "start": 962,
+       "text": "Yeah, and the boring stuff is actually much more real."
+      }
+     ]
+    },
+    {
+     "start": 962,
+     "speaker": "마크 안드리슨",
+     "text": "It can do real damage.",
+     "sentences": [
+      {
+       "start": 962,
+       "text": "It can do real damage."
+      }
+     ]
+    },
+    {
+     "start": 962,
+     "speaker": "샘 올트먼",
+     "text": "Yeah. And very, very serious right now.",
+     "sentences": [
+      {
+       "start": 962,
+       "text": "Yeah. And very, very serious right now."
+      }
+     ]
+    },
+    {
+     "start": 971,
+     "speaker": "벤 호로위츠",
+     "text": "Well, I think if we could get that one thing done, people should feel a lot better.",
+     "sentences": [
+      {
+       "start": 971,
+       "text": "Well, I think if we could get that one thing done, people should feel a lot better."
+      }
+     ]
+    },
+    {
+     "start": 978,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah, I think so. And then, to road map it, it's also the order of events. It's like, okay, what are we researching? Cryptography is such a beautiful example in a way. In a way it's an edge case, but if we all agreed we're going to build something more secure and then we're going to research cracking stuff, that would be way better. And I think there are probably many such cases like that.",
+     "sentences": [
+      {
+       "start": 978,
+       "text": "Yeah, I think so. And then, to road map it, it's also the order of events. It's like, okay, what are we researching?"
+      },
+      {
+       "start": 988,
+       "text": "Cryptography is such a beautiful example in a way. In a way it's an edge case, but if we all agreed we're going to build something more secure and then we're going to research cracking stuff, that would be way better. And I think there are probably many such cases like that."
+      }
+     ]
+    },
+    {
+     "start": 1011,
+     "speaker": "샘 올트먼",
+     "text": "I think there are, but to make something really secure, you also need to know what breaks and what to avoid. So they do run together somewhat.",
+     "sentences": [
+      {
+       "start": 1011,
+       "text": "I think there are, but to make something really secure, you also need to know what breaks and what to avoid. So they do run together somewhat."
+      }
+     ]
+    },
+    {
+     "start": 1021,
+     "speaker": "마크 안드리슨",
+     "text": "Yes, you do have to try and crack all the stuff to know if it's secure. Although, not all of it. If you say, \"Hey, we know we don't want to depend on this whole class of ideas, so we're only going to look for things that are completely new, and we don't have to worry about cracking those because we're not going to do them anyway.\" It's not a perfect overlap.",
+     "sentences": [
+      {
+       "start": 1021,
+       "text": "Yes, you do have to try and crack all the stuff to know if it's secure."
+      },
+      {
+       "start": 1027,
+       "text": "Although, not all of it."
+      },
+      {
+       "start": 1027,
+       "text": "If you say, \"Hey, we know we don't want to depend on this whole class of ideas, so we're only going to look for things that are completely new, and we don't have to worry about cracking those because we're not going to do them anyway.\" It's not a perfect overlap."
+      }
+     ]
+    },
+    {
+     "start": 1040,
+     "speaker": "샘 올트먼",
+     "text": "Yeah, but it's kind of like, can a super intelligent model build a protocol that you can prove is not crackable with computers or quantum computers? And maybe it can't, but it would be really nice if we could get some results around that first.",
+     "sentences": [
+      {
+       "start": 1040,
+       "text": "Yeah, but it's kind of like, can a super intelligent model build a protocol that you can prove is not crackable with computers or quantum computers?"
+      },
+      {
+       "start": 1057,
+       "text": "And maybe it can't, but it would be really nice if we could get some results around that first."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "start": 1066,
+   "title": "수학 돌파구와 모델 직관의 붕괴",
+   "paragraphs": [
+    {
+     "start": 1066,
+     "speaker": "샘 올트먼",
+     "text": "One of the things that we are feeling playing with the latest internal models is that our intuitions about what is possible and not possible for these models to do are just kind of wrong. A year ago I would have said, no, no computer is going to prove to you that a thing cannot be cracked with any kind of computation.",
+     "sentences": [
+      {
+       "start": 1066,
+       "text": "One of the things that we are feeling playing with the latest internal models is that our intuitions about what is possible and not possible for these models to do are just kind of wrong."
+      },
+      {
+       "start": 1066,
+       "text": "A year ago I would have said, no, no computer is going to prove to you that a thing cannot be cracked with any kind of computation."
+      }
+     ]
+    },
+    {
+     "start": 1080,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 1080,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 1080,
+     "speaker": "샘 올트먼",
+     "text": "And now on all these things I'm sort of agnostic.",
+     "sentences": [
+      {
+       "start": 1080,
+       "text": "And now on all these things I'm sort of agnostic."
+      }
+     ]
+    },
+    {
+     "start": 1080,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah, yeah, yeah. Because who would have thought? As far as humans were concerned, cryptography is pretty strong.",
+     "sentences": [
+      {
+       "start": 1080,
+       "text": "Yeah, yeah, yeah."
+      },
+      {
+       "start": 1080,
+       "text": "Because who would have thought? As far as humans were concerned, cryptography is pretty strong."
+      }
+     ]
+    },
+    {
+     "start": 1092,
+     "speaker": "샘 올트먼",
+     "text": "If we take math as the example of maybe where we have the most progress this year,",
+     "sentences": [
+      {
+       "start": 1092,
+       "text": "If we take math as the example of maybe where we have the most progress this year,"
+      }
+     ]
+    },
+    {
+     "start": 1092,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 1092,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 1092,
+     "speaker": "샘 올트먼",
+     "text": "already people have been like, well, of course the models were going to do this. But find one expert in AI or math, either one, that thought the models were going to do this by the end of this year.",
+     "sentences": [
+      {
+       "start": 1092,
+       "text": "already people have been like, well, of course the models were going to do this."
+      },
+      {
+       "start": 1092,
+       "text": "But find one expert in AI or math, either one, that thought the models were going to do this by the end of this year."
+      }
+     ]
+    },
+    {
+     "start": 1106,
+     "speaker": "마크 안드리슨",
+     "text": "Nope. Yeah. Well, talking to math professors, they definitely didn't think this was possible.",
+     "sentences": [
+      {
+       "start": 1106,
+       "text": "Nope."
+      },
+      {
+       "start": 1106,
+       "text": "Yeah."
+      },
+      {
+       "start": 1106,
+       "text": "Well, talking to math professors, they definitely didn't think this was possible."
+      }
+     ]
+    },
+    {
+     "start": 1114,
+     "speaker": "벤 호로위츠",
+     "text": "They thought the models couldn't make breakthroughs, that they had no creativity.",
+     "sentences": [
+      {
+       "start": 1114,
+       "text": "They thought the models couldn't make breakthroughs, that they had no creativity."
+      }
+     ]
+    },
+    {
+     "start": 1114,
+     "speaker": "마크 안드리슨",
+     "text": "Yep. Yeah. Well, it's because it's a different kind of intelligence. No human was going to write a 250,000 page proof, right?",
+     "sentences": [
+      {
+       "start": 1114,
+       "text": "Yep."
+      },
+      {
+       "start": 1121,
+       "text": "Yeah."
+      },
+      {
+       "start": 1121,
+       "text": "Well, it's because it's a different kind of intelligence."
+      },
+      {
+       "start": 1121,
+       "text": "No human was going to write a 250,000 page proof, right?"
+      }
+     ]
+    },
+    {
+     "start": 1131,
+     "speaker": "샘 올트먼",
+     "text": "Yes.",
+     "sentences": [
+      {
+       "start": 1131,
+       "text": "Yes."
+      }
+     ]
+    },
+    {
+     "start": 1131,
+     "speaker": "마크 안드리슨",
+     "text": "That was never going to happen. There are a lot of these categories, like watching these 10 plus million lines of Lean formal verifications that the machines can just spit out in a few hours or whatever.",
+     "sentences": [
+      {
+       "start": 1131,
+       "text": "That was never going to happen."
+      },
+      {
+       "start": 1131,
+       "text": "There are a lot of these categories, like watching these 10 plus million lines of Lean formal verifications that the machines can just spit out in a few hours or whatever."
+      }
+     ]
+    },
+    {
+     "start": 1145,
+     "speaker": "벤 호로위츠",
+     "text": "Right.",
+     "sentences": [
+      {
+       "start": 1145,
+       "text": "Right."
+      }
+     ]
+    },
+    {
+     "start": 1145,
+     "speaker": "마크 안드리슨",
+     "text": "It's like, oh, there's just a different thing here.",
+     "sentences": [
+      {
+       "start": 1145,
+       "text": "It's like, oh, there's just a different thing here."
+      }
+     ]
+    },
+    {
+     "start": 1145,
+     "speaker": "샘 올트먼",
+     "text": "Yeah. Well, the big striking thing for me is that any human solution in math had to be elegant. For machines, that's not a thing. Our math guys, we have a couple of math professors here, are so excited about the applied math part of it. Because okay, now these things are proved, and what we can do with them is opened up bigger. We haven't had theoretical math breakthroughs that were important in decades, in a way. So all of this in the field is wide open again. I think that's been super positive.",
+     "sentences": [
+      {
+       "start": 1145,
+       "text": "Yeah."
+      },
+      {
+       "start": 1145,
+       "text": "Well, the big striking thing for me is that any human solution in math had to be elegant."
+      },
+      {
+       "start": 1159,
+       "text": "For machines, that's not a thing."
+      },
+      {
+       "start": 1159,
+       "text": "Our math guys, we have a couple of math professors here, are so excited about the applied math part of it."
+      },
+      {
+       "start": 1159,
+       "text": "Because okay, now these things are proved, and what we can do with them is opened up bigger."
+      },
+      {
+       "start": 1175,
+       "text": "We haven't had theoretical math breakthroughs that were important in decades, in a way."
+      },
+      {
+       "start": 1186,
+       "text": "So all of this in the field is wide open again."
+      },
+      {
+       "start": 1186,
+       "text": "I think that's been super positive."
+      }
+     ]
+    },
+    {
+     "start": 1194,
+     "speaker": "벤 호로위츠",
+     "text": "Our entire online society potentially at risk, that's not as fun.",
+     "sentences": [
+      {
+       "start": 1194,
+       "text": "Our entire online society potentially at risk, that's not as fun."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "start": 1204,
+   "title": "다음은 생물학·과학: 불가능의 재정의",
+   "paragraphs": [
+    {
+     "start": 1204,
+     "speaker": "벤 호로위츠",
+     "text": "So if this was the year of math breakthroughs, do you think next year it will be biology, medicine, science? What could that look like in a world?",
+     "sentences": [
+      {
+       "start": 1204,
+       "text": "So if this was the year of math breakthroughs, do you think next year it will be biology, medicine, science? What could that look like in a world?"
+      }
+     ]
+    },
+    {
+     "start": 1213,
+     "speaker": "샘 올트먼",
+     "text": "I would expect big progress there. How much slower it will be when we have to have a physical data loop, I don't have a strong intuition on. I've heard experts in these fields give widely different predictions for how much more progress AI can make than people with limited amounts of data. So we'll see. I think a promising thing is, as I watch, it's amazing what's happening with AI and startups in general, but particularly what's happening for startups that are trying to do difficult things that require scientific progress, that they never would have taken on and now they can. They seem pretty optimistic about applying these same techniques to most of science.",
+     "sentences": [
+      {
+       "start": 1213,
+       "text": "I would expect big progress there."
+      },
+      {
+       "start": 1213,
+       "text": "How much slower it will be when we have to have a physical data loop, I don't have a strong intuition on."
+      },
+      {
+       "start": 1220,
+       "text": "I've heard experts in these fields give widely different predictions for how much more progress AI can make than people with limited amounts of data."
+      },
+      {
+       "start": 1231,
+       "text": "So we'll see."
+      },
+      {
+       "start": 1231,
+       "text": "I think a promising thing is, as I watch, it's amazing what's happening with AI and startups in general, but particularly what's happening for startups that are trying to do difficult things that require scientific progress, that they never would have taken on and now they can."
+      },
+      {
+       "start": 1245,
+       "text": "They seem pretty optimistic about applying these same techniques to most of science."
+      }
+     ]
+    },
+    {
+     "start": 1259,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah. No, I mean, that's going to be so amazing. Who knows what's possible? Maybe time travel.",
+     "sentences": [
+      {
+       "start": 1259,
+       "text": "Yeah. No, I mean, that's going to be so amazing."
+      },
+      {
+       "start": 1259,
+       "text": "Who knows what's possible? Maybe time travel."
+      }
+     ]
+    },
+    {
+     "start": 1266,
+     "speaker": "샘 올트먼",
+     "text": "Someone at OpenAI recently said, I think we're going to find out that most things that are not prevented by the laws of physics are possible, and also the laws of physics might be much more expensive than we thought, so there",
+     "sentences": [
+      {
+       "start": 1266,
+       "text": "Someone at OpenAI recently said, I think we're going to find out that most things that are not prevented by the laws of physics are possible, and also the laws of physics might be much more expensive than we thought, so there"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "start": 1279,
+   "title": "산업혁명 대 르네상스라는 비유",
+   "paragraphs": [
+    {
+     "start": 1279,
+     "speaker": "샘 올트먼",
+     "text": "There might be a lot of stuff possible.",
+     "sentences": [
+      {
+       "start": 1279,
+       "text": "There might be a lot of stuff possible."
+      }
+     ]
+    },
+    {
+     "start": 1279,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah. Wow. I mean, it's extremely exciting. I've been reading a lot about the Industrial Revolution, because it's kind of the best analogy in terms of what's going to happen with humans. And they had the same political issues that we have, almost identical. But one of the things that's really interesting is the way they lived then, pre-Industrial Revolution, was much, much rougher than I think we give it credit for. First of all, we know the average lifespan was whatever, 35 years old, but what does that mean? It means that everybody, no matter how rich or successful you are, half your family's going to die. And then I was reading about JP Morgan's first wife, and she gets very, very sick, and they prescribe her dark beer, and then she dies, and it's like, \"Well, that's hard living.\" We're so much better off now, and I feel like people are going to look back at us and go, provided we all survive, \"You guys died of cancer? That's ridiculous. That's insane.\"",
+     "sentences": [
+      {
+       "start": 1279,
+       "text": "Yeah. Wow."
+      },
+      {
+       "start": 1279,
+       "text": "I mean, it's extremely exciting."
+      },
+      {
+       "start": 1279,
+       "text": "I've been reading a lot about the Industrial Revolution, because it's kind of the best analogy in terms of what's going to happen with humans."
+      },
+      {
+       "start": 1294,
+       "text": "And they had the same political issues that we have, almost identical."
+      },
+      {
+       "start": 1294,
+       "text": "But one of the things that's really interesting is the way they lived then, pre-Industrial Revolution, was much, much rougher than I think we give it credit for."
+      },
+      {
+       "start": 1310,
+       "text": "First of all, we know the average lifespan was whatever, 35 years old, but what does that mean?"
+      },
+      {
+       "start": 1310,
+       "text": "It means that everybody, no matter how rich or successful you are, half your family's going to die."
+      },
+      {
+       "start": 1326,
+       "text": "And then I was reading about JP Morgan's first wife, and she gets very, very sick, and they prescribe her dark beer, and then she dies, and it's like, \"Well, that's hard living.\""
+      },
+      {
+       "start": 1341,
+       "text": "We're so much better off now, and I feel like people are going to look back at us and go, provided we all survive,"
+      },
+      {
+       "start": 1349,
+       "text": "\"You guys died of cancer? That's ridiculous. That's insane.\""
+      }
+     ]
+    },
+    {
+     "start": 1349,
+     "speaker": "샘 올트먼",
+     "text": "First of all, I would suggest reading some about the Renaissance as well. I think this is going to feel more like the Renaissance than the Industrial Revolution.",
+     "sentences": [
+      {
+       "start": 1349,
+       "text": "First of all, I would suggest reading some about the Renaissance as well."
+      },
+      {
+       "start": 1349,
+       "text": "I think this is going to feel more like the Renaissance than the Industrial Revolution."
+      }
+     ]
+    },
+    {
+     "start": 1360,
+     "speaker": "벤 호로위츠",
+     "text": "Say more about that.",
+     "sentences": [
+      {
+       "start": 1360,
+       "text": "Say more about that."
+      }
+     ]
+    },
+    {
+     "start": 1360,
+     "speaker": "샘 올트먼",
+     "text": "At least if things go well. Well, I think the Industrial Revolution was",
+     "sentences": [
+      {
+       "start": 1360,
+       "text": "At least if things go well."
+      },
+      {
+       "start": 1360,
+       "text": "Well, I think the Industrial Revolution was"
+      }
+     ]
+    },
+    {
+     "start": 1360,
+     "speaker": "마크 안드리슨",
+     "text": "Is the Renaissance more a reorganizing of society than technological breakthroughs?",
+     "sentences": [
+      {
+       "start": 1360,
+       "text": "Is the Renaissance more a reorganizing of society than technological breakthroughs?"
+      }
+     ]
+    },
+    {
+     "start": 1374,
+     "speaker": "샘 올트먼",
+     "text": "There was a lot of science. It was a reorganizing of society, a lot of scientific progress, a lot of new knowledge, people bringing together old ideas and new ones in new ways, explosions of creativity in new directions in many fields all at once.",
+     "sentences": [
+      {
+       "start": 1374,
+       "text": "There was a lot of science."
+      },
+      {
+       "start": 1374,
+       "text": "It was a reorganizing of society, a lot of scientific progress, a lot of new knowledge, people bringing together old ideas and new ones in new ways, explosions of creativity in new directions in many fields all at once."
+      }
+     ]
+    },
+    {
+     "start": 1388,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 1388,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 1388,
+     "speaker": "샘 올트먼",
+     "text": "And kind of what people felt capable of, and what we understood by the end of that, and how much the world changed, but in a direction where it was very much like I think a lot of people who lived through the Industrial Revolution found it interesting and strange and terrifying, and were very happy to have the material abundance and quality of life improvements you talked about.",
+     "sentences": [
+      {
+       "start": 1388,
+       "text": "And kind of what people felt capable of, and what we understood by the end of that, and how much the world changed, but in a direction where it was very much like"
+      },
+      {
+       "start": 1388,
+       "text": "I think a lot of people who lived through the Industrial Revolution found it interesting and strange and terrifying, and were very happy to have the material abundance and quality of life improvements you talked about."
+      }
+     ]
+    },
+    {
+     "start": 1414,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 1414,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 1414,
+     "speaker": "샘 올트먼",
+     "text": "But maybe their day-to-day, working in the factory in the kind of crazy shift, doing the mindless thing, felt less human, not more.",
+     "sentences": [
+      {
+       "start": 1414,
+       "text": "But maybe their day-to-day, working in the factory in the kind of crazy shift, doing the mindless thing, felt less human, not more."
+      }
+     ]
+    },
+    {
+     "start": 1423,
+     "speaker": "벤 호로위츠",
+     "text": "But we're going to have some of that shifting here too. I really agree with you that we've gotten so specialized. The Industrial Revolution massively specialized us. And now with AI, everybody can do everything. So everybody's a Renaissance person, which is amazing. But for people my age, reorienting to that new thing is going to be a little bit like coming off the farm and working at Ford.",
+     "sentences": [
+      {
+       "start": 1423,
+       "text": "But we're going to have some of that shifting here too."
+      },
+      {
+       "start": 1423,
+       "text": "I really agree with you that we've gotten so specialized."
+      },
+      {
+       "start": 1423,
+       "text": "The Industrial Revolution massively specialized us."
+      },
+      {
+       "start": 1423,
+       "text": "And now with AI, everybody can do everything."
+      },
+      {
+       "start": 1423,
+       "text": "So everybody's a Renaissance person, which is amazing."
+      },
+      {
+       "start": 1439,
+       "text": "But for people my age, reorienting to that new thing is going to be a little bit like coming off the farm and working at Ford."
+      }
+     ]
+    },
+    {
+     "start": 1454,
+     "speaker": "샘 올트먼",
+     "text": "Um",
+     "sentences": [
+      {
+       "start": 1454,
+       "text": "Um"
+      }
+     ]
+    },
+    {
+     "start": 1454,
+     "speaker": "벤 호로위츠",
+     "text": "Not that farm work was easy, like seven days a week, 12 hours a day.",
+     "sentences": [
+      {
+       "start": 1454,
+       "text": "Not that farm work was easy, like seven days a week, 12 hours a day."
+      }
+     ]
+    },
+    {
+     "start": 1461,
+     "speaker": "샘 올트먼",
+     "text": "I was going to make a comment about that. I don't think working on the farm is easy. I don't think working in the factory was easy. I don't think modern life is easy. I don't think life is meant to be easy. I don't think most people are super happy if life is easy.",
+     "sentences": [
+      {
+       "start": 1461,
+       "text": "I was going to make a comment about that."
+      },
+      {
+       "start": 1461,
+       "text": "I don't think working on the farm is easy."
+      },
+      {
+       "start": 1461,
+       "text": "I don't think working in the factory was easy."
+      },
+      {
+       "start": 1461,
+       "text": "I don't think modern life is easy."
+      },
+      {
+       "start": 1461,
+       "text": "I don't think life is meant to be easy."
+      },
+      {
+       "start": 1461,
+       "text": "I don't think most people are super happy if life is easy."
+      }
+     ]
+    },
+    {
+     "start": 1472,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah. That's true.",
+     "sentences": [
+      {
+       "start": 1472,
+       "text": "Yeah. That's true."
+      }
+     ]
+    },
+    {
+     "start": 1472,
+     "speaker": "샘 올트먼",
+     "text": "But I do think people want it to get better and to have more option space and to be able to contribute at a higher and higher level. And yes, I think retraining people is always hard.",
+     "sentences": [
+      {
+       "start": 1472,
+       "text": "But I do think people want it to get better and to have more option space and to be able to contribute at a higher and higher level."
+      },
+      {
+       "start": 1486,
+       "text": "And yes, I think retraining people is always hard."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "start": 1495,
+   "title": "AI의 디플레이션 효과와 미래의 삶의 질",
+   "paragraphs": [
+    {
+     "start": 1495,
+     "speaker": "샘 올트먼",
+     "text": "I also think one thing that is different about this technology than other things is, one of the great joys for me of watching people use AI for the first time is that everybody can do it. You put a kid that has never used AI before, or an 85-year-old who's never used AI before, in front of ChatGPT and turn voice mode on, and they start doing pretty amazing things. I think a lot of people really do amazing things quickly, and this is going to feel easier for people to learn how to use, get value out of, and create value with than any earlier technology.",
+     "sentences": [
+      {
+       "start": 1495,
+       "text": "I also think one thing that is different about this technology than other things is, one of the great joys for me of watching people use AI for the first time is that everybody can do it."
+      },
+      {
+       "start": 1507,
+       "text": "You put a kid that has never used AI before, or an 85-year-old who's never used AI before, in front of ChatGPT and turn voice mode on, and they start doing pretty amazing things."
+      },
+      {
+       "start": 1519,
+       "text": "I think a lot of people really do amazing things quickly, and this is going to feel easier for people to learn how to use, get value out of, and create value with than any earlier technology."
+      }
+     ]
+    },
+    {
+     "start": 1534,
+     "speaker": "마크 안드리슨",
+     "text": "Yes. Already it is. It's been amazing how many people have been able to create things with code. That kind of thing has been shocking to me. People I know who would never, ever, in the old world, have been able to build applications and do things like that are doing it, and are very excited about it.",
+     "sentences": [
+      {
+       "start": 1534,
+       "text": "Yes. Already it is."
+      },
+      {
+       "start": 1534,
+       "text": "It's been amazing how many people have been able to create things with code."
+      },
+      {
+       "start": 1548,
+       "text": "That kind of thing has been shocking to me."
+      },
+      {
+       "start": 1548,
+       "text": "People I know who would never, ever, in the old world, have been able to build applications and do things like that are doing it, and are very excited about it."
+      }
+     ]
+    },
+    {
+     "start": 1563,
+     "speaker": "샘 올트먼",
+     "text": "Yeah, my rough picture is that AI is massively deflationary. So society is going to get way richer.",
+     "sentences": [
+      {
+       "start": 1563,
+       "text": "Yeah, my rough picture is that AI is massively deflationary."
+      },
+      {
+       "start": 1563,
+       "text": "So society is going to get way richer."
+      }
+     ]
+    },
+    {
+     "start": 1576,
+     "speaker": "마크 안드리슨",
+     "text": "Way richer.",
+     "sentences": [
+      {
+       "start": 1576,
+       "text": "Way richer."
+      }
+     ]
+    },
+    {
+     "start": 1576,
+     "speaker": "샘 올트먼",
+     "text": "Yeah. GDP may go down. GDP may be a terrible metric, but the effective quality of life of people is going to go up a lot. People will look back even in 20 or 30 years, to say nothing of 200 or 300 years from now, and they will not believe how bad we have it. It'll seem to them much worse than being prescribed dark beer.",
+     "sentences": [
+      {
+       "start": 1576,
+       "text": "Yeah."
+      },
+      {
+       "start": 1576,
+       "text": "GDP may go down. GDP may be a terrible metric, but the effective quality of life of people is going to go up a lot."
+      },
+      {
+       "start": 1576,
+       "text": "People will look back even in 20 or 30 years, to say nothing of 200 or 300 years from now, and they will not believe how bad we have it."
+      },
+      {
+       "start": 1591,
+       "text": "It'll seem to them much worse than being prescribed dark beer."
+      }
+     ]
+    },
+    {
+     "start": 1591,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 1591,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 1591,
+     "speaker": "샘 올트먼",
+     "text": "It'll be like, wow, we cannot believe you lived this way. That is so horrible. And I hope that's true.",
+     "sentences": [
+      {
+       "start": 1591,
+       "text": "It'll be like, wow, we cannot believe you lived this way. That is so horrible."
+      },
+      {
+       "start": 1591,
+       "text": "And I hope that's true."
+      }
+     ]
+    },
+    {
+     "start": 1591,
+     "speaker": "마크 안드리슨",
+     "text": "Say more. What do you think your children will find hardest to believe that we accepted as normal in 2026?",
+     "sentences": [
+      {
+       "start": 1591,
+       "text": "Say more. What do you think your children will find hardest to believe that we accepted as normal in 2026?"
+      }
+     ]
+    },
+    {
+     "start": 1604,
+     "speaker": "샘 올트먼",
+     "text": "It'll be from little things, like you actually got colds and the flu. Sometimes you just...",
+     "sentences": [
+      {
+       "start": 1604,
+       "text": "It'll be from little things, like you actually got colds and the flu."
+      },
+      {
+       "start": 1614,
+       "text": "Sometimes you just..."
+      }
+     ]
+    },
+    {
+     "start": 1614,
+     "speaker": "마크 안드리슨",
+     "text": "You locked yourself in the house.",
+     "sentences": [
+      {
+       "start": 1614,
+       "text": "You locked yourself in the house."
+      }
+     ]
+    },
+    {
+     "start": 1614,
+     "speaker": "샘 올트먼",
+     "text": "Yeah. You would go to a party and then you would just feel horrible for 5 days. It did a bunch of damage to your body. That will feel unimaginable. I think that stuff will just be over. There will be none of that. Also, you spent a lot of your life doing stuff that you didn't find fulfilling, and you had to just do it. You had to do these things you didn't want to do, and it was not the good kind of struggle. It was just dumb and it was toil. Probably people commuting an hour and a half each way every day, that's probably not the good kind of struggle, and it will seem crazy to people that we did stuff like that. And then there'll be a whole category of other things. I really do believe people want to create and contribute. But I also think when we talk about the value of work, it is easy to forget how much most people don't love their jobs.",
+     "sentences": [
+      {
+       "start": 1614,
+       "text": "Yeah. You would go to a party and then you would just feel horrible for 5 days."
+      },
+      {
+       "start": 1614,
+       "text": "It did a bunch of damage to your body. That will feel unimaginable."
+      },
+      {
+       "start": 1614,
+       "text": "I think that stuff will just be over. There will be none of that."
+      },
+      {
+       "start": 1628,
+       "text": "Also, you spent a lot of your life doing stuff that you didn't find fulfilling, and you had to just do it. You had to do these things you didn't want to do, and it was not the good kind of struggle."
+      },
+      {
+       "start": 1643,
+       "text": "It was just dumb and it was toil."
+      },
+      {
+       "start": 1643,
+       "text": "Probably people commuting an hour and a half each way every day, that's probably not the good kind of struggle, and it will seem crazy to people that we did stuff like that."
+      },
+      {
+       "start": 1657,
+       "text": "And then there'll be a whole category of other things."
+      },
+      {
+       "start": 1657,
+       "text": "I really do believe people want to create and contribute."
+      },
+      {
+       "start": 1665,
+       "text": "But I also think when we talk about the value of work, it is easy to forget how much most people don't love their jobs."
+      }
+     ]
+    },
+    {
+     "start": 1665,
+     "speaker": "마크 안드리슨",
+     "text": "Yep.",
+     "sentences": [
+      {
+       "start": 1665,
+       "text": "Yep."
+      }
+     ]
+    },
+    {
+     "start": 1673,
+     "speaker": "샘 올트먼",
+     "text": "Probably the majority.",
+     "sentences": [
+      {
+       "start": 1673,
+       "text": "Probably the majority."
+      }
+     ]
+    },
+    {
+     "start": 1673,
+     "speaker": "마크 안드리슨",
+     "text": "Although you have to counterbalance that with the thing you said earlier, which is that even if you don't like your job, you like having a job better than not having a job.",
+     "sentences": [
+      {
+       "start": 1673,
+       "text": "Although you have to counterbalance that with the thing you said earlier, which is that even if you don't like your job, you like having a job better than not having a job."
+      }
+     ]
+    },
+    {
+     "start": 1687,
+     "speaker": "샘 올트먼",
+     "text": "I agree with that for sure. But everybody has a job that they really like. I really believe in that. Even if you hate your job, you probably are somehow...",
+     "sentences": [
+      {
+       "start": 1687,
+       "text": "I agree with that for sure."
+      },
+      {
+       "start": 1687,
+       "text": "But everybody has a job that they really like."
+      },
+      {
+       "start": 1687,
+       "text": "I really believe in that. Even if you hate your job, you probably are somehow..."
+      }
+     ]
+    },
+    {
+     "start": 1687,
+     "speaker": "마크 안드리슨",
+     "text": "Yes.",
+     "sentences": [
+      {
+       "start": 1687,
+       "text": "Yes."
+      }
+     ]
+    },
+    {
+     "start": 1700,
+     "speaker": "샘 올트먼",
+     "text": "But it would be better for everybody to like their job and really feel like they're expanding their potential and contributing to society.",
+     "sentences": [
+      {
+       "start": 1700,
+       "text": "But it would be better for everybody to like their job and really feel like they're expanding their potential and contributing to society."
+      }
+     ]
+    },
+    {
+     "start": 1700,
+     "speaker": "마크 안드리슨",
+     "text": "Oh yeah, that would be amazing. And by the way, just getting mapped into something that they're good at and can make a contribution to would be a huge boon.",
+     "sentences": [
+      {
+       "start": 1700,
+       "text": "Oh yeah, that would be amazing."
+      },
+      {
+       "start": 1700,
+       "text": "And by the way, just getting mapped into something that they're good at and can make a contribution to would be a huge boon."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "start": 1717,
+   "title": "일자리의 의미와 사람이 하는 일의 가치",
+   "paragraphs": [
+    {
+     "start": 1717,
+     "speaker": "벤 호로위츠",
+     "text": "And the same goes for this: if AI can eventually do more things better than humans can, particularly in white collar work, what do you think people will spend more time specializing in, or being unique in, in ways that give them meaning?",
+     "sentences": [
+      {
+       "start": 1717,
+       "text": "And the same goes for this: if AI can eventually do more things better than humans can, particularly in white collar work, what do you think people will spend more time specializing in, or being unique in, in ways that give them meaning?"
+      }
+     ]
+    },
+    {
+     "start": 1732,
+     "speaker": "샘 올트먼",
+     "text": "I believe in not being too prescriptive here, and that crazy creative spirit and dynamism is just going to blow our minds.",
+     "sentences": [
+      {
+       "start": 1732,
+       "text": "I believe in not being too prescriptive here, and that crazy creative spirit and dynamism is just going to blow our minds."
+      }
+     ]
+    },
+    {
+     "start": 1739,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 1739,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 1739,
+     "speaker": "샘 올트먼",
+     "text": "The general thing I would say is, I am very confident that people really care about other people and value other people. So there are many cases where you really want a person and not a machine to do something for you. There are many cases where you value the person's taste and judgment that went into something. There are many cases where you value the uniqueness or specialness that goes into that. I don't think the world wants to watch AI influencers, for example, and I don't think YouTubers are going to lose their job to AI versions of themselves.",
+     "sentences": [
+      {
+       "start": 1739,
+       "text": "The general thing I would say is, I am very confident that people really care about other people and value other people."
+      },
+      {
+       "start": 1739,
+       "text": "So there are many cases where you really want a person and not a machine to do something for you."
+      },
+      {
+       "start": 1753,
+       "text": "There are many cases where you value the person's taste and judgment that went into something."
+      },
+      {
+       "start": 1753,
+       "text": "There are many cases where you value the uniqueness or specialness that goes into that."
+      },
+      {
+       "start": 1769,
+       "text": "I don't think the world wants to watch AI influencers, for example, and I don't think YouTubers are going to lose their job to AI versions of themselves."
+      }
+     ]
+    },
+    {
+     "start": 1776,
+     "speaker": "마크 안드리슨",
+     "text": "Playing robots.",
+     "sentences": [
+      {
+       "start": 1776,
+       "text": "Playing robots."
+      }
+     ]
+    },
+    {
+     "start": 1776,
+     "speaker": "샘 올트먼",
+     "text": "No interest. None.",
+     "sentences": [
+      {
+       "start": 1776,
+       "text": "No interest. None."
+      }
+     ]
+    },
+    {
+     "start": 1776,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 1776,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 1776,
+     "speaker": "샘 올트먼",
+     "text": "But if the only jobs for people are the things where we care about it being a person, for care and companionship or entertainment or whatever, that would be sad to me. I really hope, and this is somewhat of a question, that there are still utility values to create by people in some form.",
+     "sentences": [
+      {
+       "start": 1776,
+       "text": "But if the only jobs for people are the things where we care about it being a person, for care and companionship or entertainment or whatever, that would be sad to me."
+      },
+      {
+       "start": 1776,
+       "text": "I really hope, and this is somewhat of a question, that there are still utility values to create by people in some form."
+      }
+     ]
+    },
+    {
+     "start": 1802,
+     "speaker": "마크 안드리슨",
+     "text": "And I think it's so hard to imagine. If you think about, okay, I'm a farmer in 1880 and I've never traveled 20 miles from my house in my whole life, how am I going to imagine being a nightclub owner?",
+     "sentences": [
+      {
+       "start": 1802,
+       "text": "And I think it's so hard to imagine."
+      },
+      {
+       "start": 1802,
+       "text": "If you think about, okay, I'm a farmer in 1880 and I've never traveled 20 miles from my house in my whole life, how am I going to imagine being a nightclub owner?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "start": 1815,
+   "title": "예측 가능한 미래 시계가 짧아지다",
+   "paragraphs": [
+    {
+     "start": 1815,
+     "speaker": "샘 올트먼",
+     "text": "It's just so ridiculously another world. The second thing, besides the time compression and heavily related, that is weirdest to me about living through this period is that the ability to see past a time horizon in the future has come in so much.",
+     "sentences": [
+      {
+       "start": 1815,
+       "text": "It's just so ridiculously another world."
+      },
+      {
+       "start": 1815,
+       "text": "The second thing, besides the time compression and heavily related, that is weirdest to me about living through this period is that the ability to see past a time horizon in the future has come in so much."
+      }
+     ]
+    },
+    {
+     "start": 1831,
+     "speaker": "마크 안드리슨",
+     "text": "Right. You can't see three years out.",
+     "sentences": [
+      {
+       "start": 1831,
+       "text": "Right. You can't see three years out."
+      }
+     ]
+    },
+    {
+     "start": 1831,
+     "speaker": "샘 올트먼",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 1831,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 1831,
+     "speaker": "벤 호로위츠",
+     "text": "It sucks to be a futurist.",
+     "sentences": [
+      {
+       "start": 1831,
+       "text": "It sucks to be a futurist."
+      }
+     ]
+    },
+    {
+     "start": 1839,
+     "speaker": "샘 올트먼",
+     "text": "It felt like in 2000 you could predict 2020 very accurately. It felt like in 2020 you could still predict 2025 pretty accurately. And now I don't feel like I can make a super confident prediction about 2029.",
+     "sentences": [
+      {
+       "start": 1839,
+       "text": "It felt like in 2000 you could predict 2020 very accurately."
+      },
+      {
+       "start": 1846,
+       "text": "It felt like in 2020 you could still predict 2025 pretty accurately."
+      },
+      {
+       "start": 1846,
+       "text": "And now I don't feel like I can make a super confident prediction about 2029."
+      }
+     ]
+    },
+    {
+     "start": 1856,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah. That's when we get data center capacity again. Interesting.",
+     "sentences": [
+      {
+       "start": 1856,
+       "text": "Yeah. That's when we get data center capacity again."
+      },
+      {
+       "start": 1856,
+       "text": "Interesting."
+      }
+     ]
+    },
+    {
+     "start": 1863,
+     "speaker": "샘 올트먼",
+     "text": "I think that's going to get better. I think the world has built a lot, and I think that's going to ease.",
+     "sentences": [
+      {
+       "start": 1863,
+       "text": "I think that's going to get better."
+      },
+      {
+       "start": 1863,
+       "text": "I think the world has built a lot, and I think that's going to ease."
+      }
+     ]
+    },
+    {
+     "start": 1871,
+     "speaker": "마크 안드리슨",
+     "text": "Hope so.",
+     "sentences": [
+      {
+       "start": 1871,
+       "text": "Hope so."
+      }
+     ]
+    },
+    {
+     "start": 1871,
+     "speaker": "샘 올트먼",
+     "text": "Even so, post midterms it'll be figured out, whether it's here or somewhere else.",
+     "sentences": [
+      {
+       "start": 1871,
+       "text": "Even so, post midterms it'll be figured out, whether it's here or somewhere else."
+      }
+     ]
+    },
+    {
+     "start": 1871,
+     "speaker": "마크 안드리슨",
+     "text": "I think so.",
+     "sentences": [
+      {
+       "start": 1871,
+       "text": "I think so."
+      }
+     ]
+    },
+    {
+     "start": 1878,
+     "speaker": "샘 올트먼",
+     "text": "And I've been wrong about many things in my life, but I think so.",
+     "sentences": [
+      {
+       "start": 1878,
+       "text": "And I've been wrong about many things in my life, but I think so."
+      }
+     ]
+    },
+    {
+     "start": 1878,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah. Was there a moment where you became super aware of RSI, or of that kind of transition, where you became more sympathetic to the pacing discussion, or was it just incremental?",
+     "sentences": [
+      {
+       "start": 1878,
+       "text": "Yeah."
+      },
+      {
+       "start": 1878,
+       "text": "Was there a moment where you became super aware of RSI, or of that kind of transition, where you became more sympathetic to the pacing discussion, or was it just incremental?"
+      }
+     ]
+    },
+    {
+     "start": 1891,
+     "speaker": "샘 올트먼",
+     "text": "We started our company almost 11 years ago. Back then this is what we were talking about, so we've had a long time to think about this. It is still very strange to feel it and have it be in front of you rather than a theoretical thing.",
+     "sentences": [
+      {
+       "start": 1891,
+       "text": "We started our company almost 11 years ago."
+      },
+      {
+       "start": 1900,
+       "text": "Back then this is what we were talking about, so we've had a long time to think about this."
+      },
+      {
+       "start": 1900,
+       "text": "It is still very strange to feel it and have it be in front of you rather than a theoretical thing."
+      }
+     ]
+    },
+    {
+     "start": 1911,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah. We're here. It's upon us. It's quite an amazing thing.",
+     "sentences": [
+      {
+       "start": 1911,
+       "text": "Yeah. We're here."
+      },
+      {
+       "start": 1911,
+       "text": "It's upon us."
+      },
+      {
+       "start": 1911,
+       "text": "It's quite an amazing thing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "start": 1922,
+   "title": "에이전트 스웜과 새로운 스케일링 축",
+   "paragraphs": [
+    {
+     "start": 1922,
+     "speaker": "벤 호로위츠",
+     "text": "Talk about swarms. Of course, it was one of the main reasons for a lot of the math breakthroughs. What do you find so interesting about what we figured out regarding swarms? What do you think goes next? Do you think we'll see predictable scaling laws as it relates to it?",
+     "sentences": [
+      {
+       "start": 1922,
+       "text": "Talk about swarms."
+      },
+      {
+       "start": 1922,
+       "text": "Of course, it was one of the main reasons for a lot of the math breakthroughs."
+      },
+      {
+       "start": 1929,
+       "text": "What do you find so interesting about what we figured out regarding swarms?"
+      },
+      {
+       "start": 1929,
+       "text": "What do you think goes next?"
+      },
+      {
+       "start": 1929,
+       "text": "Do you think we'll see predictable scaling laws as it relates to it?"
+      }
+     ]
+    },
+    {
+     "start": 1937,
+     "speaker": "샘 올트먼",
+     "text": "This idea of large teams of agents working on the same problem and coordinating in a fairly decentralized way is, I think, a fundamental, new and additional vector of scaling laws. There are a bunch of interesting properties. It has a bunch of good alignment properties, maybe, also. But fundamentally, we can now put way more compute at a valuable problem and do it productively. In fact, a chart that I've been wanting to make is, in each year since 2020, what was the most amount of compute we could productively spend, in dollars, on any given problem? And it has gone up unbelievably fast, and we can solve way harder problems, but we can also now just put so much compute into one problem. So it was amazing to see this for math. You could have a fleet of 10,000 agents working together, and they can do something that you can't really imagine 10,000 people doing and coordinating without a leader, no ego in the way, full dispassionate willingness to abandon one idea for a more promising one or pick up another, no pride of authorship, just trying to solve the problem.",
+     "sentences": [
+      {
+       "start": 1937,
+       "text": "This idea of large teams of agents working on the same problem and coordinating in a fairly decentralized way is, I think, a fundamental, new and additional vector of scaling laws."
+      },
+      {
+       "start": 1953,
+       "text": "There are a bunch of interesting properties."
+      },
+      {
+       "start": 1953,
+       "text": "It has a bunch of good alignment properties, maybe, also."
+      },
+      {
+       "start": 1953,
+       "text": "But fundamentally, we can now put way more compute at a valuable problem and do it productively."
+      },
+      {
+       "start": 1953,
+       "text": "In fact, a chart that I've been wanting to make is, in each year since 2020, what was the most amount of compute we could productively spend, in dollars, on any given problem?"
+      },
+      {
+       "start": 1978,
+       "text": "And it has gone up unbelievably fast, and we can solve way harder problems, but we can also now just put so much compute into one problem."
+      },
+      {
+       "start": 1986,
+       "text": "So it was amazing to see this for math."
+      },
+      {
+       "start": 1986,
+       "text": "You could have a fleet of 10,000 agents working together, and they can do something that you can't really imagine 10,000 people doing and coordinating without a leader, no ego in the way, full dispassionate willingness to abandon one idea for a more promising one or pick up another, no pride of authorship, just trying to solve the problem."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t14",
+   "start": 2013,
+   "title": "멱법칙 사용 격차와 AI 경제의 모습",
+   "paragraphs": [
+    {
+     "start": 2013,
+     "speaker": "마크 안드리슨",
+     "text": "It seems like there's a very strong power law, in terms of a small percentage of super users. We have some similar companies who are getting so much value out of it and spending so much, and it seems like, well, there are a billion ChatGPT users, etc. It still isn't diffused through the enterprise, through the economy. I think Stripe is spending like 1%, I think the average corporation is spending like 0.1%, and the labs are spending a double-digit, increasing share on tokens. Do you expect the power law to remain, in that a lot of the business model is going to be driven by these super empowered builders? Do you expect it to become more diffused?",
+     "sentences": [
+      {
+       "start": 2013,
+       "text": "It seems like there's a very strong power law, in terms of a small percentage of super users."
+      },
+      {
+       "start": 2021,
+       "text": "We have some similar companies who are getting so much value out of it and spending so much, and it seems like, well, there are a billion ChatGPT users, etc."
+      },
+      {
+       "start": 2031,
+       "text": "It still isn't diffused through the enterprise, through the economy."
+      },
+      {
+       "start": 2031,
+       "text": "I think Stripe is spending like 1%, I think the average corporation is spending like 0.1%, and the labs are spending a double-digit, increasing share on tokens."
+      },
+      {
+       "start": 2031,
+       "text": "Do you expect the power law to remain, in that a lot of the business model is going to be driven by these super empowered builders?"
+      },
+      {
+       "start": 2046,
+       "text": "Do you expect it to become more diffused?"
+      }
+     ]
+    },
+    {
+     "start": 2046,
+     "speaker": "샘 올트먼",
+     "text": "I expect it to increase a lot for everybody. Companies that aren't using it much are going to use it much more. The companies that are using it for the frontier of scientific discovery are going to use crazy more amounts. I kind of think that we still are not being that creative in the scale of our ambition with what we can do with these models. Until we see that happen, it's hard to know how power-law shaped it's going to be or not. But one of the things I am most excited about is this thousand years of science, or 100 years of science in a year. That is going to require a huge amount of compute, I think. So in that sense, it probably stays power law-ish.",
+     "sentences": [
+      {
+       "start": 2046,
+       "text": "I expect it to increase a lot for everybody."
+      },
+      {
+       "start": 2061,
+       "text": "Companies that aren't using it much are going to use it much more."
+      },
+      {
+       "start": 2061,
+       "text": "The companies that are using it for the frontier of scientific discovery are going to use crazy more amounts."
+      },
+      {
+       "start": 2061,
+       "text": "I kind of think that we still are not being that creative in the scale of our ambition with what we can do with these models."
+      },
+      {
+       "start": 2077,
+       "text": "Until we see that happen, it's hard to know how power-law shaped it's going to be or not."
+      },
+      {
+       "start": 2092,
+       "text": "But one of the things I am most excited about is this thousand years of science, or 100 years of science in a year."
+      },
+      {
+       "start": 2092,
+       "text": "That is going to require a huge amount of compute, I think."
+      },
+      {
+       "start": 2092,
+       "text": "So in that sense, it probably stays power law-ish."
+      }
+     ]
+    },
+    {
+     "start": 2104,
+     "speaker": "벤 호로위츠",
+     "text": "Going back to your discussion about how hard it is to predict, the variance of predictions is so wide. Wall Street is pricing things as if it's, you know,",
+     "sentences": [
+      {
+       "start": 2104,
+       "text": "Going back to your discussion about how hard it is to predict, the variance of predictions is so wide."
+      },
+      {
+       "start": 2104,
+       "text": "Wall Street is pricing things as if it's, you know,"
+      }
+     ]
+    },
+    {
+     "start": 2104,
+     "speaker": "마크 안드리슨",
+     "text": "Bubble collapse.",
+     "sentences": [
+      {
+       "start": 2104,
+       "text": "Bubble collapse."
+      }
+     ]
+    },
+    {
+     "start": 2116,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah, because it's over, with diminishing returns and so on. In San Francisco, we're talking about the eve of RSI. Then some people are saying the labs are going to be commodities, and they can't finance these runs forever. There's going to be an equilibrium. And others are saying the labs are going to be the last companies left and everything else goes away. So the variance of these predictions is just so extreme.",
+     "sentences": [
+      {
+       "start": 2116,
+       "text": "Yeah, because it's over, with diminishing returns and so on."
+      },
+      {
+       "start": 2116,
+       "text": "In San Francisco, we're talking about the eve of RSI."
+      },
+      {
+       "start": 2116,
+       "text": "Then some people are saying the labs are going to be commodities, and they can't finance these runs forever."
+      },
+      {
+       "start": 2131,
+       "text": "There's going to be an equilibrium."
+      },
+      {
+       "start": 2131,
+       "text": "And others are saying the labs are going to be the last companies left and everything else goes away."
+      },
+      {
+       "start": 2131,
+       "text": "So the variance of these predictions is just so extreme."
+      }
+     ]
+    },
+    {
+     "start": 2139,
+     "speaker": "샘 올트먼",
+     "text": "I think there's some element of truth in everything you just said that I can point to. I think the SF crowd is right that we are on the eve of the singularity.",
+     "sentences": [
+      {
+       "start": 2139,
+       "text": "I think there's some element of truth in everything you just said that I can point to."
+      },
+      {
+       "start": 2139,
+       "text": "I think the SF crowd is right that we are on the eve of the singularity."
+      }
+     ]
+    },
+    {
+     "start": 2147,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 2147,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 2147,
+     "speaker": "샘 올트먼",
+     "text": "There's a whole bunch of things one can say about that, but one of the obvious ones is that it's hard to continue to price things in the traditional way. Maybe existing chips are more valuable, or maybe they're less valuable because the superintelligence invents a better kind of compute substrate. But the thing I have the hardest time with is people who have both a very strong prediction that superintelligence arrives next year and can tell me exactly what's going to happen with the economy.",
+     "sentences": [
+      {
+       "start": 2147,
+       "text": "There's a whole bunch of things one can say about that, but one of the obvious ones is that it's hard to continue to price things in the traditional way."
+      },
+      {
+       "start": 2162,
+       "text": "Maybe existing chips are more valuable, or maybe they're less valuable because the superintelligence invents a better kind of compute substrate."
+      },
+      {
+       "start": 2176,
+       "text": "But the thing I have the hardest time with is people who have both a very strong prediction that superintelligence arrives next year and can tell me exactly what's going to happen with the economy."
+      }
+     ]
+    },
+    {
+     "start": 2187,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 2187,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 2187,
+     "speaker": "샘 올트먼",
+     "text": "That feels difficult. There are these startups that are the mega users of AI, with three founders and a gigantic fleet of agents. I think there's something very interesting to study about the future shape of the economy by studying them. Even a year ago, even the most AI-filled startups weren't quite there, and now some of them really are. So I think we could learn something more about what the shape of companies might look like from them, but I think there are elements of truth in all of this.",
+     "sentences": [
+      {
+       "start": 2187,
+       "text": "That feels difficult."
+      },
+      {
+       "start": 2187,
+       "text": "There are these startups that are the mega users of AI, with three founders and a gigantic fleet of agents."
+      },
+      {
+       "start": 2202,
+       "text": "I think there's something very interesting to study about the future shape of the economy by studying them."
+      },
+      {
+       "start": 2202,
+       "text": "Even a year ago, even the most AI-filled startups weren't quite there, and now some of them really are."
+      },
+      {
+       "start": 2214,
+       "text": "So I think we could learn something more about what the shape of companies might look like from them, but I think there are elements of truth in all of this."
+      }
+     ]
+    },
+    {
+     "start": 2225,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah, there's also the short term and the slightly longer term. There is no long term anymore, as far as I can tell. The Industrial Revolution had these huge panic depressions because basically the same thing happened: the supply of debt ran out, and then all the railroads went bankrupt and all that kind of thing.",
+     "sentences": [
+      {
+       "start": 2225,
+       "text": "Yeah, there's also the short term and the slightly longer term."
+      },
+      {
+       "start": 2225,
+       "text": "There is no long term anymore, as far as I can tell."
+      },
+      {
+       "start": 2239,
+       "text": "The Industrial Revolution had these huge panic depressions because basically the same thing happened: the supply of debt ran out, and then all the railroads went bankrupt and all that kind of thing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "start": 2254,
+   "title": "장기 투자와 스타트업 생존의 변화",
+   "paragraphs": [
+    {
+     "start": 2254,
+     "speaker": "마크 안드리슨",
+     "text": "That happened. But that didn't change the long term at all.",
+     "sentences": [
+      {
+       "start": 2254,
+       "text": "That happened. But that didn't change the long term at all."
+      }
+     ]
+    },
+    {
+     "start": 2254,
+     "speaker": "벤 호로위츠",
+     "text": "I have a question for you about short versus long term. As an investor, I always said I want to hold stock for the longest period of time. I love the illiquidity premium. I think that works on my side. I think that's great. Now if I were still investing, I would feel very uncomfortable having my capital locked up for 10 years because I can't make these long-term predictions anymore. So how do you think about that?",
+     "sentences": [
+      {
+       "start": 2254,
+       "text": "I have a question for you about short versus long term."
+      },
+      {
+       "start": 2254,
+       "text": "As an investor, I always said I want to hold stock for the longest period of time. I love the illiquidity premium."
+      },
+      {
+       "start": 2269,
+       "text": "I think that works on my side. I think that's great."
+      },
+      {
+       "start": 2269,
+       "text": "Now if I were still investing, I would feel very uncomfortable having my capital locked up for 10 years because I can't make these long-term predictions anymore."
+      },
+      {
+       "start": 2269,
+       "text": "So how do you think about that?"
+      }
+     ]
+    },
+    {
+     "start": 2283,
+     "speaker": "샘 올트먼",
+     "text": "Yes, I think that's a good characterization of it. The challenge is that fields that are extremely interesting today and generated a ton of customers and cash do feel like they can disappear rather quickly. What's happened so far, though, is that the entrepreneurs seem to recognize if they're one of those, and M&A is way, way up, and they can pull off a merger and merge themselves into an entity that can get them across the board. That's been the dynamic. Even when it's going away, like with the SaaSpocalypse, there's a little bit longer runway than is perceived. So I think in general the investing returns and the exits and everything have been better over the last couple of years. Who knows if that persists, but it's definitely different. You're on to the right thing. It used to be: if you have something good, do not sell it. The world's not going to change that fast where you're going to get obsoleted if you're winning the market. You're going to be there. Now, it's kind of like, do you know how many robot models we saw, and then all of a sudden Astro, oh, Astro's better at robotics than all those guys?",
+     "sentences": [
+      {
+       "start": 2283,
+       "text": "Yes, I think that's a good characterization of it."
+      },
+      {
+       "start": 2283,
+       "text": "The challenge is that fields that are extremely interesting today and"
+      },
+      {
+       "start": 2299,
+       "text": "generated a ton of customers and cash do feel like they can disappear rather quickly."
+      },
+      {
+       "start": 2307,
+       "text": "What's happened so far, though, is that the entrepreneurs seem to recognize if they're one of those, and M&A is way, way up, and they can pull off a merger and merge themselves"
+      },
+      {
+       "start": 2323,
+       "text": "into an entity that can get them across the board."
+      },
+      {
+       "start": 2323,
+       "text": "That's been the dynamic."
+      },
+      {
+       "start": 2323,
+       "text": "Even when it's going away, like with the SaaSpocalypse, there's a little bit"
+      },
+      {
+       "start": 2339,
+       "text": "longer runway than is perceived."
+      },
+      {
+       "start": 2339,
+       "text": "So I think in general the investing returns and the exits and everything have been better over the last couple of years."
+      },
+      {
+       "start": 2353,
+       "text": "Who knows if that persists, but it's definitely different."
+      },
+      {
+       "start": 2353,
+       "text": "You're on to the right thing. It used to be: if you have something good, do not sell it."
+      },
+      {
+       "start": 2363,
+       "text": "The world's not going to change that fast where you're going to get obsoleted if you're winning the market. You're going to be there."
+      },
+      {
+       "start": 2373,
+       "text": "Now, it's kind of like, do you know how many robot models we saw, and then all of a sudden Astro, oh, Astro's better at robotics than all those guys?"
+      }
+     ]
+    },
+    {
+     "start": 2383,
+     "speaker": "마크 안드리슨",
+     "text": "That was a real surprise to us.",
+     "sentences": [
+      {
+       "start": 2383,
+       "text": "That was a real surprise to us."
+      }
+     ]
+    },
+    {
+     "start": 2383,
+     "speaker": "샘 올트먼",
+     "text": "Whoa.",
+     "sentences": [
+      {
+       "start": 2383,
+       "text": "Whoa."
+      }
+     ]
+    },
+    {
+     "start": 2383,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 2383,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 2383,
+     "speaker": "벤 호로위츠",
+     "text": "I mean, that kind of gave us real pause. Now, we hadn't done many of those. We did World Labs, which ended up",
+     "sentences": [
+      {
+       "start": 2383,
+       "text": "I mean, that kind of gave us real pause."
+      },
+      {
+       "start": 2383,
+       "text": "Now, we hadn't done many of those."
+      },
+      {
+       "start": 2383,
+       "text": "We did World Labs, which ended up"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "start": 2397,
+   "title": "로보틱스의 챗GPT 순간은 언제인가",
+   "paragraphs": [
+    {
+     "start": 2397,
+     "speaker": "샘 올트먼",
+     "text": "Selling to AMD. But that was shocking.",
+     "sentences": [
+      {
+       "start": 2397,
+       "text": "Selling to AMD."
+      },
+      {
+       "start": 2397,
+       "text": "But that was shocking."
+      }
+     ]
+    },
+    {
+     "start": 2397,
+     "speaker": "마크 안드리슨",
+     "text": "Let's talk about that. Do you have an idea of what the ChatGPT moment for robotics could be? Do you think we're getting closer to it? What can you say about robotics?",
+     "sentences": [
+      {
+       "start": 2397,
+       "text": "Let's talk about that."
+      },
+      {
+       "start": 2397,
+       "text": "Do you have an idea of what the ChatGPT moment for robotics could be?"
+      },
+      {
+       "start": 2397,
+       "text": "Do you think we're getting closer to it?"
+      },
+      {
+       "start": 2411,
+       "text": "What can you say about robotics?"
+      }
+     ]
+    },
+    {
+     "start": 2411,
+     "speaker": "샘 올트먼",
+     "text": "Look, the Astro robotics capability was a surprise. The next model will be another surprise. People have seen robots do crazy things, like these amazing Boston Dynamics videos. One of the things that made the ChatGPT moment work was that people could actually interact with it, and they trusted that it was real and not some sort of faked or very carefully, tightly scripted demo. I think the robotics demo that feels ChatGPT-like will be that somehow you can give a task to a robot and watch it happen. It may not have to happen in person. Maybe you can do it over a live stream, but I think it's going to have to feel impressive and interactive and real, because we've been kind of desensitized to robots dancing or whatever.",
+     "sentences": [
+      {
+       "start": 2411,
+       "text": "Look, the Astro robotics capability was a surprise."
+      },
+      {
+       "start": 2411,
+       "text": "The next model will be another surprise."
+      },
+      {
+       "start": 2423,
+       "text": "People have seen robots do crazy things, like these amazing Boston Dynamics videos."
+      },
+      {
+       "start": 2423,
+       "text": "One of the things that made the ChatGPT moment work was that people could actually interact with it, and they trusted that it was real and not some sort of faked or very carefully, tightly scripted demo."
+      },
+      {
+       "start": 2438,
+       "text": "I think the robotics demo that feels ChatGPT-like will be that somehow you can give a task to a robot and watch it happen."
+      },
+      {
+       "start": 2438,
+       "text": "It may not have to happen in person."
+      },
+      {
+       "start": 2438,
+       "text": "Maybe you can do it over a live stream, but I think it's going to have to feel impressive and interactive and real,"
+      },
+      {
+       "start": 2457,
+       "text": "because we've been kind of desensitized to robots dancing or whatever."
+      }
+     ]
+    },
+    {
+     "start": 2457,
+     "speaker": "마크 안드리슨",
+     "text": "Yeah. In terms of managing the psychology of it all, given the unpredictability of it, given the panic that people are going to try to instill, and it seems like it's only going to be",
+     "sentences": [
+      {
+       "start": 2457,
+       "text": "Yeah."
+      },
+      {
+       "start": 2457,
+       "text": "In terms of managing the psychology of it all, given the unpredictability of it, given the panic that people are going to try to instill, and it seems like it's only going to be"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "start": 2471,
+   "title": "불확실성 속에서 심리 관리하기",
+   "paragraphs": [
+    {
+     "start": 2471,
+     "speaker": "마크 안드리슨",
+     "text": "We both worked with the same coach, Joe Hudson. How do you think about the psychology of managing uncertainty and not panicking, for yourself or for your company? Ben, of course, has the book on it, The Hard Thing About Hard Things.",
+     "sentences": [
+      {
+       "start": 2471,
+       "text": "We both worked with the same coach, Joe Hudson."
+      },
+      {
+       "start": 2471,
+       "text": "How do you think about the psychology of managing uncertainty and not panicking, for yourself or for your company?"
+      },
+      {
+       "start": 2471,
+       "text": "Ben, of course, has the book on it, The Hard Thing About Hard Things."
+      }
+     ]
+    },
+    {
+     "start": 2487,
+     "speaker": "샘 올트먼",
+     "text": "One thing is we try to stay reasonably pragmatic centrists. I think if you are on any of the extremes here, it's easy to go crazy or do some damage. Also, if you oscillate too wildly, I think that's hard as well. One of the people I'm closest to said at one point, \"Hey, this is going well. I've observed a lot of people working in AI companies. The thing you need to succeed is you just need to not go crazy. Most people that work on AI seem to go crazy. So just don't do that one thing.\" I kind of laughed at the time, but now, having watched more AI companies and more of the industry, I think it's actually more important advice than it seems. It's not so easy to do, because it is incredibly stressful.",
+     "sentences": [
+      {
+       "start": 2487,
+       "text": "One thing is we try to stay reasonably pragmatic centrists."
+      },
+      {
+       "start": 2487,
+       "text": "I think if you are on any of the extremes here, it's easy to go crazy or do some damage."
+      },
+      {
+       "start": 2498,
+       "text": "Also, if you oscillate too wildly, I think that's hard as well."
+      },
+      {
+       "start": 2498,
+       "text": "One of the people I'm closest to said at one point, \"Hey, this is going well. I've observed a lot of people working in AI companies."
+      },
+      {
+       "start": 2514,
+       "text": "The thing you need to succeed is you just need to not go crazy."
+      },
+      {
+       "start": 2523,
+       "text": "Most people that work on AI seem to go crazy."
+      },
+      {
+       "start": 2523,
+       "text": "So just don't do that one thing.\""
+      },
+      {
+       "start": 2523,
+       "text": "I kind of laughed at the time, but now, having watched more AI companies and more of the industry, I think it's actually more important advice than it seems."
+      },
+      {
+       "start": 2538,
+       "text": "It's not so easy to do, because it is incredibly stressful."
+      }
+     ]
+    },
+    {
+     "start": 2545,
+     "speaker": "벤 호로위츠",
+     "text": "How do you keep people from going crazy?",
+     "sentences": [
+      {
+       "start": 2545,
+       "text": "How do you keep people from going crazy?"
+      }
+     ]
+    },
+    {
+     "start": 2545,
+     "speaker": "샘 올트먼",
+     "text": "I think even the way that we talk about what we're doing and why, and how we plan to adjust at different levels of capability, matters. Rather than just saying, \"This is going to be the scariest thing in the world, and so we have to do X or do Y or some extreme thing,\" I think even that's",
+     "sentences": [
+      {
+       "start": 2545,
+       "text": "I think even the way that we talk about what we're doing and why, and how we plan to adjust at different levels of capability, matters."
+      },
+      {
+       "start": 2560,
+       "text": "Rather than just saying, \"This is going to be the scariest thing in the world, and so we have to do X or do Y or some extreme thing,\" I think even that's"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "start": 2574,
+   "title": "미국의 낮은 AI 호감도와 메시지 문제",
+   "paragraphs": [
+    {
+     "start": 2574,
+     "speaker": "마크 안드리슨",
+     "text": "Then there's the macro version of that question, which is AI sentiment, something we've talked about all of us offline together. The US is uniquely low on AI sentiment relative to China and other countries. Here are my thoughts on why that might be and, more importantly, what can we do to help there?",
+     "sentences": [
+      {
+       "start": 2574,
+       "text": "Then there's the macro version of that question, which is AI sentiment, something we've talked about all of us offline together."
+      },
+      {
+       "start": 2574,
+       "text": "The US is uniquely low on AI sentiment relative to China and other countries."
+      },
+      {
+       "start": 2588,
+       "text": "Here are my thoughts on why that might be and, more importantly, what can we do to help there?"
+      }
+     ]
+    },
+    {
+     "start": 2588,
+     "speaker": "샘 올트먼",
+     "text": "I saw this chart. I haven't verified that it's true at all, but it was basically, on one axis, the wealth of a country, and on the other, where it was on the individualist versus collectivist axis. The richer you are and the more individualistic you are, the less you like AI, as you rank all the different countries. That struck me as interesting and believable.",
+     "sentences": [
+      {
+       "start": 2588,
+       "text": "I saw this chart."
+      },
+      {
+       "start": 2600,
+       "text": "I haven't verified that it's true at all, but it was basically, on one axis, the wealth of a country, and on the other, where it was on the individualist versus collectivist axis."
+      },
+      {
+       "start": 2612,
+       "text": "The richer you are and the more individualistic you are, the less you like AI, as you rank all the different countries."
+      },
+      {
+       "start": 2619,
+       "text": "That struck me as interesting and believable."
+      }
+     ]
+    },
+    {
+     "start": 2619,
+     "speaker": "마크 안드리슨",
+     "text": "Is it a perfect thing? Because I sometimes feel the US is a weird anomaly.",
+     "sentences": [
+      {
+       "start": 2619,
+       "text": "Is it a perfect thing? Because I sometimes feel the US is a weird anomaly."
+      }
+     ]
+    },
+    {
+     "start": 2631,
+     "speaker": "샘 올트먼",
+     "text": "It was not a perfect correlation. And again, it could have been one of these random things where people just put their guesses of things on it.",
+     "sentences": [
+      {
+       "start": 2631,
+       "text": "It was not a perfect correlation."
+      },
+      {
+       "start": 2631,
+       "text": "And again, it could have been one of these random things where people just put their guesses of things on it."
+      }
+     ]
+    },
+    {
+     "start": 2636,
+     "speaker": "벤 호로위츠",
+     "text": "Yeah.",
+     "sentences": [
+      {
+       "start": 2636,
+       "text": "Yeah."
+      }
+     ]
+    },
+    {
+     "start": 2636,
+     "speaker": "샘 올트먼",
+     "text": "But I think that people in the US feel like they have a lot to lose to AI, relative to people in maybe poorer countries, where they have much more to gain. If you don't have freedom and you don't have wealth, then AI probably sounds very good.",
+     "sentences": [
+      {
+       "start": 2636,
+       "text": "But I think that people in the US feel like they have a lot to lose to AI, relative to people in maybe poorer countries, where they have much more to gain."
+      },
+      {
+       "start": 2650,
+       "text": "If you don't have freedom and you don't have wealth, then AI probably sounds very good."
+      }
+     ]
+    },
+    {
+     "start": 2657,
+     "speaker": "마크 안드리슨",
+     "text": "Even if you're like, \"Hey, I can't afford access to any medical care whatsoever,\" I'll take it. That sounds good.",
+     "sentences": [
+      {
+       "start": 2657,
+       "text": "Even if you're like, \"Hey, I can't afford access to any medical care whatsoever,\" I'll take it. That sounds good."
+      }
+     ]
+    },
+    {
+     "start": 2657,
+     "speaker": "벤 호로위츠",
+     "text": "By the way, that's most countries. One of the things we worked a lot with was Mexico, and they spend 2.5% of GDP on healthcare, and their GDP is a quarter of ours. So they're at 1/40th the spend that we do. They have universal healthcare, which we would consider no healthcare. And they're working on an AI doctor now, and that's like a miracle.",
+     "sentences": [
+      {
+       "start": 2657,
+       "text": "By the way, that's most countries."
+      },
+      {
+       "start": 2672,
+       "text": "One of the things we worked a lot with was Mexico, and they spend 2.5% of GDP on healthcare, and their GDP is a quarter of ours."
+      },
+      {
+       "start": 2672,
+       "text": "So they're at 1/40th the spend that we do."
+      },
+      {
+       "start": 2672,
+       "text": "They have universal healthcare, which we would consider no healthcare."
+      },
+      {
+       "start": 2685,
+       "text": "And they're working on an AI doctor now, and that's like a miracle."
+      }
+     ]
+    },
+    {
+     "start": 2693,
+     "speaker": "샘 올트먼",
+     "text": "It is a miracle. Another version of this for the US is, I think the fundamental sales pitch from the AI industry has been something like: we will give you material wealth in exchange for your freedom and agency and ability to author the future. American people are already pretty rich on the whole, but they really love their freedom and their ability to self-determine the future. So when the implication from the AI companies is that you can be a happy pet, that sounds horrible to me. I think that sounds horrible to most Americans.",
+     "sentences": [
+      {
+       "start": 2693,
+       "text": "It is a miracle."
+      },
+      {
+       "start": 2693,
+       "text": "Another version of this for the US is, I think the fundamental sales pitch from the AI industry has been something like: we will give you material wealth in exchange for your freedom and agency and ability to author the future."
+      },
+      {
+       "start": 2712,
+       "text": "American people are already pretty rich on the whole, but they really love their freedom and their ability to self-determine the future."
+      },
+      {
+       "start": 2720,
+       "text": "So when the implication from the AI companies is that you can be a happy pet, that sounds horrible to me."
+      },
+      {
+       "start": 2720,
+       "text": "I think that sounds horrible to most Americans."
+      }
+     ]
+    },
+    {
+     "start": 2735,
+     "speaker": "마크 안드리슨",
+     "text": "Bad messaging. Well, and bad direction, I think.",
+     "sentences": [
+      {
+       "start": 2735,
+       "text": "Bad messaging."
+      },
+      {
+       "start": 2735,
+       "text": "Well, and bad direction, I think."
+      }
+     ]
+    },
+    {
+     "start": 2735,
+     "speaker": "샘 올트먼",
+     "text": "I was going to say, it's not just messaging. It is a bad direction to push things in. So I think the more that we can show people a world where people will be able to use all the AI they need to go actually contribute and create value and live in a positive-sum society, but one where people are still able to push it in big directions with their own work, I like to think that would make people feel better about it.",
+     "sentences": [
+      {
+       "start": 2735,
+       "text": "I was going to say, it's not just messaging."
+      },
+      {
+       "start": 2735,
+       "text": "It is a bad direction to push things in."
+      },
+      {
+       "start": 2742,
+       "text": "So I think the more that we can show people a world where people will be able to use all the AI they need to go actually contribute and create value and live in a positive-sum society, but one where people are still able to push it in big directions with their own work, I like to think that would make people feel better about it."
+      }
+     ]
+    },
+    {
+     "start": 2771,
+     "speaker": "마크 안드리슨",
+     "text": "I think it's a good place to wrap. Thank you.",
+     "sentences": [
+      {
+       "start": 2771,
+       "text": "I think it's a good place to wrap."
+      },
+      {
+       "start": 2771,
+       "text": "Thank you."
+      }
+     ]
+    },
+    {
+     "start": 2771,
+     "speaker": "샘 올트먼",
+     "text": "Yeah, thank you.",
+     "sentences": [
+      {
+       "start": 2771,
+       "text": "Yeah, thank you."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 53804,
+  "output_tokens": 21607,
+  "calls": 19,
+  "usd": 0.324
+ }
+}
