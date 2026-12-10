@@ -46,6 +46,9 @@ a { color: inherit; text-decoration: none; }
 .seg button { min-height: 36px; font-size: 14px; color: var(--g2); text-align: left; }
 .seg button:hover { color: var(--w); }
 .seg button[aria-pressed="true"] { color: var(--w); font-weight: 700; box-shadow: inset 0 -2px 0 var(--w); }
+.seg button .c { font: 500 12px var(--num); margin-left: 6px; opacity: .7; }
+.cats { border-top: 1px solid #2a2a2a; padding-top: 10px; }
+.cats:empty { display: none; }
 .toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; font-size: 14px; color: var(--g2); cursor: pointer; width: fit-content; }
 .toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--w); }
 .railfoot { margin-top: auto; display: grid; gap: 12px; }
@@ -136,6 +139,7 @@ a { color: inherit; text-decoration: none; }
     <a class="mark" href="./" aria-label="롱폼 피드">LONG<br>FORM</a>
     <div class="tabs"><h1 class="cur">저장함<span class="n" id="n-saved"></span></h1></div>
     <div class="seg" role="group" aria-label="고르기" id="seg"></div>
+    <div class="seg cats" role="group" aria-label="카테고리" id="cats"></div>
     <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> 안 본 것만</label>
     <a class="flink" href="focus.html" id="focus-link">집중 기록 <span id="focus-today"></span></a>
     <div class="railfoot">
@@ -154,7 +158,7 @@ a { color: inherit; text-decoration: none; }
   </div>
 </div>
 
-<script id="feed-data" type="application/json">{"builtAt": "2026-12-10T13:04:40+00:00", "saved": [{"id": "f-D4266zN_U", "title": "Mr. Amodei, tear down this wall", "channel": "Dwarkesh Patel", "published": "2026-12-02T19:25:15+00:00", "desc": "", "views": null, "addedAt": "2026-12-03T07:56:48+00:00", "why": ""}, {"id": "1NHPDzpfR6Y", "title": "Recursive self-improvement has started", "channel": "Dwarkesh Patel", "published": "2026-11-13T18:37:05+00:00", "desc": "", "views": null, "addedAt": "2026-12-04T03:40:47+00:00", "why": ""}, {"id": "-c2zvob2TN0", "title": "Elon Musk on God, AI and the Future of Humanity", "channel": "Tablet Magazine", "published": "", "desc": "", "views": null, "addedAt": "2026-12-05T10:16:47.033Z", "why": ""}, {"id": "ivoLGbfgwlc", "title": "This 1994 essay foreshadowed the math conversation today, with Toby Hendy  | 3b1b Podcast", "channel": "Grant Sanderson", "published": "", "desc": "", "views": null, "addedAt": "2026-12-06T08:36:35.338Z", "why": ""}, {"id": "woUuAHLkM7g", "title": "EP 124. 2027년, 정말 올까? Full RSI 난상토론", "channel": "AI Frontier Korea (노정석)", "published": "", "desc": "", "views": null, "addedAt": "2026-12-06T11:48:12.957Z", "why": ""}, {"id": "oXqDllZfe5g", "title": "Sam Altman on Why The Future is Getting Harder to Predict", "channel": "a16z", "published": "", "desc": "", "views": null, "addedAt": "2026-12-07T08:42:25.209Z", "why": ""}, {"id": "art-e39b21d357", "kind": "article", "url": "https://www.threads.com/share/BA8LUYYgZ9", "title": "https://www.threads.com/share/BA8LUYYgZ9", "channel": "threads.com", "author": "", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T08:22:30.882Z", "why": ""}, {"id": "G7MF3xXwti8", "title": "Demis Hassabis in Conversation with MIT President Sally Kornbluth (December, 2026)", "channel": "McGovern Institute", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T11:09:16.160Z", "why": ""}, {"id": "oeSZJT2WISo", "title": "Bill Ackman’s Guide to Risk & Success | The Founder Mindset", "channel": "Harvard Business School", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T12:34:22.015Z", "why": ""}, {"id": "TyXdoxxVgYU", "title": "", "channel": "", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T12:35:04.429Z", "why": ""}, {"id": "o7e101wLm5c", "title": "Academia or Industry? How to Choose Your Path in the Age of AI", "channel": "Arda HK", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T13:02:23.688Z", "why": ""}], "transcripts": ["-c2zvob2TN0", "1NHPDzpfR6Y", "G7MF3xXwti8", "TyXdoxxVgYU", "f-D4266zN_U", "ivoLGbfgwlc", "o7e101wLm5c", "oXqDllZfe5g", "oeSZJT2WISo", "uQniZE07bhg", "woUuAHLkM7g"], "articles": [], "notes": ["-c2zvob2TN0", "1NHPDzpfR6Y", "oXqDllZfe5g"]}</script>
+<script id="feed-data" type="application/json">{"builtAt": "2026-12-10T13:29:41+00:00", "saved": [{"id": "f-D4266zN_U", "title": "Mr. Amodei, tear down this wall", "channel": "Dwarkesh Patel", "published": "2026-12-02T19:25:15+00:00", "desc": "", "views": null, "addedAt": "2026-12-03T07:56:48+00:00", "why": "", "category": "", "keyTopics": []}, {"id": "1NHPDzpfR6Y", "title": "Recursive self-improvement has started", "channel": "Dwarkesh Patel", "published": "2026-11-13T18:37:05+00:00", "desc": "", "views": null, "addedAt": "2026-12-04T03:40:47+00:00", "why": "", "category": "", "keyTopics": []}, {"id": "-c2zvob2TN0", "title": "Elon Musk on God, AI and the Future of Humanity", "channel": "Tablet Magazine", "published": "", "desc": "", "views": null, "addedAt": "2026-12-05T10:16:47.033Z", "why": "", "category": "", "keyTopics": []}, {"id": "ivoLGbfgwlc", "title": "This 1994 essay foreshadowed the math conversation today, with Toby Hendy  | 3b1b Podcast", "channel": "Grant Sanderson", "published": "", "desc": "", "views": null, "addedAt": "2026-12-06T08:36:35.338Z", "why": "", "category": "", "keyTopics": []}, {"id": "woUuAHLkM7g", "title": "EP 124. 2027년, 정말 올까? Full RSI 난상토론", "channel": "AI Frontier Korea (노정석)", "published": "", "desc": "", "views": null, "addedAt": "2026-12-06T11:48:12.957Z", "why": "", "category": "", "keyTopics": []}, {"id": "oXqDllZfe5g", "title": "Sam Altman on Why The Future is Getting Harder to Predict", "channel": "a16z", "published": "", "desc": "", "views": null, "addedAt": "2026-12-07T08:42:25.209Z", "why": "", "category": "", "keyTopics": []}, {"id": "art-e39b21d357", "kind": "article", "url": "https://www.threads.com/share/BA8LUYYgZ9", "title": "https://www.threads.com/share/BA8LUYYgZ9", "channel": "threads.com", "author": "", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T08:22:30.882Z", "why": "", "category": "", "keyTopics": []}, {"id": "G7MF3xXwti8", "title": "Demis Hassabis in Conversation with MIT President Sally Kornbluth (December, 2026)", "channel": "McGovern Institute", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T11:09:16.160Z", "why": "", "category": "", "keyTopics": []}, {"id": "oeSZJT2WISo", "title": "Bill Ackman’s Guide to Risk & Success | The Founder Mindset", "channel": "Harvard Business School", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T12:34:22.015Z", "why": "", "category": "", "keyTopics": []}, {"id": "TyXdoxxVgYU", "title": "", "channel": "", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T12:35:04.429Z", "why": "", "category": "", "keyTopics": []}, {"id": "o7e101wLm5c", "title": "Academia or Industry? How to Choose Your Path in the Age of AI", "channel": "Arda HK", "published": "", "desc": "", "views": null, "addedAt": "2026-12-10T13:02:23.688Z", "why": "", "category": "", "keyTopics": []}], "transcripts": ["-c2zvob2TN0", "1NHPDzpfR6Y", "G7MF3xXwti8", "TyXdoxxVgYU", "f-D4266zN_U", "ivoLGbfgwlc", "o7e101wLm5c", "oXqDllZfe5g", "oeSZJT2WISo", "uQniZE07bhg", "woUuAHLkM7g"], "articles": [], "notes": ["-c2zvob2TN0", "1NHPDzpfR6Y", "oXqDllZfe5g"]}</script>
 <script src="auth.js"></script>
 <script>
 (function () {
@@ -200,6 +204,10 @@ a { color: inherit; text-decoration: none; }
   const SAVED_META = Object.fromEntries((DATA.saved || []).map(v => [v.id, v]));
   let saved = (DATA.saved || []).slice();
   let savedFilter = store.get("feed.savedFilter", "all");
+  // 카테고리: 대본·본문을 만들 때 AI가 고른 1순위 핵심 주제의 칸 (classify.py). "" = 전부, "-" = 아직 분류 전
+  let catFilter = store.get("feed.catFilter", "");
+  const UNSORTED = "-";
+  const catOf = v => v.category || UNSORTED;
   const unwatchedBox = document.getElementById("unwatched");
   unwatchedBox.checked = !!store.get("feed.unwatchedOnly", false);
 
@@ -217,6 +225,7 @@ a { color: inherit; text-decoration: none; }
   };
   // 고르기 버튼: 영상·글, 그리고 영상에 대본이 있는지
   const seg = document.getElementById("seg");
+  const cats = document.getElementById("cats");
   [["all", "전체"], ["video", "영상"], ["article", "글"], ["todo", "대본 전"], ["doc", "대본 있음"]].forEach(([k, label]) => seg.append(el("button", { type: "button", id: "s-" + k, "data-s": k }, label)));
   document.getElementById("built").textContent = "갱신 " + kst(DATA.builtAt).toISOString().slice(5, 16).replace("-", ".").replace("T", " ");
 
@@ -239,7 +248,9 @@ a { color: inherit; text-decoration: none; }
     seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === savedFilter)));
     // 저장한 날 순서 (최근이 위)
     const pool = saved.slice().sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || ""));
+    drawCats(pool);
     const keep = v => {
+      if (catFilter && catOf(v) !== catFilter) return false;
       if (savedFilter === "all") return true;
       if (savedFilter === "article") return isArt(v);
       if (isArt(v)) return false;
@@ -247,9 +258,28 @@ a { color: inherit; text-decoration: none; }
     };
     const vids = pool.filter(v => (VID.test(v.id) || AID.test(v.id)) && keep(v) && !(unwatchedBox.checked && watched.has(v.id)));
     const list = document.getElementById("list");
-    if (!vids.length) list.replaceChildren(el("p", { class: "empty" }, savedFilter === "article" ? "글이 없습니다. ＋에 글 주소를 넣어 보세요." : "영상이 없습니다."));
+    if (!vids.length) list.replaceChildren(el("p", { class: "empty" }, catFilter ? "이 카테고리에 맞는 것이 없습니다." : savedFilter === "article" ? "글이 없습니다. ＋에 글 주소를 넣어 보세요." : "영상이 없습니다."));
     else list.replaceChildren(...vids.map(row));
   }
+
+  // 카테고리 버튼: 저장함에 있는 카테고리만, 많은 순서로 (기타·분류 전은 끝에). 하나도 분류되지 않았으면 숨긴다
+  function drawCats(pool) {
+    const n = {};
+    pool.forEach(v => { const c = catOf(v); n[c] = (n[c] || 0) + 1; });
+    const keys = Object.keys(n).sort((a, b) => ((a === "기타") - (b === "기타")) || ((a === UNSORTED) - (b === UNSORTED)) || (n[b] - n[a]) || a.localeCompare(b));
+    if (catFilter && !n[catFilter]) { catFilter = ""; store.set("feed.catFilter", ""); }
+    if (keys.every(k => k === UNSORTED)) { cats.replaceChildren(); return; }
+    const btn = (k, label, count) => {
+      const b = el("button", { type: "button", "data-c": k, "aria-pressed": String(k === catFilter) }, label);
+      if (count != null) b.append(el("span", { class: "c" }, String(count)));
+      return b;
+    };
+    cats.replaceChildren(btn("", "모든 카테고리"), ...keys.map(k => btn(k, k === UNSORTED ? "분류 전" : k, n[k])));
+  }
+  cats.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    catFilter = b.dataset.c; store.set("feed.catFilter", catFilter); render();
+  });
 
   // ⋯ 메뉴는 한 번에 하나만 열린다. 바깥을 누르거나 Esc로 닫는다.
   let openMenu = null;
@@ -268,7 +298,7 @@ a { color: inherit; text-decoration: none; }
     const art = isArt(v);
     const lnk = el("a", { class: "lnk", href: art ? "watch.html?a=" + v.id : "watch.html?v=" + v.id });
     lnk.append(el("span", { class: "ttl" }, v.title),
-      el("span", { class: "ch" }, [v.channel || "", when ? dayKey(when).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
+      el("span", { class: "ch" }, [v.category || "", v.channel || "", when ? dayKey(when).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
     if (v.why) lnk.append(el("span", { class: "why" }, v.why));
     lnk.addEventListener("click", () => { watched.add(v.id); store.set("feed.watched", [...watched]); });
     const fls = el("span", { class: "fls" });
