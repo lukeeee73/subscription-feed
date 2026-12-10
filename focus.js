@@ -147,5 +147,9 @@
     return { ms: x.ms, n: x.n, streak };
   }
 
+  // 타이머가 도는 동안, 이 사이트의 어느 페이지(피드·집중 기록·영상·글)든 화면에 보이면 '여기 있음'을 남긴다.
+  // 영상 화면은 숨겨졌다 돌아올 때 이것을 보고, 그사이 우리 다른 페이지에 있었으면 '딴 데'로 세지 않는다.
+  setInterval(() => { if (!document.hidden && ls.get(KEY, null)) ls.set("focus.alive", Date.now()); }, 1000);
+
   window.Focus = { KEY, SKEY, get, save, clear, elapsed, start, togglePause, addLeave, record, removeSession, sessions, stats, stretches, daily, today, mmss, kstDay, kstHour, mean, median };
 })();

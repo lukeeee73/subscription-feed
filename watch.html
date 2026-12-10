@@ -493,7 +493,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   let tDirty = false;
   function withDraft(t) {
     const d = store.get(tDraftKey, null);
-    if (t && d && d.createdAt === t.createdAt && d.T) { tDirty = true; return d.T; }
+    if (t && d && d.createdAt === t.createdAt && d.T) { tDirty = true; dirty = true; return d.T; }
     if (d) store.del(tDraftKey);
     return t;
   }
@@ -653,7 +653,10 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   // 끝내기: 집중이면 기록에 남기고 요약을 보여 준다
   function finishTimer(endedBy) {
     const t = timer; if (!t) return;
-    const s = F.record(t, endedBy);
+    // 같은 타이머를 연 다른 탭이 이미 끝냈으면 두 번 기록하지 않는다
+    const live = F.get();
+    if (!live || live.startedAt !== t.startedAt) { timer = live; drawTimer(); renderTpop(); return; }
+    const s = F.record(live, endedBy);
     timer = null; F.clear(); drawTimer(); renderTpop();
     if (t.mode !== "focus") {
       const m = store.get("focus.last", 25);
@@ -776,7 +779,9 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   setInterval(() => {
     if (!timer) return;
     const e = elapsed(), goal = timer.goalMs;
-    if (goal && e >= goal && timer.runFrom) {
+    // 다른 탭·앱에 가 있는 동안은 판정을 미룬다: 나가 있던 시간은 돌아온 뒤에야 집중에서 빠지므로, 지금 재면 목표에 닿은 것처럼 보인다
+    const awayNow = timer.mode === "focus" && (leftAt || document.hidden);
+    if (goal && e >= goal && timer.runFrom && !awayNow) {
       if (timer.mode === "break") { beep(); finishTimer("goal"); return; }
       if (!timer.reached) {
         timer.reached = true; saveTimer(); beep();
@@ -875,6 +880,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       const sp = el("div", { class: "speakers" });
       (T.speakers || []).forEach(s => {
         const b = owner ? el("button", { type: "button", class: "spk", title: "이 화자의 이름 고치기 (대본 전체)" }, s.name) : el("b", {}, s.name);
+        b.style.color = speakerColor(s.name);
         if (owner) b.addEventListener("click", e => { e.stopPropagation(); renameSpeakerAsk(s.name); });
         const it = el("span"); it.append(b, s.role ? " " + s.role : ""); sp.append(it);
       });
@@ -1139,7 +1145,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   // 본문은 GitHub 서버(article.yml → fetch_article.py)가 원문 페이지를 받아 글만 골라 articles/ID.json에 커밋한다.
   // 사이트가 막거나(로그인·유료 글) 글을 못 찾으면, 원문에서 복사한 글을 붙여 넣어 직접 만든다.
   function renderArticleMissing(state) {
-    main.replaceChildren();
+    main.replaceChildren(); drawProgress();
     const box = el("div", { class: "notice" });
     const u = articleUrl();
     if (!owner) box.append(el("p", {}, "아직 본문이 없습니다."));

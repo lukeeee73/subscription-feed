@@ -324,8 +324,10 @@ details.tbl td.n { font-family: var(--num); text-align: right; }
       const when = el("div", { class: "when" }); when.append(el("b", {}, k.slice(5).replace("-", ".") + " " + DAYS[new Date(k + "T00:00:00+09:00").getDay()]), h + ":" + mm);
       const body = el("div", { class: "body" });
       const ttl = el("div", { class: "ttl" });
-      if (x.page && x.page.href) { const a = el("a", { href: x.page.href.replace(/^.*\/(watch\.html\?.*)$/, "$1") }, x.page.title || "(제목 없음)"); ttl.append(a); }
-      else ttl.append(x.page && x.page.title || "");
+      // 링크는 우리 영상·글 화면 주소일 때만 건다 (가져온 파일의 주소를 그대로 믿지 않는다)
+      const href = x.page && typeof x.page.href === "string" && (x.page.href.match(/watch\.html\?[va]=[\w-]+$/) || [])[0];
+      if (href) ttl.append(el("a", { href }, String(x.page.title || "(제목 없음)")));
+      else ttl.append(String(x.page && x.page.title || ""));
       if (x.goal) ttl.append(el("span", { class: "meta" }, " · " + x.goal));
       const line = el("div", { class: "line" });
       line.style.width = (100 * Math.max(x.focusMs, x.goalMs || 0) / max).toFixed(1) + "%";
