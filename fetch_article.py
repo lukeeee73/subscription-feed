@@ -166,6 +166,9 @@ def main():
            "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
            "source": {"via": "web", "extractor": "trafilatura " + trafilatura.__version__},
            "speakers": [], "topics": art["topics"]}
+    # 피드 저장함에서 묶어 보기 위한 핵심 주제·카테고리 (위키로는 보내지 않는다). 실패해도 본문은 저장한다
+    from classify import label
+    label(out)
     os.makedirs(os.path.join(ROOT, "articles"), exist_ok=True)
     with open(os.path.join(ROOT, "articles", aid + ".json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)

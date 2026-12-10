@@ -70,8 +70,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: captions
-      - name: 패키지 설치
-        if: needs.captions.outputs.ok == 'true'
+      - name: 패키지 설치 (Gemini 길에서도 카테고리는 Claude가 붙인다)
         run: pip install anthropic==2.16.0
       - name: 자막 → Claude로 주제 나누기 · 한국어 전문 (자막이 없으면 Gemini가 영상을 듣기)
         env:
