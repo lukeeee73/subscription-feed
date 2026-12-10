@@ -16,6 +16,8 @@ B. 자막 파일이 없을 때 (노트북이 꺼져 있거나 자막이 없는 �
 
 두 길 모두 요약하지 않는다. 군말·말 더듬기·반복만 걷어 내고, 문장마다 시작 시간을 붙인다
 (재생 중인 문장을 굵게 표시하는 데 쓴다). 원래 한국어로 말한 영상은 번역하지 않고 다듬기만 한다.
+A에서 자막이 영어면 번역하지 않고 영어 그대로 다듬는다 (영어로 읽고, 모르는 대목은 기기 번역으로 본다).
+화자 이름과 주제 제목은 한국어로 둔다. 결과의 textLanguage가 본문 언어다 (en 또는 ko).
 
 환경 변수
   ANTHROPIC_API_KEY   A에 필수
@@ -476,19 +478,45 @@ Speakers and paragraphs
 Lines under "Context" are only there so you know what was just said. Do not render them."""
 
 
-def render_part(meta, speakers, topic_title, context, part):
+# 영어 자막: 번역하지 않고 영어 그대로 다듬는다. '>>'는 자동 자막이 화자가 바뀌는 곳에 찍는 표시다
+# (exp1에서 Sonnet이 이걸 알려 주면 화자 전환을 거의 다 잡았다).
+ENGLISH_SYSTEM = """You turn one part of an English YouTube auto-caption transcript into a clean, complete English transcript that a reader can read comfortably instead of watching.
+
+Content
+- This is a full transcript, not a summary. Keep every point, claim, example, number, name, joke and caveat, in the speaker's own words and order.
+- Remove only fillers and hesitations (um, uh, like, you know, I mean, sort of when used as filler), false starts, stutters, words repeated by accident, and caption noise such as [Music], [Laughter], [Applause].
+- Fix broken or misheard caption words from context (names, technical terms, words split or merged by the captioner). Do not otherwise rephrase; keep the speaker's vocabulary and style.
+- Add normal punctuation and capitalisation. Split long spoken run-on sentences into readable sentences.
+- Do not translate. The text stays in English.
+
+Speakers and paragraphs
+- Auto-captions do not name the speakers, but '>>' in the source marks the point where the speaker changes. Use every '>>' as a speaker boundary and decide from context who it is (questions usually come from the host; a short reply such as 'Yeah.' between two '>>' belongs to the other person). If the lines contain no '>>', decide from context alone. speaker must be exactly one of the names given.
+- Start a new paragraph whenever the speaker changes, and otherwise every 2–5 sentences at a natural break.
+- Give each paragraph as a list of sentences. A sentence is one English sentence as a reader would punctuate it.
+- start: for each sentence, the integer in square brackets of the source line where that sentence's content begins. Starts never go backwards. Several sentences may share one start when they come from the same line.
+
+Lines under "Context" are only there so you know what was just said. Do not render them."""
+
+
+def text_language(source):
+    """대본 본문의 언어. 영어 자막이면 영어로 다듬고, 그 밖에는 한국어로 옮긴다."""
+    return "en" if str(source.get("language", "")).lower().startswith("en") else "ko"
+
+
+def render_part(meta, speakers, topic_title, context, part, system=None):
     names = ", ".join(f"{s['name']} ({s['role']})" for s in speakers) or "(unknown)"
     user = (f"Video: {meta['title']} — {meta['channel']}\nSpeakers: {names}\nCurrent topic: {topic_title}\n\n"
             f"Context (do not render):\n{render_lines(context) or '(start of video)'}\n\n"
             f"Render these lines:\n{render_lines(part)}")
-    out = ask(TRANSLATE_SYSTEM, user, TRANSLATE_SCHEMA, TRANSLATE_EFFORT, 32000)
+    system = system or TRANSLATE_SYSTEM   # experiment.py가 TRANSLATE_SYSTEM을 바꿔 끼우므로 부를 때 읽는다
+    out = ask(system, user, TRANSLATE_SCHEMA, TRANSLATE_EFFORT, 32000)
     if out is None:
         if len(part) < 2:
             raise RuntimeError("한 줄도 번역 응답에 담기지 않습니다.")
         mid = len(part) // 2
         print(f"  {fmt(part[0][0])} 구간이 길어 둘로 나눠 다시 보냅니다")
-        return (render_part(meta, speakers, topic_title, context, part[:mid]) +
-                render_part(meta, speakers, topic_title, part[max(0, mid - 3):mid], part[mid:]))
+        return (render_part(meta, speakers, topic_title, context, part[:mid], system) +
+                render_part(meta, speakers, topic_title, part[max(0, mid - 3):mid], part[mid:], system))
     valid = {s["name"] for s in speakers}
     default = speakers[0]["name"] if speakers else "화자"
     lo, hi = part[0][0], part[-1][0]
@@ -528,7 +556,9 @@ def render_from_captions(meta, captions):
     lines = to_lines(captions["snippets"])
     if not lines:
         raise SystemExit("자막 파일이 비어 있습니다.")
-    print(f"{CLAUDE_MODEL}로 주제 나누기 → 한국어 전문 (자막 {len(lines)}줄)")
+    english = text_language(captions.get("source", {})) == "en"
+    system = ENGLISH_SYSTEM if english else None
+    print(f"{CLAUDE_MODEL}로 주제 나누기 → {'영어 다듬기' if english else '한국어 전문'} (자막 {len(lines)}줄)")
     speakers, topics = claude_segment(meta, lines)
     print(f"화자 {len(speakers)}명, 주제 {len(topics)}개")
 
@@ -543,7 +573,7 @@ def render_from_captions(meta, captions):
 
     results = {}
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
-        futs = {pool.submit(render_part, meta, speakers, topics[i]["title"], ctx, part): (i, k)
+        futs = {pool.submit(render_part, meta, speakers, topics[i]["title"], ctx, part, system): (i, k)
                 for i, k, ctx, part in jobs}
         for f in concurrent.futures.as_completed(futs):
             i, k = futs[f]
@@ -603,6 +633,7 @@ def main():
     if use_captions:
         captions = json.load(open(captions_path, encoding="utf-8"))
         source = captions["source"]
+        lang = text_language(source)
         speakers, topics = render_from_captions(meta, captions)
         model = CLAUDE_MODEL
         price_in, price_out = CLAUDE_PRICES.get(CLAUDE_MODEL, (0.0, 0.0))
@@ -610,9 +641,10 @@ def main():
     else:
         if captions_path:
             print("자막 파일이 없어 Gemini가 영상을 직접 듣습니다.")
-        lang, paras = render_video(meta, video_id)
+        spoken, paras = render_video(meta, video_id)
         speakers, topics = segment(meta, paras)
-        source = {"language": lang, "languageName": LANG_NAMES.get(lang, lang) + " 음성", "generated": False, "via": "video"}
+        lang = "ko"
+        source = {"language": spoken, "languageName": LANG_NAMES.get(spoken, spoken) + " 음성", "generated": False, "via": "video"}
         model = GEMINI_MODEL
         price_in, price_out = PRICE_IN, PRICE_OUT
     print(f"화자 {len(speakers)}명, 주제 {len(topics)}개, 문단 {sum(len(t['paragraphs']) for t in topics)}개")
@@ -627,6 +659,7 @@ def main():
         "channel": meta["channel"],
         "published": meta["published"],
         "source": source,
+        "textLanguage": lang,   # 본문 언어. 없으면 ko (예전 대본)
         "model": model,
         "createdAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "speakers": speakers,

@@ -1,0 +1,33 @@
+name: 영어 대본 시험 (임시)
+on:
+  push:
+    branches: [claude/project-thread-iojdnr]
+    paths: [.github/workflows/english-test.yml]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install anthropic==2.16.0
+      - name: 대본 만들기
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          TRANSCRIPT_MODEL: claude-sonnet-5-5
+          TRANSCRIPT_OUT: out/oXqDllZfe5g.json
+        run: |
+          git fetch -q --depth=1 origin transcript-compare
+          git show FETCH_HEAD:compare/oXqDllZfe5g/captions.json > caps.json
+          python3 make_transcript.py oXqDllZfe5g caps.json
+      - name: transcript-compare 브랜치에 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q -B transcript-compare FETCH_HEAD
+          mkdir -p experiment/exp3-english && cp out/oXqDllZfe5g.json experiment/exp3-english/
+          git add experiment/ && git commit -qm "영어 대본 시험: oXqDllZfe5g" && git push origin transcript-compare
