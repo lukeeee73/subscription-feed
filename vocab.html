@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>단어장 · 롱폼 피드</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script src="theme.js"></script>
+<style>
+/* 단어장: 피드·집중 기록과 같은 검은 레일 + 흰 면. 단어는 크게, 그 단어가 나온 문장과 출처를 아래에 둔다. */
+:root {
+  --k: #0a0a0a; --w: #ffffff; --g: #5c5c5c; --g2: #a8a8a8; --g3: #7d7d7d; --soft: #c9c9c9; --mark: #e8dfc8;
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --num: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --en: "Space Grotesk", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--w); color: var(--k); font-family: var(--font); font-size: 15px; line-height: 1.6; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--g3); outline-offset: 2px; }
+.mono { font-family: var(--num); font-variant-numeric: tabular-nums; }
+
+.wrap { min-height: 100vh; display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; }
+.rail { flex: 1 1 240px; max-width: 100%; background: var(--k); color: var(--w); padding: 32px 28px; display: flex; flex-direction: column; gap: 24px; --chip-fg: var(--w); --chip-bg: var(--k); }
+.mark { font: 700 44px/0.95 var(--num); letter-spacing: -0.03em; text-decoration: none; width: fit-content; }
+h1 { margin: 0; font-size: 26px; font-weight: 900; line-height: 1.3; }
+h1 .n { font: 500 15px var(--num); color: var(--g2); margin-left: 8px; }
+.seg { display: grid; justify-items: start; }
+.seg button { min-height: 36px; font-size: 14px; color: var(--g2); }
+.seg button:hover { color: var(--w); }
+.seg button[aria-pressed="true"] { color: var(--w); font-weight: 700; box-shadow: inset 0 -2px 0 var(--w); }
+.seg button .c { font: 500 12px var(--num); margin-left: 4px; }
+.railnote { font-size: 13px; color: var(--g2); margin: 0; }
+.toggle { display: flex; gap: 8px; align-items: center; min-height: 36px; font-size: 14px; cursor: pointer; }
+.toggle input { margin: 0; accent-color: var(--w); width: 16px; height: 16px; }
+.railfoot { margin-top: auto; display: grid; gap: 10px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.fa-ic { width: 44px; height: 44px; flex: none; display: inline-grid; place-items: center; border: 2px solid var(--chip-fg); text-decoration: none; }
+.fa-ic:hover { background: var(--chip-fg); color: var(--chip-bg); }
+.sync { font-size: 12px; color: var(--g2); }
+
+.content { flex: 999 1 560px; min-width: 0; padding: 32px 40px 80px; display: grid; gap: 16px; align-content: start; max-width: 960px; }
+.search { width: 100%; min-height: 44px; border: 2px solid var(--k); background: var(--w); padding: 0 12px; font-size: 15px; border-radius: 0; }
+.empty { border: 2px solid var(--k); padding: 18px 20px; display: grid; gap: 8px; }
+.empty p { margin: 0; }
+.empty ol { margin: 0; padding-left: 20px; }
+
+.list { display: grid; border-top: 2px solid var(--k); }
+.item { border-bottom: 1px solid var(--soft); padding: 16px 0 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
+.item.known .word { color: var(--g); text-decoration: line-through; text-decoration-thickness: 2px; }
+.word { margin: 0; font: 700 24px/1.25 var(--en); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.acts { display: flex; gap: 6px; align-items: start; }
+.acts button { min-height: 36px; padding: 0 10px; border: 2px solid var(--k); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.acts button:hover, .acts button[aria-pressed="true"] { background: var(--k); color: var(--w); }
+.acts button.del { border-color: transparent; color: var(--g); }
+.acts button.del:hover { background: none; color: var(--k); text-decoration: underline; }
+.meaning { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; }
+.meaning input { flex: 1; min-width: 0; min-height: 36px; border: 0; border-bottom: 2px dashed var(--soft); background: transparent; padding: 0 2px; font-size: 15px; border-radius: 0; }
+.meaning input:focus { outline: none; border-bottom: 2px solid var(--k); }
+.meaning .m { font-size: 15px; }
+body.quiz .meaning:not(.shown) input, body.quiz .meaning:not(.shown) .m { visibility: hidden; }
+.reveal { display: none; min-height: 36px; padding: 0 10px; font-size: 13px; font-weight: 700; border: 2px dashed var(--g3); color: var(--g); }
+body.quiz .meaning:not(.shown) .reveal { display: inline-block; }
+.sent { grid-column: 1 / -1; margin: 2px 0 0; font-family: var(--en); font-size: 15px; line-height: 1.55; color: var(--g); }
+.sent b { color: var(--k); background: var(--mark); padding: 0 2px; font-weight: 700; }
+.from { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 12px; color: var(--g); }
+.from a { font-weight: 700; color: var(--k); text-underline-offset: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.from .t { font-family: var(--num); }
+
+@media (min-width: 800px) {
+  .rail { position: sticky; top: 0; height: 100vh; max-width: 300px; overflow-y: auto; }
+}
+@media (max-width: 799px) {
+  .rail { gap: 12px; padding: 20px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); padding-top: max(20px, env(safe-area-inset-top, 0px)); }
+  .mark { font-size: 28px; } .mark br { display: none; }
+  .seg { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .railnote { display: none; }
+  .railfoot { margin-top: 0; }
+  .content { padding: 16px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)); }
+  .word { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+:root[data-theme="dark"] {
+  --k: #0d0d0d; --w: #e3e3e3; --g2: #a0a0a0; --g3: #808080;
+  --paper: #171717; --ink: #e3e3e3; --g-paper: #9d9d9d;
+  --chip-fg: var(--ink); --chip-bg: var(--paper);
+  color-scheme: dark;
+}
+[data-theme="dark"] body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+[data-theme="dark"] .content { --k: var(--ink); --w: var(--paper); --g: var(--g-paper); --soft: #3a3a3a; --g3: #8a8a8a; --mark: #4a4436; }
+[data-theme="dark"] h1 { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="rail">
+    <a class="mark" href="./" aria-label="롱폼 피드로">LONG<br>FORM</a>
+    <h1>단어장<span class="n mono" id="count"></span></h1>
+    <div class="seg" role="group" aria-label="고르기" id="seg"></div>
+    <label class="toggle" for="quiz"><input type="checkbox" id="quiz"> 뜻 가리기</label>
+    <p class="railnote">대본에서 단어를 꾹 눌러 고르면 화면 아래 막대에 ‘단어장 +’가 뜹니다. 뜻은 iOS 번역·찾아보기로 보고 한 줄로 적어 두세요.</p>
+    <div class="railfoot">
+      <span class="sync" id="sync"></span>
+      <div class="tools"><a class="fa-ic" href="./" aria-label="피드로" title="피드로"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><button type="button" class="fa-ic" data-theme-btn></button><span id="auth-chip"></span></div>
+    </div>
+  </aside>
+  <main class="content" id="main">
+    <input class="search" id="q" type="search" placeholder="단어·뜻·문장에서 찾기" aria-label="단어장에서 찾기" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div id="list" aria-live="polite"></div>
+  </main>
+</div>
+
+<script src="auth.js"></script>
+<script src="vocab.js"></script>
+<script>
+(function () {
+  const $ = s => document.getElementById(s);
+  const Auth = window.FeedAuth, V = window.Vocab;
+  let token = Auth ? Auth.token() : "", owner = false;
+  function el(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+    e.append(...kids.filter(k => k != null));
+    return e;
+  }
+  const fmt = s => { s = Math.max(0, s | 0); const h = s / 3600 | 0, m = (s % 3600) / 60 | 0, x = s % 60;
+    return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+  const day = iso => { if (!iso) return ""; const d = new Date(new Date(iso).getTime() + 9 * 3600e3); return (d.getUTCMonth() + 1) + "월 " + d.getUTCDate() + "일"; };
+  const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  let filter = store.get("vocab.filter", "learning");
+  const FILTERS = [["learning", "외우는 중"], ["known", "외움"], ["all", "전체"]];
+  $("quiz").checked = store.get("vocab.quiz", false);
+  document.body.classList.toggle("quiz", $("quiz").checked);
+  $("quiz").addEventListener("change", () => { store.set("vocab.quiz", $("quiz").checked); document.body.classList.toggle("quiz", $("quiz").checked); render(); });
+  $("q").addEventListener("input", render);
+
+  // 문장 속의 그 단어를 굵게 (대소문자·굽은 따옴표 무시)
+  function sentence(s, w) {
+    const p = el("p", { class: "sent" });
+    const esc = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]").replace(/ /g, "\\s+");
+    const m = new RegExp(esc, "iu").exec(s || "");
+    if (!m) { p.textContent = s || ""; return p; }
+    p.append(s.slice(0, m.index), el("b", {}, m[0]), s.slice(m.index + m[0].length));
+    return p;
+  }
+  function source(x) {
+    const s = x.src || {};
+    const f = el("div", { class: "from" });
+    if (s.id) {
+      const href = "watch.html?" + (s.kind === "article" ? "a=" : "v=") + encodeURIComponent(s.id) + (s.si != null ? "&s=" + s.si : "");
+      f.append(el("a", { href, title: "그 문장으로 가기" }, s.title || s.id));
+      if (s.kind !== "article" && s.t != null) f.append(el("span", { class: "t" }, fmt(s.t)));
+    }
+    f.append(el("span", {}, day(x.createdAt)));
+    return f;
+  }
+  function item(x) {
+    const li = el("article", { class: "item" + (x.known ? " known" : "") });
+    li.append(el("h2", { class: "word", lang: "en" }, x.text));
+    const acts = el("div", { class: "acts" });
+    if (owner) {
+      const k = el("button", { type: "button", "aria-pressed": String(!!x.known), title: x.known ? "다시 외우는 중으로" : "다 외웠으면 누르세요" }, x.known ? "외움 ✓" : "외움");
+      k.addEventListener("click", () => V.update(x.id, { known: !x.known }));
+      const d = el("button", { type: "button", class: "del" }, "지우기");
+      d.addEventListener("click", () => { if (confirm("‘" + x.text + "’를 단어장에서 지울까요?")) V.remove(x.id); });
+      acts.append(k, d);
+    }
+    li.append(acts);
+    const mean = el("div", { class: "meaning" });
+    if (owner) {
+      const inp = el("input", { type: "text", value: x.meaning || "", placeholder: "뜻 한 줄 (번역·찾아보기로 확인)", "aria-label": x.text + " 뜻" });
+      let t = null;
+      inp.addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => V.update(x.id, { meaning: inp.value.trim() }), 600); });
+      inp.addEventListener("change", () => { clearTimeout(t); if (inp.value.trim() !== (x.meaning || "")) V.update(x.id, { meaning: inp.value.trim() }); });
+      mean.append(inp);
+    } else if (x.meaning) mean.append(el("span", { class: "m" }, x.meaning));
+    if (owner || x.meaning) {
+      const rv = el("button", { type: "button", class: "reveal" }, "뜻 보기");
+      rv.addEventListener("click", () => mean.classList.add("shown"));
+      mean.prepend(rv);
+      li.append(mean);
+    }
+    li.append(sentence(x.sentence, x.text), source(x));
+    return li;
+  }
+  let editing = false;
+  function render() {
+    // 뜻을 적는 중에는 다시 그리지 않는다 (입력칸이 사라지지 않게)
+    if (editing) return;
+    const all = V.items();
+    const n = { learning: all.filter(x => !x.known).length, known: all.filter(x => x.known).length, all: all.length };
+    $("count").textContent = all.length ? String(all.length) : "";
+    $("seg").replaceChildren(...FILTERS.map(([k, label]) => {
+      const b = el("button", { type: "button", "aria-pressed": String(filter === k) }, label, el("span", { class: "c" }, String(n[k])));
+      b.addEventListener("click", () => { filter = k; store.set("vocab.filter", k); render(); });
+      return b;
+    }));
+    const q = $("q").value.trim().toLowerCase();
+    const shown = all.filter(x => (filter === "all" || (filter === "known") === !!x.known) &&
+      (!q || [x.text, x.meaning, x.sentence, x.src && x.src.title].some(s => (s || "").toLowerCase().includes(q))));
+    const list = $("list");
+    if (!all.length) {
+      list.replaceChildren(el("div", { class: "empty" }, el("p", {}, el("b", {}, "아직 저장한 단어가 없습니다.")),
+        el("ol", {}, el("li", {}, "대본에서 모르는 단어를 꾹 누릅니다."), el("li", {}, "단어 위에 뜨는 iOS 번역·찾아보기로 뜻을 봅니다."), el("li", {}, "화면 아래 막대 맨 앞의 ‘단어장 +’를 누르면 여기에 모입니다."))));
+      return;
+    }
+    if (!shown.length) { list.replaceChildren(el("div", { class: "empty" }, el("p", {}, q ? "찾는 단어가 없습니다." : filter === "known" ? "아직 다 외운 단어가 없습니다." : "모두 외웠습니다."))); return; }
+    list.replaceChildren(el("div", { class: "list" }, ...shown.map(item)));
+  }
+  document.addEventListener("focusin", e => { if (e.target.matches(".meaning input")) editing = true; });
+  document.addEventListener("focusout", e => { if (e.target.matches(".meaning input")) { editing = false; setTimeout(render, 0); } });
+
+  const SYNC = { saving: "저장소에 올리는 중…", saved: "저장소에 저장됨", error: "올리지 못함 (이 브라우저에 보관됨)" };
+  V.onChange((st, msg) => { if (st === "local") render(); else $("sync").textContent = SYNC[st] + (st === "error" && msg ? " · " + msg : ""); });
+
+  async function start() {
+    owner = false;
+    if (token && Auth) { const r = await Auth.verify(token); owner = r.ok; }
+    render();
+    await V.sync(owner ? token : "");
+    render();
+  }
+  if (Auth) Auth.init({ chip: $("auth-chip"), onChange() { token = Auth.token(); start(); } });
+  start();
+})();
+</script>
+</body>
+</html>
