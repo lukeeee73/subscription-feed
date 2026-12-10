@@ -153,6 +153,12 @@ body.memos-off .memo:not(.force) { display: none; }
 .selmenu.dock .sw button { width: 32px; height: 32px; min-height: 32px; }
 body.linking .selmenu.dock { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); padding-bottom: 0; border-bottom: 2px solid var(--w); }
 body.menu-docked .notes-tab { visibility: hidden; }
+/* 단어장: 메뉴 맨 앞의 저장 단추(흰 바탕으로 눈에 띄게), 대본에서 저장한 단어는 점선 밑줄 */
+.selmenu button.vadd { background: var(--w); color: var(--k); box-shadow: inset 0 0 0 2px var(--k); }
+.selmenu button.vadd:hover { background: var(--k); color: var(--w); box-shadow: inset 0 0 0 2px var(--w); }
+.selmenu button.vadd.have { background: transparent; color: var(--w); box-shadow: none; }
+::highlight(vocab) { text-decoration: underline dotted 2px; text-underline-offset: 4px; text-decoration-color: currentColor; }
+.s.vflash { background: var(--h-y); }
 /* 연결 노트: 떨어진 하이라이트들을 묶어 쓰는 생각. 마지막 하이라이트의 문단 아래에 붙는다 */
 .memo.link { border-style: solid; border-width: 2px 2px 2px 8px; }
 .lrefs { display: grid; gap: 2px; margin-bottom: 4px; }
@@ -397,6 +403,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
 
 <script src="focus.js"></script>
 <script src="auth.js"></script>
+<script src="vocab.js"></script>
 <script>
 (function () {
   // ---- 설정 ----
@@ -986,6 +993,14 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     jump.onchange = () => { const s = $(jump.value); if (s) { lastUser = Date.now(); scrollToEl(s, false); } };
     updateTocMarks();
     drawProgress();
+    paintVocab();
+    // 단어장에서 문장을 눌러 들어오면(?s=문장 번호) 그 문장으로 가서 잠깐 칠한다
+    const si = parseInt(QS.get("s"), 10);
+    if (!hashDone && si >= 0 && sents[si]) {
+      hashDone = true;
+      const x = sents[si];
+      setTimeout(() => { window.scrollTo(0, Math.max(0, x.el.getBoundingClientRect().top + scrollY - stickOffset() - (innerHeight - stickOffset()) * 0.3)); x.el.classList.add("vflash"); setTimeout(() => x.el.classList.remove("vflash"), 2400); }, 80);
+    }
     // 주소의 #주제로 가는 것은 처음 한 번만. 인증·잠금으로 대본을 다시 그릴 때마다 화면이 끌려가지 않게.
     // 처음 들어올 때는 미끄러지듯 움직이지 않고 그 자리에서 바로 시작한다.
     if (location.hash && !hashDone) {
@@ -1629,7 +1644,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     // 문장 끝/시작에 살짝 걸친 것은 빼기
     if (a < b && sents[a].el.contains(r.startContainer) && r.startOffset >= (r.startContainer.textContent || "").length) a++;
     if (b > a && sents[b].el.contains(r.endContainer) && r.endOffset === 0) b--;
-    return { a, b, rect: r.getBoundingClientRect() };
+    return { a, b, rect: r.getBoundingClientRect(), text: sel.toString().replace(/\s+/g, " ").trim() };
   }
   let selTimer = null, lastSel = null;
   let pinned = false;   // 칠한 문장을 눌러 띄운 메뉴: 선택이 없어도 닫지 않는다
@@ -1707,6 +1722,46 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     else { L = { id: newId(), kind: "link", refs: ids, text: "", createdAt: new Date().toISOString() }; notes.push(L); activeId = L.id; markDirty(); }
     renderNotes(); openMemo(L, true); lightLink(L, true);
   }
+  // ---- 단어장 ----
+  // 짧게 고른 것(단어·표현)이면 메뉴 맨 앞에 "단어장 +". 고른 글자 그대로와 그 문장, 영상·시점을 vocab.json에 남긴다.
+  // 손가락 화면에서는 이 메뉴가 화면 맨 아래에 붙고, iOS 번역·찾아보기는 고른 글자 바로 옆에 떠서 서로 겹치지 않는다.
+  const V_MAX_WORDS = 6, V_MAX_CHARS = 60;
+  const isShort = t => t && t.length <= V_MAX_CHARS && t.split(" ").length <= V_MAX_WORDS && /\p{L}/u.test(t);
+  let vToast = 0;
+  function vocabItem(m, r) {
+    if (!isShort(r.text)) return;
+    const have = Vocab.find(r.text);
+    const b = el("button", { type: "button", role: "menuitem", class: "vadd" + (have ? " have" : "") }, have ? "단어장 ✓" : "단어장 +");
+    b.addEventListener("pointerdown", e => e.preventDefault());
+    b.addEventListener("click", () => {
+      const s = lastSel; hideMenu(); getSelection().removeAllRanges();
+      if (!s) return;
+      if (Vocab.find(s.text)) { toast("‘" + s.text + "’ 는 이미 단어장에 있어요.", [["단어장 보기", "vocab.html"], ["닫기"]]); return; }
+      const sentence = sents.slice(s.a, s.b + 1).map(x => x.el.textContent).join(" ");
+      const x = Vocab.add(s.text, sentence, { kind: ART ? "article" : "video", id, title: V().title, t: Math.floor(sents[s.a].t || 0), si: s.a });
+      if (!x) return;
+      toast("단어장에 저장: " + x.text, [["되돌리기", () => Vocab.remove(x.id)], ["단어장 보기", "vocab.html"]]);
+      const mine = ++vToast;
+      setTimeout(() => { if (mine === vToast) $("toast").hidden = true; }, 4000);
+    });
+    m.append(b);
+  }
+  // 저장한 단어가 대본에 나오면 점선 밑줄 (CSS Highlight API: 글자를 쪼개지 않고 위에만 그린다)
+  function paintVocab() {
+    if (!window.CSS || !CSS.highlights || typeof Highlight === "undefined") return;
+    const keys = Vocab.items().map(x => x.text).filter(Boolean);
+    if (!keys.length || !sents.length) { CSS.highlights.delete("vocab"); return; }
+    const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]").replace(/ /g, "\\s+");
+    const re = new RegExp("(?<![\\p{L}\\p{N}])(?:" + keys.sort((a, b) => b.length - a.length).map(esc).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
+    const hl = new Highlight();
+    sents.forEach(x => {
+      const node = x.el.firstChild; if (!node || node.nodeType !== 3) return;
+      for (const mt of node.data.matchAll(re)) { const rg = new Range(); rg.setStart(node, mt.index); rg.setEnd(node, mt.index + mt[0].length); hl.add(rg); }
+    });
+    CSS.highlights.set("vocab", hl);
+  }
+  Vocab.onChange(st => { if (st === "local") paintVocab(); else if (st === "error") toast("단어장을 저장소에 올리지 못했어요. 이 브라우저에는 보관돼 있어요.", [["닫기"]]); });
+
   function showMenu() {
     const r = owner ? selRange() : null;
     if (!r) { if (!pinned) hideMenu(); return; }
@@ -1719,6 +1774,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       placeMenu(r.rect.left, r.rect.bottom);
       return;
     }
+    vocabItem(m, r);
     swatches(m, hlColor, (c, s) => highlight(s, c));
     item("메모", s => addItem(makeAnchor(s.a, s.b), "", true, hlColor));
     if (!ART) item("화자 바꾸기", s => speakerMenu({ a: s.a, b: s.b }, s.rect.left, s.rect.bottom));
@@ -2041,6 +2097,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
         const y = scrollY;
         lastUser = Date.now();
         await checkToken();
+        Vocab.sync(owner ? token : "");
         if (!owner) dirty = false;
         await start();
         window.scrollTo(0, y);
@@ -2103,6 +2160,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     }
     header();
     await checkToken();
+    Vocab.sync(owner ? token : "");
     await start();
     // 피드에서 빠진 옛 영상이면 유튜브 oEmbed로 제목·채널을 채운다 (실패해도 그만)
     if (!ART && !T && !feedVideo && !savedMeta.title) {
