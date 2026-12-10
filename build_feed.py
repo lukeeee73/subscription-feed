@@ -1,7 +1,8 @@
 """저장함(saved.json)의 영상 정보를 채워 index.html을 만든다 (GitHub Pages가 그대로 보여 준다).
 
 사용: python3 build_feed.py
-- 저장함: saved.json (피드 페이지에서 URL을 붙여 넣어 저장한 영상). 발행일·설명은 여기서 채워
+- 저장함: saved.json (피드 페이지에서 URL을 붙여 넣어 저장한 영상과 글). 영상의 발행일·설명은 여기서 채우고,
+  글({kind: "article", id: "art-…", url})의 제목·사이트·날짜는 articles/ID.json(fetch_article.py가 만든 본문)에서 읽어
   feed.json의 saved에 넣는다. saved.json 자체는 브라우저만 고친다 (봇이 고치면 충돌 난다).
 - feed.json도 같이 쓴다 (영상 상세 페이지 watch.html과 make_transcript.py가 읽는다)
 """
@@ -15,6 +16,7 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 VID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+AID = re.compile(r"^art-[a-z0-9]{6,24}$")
 
 
 def fetch(url, tries=3):
@@ -76,6 +78,9 @@ def saved_videos(previous):
     out = []
     for it in items:
         vid = it.get("id", "")
+        if it.get("kind") == "article" and AID.match(vid):
+            out.append(saved_article(it))
+            continue
         if not VID.match(vid):
             continue
         meta = cache.get(vid)
@@ -96,6 +101,26 @@ def saved_videos(previous):
     return out
 
 
+def saved_article(it):
+    """글 하나: 본문을 이미 가져왔으면 거기서 제목·사이트·날짜를, 아니면 저장할 때 적힌 것을 쓴다."""
+    a = {}
+    try:
+        a = json.load(open(os.path.join(ROOT, "articles", it["id"] + ".json"), encoding="utf-8"))
+    except Exception:
+        pass
+    url = it.get("url") or a.get("url") or ""
+    host = urllib.parse.urlsplit(url).netloc.replace("www.", "")
+    return {"id": it["id"], "kind": "article", "url": url,
+            "title": a.get("title") or it.get("title") or url,
+            "channel": a.get("site") or it.get("site") or host,
+            "author": a.get("author") or "",
+            "published": a.get("published") or "",
+            "desc": a.get("excerpt") or "",
+            "views": None,
+            "addedAt": it.get("addedAt") or "",
+            "why": it.get("why") or ""}
+
+
 def main():
     def ids_in(folder):
         d = os.path.join(ROOT, folder)
@@ -107,7 +132,7 @@ def main():
     saved = saved_videos(previous)
     data = {"builtAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "saved": saved,
-            "transcripts": ids_in("transcripts"), "notes": ids_in("notes")}
+            "transcripts": ids_in("transcripts"), "articles": ids_in("articles"), "notes": ids_in("notes")}
     with open(os.path.join(ROOT, "feed.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")

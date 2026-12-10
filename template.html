@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <script src="theme.js"></script>
+<script src="focus.js"></script>
 <style>
 /* 검은 레일(이름, 저장함, 고르기, 주인 버튼) + 흰 면(번호가 붙은 영상 목록). 색은 검정과 흰색뿐이고, 줄에 올리면 반전한다. 어두운 화면은 맨 아래. */
 :root {
@@ -50,10 +51,14 @@ a { color: inherit; text-decoration: none; }
 .railfoot { margin-top: auto; display: grid; gap: 12px; }
 .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .built { font: 500 12px var(--num); color: var(--g3); }
+.flink { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-height: 36px; font-size: 14px; font-weight: 700; color: var(--w); border-top: 1px solid #2a2a2a; padding-top: 10px; }
+.flink span { font: 500 13px var(--num); color: var(--g2); font-weight: 500; }
+.flink:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .content { flex: 999 1 560px; min-width: 0; padding: 32px 40px 64px; }
 .focusnote { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; background: var(--k); color: var(--w); padding: 12px 16px; margin-bottom: 24px; font-size: 14px; }
 .focusnote b { font: 700 20px var(--num); }
+.focusnote .of { font: 500 13px var(--num); opacity: .7; }
 .focusnote a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .savebox { display: flex; flex-wrap: wrap; margin: 0 0 24px; }
 .savebox input { flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 2px solid var(--k); border-right: 0; border-radius: 0; font: inherit; font-size: 16px; background: var(--w); color: var(--k); }
@@ -132,15 +137,16 @@ a { color: inherit; text-decoration: none; }
     <div class="tabs"><h1 class="cur">저장함<span class="n" id="n-saved"></span></h1></div>
     <div class="seg" role="group" aria-label="고르기" id="seg"></div>
     <label class="toggle" for="unwatched"><input type="checkbox" id="unwatched"> 안 본 것만</label>
+    <a class="flink" href="focus.html" id="focus-link">집중 기록 <span id="focus-today"></span></a>
     <div class="railfoot">
-      <div class="tools"><button type="button" class="fa-ic" id="add-open" aria-label="영상 주소 추가" title="영상 주소 추가" hidden></button><button type="button" class="fa-ic" data-theme-btn></button><span id="auth-chip"></span></div>
+      <div class="tools"><button type="button" class="fa-ic" id="add-open" aria-label="영상·글 주소 추가" title="영상·글 주소 추가" hidden></button><button type="button" class="fa-ic" data-theme-btn></button><span id="auth-chip"></span></div>
       <span class="built" id="built"></span>
     </div>
   </aside>
   <div class="content">
     <div class="focusnote" id="focusnote" hidden></div>
     <form class="savebox" id="savebox" autocomplete="off" hidden>
-      <input type="text" id="url" inputmode="url" placeholder="유튜브 주소" aria-label="유튜브 영상 주소">
+      <input type="text" id="url" inputmode="url" placeholder="유튜브 주소나 글 주소" aria-label="유튜브 영상 주소나 글 주소">
       <button type="submit" id="save">저장</button>
       <p class="hint" id="savehint" role="status" hidden></p>
     </form>
@@ -153,8 +159,10 @@ a { color: inherit; text-decoration: none; }
 <script>
 (function () {
   const DATA = JSON.parse(document.getElementById("feed-data").textContent);
-  const VID = /^[A-Za-z0-9_-]{11}$/;
+  const VID = /^[A-Za-z0-9_-]{11}$/, AID = /^art-[a-z0-9]{6,24}$/;
+  const isArt = v => v.kind === "article" || AID.test(v.id);
   const HAS_T = new Set(DATA.transcripts || []);
+  const HAS_A = new Set(DATA.articles || []);
   const HAS_N = new Set(DATA.notes || []);
   // 주인 판별: 처음 뜨는 인증 창에서 암호나 토큰이 확인되면 저장·자막 생성 버튼을 보여 준다 (auth.js).
   // 인증·잠금으로 상태가 바뀌어도 페이지를 새로 열지 않고 목록만 다시 그린다(재생 중인 영상은 그대로 둔다).
@@ -163,16 +171,20 @@ a { color: inherit; text-decoration: none; }
   if (Auth) {
     // 집중 중에 피드로 오면: 남은 시간과 하던 영상으로 돌아가는 길을 맨 위에 보여 준다
     const fn = document.getElementById("focusnote");
+    // 타이머는 0부터 목표를 향해 늘어난다 (focus.js)
+    const F = window.Focus;
     const drawFocus = () => {
-      let t = null; try { t = JSON.parse(localStorage.getItem("focus.timer") || "null"); } catch (e) {}
-      const left = !t ? 0 : t.end ? t.end - Date.now() : (t.left || 0);
-      if (!t || t.mode !== "focus" || left <= 0) { fn.hidden = true; return; }
-      const sec = Math.ceil(left / 1000), page = (() => { try { return JSON.parse(localStorage.getItem("focus.page") || "null"); } catch (e) { return null; } })();
+      const ft = document.getElementById("focus-today"), td = F.today();
+      ft.textContent = td.ms >= 60000 ? "오늘 " + Math.round(td.ms / 60000) + "분" : "";
+      const t = F.get();
+      if (!t || t.mode !== "focus") { fn.hidden = true; return; }
+      const page = (t.page && t.page.href) || (() => { try { return JSON.parse(localStorage.getItem("focus.page") || "null"); } catch (e) { return null; } })();
       fn.replaceChildren();
-      const b = document.createElement("b"); b.textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
-      const msg = document.createElement("span"); msg.textContent = "집중 중" + (t.goal ? " · " + t.goal : "");
-      fn.append(b, msg);
-      if (page) { const a = document.createElement("a"); a.href = page.replace(/^.*\/(watch\.html\?.*)$/, "$1"); a.textContent = "하던 영상으로"; fn.append(a); }
+      const b = document.createElement("b"); b.textContent = F.mmss(F.elapsed(t));
+      const of = document.createElement("span"); of.className = "of"; of.textContent = t.goalMs ? "/ " + F.mmss(t.goalMs) : "";
+      const msg = document.createElement("span"); msg.textContent = (t.runFrom ? "집중 중" : "멈춤") + (t.goal ? " · " + t.goal : "");
+      fn.append(b, of, msg);
+      if (page) { const a = document.createElement("a"); a.href = page.replace(/^.*\/(watch\.html\?.*)$/, "$1"); a.textContent = t.page && t.page.kind === "article" ? "읽던 글로" : "하던 영상으로"; fn.append(a); }
       fn.hidden = false;
     };
     drawFocus(); setInterval(drawFocus, 1000);
@@ -203,9 +215,9 @@ a { color: inherit; text-decoration: none; }
     more: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>',
     plus: '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 5v14M5 12h14"/></svg>'
   };
-  // 고르기 버튼: 대본이 있는지
+  // 고르기 버튼: 영상·글, 그리고 영상에 대본이 있는지
   const seg = document.getElementById("seg");
-  [["all", "전체"], ["todo", "대본 전"], ["doc", "대본 있음"]].forEach(([k, label]) => seg.append(el("button", { type: "button", id: "s-" + k, "data-s": k }, label)));
+  [["all", "전체"], ["video", "영상"], ["article", "글"], ["todo", "대본 전"], ["doc", "대본 있음"]].forEach(([k, label]) => seg.append(el("button", { type: "button", id: "s-" + k, "data-s": k }, label)));
   document.getElementById("built").textContent = "갱신 " + kst(DATA.builtAt).toISOString().slice(5, 16).replace("-", ".").replace("T", " ");
 
   // 주소 추가 칸은 ＋를 눌렀을 때만 연다
@@ -227,11 +239,15 @@ a { color: inherit; text-decoration: none; }
     seg.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === savedFilter)));
     // 저장한 날 순서 (최근이 위)
     const pool = saved.slice().sort((a, b) => (b.addedAt || "").localeCompare(a.addedAt || ""));
-    const vids = pool.filter(v => VID.test(v.id) &&
-      (savedFilter === "all" || (savedFilter === "doc") === HAS_T.has(v.id)) &&
-      !(unwatchedBox.checked && watched.has(v.id)));
+    const keep = v => {
+      if (savedFilter === "all") return true;
+      if (savedFilter === "article") return isArt(v);
+      if (isArt(v)) return false;
+      return savedFilter === "video" || (savedFilter === "doc") === HAS_T.has(v.id);
+    };
+    const vids = pool.filter(v => (VID.test(v.id) || AID.test(v.id)) && keep(v) && !(unwatchedBox.checked && watched.has(v.id)));
     const list = document.getElementById("list");
-    if (!vids.length) list.replaceChildren(el("p", { class: "empty" }, "영상이 없습니다."));
+    if (!vids.length) list.replaceChildren(el("p", { class: "empty" }, savedFilter === "article" ? "글이 없습니다. ＋에 글 주소를 넣어 보세요." : "영상이 없습니다."));
     else list.replaceChildren(...vids.map(row));
   }
 
@@ -249,12 +265,14 @@ a { color: inherit; text-decoration: none; }
     const seen = watched.has(v.id);
     const wrap = el("article", { class: "row" + (seen ? " watched" : ""), id: "v-" + v.id });
     const when = v.addedAt || v.published;
-    const lnk = el("a", { class: "lnk", href: "watch.html?v=" + v.id });
+    const art = isArt(v);
+    const lnk = el("a", { class: "lnk", href: art ? "watch.html?a=" + v.id : "watch.html?v=" + v.id });
     lnk.append(el("span", { class: "ttl" }, v.title),
       el("span", { class: "ch" }, [v.channel || "", when ? dayKey(when).slice(5).replace("-", ".") : ""].filter(Boolean).join(" · ")));
     if (v.why) lnk.append(el("span", { class: "why" }, v.why));
     lnk.addEventListener("click", () => { watched.add(v.id); store.set("feed.watched", [...watched]); });
     const fls = el("span", { class: "fls" });
+    if (art) fls.append(el("span", { class: "fl" }, HAS_A.has(v.id) ? "글" : "글 · 본문 전"));
     if (HAS_T.has(v.id)) fls.append(el("span", { class: "fl" }, "대본"));
     if (HAS_N.has(v.id)) fls.append(el("span", { class: "fl" }, "메모"));
     wrap.append(el("span", { class: "no", "aria-hidden": "true" }, String(i + 1).padStart(2, "0")), lnk, fls, menu(v, seen));
@@ -271,13 +289,15 @@ a { color: inherit; text-decoration: none; }
       closeMenu();
       if (!was) { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); openMenu = { box, btn, pop }; }
     });
-    const yt = el("a", { href: "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener noreferrer" }, "유튜브에서 열기");
+    const art = isArt(v);
+    const yt = el("a", { href: art ? v.url : "https://www.youtube.com/watch?v=" + v.id, target: "_blank", rel: "noopener noreferrer" }, art ? "원문 열기" : "유튜브에서 열기");
     yt.addEventListener("click", () => mark(v.id, true));
-    const b = el("button", { type: "button", id: "w-" + v.id }, seen ? "안 본 것으로" : "봤음");
+    const b = el("button", { type: "button", id: "w-" + v.id }, seen ? (art ? "안 읽은 것으로" : "안 본 것으로") : (art ? "읽었음" : "봤음"));
     b.addEventListener("click", () => mark(v.id, !watched.has(v.id)));
     pop.append(yt, b);
-    // 대본은 내용이 궁금한 영상만 따로 만든다 (Claude·Gemini 비용은 이때만 든다)
-    if (TOKEN && !HAS_T.has(v.id)) pop.append(genButton(v));
+    // 대본은 내용이 궁금한 영상만 따로 만든다 (Claude·Gemini 비용은 이때만 든다). 글 본문은 저장할 때 바로 가져온다
+    if (TOKEN && art && !HAS_A.has(v.id)) pop.append(articleButton(v));
+    if (TOKEN && !art && !HAS_T.has(v.id)) pop.append(genButton(v));
     if (TOKEN) {
       const rm = el("button", { type: "button" }, "저장함에서 빼기");
       rm.addEventListener("click", () => removeSaved(v, rm));
@@ -311,6 +331,28 @@ a { color: inherit; text-decoration: none; }
     return btn;
   }
 
+  // 글 본문 가져오기: GitHub 서버가 원문을 받아 본문만 골라 articles/ID.json으로 커밋한다 (article.yml, 1분 안팎)
+  async function fetchArticle(v) {
+    const r = await fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/actions/workflows/article.yml/dispatches", {
+      method: "POST",
+      headers: { "Accept": "application/vnd.github+json", "Authorization": "Bearer " + TOKEN, "X-GitHub-Api-Version": "2022-11-28" },
+      body: JSON.stringify({ ref: "main", inputs: { article_id: v.id, url: v.url } })
+    });
+    if (!r.ok) throw new Error(r.status + (r.status === 401 ? " 토큰 만료" : r.status === 403 || r.status === 404 ? " 토큰 권한(Actions 쓰기) 확인" : ""));
+    store.set("feed.pending." + v.id, Date.now());
+  }
+  function articleButton(v) {
+    const pending = store.get("feed.pending." + v.id, 0);
+    if (pending && Date.now() - pending < 3600e3) return el("a", { href: "watch.html?a=" + v.id }, "본문 가져오는 중");
+    const btn = el("button", { type: "button" }, "본문 가져오기");
+    btn.addEventListener("click", async () => {
+      btn.disabled = true; btn.textContent = "요청 중…";
+      try { await fetchArticle(v); btn.replaceWith(el("a", { href: "watch.html?a=" + v.id }, "본문 가져오는 중")); }
+      catch (e) { btn.disabled = false; btn.textContent = "본문 가져오기"; alert("본문 가져오기 요청 실패: " + e.message); }
+    });
+    return btn;
+  }
+
   function mark(id, on) {
     if (on) watched.add(id); else watched.delete(id);
     store.set("feed.watched", [...watched]);
@@ -331,10 +373,30 @@ a { color: inherit; text-decoration: none; }
   const fromB64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), c => c.charCodeAt(0)));
   function savedIds() { return new Set(saved.map(v => v.id)); }
   function withMeta(items) {
-    return items.filter(it => it && VID.test(it.id || "")).map(it => {
+    return items.filter(it => it && (VID.test(it.id || "") || (it.kind === "article" && AID.test(it.id || "")))).map(it => {
       const m = SAVED_META[it.id] || {};
+      if (it.kind === "article") {
+        let host = ""; try { host = new URL(it.url).hostname.replace(/^www\./, ""); } catch (e) {}
+        return { ...m, ...it, title: m.title || it.title || it.url, channel: m.channel || host, published: m.published || "", desc: m.desc || "", views: null };
+      }
       return { ...m, ...it, title: it.title || m.title || it.id, channel: it.channel || m.channel || "",
                published: m.published || "", desc: m.desc || "", views: m.views ?? null };
+    });
+  }
+  // 본문을 가져왔는데 피드가 아직 다시 만들어지지 않았으면(봇 둘이 겹친 경우 등) 본문 파일에서 제목·사이트를 바로 읽는다
+  const triedArt = new Set();
+  function fillArticles() {
+    saved.filter(v => isArt(v) && (!v.title || v.title === v.url) && !triedArt.has(v.id)).forEach(async v => {
+      triedArt.add(v.id);
+      try {
+        const r = await fetch("articles/" + v.id + ".json", { cache: "no-store" });
+        if (!r.ok) return;
+        const j = await r.json();
+        SAVED_META[v.id] = { ...(SAVED_META[v.id] || {}), title: j.title, channel: j.site, published: j.published || "" };
+        HAS_A.add(v.id);
+        saved = saved.map(x => x.id === v.id ? { ...x, title: j.title || x.title, channel: j.site || x.channel } : x);
+        render();
+      } catch (e) {}
     });
   }
   async function loadSaved() {
@@ -351,6 +413,7 @@ a { color: inherit; text-decoration: none; }
       if (Array.isArray(items)) {
         const next = withMeta(items);
         if (JSON.stringify(next) !== JSON.stringify(saved)) { saved = next; render(); }   // 같으면 다시 그리지 않는다 (화면이 한 번 더 깜빡이지 않게)
+        fillArticles();
       }
     } catch (e) {}
   }
@@ -368,26 +431,35 @@ a { color: inherit; text-decoration: none; }
     }
     throw new Error("다른 곳에서 동시에 고치고 있습니다. 잠시 뒤 다시 해 주세요.");
   }
-  // 주소 글에서 영상 ID 뽑기: watch?v=, youtu.be/, shorts/, live/, embed/, 11자리 ID
-  function parseIds(text) {
-    const out = [];
+  // 붙여 넣은 글에서 주소 뽑기: 유튜브(watch?v=, youtu.be/, shorts/, live/, embed/, 11자리 ID)는 영상, 그 밖의 http(s) 주소는 글
+  function parseInput(text) {
+    const videos = [], articles = [];
     for (let tok of (text || "").split(/[\s,]+/)) {
       if (!tok) continue;
+      if (VID.test(tok) && !/\./.test(tok)) { if (!videos.includes(tok)) videos.push(tok); continue; }
+      if (!/^https?:\/\//i.test(tok)) { if (!/^[\w-]+(\.[\w-]+)+(\/|$)/.test(tok)) continue; tok = "https://" + tok; }
+      let u; try { u = new URL(tok); } catch (e) { continue; }
+      const host = u.hostname.replace(/^(www|m|music)\./, "");
       let id = null;
-      if (VID.test(tok)) id = tok;
-      else {
-        if (!/^https?:\/\//i.test(tok)) tok = "https://" + tok;
-        try {
-          const u = new URL(tok), host = u.hostname.replace(/^(www|m|music)\./, "");
-          if (host === "youtu.be") id = u.pathname.split("/")[1];
-          else if (host === "youtube.com" || host === "youtube-nocookie.com") {
-            id = u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|live|embed|v)\/([^/?#]+)/) || [])[1];
-          }
-        } catch (e) {}
-      }
-      if (id && VID.test(id) && !out.includes(id)) out.push(id);
+      if (host === "youtu.be") id = u.pathname.split("/")[1];
+      else if (host === "youtube.com" || host === "youtube-nocookie.com") id = u.searchParams.get("v") || (u.pathname.match(/^\/(?:shorts|live|embed|v)\/([^/?#]+)/) || [])[1];
+      if (id && VID.test(id)) { if (!videos.includes(id)) videos.push(id); continue; }
+      if (host === "youtube.com" || host === "youtu.be") continue;   // 채널·재생목록 주소는 받지 않는다
+      const clean = cleanUrl(u);
+      if (!articles.includes(clean)) articles.push(clean);
     }
-    return out;
+    return { videos, articles };
+  }
+  // 같은 글을 두 번 저장하지 않게: #뒤, 광고 추적 꼬리표(utm_… 등)를 떼고 같은 주소로 본다
+  function cleanUrl(u) {
+    u = new URL(u.href); u.hash = "";
+    [...u.searchParams.keys()].forEach(k => { if (/^(utm_|fbclid|gclid|mc_|ref$|ref_src|igshid|si$)/i.test(k)) u.searchParams.delete(k); });
+    return u.href;
+  }
+  // 글 ID: 주소의 SHA-256 앞 10자리 → art-xxxxxxxxxx (같은 주소면 늘 같은 ID)
+  async function articleId(url) {
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(url));
+    return "art-" + [...new Uint8Array(d)].slice(0, 5).map(b => b.toString(16).padStart(2, "0")).join("");
   }
   async function oembed(id) {
     try {
@@ -397,23 +469,31 @@ a { color: inherit; text-decoration: none; }
     return { title: "", channel: "" };
   }
   const hint = (msg, err) => { const h = document.getElementById("savehint"); h.textContent = msg || ""; h.hidden = !msg; h.classList.toggle("err", !!err); };
-  async function addVideos(ids) {
+  async function addItems(found) {
     const have = savedIds();
-    const fresh = ids.filter(id => !have.has(id));
-    if (!fresh.length) { hint("이미 저장함에 있습니다."); return true; }
+    const arts = await Promise.all(found.articles.map(async url => ({ id: await articleId(url), kind: "article", url })));
+    const fresh = found.videos.filter(id => !have.has(id));
+    const freshArts = arts.filter(a => !have.has(a.id));
+    if (!fresh.length && !freshArts.length) { hint("이미 저장함에 있습니다."); return true; }
     hint("제목 확인 중…");
     const now = new Date().toISOString();
     const metas = await Promise.all(fresh.map(oembed));
-    const add = fresh.map((id, i) => ({ id, title: metas[i].title, channel: metas[i].channel, addedAt: now }));
+    const add = fresh.map((id, i) => ({ id, title: metas[i].title, channel: metas[i].channel, addedAt: now }))
+      .concat(freshArts.map(a => ({ ...a, title: "", addedAt: now })));
     hint("저장 중…");
     try {
       const items = await writeSaved(list => {
         const ids2 = new Set(list.map(x => x.id));
         return list.concat(add.filter(x => !ids2.has(x.id)));
-      }, "저장함: " + fresh.map(id => "+" + id).join(" "));
+      }, "저장함: " + add.map(x => "+" + (x.kind === "article" ? x.url : x.id)).join(" "));
       saved = withMeta(items);
       render();
-      hint("저장했습니다" + (fresh.length > 1 ? " (" + fresh.length + "개)" : "") + ".");
+      // 글은 저장하자마자 본문을 가져온다 (GitHub 서버, 비용 없음)
+      let failed = 0;
+      for (const a of freshArts) { try { await fetchArticle(a); } catch (e) { failed++; } }
+      if (freshArts.length) render();
+      const n = add.length;
+      hint("저장했습니다" + (n > 1 ? " (" + n + "개)" : "") + "." + (freshArts.length ? (failed ? " 본문 가져오기 요청은 실패했어요(⋯ 메뉴에서 다시)." : " 글 본문은 1분쯤 뒤에 열립니다.") : ""));
       return true;
     } catch (e) {
       hint("저장 실패: " + e.message, true);
@@ -432,14 +512,14 @@ a { color: inherit; text-decoration: none; }
   document.getElementById("savebox").addEventListener("submit", async e => {
     e.preventDefault();
     const url = document.getElementById("url"), btn = document.getElementById("save");
-    const ids = parseIds(url.value);
-    if (!ids.length) { hint("유튜브 영상 주소를 찾지 못했습니다.", true); return; }
+    const found = parseInput(url.value);
+    if (!found.videos.length && !found.articles.length) { hint("유튜브 영상이나 글 주소를 찾지 못했습니다.", true); return; }
     btn.disabled = true;
-    const ok = await addVideos(ids);
+    const ok = await addItems(found);
     btn.disabled = false;
     if (ok) url.value = "";
   });
-  // 즐겨찾기 버튼·단축어용: index.html?add=<유튜브 주소> 로 열면 바로 저장한다
+  // 즐겨찾기 버튼·단축어용: index.html?add=<유튜브 주소나 글 주소> 로 열면 바로 저장한다
   const addParam = new URLSearchParams(location.search).get("add");
   if (addParam) {
     history.replaceState(null, "", location.pathname);
