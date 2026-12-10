@@ -307,7 +307,7 @@ a { color: inherit; text-decoration: none; }
     const href = art ? "watch.html?a=" + v.id : "watch.html?v=" + v.id;
     const thumb = el("a", { class: "thumb" + (art ? " art" : ""), href, tabindex: "-1", "aria-hidden": "true" });
     // 글은 썸네일이 없으니 사이트 이름과 제목을 크게 쓴 표지를 만든다 (제목을 아직 못 가져왔으면 사이트 이름만)
-    if (art) { const bare = !v.title || /^https?:/.test(v.title); thumb.append(el("span", { class: "site" }, bare ? "글 · 본문 전" : (v.channel || "글")), el("span", { class: "big" }, bare ? (v.channel || "글") : v.title)); }
+    if (art) { const bare = !v.title || /^https?:/.test(v.title); thumb.append(el("span", { class: "site" }, "글"), el("span", { class: "big" }, bare ? (v.channel || "글") : v.title)); }
     else thumb.append(el("img", { src: "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg", alt: "", loading: "lazy", decoding: "async", onerror: "this.remove()" }));
     if (seen) thumb.append(el("span", { class: "seen" }, art ? "읽음" : "봤음"));
     const fls = el("span", { class: "fls" });
