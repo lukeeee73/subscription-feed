@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script src="theme.js"></script>
 <style>
 /* 넓은 화면: 왼쪽 검은 레일에 영상·조절 줄·생각 칸, 오른쪽 흰 면에 주제별 대본. 영상을 줄이면 레일이 좁아지고 남는 폭은 모두 대본으로 간다.
    좁은 화면: 영상을 위에 붙여 두고 아래로 스크롤, 생각 칸은 아래에서 올라온다. 화면은 검정과 흰색, 하이라이트만 옅은 세 색(회색·모래·안개)을 쓴다. */
@@ -49,7 +50,7 @@ h1 { font: 700 22px/1.25 var(--num); letter-spacing: -0.02em; margin: 0; text-wr
 .meta { color: var(--g); font-size: 13px; margin-top: 6px; }
 .meta a { text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 /* 칸 폭을 minmax(0, 1fr)로 묶는다: 그냥 두면 조절 줄의 최소 폭만큼 칸이 넓어져 폰에서 페이지가 화면보다 넓어진다 */
-.side { order: -1; position: sticky; top: var(--fb, 0px); z-index: 6; min-width: 0; background: var(--k); color: var(--w); --chip-fg: #ffffff; --chip-bg: #0a0a0a;
+.side { order: -1; position: sticky; top: var(--fb, 0px); z-index: 6; min-width: 0; background: var(--k); color: var(--w); --chip-fg: var(--w); --chip-bg: var(--k);
   padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-content: start; }
 .side .back { display: none; }
 .player { position: relative; aspect-ratio: 16 / 9; width: var(--pw, 100%); max-width: 100%; margin-inline: auto; background: #1c1c1c; }
@@ -266,6 +267,25 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   .card textarea, .card textarea.fact, .memo textarea, .obox textarea, .checkin input, .tpop input.goal, .tpop input[type=number], .tpop select, .ctrl select { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* 어두운 화면 (theme.js가 <html data-theme="dark">를 단다). 피드(template.html)와 같은 색.
+   순검정 위 순백(21:1)은 글자가 번져 보여서, 거의 검정 위 회백색으로 대비를 14:1 정도에 둔다. 레일 #0d0d0d, 대본 면 #171717.
+   대본 면(.textcol)과 흰 바탕 팝업(.checkin, .tpop) 안에서는 --k(글자)와 --w(바탕)를 맞바꿔 기존 '검정 ↔ 흰색' 짝을 그대로 쓴다.
+   하이라이트 세 색은 어두운 바탕 위에서 회백색 글자가 읽히도록 같은 색조를 어둡게 낮춘다(대비 8~9:1). */
+:root[data-theme="dark"] {
+  --k: #0d0d0d; --w: #e3e3e3; --g2: #a0a0a0; --g3: #808080;
+  --paper: #171717; --ink: #e3e3e3; --g-paper: #9d9d9d;
+  --h-g: #3b3b39; --h-y: #4a4128; --h-b: #2b3947;
+  --chip-fg: var(--ink); --chip-bg: var(--paper);
+  color-scheme: dark;
+}
+[data-theme="dark"] body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+[data-theme="dark"] .textcol, [data-theme="dark"] .checkin, [data-theme="dark"] .tpop { --k: var(--ink); --w: var(--paper); --g: var(--g-paper); }
+[data-theme="dark"] .side { box-shadow: inset -1px 0 0 #2a2a2a; }
+[data-theme="dark"] .card .lref .q { color: var(--w); }
+/* 밝은 글자는 어두운 바탕에서 실제보다 굵어 보인다: 가장 굵은 900을 700으로 한 단 낮춘다 */
+[data-theme="dark"] .topic h2 { font-weight: 700; }
+@media (max-width: 1079px) { [data-theme="dark"] .side { box-shadow: inset 0 -1px 0 #2a2a2a; } }
 </style>
 </head>
 <body class="loading">
@@ -322,6 +342,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
           <h1 id="title"></h1>
           <div class="meta" id="meta"></div>
         </div>
+        <button type="button" class="fa-ic" data-theme-btn></button>
         <span id="auth-chip"></span>
       </div>
       <main id="main" aria-live="polite"></main>
