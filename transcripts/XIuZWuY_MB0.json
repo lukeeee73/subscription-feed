@@ -1,0 +1,3044 @@
+{
+ "videoId": "XIuZWuY_MB0",
+ "title": "AI, jobs and the future of the economy",
+ "channel": "Google DeepMind",
+ "published": "",
+ "source": {
+  "language": "en",
+  "languageName": "English - CC (English)",
+  "generated": false,
+  "via": "captions"
+ },
+ "textLanguage": "en",
+ "model": "claude-sonnet-5-5",
+ "createdAt": "2026-12-11T15:33:51+00:00",
+ "speakers": [
+  {
+   "name": "알렉스 이마스",
+   "role": "게스트"
+  },
+  {
+   "name": "해나 프라이",
+   "role": "진행자"
+  }
+ ],
+ "topics": [
+  {
+   "id": "t1",
+   "start": 0,
+   "title": "AI 경제 효과가 아직 미미한 이유와 확산 문제",
+   "paragraphs": [
+    {
+     "start": 0,
+     "speaker": "해나 프라이",
+     "text": "Welcome to Google DeepMind, the podcast. I'm Professor Hannah Fry. Now, there are plenty of predictions out there that AI will transform the global economy. There have been forecasts of trillions of dollars added to GDP, big gains in productivity and a future where intelligence becomes practically free. But for all of the buzz around AI, its impact on the economy so far has been surprisingly limited. Economic growth has not dramatically accelerated, and productivity growth is still weak by historical standards. So how do we explain what is going on? Alex Imas is a professor of behavioral science and economics at the University of Chicago Booth School of Business and director of AGI economics at Google DeepMind. He has also contributed to the Google DeepMind Institute, which was set up recently to encourage research and debate about the critical questions surrounding AGI and the post-AGI future. Alex, welcome to the podcast. Genuinely delighted to get to have this conversation with you. I guess we should start here. There has been all of this talk about how much AI is going to grow the economy, about how productive it's going to make us, about all the economic growth that it's going to offer. And yet it just doesn't seem like we're seeing it. Why is that?",
+     "sentences": [
+      {
+       "start": 0,
+       "text": "Welcome to Google DeepMind, the podcast. I'm Professor Hannah Fry."
+      },
+      {
+       "start": 0,
+       "text": "Now, there are plenty of predictions out there that AI will transform the global economy."
+      },
+      {
+       "start": 0,
+       "text": "There have been forecasts of trillions of dollars added to GDP, big gains in productivity and a future where intelligence becomes practically free."
+      },
+      {
+       "start": 16,
+       "text": "But for all of the buzz around AI, its impact on the economy so far has been surprisingly limited."
+      },
+      {
+       "start": 16,
+       "text": "Economic growth has not dramatically accelerated, and productivity growth is still weak by historical standards."
+      },
+      {
+       "start": 30,
+       "text": "So how do we explain what is going on?"
+      },
+      {
+       "start": 30,
+       "text": "Alex Imas is a professor of behavioral science and economics at the University of Chicago Booth School of Business and director of AGI economics at Google DeepMind."
+      },
+      {
+       "start": 41,
+       "text": "He has also contributed to the Google DeepMind Institute, which was set up recently to encourage research and debate about the critical questions surrounding AGI and the post-AGI future."
+      },
+      {
+       "start": 55,
+       "text": "Alex, welcome to the podcast. Genuinely delighted to get to have this conversation with you."
+      },
+      {
+       "start": 55,
+       "text": "I guess we should start here."
+      },
+      {
+       "start": 61,
+       "text": "There has been all of this talk about how much AI is going to grow the economy, about how productive it's going to make us, about all the economic growth that it's going to offer."
+      },
+      {
+       "start": 71,
+       "text": "And yet it just doesn't seem like we're seeing it. Why is that?"
+      }
+     ]
+    },
+    {
+     "start": 71,
+     "speaker": "알렉스 이마스",
+     "text": "So there's a number of reasons. The first one should be kind of obvious, which is the fact that AI means very different things depending on what you're actually looking at. So 10 years ago this was expert systems. They were completely unable to do anything productive, really. Then ChatGPT came out and you had essentially the chatbot era. These were extremely impressive, in the sense that you could talk to them in natural language, but they weren't really productive parts of the economy where you could plug this in and then it could actually do stuff. You actually still had to do everything yourself. The real transformation came with agentic AI. Agentic AI is when you take a foundation model, you put it into a harness like Claude Code, Antigravity, Codex, something like that, and then this thing will go off and actually do the things that you're asking it to do. That's where the productivity lies. But when did that happen? If you're early, it happened last fall, maybe December of 2025. If you were on a reasonable trajectory, you were kind of plugged in, it happened in January, February. So we've had, what, less than a year of this technology being able to be productive. And then you start thinking about how that productivity actually translates into growth numbers. The economy is a complex system. You have one part of a company, software engineering for example, becoming way more productive. Every other part of the company needs to adjust to that increased productivity. You have different departments like advertising, everything like that, that have to adjust to all of this and adopt the tools themselves. So you have this whole diffusion problem, and the extent to which the technology actually diffuses throughout the economy could take some time. Now, I think it'll be much faster than previous technologies, because the way that it works is just extremely different. I think a lot of people are underestimating how important it is that these things are communicating in natural language. What that means is that instead of taking two departments within a firm and creating software for them to communicate, creating infrastructure to integrate these things, if you incorporate AI into two departments, these departments are just talking to one another in natural language. They're just plug and play. All of a sudden you're connected almost overnight. And that has all sorts of important economic implications, including how fast the diffusion could potentially go.",
+     "sentences": [
+      {
+       "start": 71,
+       "text": "So there's a number of reasons."
+      },
+      {
+       "start": 81,
+       "text": "The first one should be kind of obvious, which is the fact that AI means very different things depending on what you're actually looking at."
+      },
+      {
+       "start": 90,
+       "text": "So 10 years ago this was expert systems. They were completely unable to do anything productive, really."
+      },
+      {
+       "start": 90,
+       "text": "Then ChatGPT came out and you had essentially the chatbot era."
+      },
+      {
+       "start": 104,
+       "text": "These were extremely impressive, in the sense that you could talk to them in natural language, but they weren't really productive parts of the economy where you could plug this in and then it could actually do stuff."
+      },
+      {
+       "start": 115,
+       "text": "You actually still had to do everything yourself."
+      },
+      {
+       "start": 115,
+       "text": "The real transformation came with agentic AI."
+      },
+      {
+       "start": 115,
+       "text": "Agentic AI is when you take a foundation model, you put it into a harness like Claude Code, Antigravity, Codex, something like that,"
+      },
+      {
+       "start": 130,
+       "text": "and then this thing will go off and actually do the things that you're asking it to do. That's where the productivity lies."
+      },
+      {
+       "start": 138,
+       "text": "But when did that happen? If you're early, it happened last fall, maybe December of 2025."
+      },
+      {
+       "start": 138,
+       "text": "If you were on a reasonable trajectory, you were kind of plugged in, it happened in January, February."
+      },
+      {
+       "start": 151,
+       "text": "So we've had, what, less than a year of this technology being able to be productive."
+      },
+      {
+       "start": 158,
+       "text": "And then you start thinking about how that productivity actually translates into growth numbers. The economy is a complex system."
+      },
+      {
+       "start": 166,
+       "text": "You have one part of a company, software engineering for example, becoming way more productive."
+      },
+      {
+       "start": 166,
+       "text": "Every other part of the company needs to adjust to that increased productivity."
+      },
+      {
+       "start": 176,
+       "text": "You have different departments like advertising, everything like that, that have to adjust to all of this and adopt the tools themselves."
+      },
+      {
+       "start": 184,
+       "text": "So you have this whole diffusion problem, and the extent to which the technology actually diffuses throughout the economy could take some time."
+      },
+      {
+       "start": 192,
+       "text": "Now, I think it'll be much faster than previous technologies, because the way that it works is just extremely different."
+      },
+      {
+       "start": 192,
+       "text": "I think a lot of people are underestimating how important it is that these things are communicating in natural language."
+      },
+      {
+       "start": 206,
+       "text": "What that means is that instead of taking two departments within a firm and creating software for them to communicate, creating infrastructure to integrate these things, if you incorporate AI into two departments, these departments are just talking to one another in natural language."
+      },
+      {
+       "start": 223,
+       "text": "They're just plug and play. All of a sudden you're connected almost overnight."
+      },
+      {
+       "start": 232,
+       "text": "And that has all sorts of important economic implications, including how fast the diffusion could potentially go."
+      }
+     ]
+    },
+    {
+     "start": 232,
+     "speaker": "해나 프라이",
+     "text": "I mean, this is close to Solow's paradox in a way.",
+     "sentences": [
+      {
+       "start": 232,
+       "text": "I mean, this is close to Solow's paradox in a way."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "start": 240,
+   "title": "솔로의 역설과 창조적 파괴로서의 2% 성장",
+   "paragraphs": [
+    {
+     "start": 240,
+     "speaker": "해나 프라이",
+     "text": "Which was from the 1970s. Tell us a little bit about that and how it applies here.",
+     "sentences": [
+      {
+       "start": 240,
+       "text": "Which was from the 1970s."
+      },
+      {
+       "start": 240,
+       "text": "Tell us a little bit about that and how it applies here."
+      }
+     ]
+    },
+    {
+     "start": 240,
+     "speaker": "알렉스 이마스",
+     "text": "So the paradox is essentially that you could see a lot of the technology all over the place. It's being diffused into particular departments and people are using it. And you're looking at the growth numbers and it's not happening. Where are they? Where are the growth numbers? So as an aside, let's talk about growth numbers for a second. The stylized fact for over the last 150 years is that we've been at a 2% growth rate. And people say, wow, 2%, that doesn't sound like a lot. That's a lot. That's an exponential growth number. 2% is a huge number because it's exponential. It's constant, and you have little fluctuations here and there. You have to think about the counterfactual. What is the world where we didn't have computing, where we didn't have all of the innovation we've had in the developed world, particularly the United States? It wouldn't look like 2%. Underneath that 2% is an incredible amount of creative destruction. It's jobs going in, it's jobs going out. Sectors completely changing. So when people talk about the fact that AI is going to cause disruption, or this technology will cause disruption, without the disruption we don't have growth. It's a complicated picture, because disruption is obviously very painful for many people. But at the same time, you don't have increasing standards of living. You start having decreasing standards of living without that creative destruction.",
+     "sentences": [
+      {
+       "start": 240,
+       "text": "So the paradox is essentially that you could see a lot of the technology all over the place."
+      },
+      {
+       "start": 250,
+       "text": "It's being diffused into particular departments and people are using it."
+      },
+      {
+       "start": 250,
+       "text": "And you're looking at the growth numbers and it's not happening."
+      },
+      {
+       "start": 259,
+       "text": "Where are they? Where are the growth numbers?"
+      },
+      {
+       "start": 259,
+       "text": "So as an aside, let's talk about growth numbers for a second."
+      },
+      {
+       "start": 259,
+       "text": "The stylized fact for over the last 150 years is that we've been at a 2% growth rate."
+      },
+      {
+       "start": 272,
+       "text": "And people say, wow, 2%, that doesn't sound like a lot."
+      },
+      {
+       "start": 272,
+       "text": "That's a lot."
+      },
+      {
+       "start": 272,
+       "text": "That's an exponential growth number."
+      },
+      {
+       "start": 272,
+       "text": "2% is a huge number because it's exponential."
+      },
+      {
+       "start": 283,
+       "text": "It's constant, and you have little fluctuations here and there."
+      },
+      {
+       "start": 283,
+       "text": "You have to think about the counterfactual."
+      },
+      {
+       "start": 283,
+       "text": "What is the world where we didn't have computing, where we didn't have all of the innovation we've had in the developed world, particularly the United States?"
+      },
+      {
+       "start": 298,
+       "text": "It wouldn't look like 2%."
+      },
+      {
+       "start": 298,
+       "text": "Underneath that 2% is an incredible amount of creative destruction."
+      },
+      {
+       "start": 298,
+       "text": "It's jobs going in, it's jobs going out."
+      },
+      {
+       "start": 308,
+       "text": "Sectors completely changing."
+      },
+      {
+       "start": 308,
+       "text": "So when people talk about the fact that AI is going to cause disruption, or this technology will cause disruption, without the disruption we don't have growth."
+      },
+      {
+       "start": 322,
+       "text": "It's a complicated picture, because disruption is obviously very painful for many people."
+      },
+      {
+       "start": 322,
+       "text": "But at the same time, you don't have increasing standards of living."
+      },
+      {
+       "start": 331,
+       "text": "You start having decreasing standards of living without that creative destruction."
+      }
+     ]
+    },
+    {
+     "start": 331,
+     "speaker": "해나 프라이",
+     "text": "Well, let me ask you about that disruption for a minute, because there are people who are saying that graduate-level jobs, entry-level jobs, are really the canary in the coal mine.",
+     "sentences": [
+      {
+       "start": 331,
+       "text": "Well, let me ask you about that disruption for a minute, because there are people who are saying that graduate-level jobs, entry-level jobs, are really the canary in the coal mine."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "start": 344,
+   "title": "신입 일자리 위기론과 실제 데이터",
+   "paragraphs": [
+    {
+     "start": 344,
+     "speaker": "해나 프라이",
+     "text": "That is where people are feeling the pressure the most. What's the actual evidence that we're seeing that AI is impacting that?",
+     "sentences": [
+      {
+       "start": 344,
+       "text": "That is where people are feeling the pressure the most."
+      },
+      {
+       "start": 344,
+       "text": "What's the actual evidence that we're seeing that AI is impacting that?"
+      }
+     ]
+    },
+    {
+     "start": 351,
+     "speaker": "알렉스 이마스",
+     "text": "So there's been a number of studies looking at these exposed entry level jobs. Exposure is a specific term here. Daniel Rock and a bunch of colleagues have this really nice paper. They came out with a measure they call exposure, which basically says your career is exposed, or this task within a job is exposed, if I can do 50% of it or something like that. So this is entry level lawyers, entry level accountants, that kind of thing. But some are not exposed at all. Entry level plumbers are not exposed at all. And then some papers have come out showing basically that if you look at the exposed entry level fields, there's been a decrease in hiring. And it started around the time ChatGPT came out. So you have this cutoff at 2022, but that is also the same time as the pandemic was coming to an end. There was a whole bunch of stuff going on in 2020 with interest rates and inflation.",
+     "sentences": [
+      {
+       "start": 351,
+       "text": "So there's been a number of studies looking at these exposed entry level jobs."
+      },
+      {
+       "start": 351,
+       "text": "Exposure is a specific term here."
+      },
+      {
+       "start": 351,
+       "text": "Daniel Rock and a bunch of colleagues have this really nice paper."
+      },
+      {
+       "start": 362,
+       "text": "They came out with a measure they call exposure, which basically says your career is exposed, or this task within a job is exposed, if I can do 50% of it or something like that."
+      },
+      {
+       "start": 372,
+       "text": "So this is entry level lawyers, entry level accountants, that kind of thing."
+      },
+      {
+       "start": 380,
+       "text": "But some are not exposed at all."
+      },
+      {
+       "start": 380,
+       "text": "Entry level plumbers are not exposed at all."
+      },
+      {
+       "start": 380,
+       "text": "And then some papers have come out showing basically that if you look at the exposed entry level fields, there's been a decrease in hiring."
+      },
+      {
+       "start": 393,
+       "text": "And it started around the time ChatGPT came out."
+      },
+      {
+       "start": 393,
+       "text": "So you have this cutoff at 2022, but that is also the same time as the pandemic was coming to an end."
+      },
+      {
+       "start": 403,
+       "text": "There was a whole bunch of stuff going on in 2020 with interest rates and inflation."
+      }
+     ]
+    },
+    {
+     "start": 403,
+     "speaker": "해나 프라이",
+     "text": "Can you disentangle those?",
+     "sentences": [
+      {
+       "start": 403,
+       "text": "Can you disentangle those?"
+      }
+     ]
+    },
+    {
+     "start": 410,
+     "speaker": "알렉스 이마스",
+     "text": "Remote work, of course, that's the big one. And by the way, even on the remote work side, there's a paper that came out a couple of months after that saying, actually, remote work doesn't explain much. So it's this back and forth trying to tease this thing apart. If I had to read the literature, I would say there's something going on there. In the aggregate statistics, nothing's happening if you look at the entire market. Software engineering is actually doing really well. It's actually increasing in terms of hiring, but a lot of that's coming from senior roles. So that's the big question. Are we seeing companies saying, look, we need more of this, but we actually need the senior people who already have experience? That creates a lot of issues in the economy.",
+     "sentences": [
+      {
+       "start": 410,
+       "text": "Remote work, of course, that's the big one."
+      },
+      {
+       "start": 410,
+       "text": "And by the way, even on the remote work side, there's a paper that came out a couple of months after that saying, actually, remote work doesn't explain much."
+      },
+      {
+       "start": 420,
+       "text": "So it's this back and forth trying to tease this thing apart."
+      },
+      {
+       "start": 420,
+       "text": "If I had to read the literature, I would say there's something going on there."
+      },
+      {
+       "start": 428,
+       "text": "In the aggregate statistics, nothing's happening if you look at the entire market."
+      },
+      {
+       "start": 428,
+       "text": "Software engineering is actually doing really well."
+      },
+      {
+       "start": 435,
+       "text": "It's actually increasing in terms of hiring, but a lot of that's coming from senior roles."
+      },
+      {
+       "start": 435,
+       "text": "So that's the big question."
+      },
+      {
+       "start": 442,
+       "text": "Are we seeing companies saying, look, we need more of this, but we actually need the senior people who already have experience?"
+      },
+      {
+       "start": 449,
+       "text": "That creates a lot of issues in the economy."
+      }
+     ]
+    },
+    {
+     "start": 449,
+     "speaker": "해나 프라이",
+     "text": "It's interesting because this is certainly the public mood, that the entry level jobs market is incredibly difficult if you're a recent graduate. So it's interesting that it's not showing up as clearly or conclusively in the statistics as the feeling of it might be. It's not even showing up for entry level work?",
+     "sentences": [
+      {
+       "start": 449,
+       "text": "It's interesting because this is certainly the public mood, that the entry level jobs market is incredibly difficult if you're a recent graduate."
+      },
+      {
+       "start": 460,
+       "text": "So it's interesting that it's not showing up as clearly or conclusively in the statistics as the feeling of it might be."
+      },
+      {
+       "start": 460,
+       "text": "It's not even showing up for entry level work?"
+      }
+     ]
+    },
+    {
+     "start": 471,
+     "speaker": "알렉스 이마스",
+     "text": "If you just look at the aggregate statistics, it's flat. So you really have to cut it by exposure. And what's going on is that these people are still finding jobs. It's just not in the same fields that they may have found those jobs in five, six years ago. There was a nice paper that came out a couple of weeks ago looking at this past summer, 2026, looking at all entry level work. And it's completely flat. Completely flat. So what's going on with workers? A part of it is missing. Where are they going? Recently, there's been kind of hints of evidence that a lot of people are starting their own companies. So I'm an entry level person who just finished a computer science degree. Maybe I think the market is soft, or maybe the market is actually soft. All of these tools allow me to actually say, hey, I don't want to work for a large corporation. I'm actually going to go out there and start my own business, raise some money and go at it alone. If you were to ask me, I think a lot of that is going on right now. Too early to tell for sure.",
+     "sentences": [
+      {
+       "start": 471,
+       "text": "If you just look at the aggregate statistics, it's flat."
+      },
+      {
+       "start": 471,
+       "text": "So you really have to cut it by exposure."
+      },
+      {
+       "start": 471,
+       "text": "And what's going on is that these people are still finding jobs."
+      },
+      {
+       "start": 482,
+       "text": "It's just not in the same fields that they may have found those jobs in five, six years ago."
+      },
+      {
+       "start": 482,
+       "text": "There was a nice paper that came out a couple of weeks ago looking at this past summer, 2026, looking at all entry level work."
+      },
+      {
+       "start": 497,
+       "text": "And it's completely flat."
+      },
+      {
+       "start": 497,
+       "text": "Completely flat."
+      },
+      {
+       "start": 497,
+       "text": "So what's going on with workers?"
+      },
+      {
+       "start": 497,
+       "text": "A part of it is missing."
+      },
+      {
+       "start": 508,
+       "text": "Where are they going?"
+      },
+      {
+       "start": 508,
+       "text": "Recently, there's been kind of hints of evidence that a lot of people are starting their own companies."
+      },
+      {
+       "start": 508,
+       "text": "So I'm an entry level person who just finished a computer science degree."
+      },
+      {
+       "start": 520,
+       "text": "Maybe I think the market is soft, or maybe the market is actually soft."
+      },
+      {
+       "start": 520,
+       "text": "All of these tools allow me to actually say, hey, I don't want to work for a large corporation."
+      },
+      {
+       "start": 530,
+       "text": "I'm actually going to go out there and start my own business, raise some money and go at it alone."
+      },
+      {
+       "start": 537,
+       "text": "If you were to ask me, I think a lot of that is going on right now."
+      },
+      {
+       "start": 537,
+       "text": "Too early to tell for sure."
+      }
+     ]
+    },
+    {
+     "start": 544,
+     "speaker": "해나 프라이",
+     "text": "Too early to tell. Yeah, but OK. The other thing that you mentioned there is that people are still being employed, just in different sectors. And isn't this a big argument that you hear over and over again, that AI will create new types of jobs?",
+     "sentences": [
+      {
+       "start": 544,
+       "text": "Too early to tell."
+      },
+      {
+       "start": 544,
+       "text": "Yeah, but OK."
+      },
+      {
+       "start": 544,
+       "text": "The other thing that you mentioned there is that people are still being employed, just in different sectors."
+      },
+      {
+       "start": 544,
+       "text": "And isn't this a big argument that you hear over and over again, that AI will create new types of jobs?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "start": 554,
+   "title": "새 직업보다 직무 내용의 변화",
+   "paragraphs": [
+    {
+     "start": 554,
+     "speaker": "해나 프라이",
+     "text": "What's the evidence that we have on those jobs sticking? I'm thinking about prompt engineering here, which everyone was really excited about a couple of years ago. It seems to have disappeared into the ether. What's your take on this?",
+     "sentences": [
+      {
+       "start": 554,
+       "text": "What's the evidence that we have on those jobs sticking?"
+      },
+      {
+       "start": 554,
+       "text": "I'm thinking about prompt engineering here, which everyone was really excited about a couple of years ago."
+      },
+      {
+       "start": 561,
+       "text": "It seems to have disappeared into the ether."
+      },
+      {
+       "start": 561,
+       "text": "What's your take on this?"
+      }
+     ]
+    },
+    {
+     "start": 561,
+     "speaker": "알렉스 이마스",
+     "text": "So I think the jobs are just changing. It's not so much that you're getting a new job title, like a prompt engineer. We're not seeing a lot of jobs that are prompt engineer. You're seeing a lot of jobs that are software engineer. And what that software engineer does looks very different than a couple of years ago, because you have to think about what a job is. A job is a bunch of different stuff that a person does. But the title is software engineer. So you unpack it. You have 30 things, let's say. And what we're seeing is that those 30 things are changing a lot. You're seeing this in health. So I took my kid to the pediatrician a few weeks ago. The pediatrician comes in and this time she says, look, I'm going to turn on an AI scribe. Normally, I'd be sitting at my computer, asking questions, looking up and down. Instead, I'm going to go talk to your kid. She talked to my kid for half an hour. It was just a one-on-one interaction. The AI was taking care of everything else. It was a completely different experience. It was a much better experience for everybody involved. And the doctor had an easier job. She was able to get what she needed, and my son was much more comfortable. So that job is changing too. So it's not just software engineering. It's almost everything.",
+     "sentences": [
+      {
+       "start": 561,
+       "text": "So I think the jobs are just changing."
+      },
+      {
+       "start": 561,
+       "text": "It's not so much that you're getting a new job title, like a prompt engineer."
+      },
+      {
+       "start": 573,
+       "text": "We're not seeing a lot of jobs that are prompt engineer."
+      },
+      {
+       "start": 573,
+       "text": "You're seeing a lot of jobs that are software engineer."
+      },
+      {
+       "start": 573,
+       "text": "And what that software engineer does looks very different than a couple of years ago, because you have to think about what a job is."
+      },
+      {
+       "start": 586,
+       "text": "A job is a bunch of different stuff that a person does."
+      },
+      {
+       "start": 586,
+       "text": "But the title is software engineer."
+      },
+      {
+       "start": 586,
+       "text": "So you unpack it."
+      },
+      {
+       "start": 593,
+       "text": "You have 30 things, let's say."
+      },
+      {
+       "start": 593,
+       "text": "And what we're seeing is that those 30 things are changing a lot."
+      },
+      {
+       "start": 593,
+       "text": "You're seeing this in health."
+      },
+      {
+       "start": 593,
+       "text": "So I took my kid to the pediatrician a few weeks ago."
+      },
+      {
+       "start": 606,
+       "text": "The pediatrician comes in and this time she says, look, I'm going to turn on an AI scribe."
+      },
+      {
+       "start": 606,
+       "text": "Normally, I'd be sitting at my computer, asking questions, looking up and down."
+      },
+      {
+       "start": 616,
+       "text": "Instead, I'm going to go talk to your kid."
+      },
+      {
+       "start": 616,
+       "text": "She talked to my kid for half an hour."
+      },
+      {
+       "start": 616,
+       "text": "It was just a one-on-one interaction."
+      },
+      {
+       "start": 616,
+       "text": "The AI was taking care of everything else."
+      },
+      {
+       "start": 627,
+       "text": "It was a completely different experience."
+      },
+      {
+       "start": 627,
+       "text": "It was a much better experience for everybody involved."
+      },
+      {
+       "start": 627,
+       "text": "And the doctor had an easier job."
+      },
+      {
+       "start": 634,
+       "text": "She was able to get what she needed, and my son was much more comfortable."
+      },
+      {
+       "start": 634,
+       "text": "So that job is changing too."
+      },
+      {
+       "start": 634,
+       "text": "So it's not just software engineering."
+      },
+      {
+       "start": 642,
+       "text": "It's almost everything."
+      }
+     ]
+    },
+    {
+     "start": 642,
+     "speaker": "해나 프라이",
+     "text": "Yeah, across the board.",
+     "sentences": [
+      {
+       "start": 642,
+       "text": "Yeah, across the board."
+      }
+     ]
+    },
+    {
+     "start": 642,
+     "speaker": "알렉스 이마스",
+     "text": "Across the board. The job titles might not change, but the actual roles themselves do.",
+     "sentences": [
+      {
+       "start": 642,
+       "text": "Across the board. The job titles might not change, but the actual roles themselves do."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "start": 650,
+   "title": "예측 대신 시나리오와 나이트적 불확실성",
+   "paragraphs": [
+    {
+     "start": 650,
+     "speaker": "해나 프라이",
+     "text": "OK, well, let's get into some of the bigger ideas about the direction the economy is going. Now, I know that you don't like making predictions. Just give me your justification for that, given what your job is. Why don't you like making predictions?",
+     "sentences": [
+      {
+       "start": 650,
+       "text": "OK, well, let's get into some of the bigger ideas about the direction the economy is going."
+      },
+      {
+       "start": 650,
+       "text": "Now, I know that you don't like making predictions."
+      },
+      {
+       "start": 650,
+       "text": "Just give me your justification for that, given what your job is."
+      },
+      {
+       "start": 662,
+       "text": "Why don't you like making predictions?"
+      }
+     ]
+    },
+    {
+     "start": 662,
+     "speaker": "알렉스 이마스",
+     "text": "Well, my job is an economist. And economists, I don't think, have an advantage in making predictions. My economist friends will be upset about this. But if you look at any individual economist and you see what predictions they made, as an aggregate, we have wisdom of the crowds just like everybody else. We should be looking at aggregate forecasts, but at an individual level, I don't think I have a particular ability to make a prediction. I think what I do have a potential comparative advantage in is to start with particular scenarios and work my way backwards into saying, what are the kind of conditions that we need for that scenario to come about? What sort of data do we need to collect in order to determine whether that scenario is going to play out? And I think right now this is a very valuable skill because of the fact that right now, I think we're in a place of such high epistemic uncertainty. We're in a world where Frank Knight described what is now called Knightian uncertainty. It's uncertainty that you can't just plug into Bayes' rule and figure out, here are the conditional probabilities. Here's what the forecast is. Here what you have to do is to say, look, here are the potential scenarios. We definitely don't want these scenarios to happen. What should we do in order to avoid these scenarios?",
+     "sentences": [
+      {
+       "start": 662,
+       "text": "Well, my job is an economist."
+      },
+      {
+       "start": 662,
+       "text": "And economists, I don't think, have an advantage in making predictions."
+      },
+      {
+       "start": 670,
+       "text": "My economist friends will be upset about this."
+      },
+      {
+       "start": 670,
+       "text": "But if you look at any individual economist and you see what predictions they made, as an aggregate, we have wisdom of the crowds just like everybody else."
+      },
+      {
+       "start": 681,
+       "text": "We should be looking at aggregate forecasts, but at an individual level, I don't think I have a particular ability to make a prediction."
+      },
+      {
+       "start": 681,
+       "text": "I think what I do have a potential comparative advantage in is to start with particular scenarios and work my way backwards into saying, what are the kind of conditions that we need for that scenario to come about?"
+      },
+      {
+       "start": 697,
+       "text": "What sort of data do we need to collect in order to determine whether that scenario is going to play out?"
+      },
+      {
+       "start": 707,
+       "text": "And I think right now this is a very valuable skill because of the fact that right now, I think we're in a place of such high epistemic uncertainty."
+      },
+      {
+       "start": 717,
+       "text": "We're in a world where Frank Knight described what is now called Knightian uncertainty."
+      },
+      {
+       "start": 717,
+       "text": "It's uncertainty that you can't just plug into Bayes' rule and figure out, here are the conditional probabilities."
+      },
+      {
+       "start": 729,
+       "text": "Here's what the forecast is."
+      },
+      {
+       "start": 729,
+       "text": "Here what you have to do is to say, look, here are the potential scenarios."
+      },
+      {
+       "start": 729,
+       "text": "We definitely don't want these scenarios to happen."
+      },
+      {
+       "start": 729,
+       "text": "What should we do in order to avoid these scenarios?"
+      }
+     ]
+    },
+    {
+     "start": 739,
+     "speaker": "해나 프라이",
+     "text": "So give me some of these scenarios then. I mean, I know that you broadly in your essay talk about three distinct scenarios. Talk me through them.",
+     "sentences": [
+      {
+       "start": 739,
+       "text": "So give me some of these scenarios then."
+      },
+      {
+       "start": 739,
+       "text": "I mean, I know that you broadly in your essay talk about three distinct scenarios."
+      },
+      {
+       "start": 739,
+       "text": "Talk me through them."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "start": 747,
+   "title": "AGI 경제정책: 경미한 충격 시나리오",
+   "paragraphs": [
+    {
+     "start": 747,
+     "speaker": "알렉스 이마스",
+     "text": "What do they look like? As far as the economic scenarios, let's talk about that essay called \"Economic Policy for AGI.\" This is an essay and an academic paper. We outlined three scenarios for potential AGI disruption and said, based on these scenarios, what would be the most effective policy package to make sure that the disruption is minimized for society. One of the scenarios you can imagine is that, despite having AGI, the disruption is kind of mild. So you still have jobs that are familiar to us. Now, they might look extremely different when you break out the tasks. People are doing very different things, but you still have a lot of human employment. AI is built into almost every facet of life, but people are still doctors, lawyers, et cetera.",
+     "sentences": [
+      {
+       "start": 747,
+       "text": "What do they look like? As far as the economic scenarios, let's talk about that essay called \"Economic Policy for AGI.\""
+      },
+      {
+       "start": 757,
+       "text": "This is an essay and an academic paper."
+      },
+      {
+       "start": 757,
+       "text": "We outlined three scenarios for potential AGI disruption and said, based on these scenarios, what would be the most effective policy package to make sure that the disruption is minimized for society."
+      },
+      {
+       "start": 775,
+       "text": "One of the scenarios you can imagine is that, despite having AGI, the disruption is kind of mild."
+      },
+      {
+       "start": 775,
+       "text": "So you still have jobs that are familiar to us."
+      },
+      {
+       "start": 789,
+       "text": "Now, they might look extremely different when you break out the tasks."
+      },
+      {
+       "start": 789,
+       "text": "People are doing very different things, but you still have a lot of human employment."
+      },
+      {
+       "start": 797,
+       "text": "AI is built into almost every facet of life, but people are still doctors, lawyers, et cetera."
+      }
+     ]
+    },
+    {
+     "start": 797,
+     "speaker": "해나 프라이",
+     "text": "Well, this is your pediatrician example. Fundamentally, the interaction between you and the doctor hasn't really shifted, right? You're still going to their office for a fixed period of time. They're still diagnosing your son and so on.",
+     "sentences": [
+      {
+       "start": 797,
+       "text": "Well, this is your pediatrician example."
+      },
+      {
+       "start": 805,
+       "text": "Fundamentally, the interaction between you and the doctor hasn't really shifted, right?"
+      },
+      {
+       "start": 805,
+       "text": "You're still going to their office for a fixed period of time."
+      },
+      {
+       "start": 813,
+       "text": "They're still diagnosing your son and so on."
+      }
+     ]
+    },
+    {
+     "start": 813,
+     "speaker": "알렉스 이마스",
+     "text": "Yeah, exactly. And so we call this mild disruption. In these sorts of scenarios, what you want is a policy package which is least regret, in the sense that you're not making the medicine worse than the disease. Here, because disruption is relatively mild, we advocate for a policy package that looks like the expansion of existing programs. So, expanded unemployment insurance and an expanded earned income tax credit, to give people the insurance to be able to say, \"Actually, this job is changing. I don't want it anymore. I want to go to a different job that's more suited for me.\" And having a policy in place so that people feel secure in making these sorts of transitions.",
+     "sentences": [
+      {
+       "start": 813,
+       "text": "Yeah, exactly."
+      },
+      {
+       "start": 813,
+       "text": "And so we call this mild disruption."
+      },
+      {
+       "start": 821,
+       "text": "In these sorts of scenarios, what you want is a policy package which is least regret, in the sense that you're not making the medicine worse than the disease."
+      },
+      {
+       "start": 836,
+       "text": "Here, because disruption is relatively mild, we advocate for a policy package that looks like the expansion of existing programs."
+      },
+      {
+       "start": 844,
+       "text": "So, expanded unemployment insurance and an expanded earned income tax credit, to give people the insurance to be able to say, \"Actually, this job is changing."
+      },
+      {
+       "start": 855,
+       "text": "I don't want it anymore. I want to go to a different job that's more suited for me.\""
+      },
+      {
+       "start": 855,
+       "text": "And having a policy in place so that people feel secure in making these sorts of transitions."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "start": 865,
+   "title": "중간 시나리오: 전화교환원 사례와 음소득세",
+   "paragraphs": [
+    {
+     "start": 865,
+     "speaker": "알렉스 이마스",
+     "text": "This is great for a healthy economy, for people to feel like they can go to the job that's best for them.",
+     "sentences": [
+      {
+       "start": 865,
+       "text": "This is great for a healthy economy, for people to feel like they can go to the job that's best for them."
+      }
+     ]
+    },
+    {
+     "start": 865,
+     "speaker": "해나 프라이",
+     "text": "What's your middle scenario?",
+     "sentences": [
+      {
+       "start": 865,
+       "text": "What's your middle scenario?"
+      }
+     ]
+    },
+    {
+     "start": 865,
+     "speaker": "알렉스 이마스",
+     "text": "The middle scenario is that the economy still looks like the economy, in that you still have firms competing in the marketplace. You have some human employment, maybe even significant human employment, but the jobs are very different. We don't have lawyers anymore. That job title is gone, but you have other types of jobs that didn't exist. So it's hard to come up with those jobs. I'm not a sci-fi writer, but 60 years ago, most of the jobs that we think of today didn't exist. I wouldn't have been imagining a software engineer or something like that. So there are new types of jobs, but in order for a person to get that job, they'd need to go through the training. So the amount of input and the amount of human capital that you would need to incorporate into the system would be much higher than what we have now. So if a person got fired or laid off, it wouldn't just be, oh, they can be slotted into these new jobs. We saw this a bit in a very isolated case with phone operators. Between the 20s and the 50s, phone operators were basically phased out completely. This was a good job, being a phone operator. You had training, it paid well, it had good benefits. And essentially within a generation that job was gone. So we can look at phone operators as almost a little Petri dish of what might happen in these medium disruption scenarios. A lot of people did find jobs, but they were worse jobs than what they had before. And there was a significant minority that just was unemployed. The reason we didn't see this in the aggregate statistics is because this was only one job. It wasn't a huge job. And there were a lot more other jobs being created than destroyed. So in the aggregate statistics, the fact that phone operators were phased out didn't really show up. But if you zoom into that industry, there was a lot of disruption. Now imagine that happening across the economy. Phone operators for 60% of jobs now, in this medium scenario. New jobs are being created, so there's demand for employment. People are being retrained, because the economy creates incentives for that retraining. But it's hard.",
+     "sentences": [
+      {
+       "start": 865,
+       "text": "The middle scenario is that the economy still looks like the economy, in that you still have firms competing in the marketplace."
+      },
+      {
+       "start": 881,
+       "text": "You have some human employment, maybe even significant human employment, but the jobs are very different."
+      },
+      {
+       "start": 881,
+       "text": "We don't have lawyers anymore."
+      },
+      {
+       "start": 890,
+       "text": "That job title is gone, but you have other types of jobs that didn't exist."
+      },
+      {
+       "start": 890,
+       "text": "So it's hard to come up with those jobs."
+      },
+      {
+       "start": 901,
+       "text": "I'm not a sci-fi writer, but 60 years ago, most of the jobs that we think of today didn't exist."
+      },
+      {
+       "start": 908,
+       "text": "I wouldn't have been imagining a software engineer or something like that."
+      },
+      {
+       "start": 908,
+       "text": "So there are new types of jobs, but in order for a person to get that job, they'd need to go through the training."
+      },
+      {
+       "start": 918,
+       "text": "So the amount of input and the amount of human capital that you would need to incorporate into the system would be much higher than what we have now."
+      },
+      {
+       "start": 930,
+       "text": "So if a person got fired or laid off, it wouldn't just be, oh, they can be slotted into these new jobs."
+      },
+      {
+       "start": 930,
+       "text": "We saw this a bit in a very isolated case with phone operators."
+      },
+      {
+       "start": 930,
+       "text": "Between the 20s and the 50s, phone operators were basically phased out completely."
+      },
+      {
+       "start": 949,
+       "text": "This was a good job, being a phone operator."
+      },
+      {
+       "start": 949,
+       "text": "You had training, it paid well, it had good benefits."
+      },
+      {
+       "start": 949,
+       "text": "And essentially within a generation that job was gone."
+      },
+      {
+       "start": 960,
+       "text": "So we can look at phone operators as almost a little Petri dish of what might happen in these medium disruption scenarios."
+      },
+      {
+       "start": 971,
+       "text": "A lot of people did find jobs, but they were worse jobs than what they had before."
+      },
+      {
+       "start": 971,
+       "text": "And there was a significant minority that just was unemployed."
+      },
+      {
+       "start": 980,
+       "text": "The reason we didn't see this in the aggregate statistics is because this was only one job."
+      },
+      {
+       "start": 980,
+       "text": "It wasn't a huge job."
+      },
+      {
+       "start": 988,
+       "text": "And there were a lot more other jobs being created than destroyed."
+      },
+      {
+       "start": 988,
+       "text": "So in the aggregate statistics, the fact that phone operators were phased out didn't really show up."
+      },
+      {
+       "start": 998,
+       "text": "But if you zoom into that industry, there was a lot of disruption."
+      },
+      {
+       "start": 998,
+       "text": "Now imagine that happening across the economy."
+      },
+      {
+       "start": 1008,
+       "text": "Phone operators for 60% of jobs now, in this medium scenario."
+      },
+      {
+       "start": 1008,
+       "text": "New jobs are being created, so there's demand for employment."
+      },
+      {
+       "start": 1017,
+       "text": "People are being retrained, because the economy creates incentives for that retraining."
+      },
+      {
+       "start": 1025,
+       "text": "But it's hard."
+      }
+     ]
+    },
+    {
+     "start": 1025,
+     "speaker": "해나 프라이",
+     "text": "And so in that sort of medium scenario, you need to think about something substantially more than expanded unemployment insurance, in terms of making sure that people don't just fall off the edge, essentially.",
+     "sentences": [
+      {
+       "start": 1025,
+       "text": "And so in that sort of medium scenario, you need to think about something substantially more than expanded unemployment insurance, in terms of making sure that people don't just fall off the edge, essentially."
+      }
+     ]
+    },
+    {
+     "start": 1025,
+     "speaker": "알렉스 이마스",
+     "text": "Exactly. And in that case, we talk about something like a negative income tax, where if you aren't in the labor force, there is a floor with which you're getting support, or universal basic services, where you have access to medicine, you have access to other sorts of services that you would need. But at the same time, the way that these programs work is that you're still incentivized to go and get retrained and go back into the labor force, because the economy demands people to keep working and to keep contributing productively.",
+     "sentences": [
+      {
+       "start": 1025,
+       "text": "Exactly."
+      },
+      {
+       "start": 1040,
+       "text": "And in that case, we talk about something like a negative income tax, where if you aren't in the labor force, there is a floor with which you're getting support, or universal basic services, where you have access to medicine, you have access to other sorts of services that you would need."
+      },
+      {
+       "start": 1058,
+       "text": "But at the same time, the way that these programs work is that you're still incentivized to go and get retrained and go back into the labor force, because the economy demands people to keep working and to keep contributing productively."
+      }
+     ]
+    },
+    {
+     "start": 1075,
+     "speaker": "해나 프라이",
+     "text": "When you look at this middle case scenario, the moderate scenario, what's the impact on the economy of that shift from human labor to AI?",
+     "sentences": [
+      {
+       "start": 1075,
+       "text": "When you look at this middle case scenario, the moderate scenario, what's the impact on the economy of that shift from human labor to AI?"
+      }
+     ]
+    },
+    {
+     "start": 1086,
+     "speaker": "알렉스 이마스",
+     "text": "I mean, you could have incredible growth in that scenario. With AI, because it's a capital intensive technology, you can get incredible growth where labor is being disrupted substantially. So beyond the 2%, right, you can get 4% or 5%. You can get higher than 5%, depending on how diffusion works and things like that. But that could be potentially very disconnected from what people are seeing in their paychecks. That's really a big question: distribution.",
+     "sentences": [
+      {
+       "start": 1086,
+       "text": "I mean, you could have incredible growth in that scenario."
+      },
+      {
+       "start": 1086,
+       "text": "With AI, because it's a capital intensive technology, you can get incredible growth where labor is being disrupted substantially."
+      },
+      {
+       "start": 1100,
+       "text": "So beyond the 2%, right, you can get 4% or 5%."
+      },
+      {
+       "start": 1100,
+       "text": "You can get higher than 5%, depending on how diffusion works and things like that."
+      },
+      {
+       "start": 1112,
+       "text": "But that could be potentially very disconnected from what people are seeing in their paychecks."
+      },
+      {
+       "start": 1112,
+       "text": "That's really a big question: distribution."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "start": 1121,
+   "title": "변혁 시나리오: 노동 가치의 단절",
+   "paragraphs": [
+    {
+     "start": 1121,
+     "speaker": "해나 프라이",
+     "text": "Yeah, and to me, that's the number one question. I completely agree with you that that's the fundamental question about what the future looks like for everybody: how we deal with these questions of inequality and distribution. But we've only done two of the scenarios, right? And I don't want to forget the third one, because you also talk about this transformative scenario where essentially human labor is really extremely minimal overall.",
+     "sentences": [
+      {
+       "start": 1121,
+       "text": "Yeah, and to me, that's the number one question."
+      },
+      {
+       "start": 1121,
+       "text": "I completely agree with you that that's the fundamental question about what the future looks like for everybody: how we deal with these questions of inequality and distribution."
+      },
+      {
+       "start": 1133,
+       "text": "But we've only done two of the scenarios, right?"
+      },
+      {
+       "start": 1133,
+       "text": "And I don't want to forget the third one, because you also talk about this transformative scenario where essentially human labor"
+      },
+      {
+       "start": 1145,
+       "text": "is really extremely minimal overall."
+      }
+     ]
+    },
+    {
+     "start": 1145,
+     "speaker": "알렉스 이마스",
+     "text": "Yeah, absolutely. So the transformative scenario is one where basically human labor and the ability of humans to participate in the economy becomes divorced from the productive part of the economy. So this is the idea that, look, we're all endowed with the ability to do labor, to actually participate in the economy. And for thousands of years, whenever we have markets, a person can go into a market and earn income from their labor. The idea of the transformative scenario is that this breaks, that my ability to basically participate in markets is no longer there in a way where I can actually get a return from that market. My labor is no longer valued in the market. Now, the question is where we're going. I don't know. We're not seeing that in the data. But that doesn't mean that's not what's going to happen. That's the key part about how fast things are moving and the nature of the technology, because when you break it down, what have we seen in technology? Technology has always been a complement to human labor, as in it is used by humans to create something. But AI is fundamentally different. This is the part that I want to stress as much as I can. This technology is different on a fundamental level from previous technologies, in the sense that it's very easy to see when you interact with it that it is a stand-in for human labor, in many cases a complete replacement. And that's what makes it really different. And we've had bits of this. If you go to an assembly plant, you have robots assembling cars. Before it was people. So it's not like we've never seen stuff like this before, but we've seen it in little sparks. But here that's the whole thing. It still needs to be directed. So somebody still needs to direct it to do something, but once it's directed, it can do a lot.",
+     "sentences": [
+      {
+       "start": 1145,
+       "text": "Yeah, absolutely."
+      },
+      {
+       "start": 1151,
+       "text": "So the transformative scenario is one where basically human labor and the ability of humans to participate in the economy becomes divorced from the productive part of the economy."
+      },
+      {
+       "start": 1164,
+       "text": "So this is the idea that, look, we're all endowed with the ability to do labor, to actually participate in the economy."
+      },
+      {
+       "start": 1171,
+       "text": "And for thousands of years, whenever we have markets, a person can go into a market and earn income from their labor."
+      },
+      {
+       "start": 1177,
+       "text": "The idea of the transformative scenario is that this breaks, that my ability to basically participate in markets is no longer there in a way where I can actually get a return from that market."
+      },
+      {
+       "start": 1189,
+       "text": "My labor is no longer valued in the market."
+      },
+      {
+       "start": 1189,
+       "text": "Now, the question is where we're going. I don't know."
+      },
+      {
+       "start": 1189,
+       "text": "We're not seeing that in the data."
+      },
+      {
+       "start": 1200,
+       "text": "But that doesn't mean that's not what's going to happen."
+      },
+      {
+       "start": 1200,
+       "text": "That's the key part about how fast things are moving and the nature of the technology, because when you break it down, what have we seen in technology?"
+      },
+      {
+       "start": 1210,
+       "text": "Technology has always been a complement to human labor, as in it is used by humans to create something."
+      },
+      {
+       "start": 1210,
+       "text": "But AI is fundamentally different."
+      },
+      {
+       "start": 1222,
+       "text": "This is the part that I want to stress as much as I can."
+      },
+      {
+       "start": 1222,
+       "text": "This technology is different on a fundamental level from previous technologies, in the sense that it's very easy to see when you interact with it that it"
+      },
+      {
+       "start": 1237,
+       "text": "is a stand-in for human labor, in many cases a complete replacement."
+      },
+      {
+       "start": 1237,
+       "text": "And that's what makes it really different."
+      },
+      {
+       "start": 1244,
+       "text": "And we've had bits of this. If you go to an assembly plant, you have robots assembling cars. Before it was people."
+      },
+      {
+       "start": 1253,
+       "text": "So it's not like we've never seen stuff like this before, but we've seen it in little sparks."
+      },
+      {
+       "start": 1253,
+       "text": "But here that's the whole thing."
+      },
+      {
+       "start": 1262,
+       "text": "It still needs to be directed."
+      },
+      {
+       "start": 1262,
+       "text": "So somebody still needs to direct it to do something, but once it's directed, it can do a lot."
+      }
+     ]
+    },
+    {
+     "start": 1271,
+     "speaker": "해나 프라이",
+     "text": "I know you don't give predictions, but if you were a betting man, which of those three scenarios do you think is most likely?",
+     "sentences": [
+      {
+       "start": 1271,
+       "text": "I know you don't give predictions, but if you were a betting man, which of those three scenarios do you think is most likely?"
+      }
+     ]
+    },
+    {
+     "start": 1271,
+     "speaker": "알렉스 이마스",
+     "text": "I don't think it's about likelihood. I think it's about timing.",
+     "sentences": [
+      {
+       "start": 1271,
+       "text": "I don't think it's about likelihood."
+      },
+      {
+       "start": 1279,
+       "text": "I think it's about timing."
+      }
+     ]
+    },
+    {
+     "start": 1279,
+     "speaker": "해나 프라이",
+     "text": "You can't wriggle out of this one.",
+     "sentences": [
+      {
+       "start": 1279,
+       "text": "You can't wriggle out of this one."
+      }
+     ]
+    },
+    {
+     "start": 1279,
+     "speaker": "알렉스 이마스",
+     "text": "It's about timing. I think they're all going to happen, and it's just about when.",
+     "sentences": [
+      {
+       "start": 1279,
+       "text": "It's about timing."
+      },
+      {
+       "start": 1279,
+       "text": "I think they're all going to happen, and it's just about when."
+      }
+     ]
+    },
+    {
+     "start": 1279,
+     "speaker": "해나 프라이",
+     "text": "And the third one, I have a bit more questions about, just because of the idea that there might be jobs, and maybe many jobs, where as long as the economy is still in control of human beings, at the end of the day, in some parts there will be jobs that are valued because a human is doing it. If that's the case, then the transformative scenario will look closer to the moderate scenario, even though what we think of as productive parts of the economy are not being done by humans anymore. Because there's also the question, in this transformative scenario where the value of human labor is essentially zero, of what is it that is driving the economy.",
+     "sentences": [
+      {
+       "start": 1279,
+       "text": "And the third one, I have a bit more questions about, just because of the idea that there might be jobs, and maybe"
+      },
+      {
+       "start": 1299,
+       "text": "many jobs, where as long as the economy is still in control of human beings, at the end of the day, in some parts there will be jobs that are valued because a human is doing it."
+      },
+      {
+       "start": 1311,
+       "text": "If that's the case, then the transformative scenario will look closer to the moderate scenario, even though what we think of as productive parts of the economy are not being done by humans anymore."
+      },
+      {
+       "start": 1311,
+       "text": "Because there's also the question, in this transformative scenario"
+      },
+      {
+       "start": 1326,
+       "text": "where the value of human labor is essentially zero, of what is it that is driving the economy."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "start": 1333,
+   "title": "AI가 마이너스 성장을 부를까와 GDP의 한계",
+   "paragraphs": [
+    {
+     "start": 1333,
+     "speaker": "알렉스 이마스",
+     "text": "I mean, what is it that's pushing the demand? Where is the consumption? This is something I actually worked out almost a year ago. I published a paper called \"Will AI Lead to Negative Economic Growth?\" The answer is no, it won't.",
+     "sentences": [
+      {
+       "start": 1333,
+       "text": "I mean, what is it that's pushing the demand? Where is the consumption?"
+      },
+      {
+       "start": 1333,
+       "text": "This is something I actually worked out almost a year ago. I published a paper called \"Will AI Lead to Negative Economic Growth?\""
+      },
+      {
+       "start": 1348,
+       "text": "The answer is no, it won't."
+      }
+     ]
+    },
+    {
+     "start": 1348,
+     "speaker": "해나 프라이",
+     "text": "Can you confidently say that? Because there is a scenario in which it does.",
+     "sentences": [
+      {
+       "start": 1348,
+       "text": "Can you confidently say that? Because there is a scenario in which it does."
+      }
+     ]
+    },
+    {
+     "start": 1355,
+     "speaker": "알렉스 이마스",
+     "text": "Yeah, there's no work.",
+     "sentences": [
+      {
+       "start": 1355,
+       "text": "Yeah, there's no work."
+      }
+     ]
+    },
+    {
+     "start": 1355,
+     "speaker": "해나 프라이",
+     "text": "So no one has the endowment, as you describe, and thus there's no consumption.",
+     "sentences": [
+      {
+       "start": 1355,
+       "text": "So no one has the endowment, as you describe, and thus there's no consumption."
+      }
+     ]
+    },
+    {
+     "start": 1355,
+     "speaker": "알렉스 이마스",
+     "text": "So that was actually why I started. I thought, obviously, if there's no work, nobody's working. Obviously economic growth is going to be negative because there's no demand in the economy. It turns out that's also not the case, because somebody has money: the people who own the technology. It turns out that if you don't have satiable preferences, in the sense that you still want more rather than less of almost anything, economic growth can still go 20%, 30%, even though 95% of society is not consuming anything. We're back to the distribution question, where you can still get GDP increasing way higher than we are seeing now. But 95% of the economy is doing way worse than it was before. And that's the dystopia. That's the utopia versus dystopia. That's the dystopian scenario. So you almost can't look at the GDP numbers when you have a transformative technology like AI to say, here's how well society is doing, because in some ways they will be pretty divorced in those sorts of scenarios. Now, depending on how distribution works, you could have very good GDP numbers, and those are reflective of how society's doing. It just depends on distribution. So negative economic growth is such a knife-edge scenario that it's almost not even worth considering.",
+     "sentences": [
+      {
+       "start": 1355,
+       "text": "So that was actually why I started. I thought, obviously, if there's no work, nobody's working."
+      },
+      {
+       "start": 1370,
+       "text": "Obviously economic growth is going to be negative because there's no demand in the economy."
+      },
+      {
+       "start": 1370,
+       "text": "It turns out that's also not the case, because somebody has money: the people who own the technology."
+      },
+      {
+       "start": 1380,
+       "text": "It turns out that if you don't have satiable preferences, in the sense that you still want more rather than less of almost anything, economic growth can still go 20%, 30%, even though 95% of society is not consuming anything."
+      },
+      {
+       "start": 1390,
+       "text": "We're back to the distribution question, where you can still get GDP increasing way higher than we are seeing now."
+      },
+      {
+       "start": 1406,
+       "text": "But 95% of the economy is doing way worse than it was before. And that's the dystopia."
+      },
+      {
+       "start": 1414,
+       "text": "That's the utopia versus dystopia. That's the dystopian scenario."
+      },
+      {
+       "start": 1414,
+       "text": "So you almost can't look at the GDP numbers when you have a transformative technology like AI to say, here's how well society is doing, because in some ways they will be pretty divorced in those sorts of scenarios."
+      },
+      {
+       "start": 1431,
+       "text": "Now, depending on how distribution works, you could have very good GDP numbers, and those are reflective of how society's doing."
+      },
+      {
+       "start": 1441,
+       "text": "It just depends on distribution. So negative economic growth is such a knife-edge scenario that it's almost not even worth considering."
+      }
+     ]
+    },
+    {
+     "start": 1452,
+     "speaker": "해나 프라이",
+     "text": "Well, that does make me wonder about GDP. Are there other measures? Do we need other measures that are more about the well-being of all of us collectively, rather than just measured in economic terms?",
+     "sentences": [
+      {
+       "start": 1452,
+       "text": "Well, that does make me wonder about GDP."
+      },
+      {
+       "start": 1452,
+       "text": "Are there other measures? Do we need other measures that are more about the well-being of all of us collectively, rather than just measured in economic terms?"
+      }
+     ]
+    },
+    {
+     "start": 1464,
+     "speaker": "알렉스 이마스",
+     "text": "Yeah. GDP is interesting because it's been extremely effective in tracking welfare historically. The thing that makes me personally worried about it is that it has a hard time picking things up in a very specific scenario, which is when things are unpriced. They don't cost much or anything, and they're adding a lot to welfare that doesn't really enter GDP very well. As far as the actual growth, let's say a sector becomes super cheap and it's making us way, way better and we're much, much happier. Let me give you an example. Erik Brynjolfsson and his lab have this whole research program about creating alternative measures for GDP. The case study is digital goods. Digital goods are very, very cheap. But where they're actually providing a lot of welfare, GDP will not capture that welfare, because of the fact that they're cheap. And the more welfare they provide, the less that welfare will be reflected in GDP. So a lot of the conversations about AI and measurement are about the case where AI is generating a lot of value. And that value is growing for things that are extremely cheap or even free, there's a risk that it will not be captured by GDP. Now, the statistical agencies could adjust for it by getting different measures or being able to capture it, in which case we're back in the everything's-fine world. But these are the worries that people have about things that might not be picked up.",
+     "sentences": [
+      {
+       "start": 1464,
+       "text": "Yeah. GDP is interesting because it's been extremely effective in tracking welfare historically."
+      },
+      {
+       "start": 1464,
+       "text": "The thing that makes me personally worried about it is that it has a hard time picking things up in a very specific scenario, which is when things are unpriced."
+      },
+      {
+       "start": 1482,
+       "text": "They don't cost much or anything, and they're adding a lot to welfare that doesn't really enter GDP very well."
+      },
+      {
+       "start": 1492,
+       "text": "As far as the actual growth, let's say a sector becomes super cheap and it's making us way, way better and we're much, much happier."
+      },
+      {
+       "start": 1501,
+       "text": "Let me give you an example. Erik Brynjolfsson and his lab have this whole research program about creating alternative measures for GDP."
+      },
+      {
+       "start": 1510,
+       "text": "The case study is digital goods. Digital goods are very, very cheap. But where they're actually providing a lot of welfare, GDP will not capture that welfare, because of the fact that they're cheap."
+      },
+      {
+       "start": 1522,
+       "text": "And the more welfare they provide, the less that welfare will be reflected in GDP."
+      },
+      {
+       "start": 1522,
+       "text": "So a lot of the conversations about AI and measurement are about the case where AI is generating a lot of value."
+      },
+      {
+       "start": 1536,
+       "text": "And that value is growing for things that are extremely cheap or even free, there's a risk that it will not be captured by GDP."
+      },
+      {
+       "start": 1536,
+       "text": "Now, the statistical agencies could adjust for it by getting different measures or being able to capture it, in which case we're back in the everything's-fine world."
+      },
+      {
+       "start": 1555,
+       "text": "But these are the worries that people have about things that might not be picked up."
+      }
+     ]
+    },
+    {
+     "start": 1555,
+     "speaker": "해나 프라이",
+     "text": "I thought it was really interesting, though, even when I asked you to make a prediction about GDP, you were like, it could be much bigger than 2%. It could be as much as 5%.",
+     "sentences": [
+      {
+       "start": 1555,
+       "text": "I thought it was really interesting, though, even when I asked you to make a prediction about GDP, you were like, it could be much bigger than 2%. It could be as much as 5%."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "start": 1569,
+   "title": "두 자릿수 성장이 어려운 병목과 속도 문제",
+   "paragraphs": [
+    {
+     "start": 1569,
+     "speaker": "해나 프라이",
+     "text": "That's a smaller number than I was expecting. I mean, you get reports from the other AI labs that give numbers up to 15%. You don't think it will be double digits, though?",
+     "sentences": [
+      {
+       "start": 1569,
+       "text": "That's a smaller number than I was expecting."
+      },
+      {
+       "start": 1569,
+       "text": "I mean, you get reports from the other AI labs that give numbers up to 15%."
+      },
+      {
+       "start": 1569,
+       "text": "You don't think it will be double digits, though?"
+      }
+     ]
+    },
+    {
+     "start": 1580,
+     "speaker": "알렉스 이마스",
+     "text": "I don't think it'll be double digits in the near term. Some of the predictions are that within the next five years, we're going to get double digit growth. I don't think that's what's going to happen. Eventually we might hit double digit growth, but it's extremely hard to get double digit growth for a number of reasons. In order to get double digit growth, you need it to be happening all over the economy at the same time with very little bottlenecks. And a lot of people say in response to me talking about bottlenecks, \"I will eliminate the bottlenecks.\" Maybe, right. Maybe it will. I think it's kind of unlikely given the bottlenecks that exist. That's things like data, it's stuff like hard infrastructure. It's hard resource constraints. It's stuff like political economy, what the government will and will not let you do. If you think about what an intelligence explosion actually implies, it implies dramatic social change. And when you have dramatic social change, you have the positive and then you have the negative. Historically, if you even have 2% unemployment rate increases or decreases or stuff like that, the political economy system responds.",
+     "sentences": [
+      {
+       "start": 1580,
+       "text": "I don't think it'll be double digits in the near term."
+      },
+      {
+       "start": 1580,
+       "text": "Some of the predictions are that within the next five years, we're going to get double digit growth."
+      },
+      {
+       "start": 1591,
+       "text": "I don't think that's what's going to happen."
+      },
+      {
+       "start": 1591,
+       "text": "Eventually we might hit double digit growth, but it's extremely hard to get double digit growth for a number of reasons."
+      },
+      {
+       "start": 1603,
+       "text": "In order to get double digit growth, you need it to be happening all over the economy at the same time with very little bottlenecks."
+      },
+      {
+       "start": 1603,
+       "text": "And a lot of people say in response to me talking about bottlenecks, \"I will eliminate the bottlenecks.\""
+      },
+      {
+       "start": 1619,
+       "text": "Maybe, right. Maybe it will."
+      },
+      {
+       "start": 1619,
+       "text": "I think it's kind of unlikely given the bottlenecks that exist."
+      },
+      {
+       "start": 1619,
+       "text": "That's things like data, it's stuff like hard infrastructure."
+      },
+      {
+       "start": 1630,
+       "text": "It's hard resource constraints."
+      },
+      {
+       "start": 1630,
+       "text": "It's stuff like political economy, what the government will and will not let you do."
+      },
+      {
+       "start": 1640,
+       "text": "If you think about what an intelligence explosion actually implies, it implies dramatic social change."
+      },
+      {
+       "start": 1651,
+       "text": "And when you have dramatic social change, you have the positive and then you have the negative."
+      },
+      {
+       "start": 1651,
+       "text": "Historically, if you even have 2% unemployment rate increases or decreases or stuff like that, the political economy system responds."
+      }
+     ]
+    },
+    {
+     "start": 1668,
+     "speaker": "해나 프라이",
+     "text": "When you describe these bottlenecks, they're implied in your language to be a bad thing. Is there a version of this where actually the bottlenecks are good, because they're the things that prevent everything from being connected up and accelerating away too quickly, the bottlenecks slowing us down in a positive way?",
+     "sentences": [
+      {
+       "start": 1668,
+       "text": "When you describe these bottlenecks, they're implied in your language to be a bad thing."
+      },
+      {
+       "start": 1676,
+       "text": "Is there a version of this where actually the bottlenecks are good, because they're the things that prevent everything from being connected up and accelerating away too quickly, the bottlenecks slowing us down in a positive way?"
+      }
+     ]
+    },
+    {
+     "start": 1687,
+     "speaker": "알렉스 이마스",
+     "text": "My view is that bottlenecks are not necessarily a bad thing. The thing that I'm worried most about is speed. In some ways, everything kind of comes down to speed. If you look at the economics of structural change, if you compress the agricultural revolution into a year, it looks completely insane. If you compress almost every technological change into a year, it looks completely insane. The social side completely goes kaput. So think about unemployment. The way that unemployment works is, let's say there's a slow process of diffusion. People get laid off, they sit on unemployment insurance or something like that for six months or something like that. They find another job and go into that job. What happens when I'm put into a pool of unemployment that's basically half of the labor force? Each individual has a harder time finding a job. So everything is a feedback loop. Things going slower allows for things to adjust. Things going fast doesn't.",
+     "sentences": [
+      {
+       "start": 1687,
+       "text": "My view is that bottlenecks are not necessarily a bad thing."
+      },
+      {
+       "start": 1695,
+       "text": "The thing that I'm worried most about is speed."
+      },
+      {
+       "start": 1695,
+       "text": "In some ways, everything kind of comes down to speed."
+      },
+      {
+       "start": 1695,
+       "text": "If you look at the economics of structural change, if you compress the agricultural revolution into a year, it looks completely insane."
+      },
+      {
+       "start": 1710,
+       "text": "If you compress almost every technological change into a year, it looks completely insane."
+      },
+      {
+       "start": 1710,
+       "text": "The social side completely goes kaput."
+      },
+      {
+       "start": 1721,
+       "text": "So think about unemployment."
+      },
+      {
+       "start": 1721,
+       "text": "The way that unemployment works is, let's say there's a slow process of diffusion."
+      },
+      {
+       "start": 1721,
+       "text": "People get laid off, they sit on unemployment insurance or something like that for six months or something like that."
+      },
+      {
+       "start": 1733,
+       "text": "They find another job and go into that job."
+      },
+      {
+       "start": 1733,
+       "text": "What happens when I'm put into a pool of unemployment that's basically half of the labor force?"
+      },
+      {
+       "start": 1733,
+       "text": "Each individual has a harder time finding a job."
+      },
+      {
+       "start": 1745,
+       "text": "So everything is a feedback loop."
+      },
+      {
+       "start": 1745,
+       "text": "Things going slower allows for things to adjust."
+      },
+      {
+       "start": 1745,
+       "text": "Things going fast doesn't."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "start": 1753,
+   "title": "유토피아와 디스토피아를 가르는 분배",
+   "paragraphs": [
+    {
+     "start": 1753,
+     "speaker": "해나 프라이",
+     "text": "The thing is, I think fundamentally this comes down to that question of inequality and distribution that you were describing earlier, and there's this really nice quote from your new essay. \"The difference between utopia and dystopia is distribution.\" Why did you say that?",
+     "sentences": [
+      {
+       "start": 1753,
+       "text": "The thing is, I think fundamentally this comes down to that question of inequality and distribution that you were describing earlier, and there's this really nice quote from your new essay."
+      },
+      {
+       "start": 1762,
+       "text": "\"The difference between utopia and dystopia is distribution.\" Why did you say that?"
+      }
+     ]
+    },
+    {
+     "start": 1762,
+     "speaker": "알렉스 이마스",
+     "text": "All of the automation scenarios are the same in some ways. The economy has grown. There's a bigger pie, but despite the fact that there's a bigger pie, most people can be pretty unhappy and not very well off. So there's the obvious scenario of mass unemployment, where the economy is doing really, really well. That's because the people who own capital are consuming a lot of stuff. But most people are not consuming almost anything and they're really unhappy. So that's one scenario. The other scenario is where everybody's employed, there's full employment in the economy. There's a huge pie, there's full employment, and yet it's still a dystopia. Why is it a dystopia? Meade calls this the Butler economy. It's the economy where most people are butlers to the rich.",
+     "sentences": [
+      {
+       "start": 1762,
+       "text": "All of the automation scenarios are the same in some ways. The economy has grown."
+      },
+      {
+       "start": 1770,
+       "text": "There's a bigger pie, but despite the fact that there's a bigger pie, most people can be pretty unhappy and not very well off."
+      },
+      {
+       "start": 1780,
+       "text": "So there's the obvious scenario of mass unemployment, where the economy is doing really, really well."
+      },
+      {
+       "start": 1780,
+       "text": "That's because the people who own capital are consuming a lot of stuff."
+      },
+      {
+       "start": 1792,
+       "text": "But most people are not consuming almost anything and they're really unhappy. So that's one scenario."
+      },
+      {
+       "start": 1792,
+       "text": "The other scenario is where everybody's employed, there's full employment in the economy."
+      },
+      {
+       "start": 1804,
+       "text": "There's a huge pie, there's full employment, and yet it's still a dystopia. Why is it a dystopia?"
+      },
+      {
+       "start": 1811,
+       "text": "Meade calls this the Butler economy. It's the economy where most people are butlers to the rich."
+      }
+     ]
+    },
+    {
+     "start": 1811,
+     "speaker": "해나 프라이",
+     "text": "That doesn't sound pretty good either.",
+     "sentences": [
+      {
+       "start": 1811,
+       "text": "That doesn't sound pretty good either."
+      }
+     ]
+    },
+    {
+     "start": 1822,
+     "speaker": "알렉스 이마스",
+     "text": "Permanent underclass. A permanent underclass where you have doctors providing care, human doctors providing care. But they're just the permanent underclass. They don't have access to the higher level of being that the capital owners have. And so he talks about the fourth scenario, which is where the economy has grown, but assets are distributed more evenly, where everybody has a piece of capital basically. And that's the utopia in his scenario.",
+     "sentences": [
+      {
+       "start": 1822,
+       "text": "Permanent underclass. A permanent underclass where you have doctors providing care, human doctors providing care."
+      },
+      {
+       "start": 1830,
+       "text": "But they're just the permanent underclass. They don't have access to the higher level of being that the capital owners have."
+      },
+      {
+       "start": 1838,
+       "text": "And so he talks about the fourth scenario, which is where the economy has grown, but assets are distributed more evenly, where everybody has a piece of capital basically."
+      },
+      {
+       "start": 1854,
+       "text": "And that's the utopia in his scenario."
+      }
+     ]
+    },
+    {
+     "start": 1854,
+     "speaker": "해나 프라이",
+     "text": "Because there have been some suggestions that actually we should start implementing this. I know in America, for example, there's been talk of making sure that there's a small endowment for every child. There have been discussions about having it here as well, that some of the market growth that we're seeing should be distributed to individuals.",
+     "sentences": [
+      {
+       "start": 1854,
+       "text": "Because there have been some suggestions that actually we should start implementing this."
+      },
+      {
+       "start": 1862,
+       "text": "I know in America, for example, there's been talk of making sure that there's a small endowment for every child."
+      },
+      {
+       "start": 1862,
+       "text": "There have been discussions about having it here as well, that some of the market growth that we're seeing should be distributed to individuals."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "start": 1875,
+   "title": "국부펀드와 베이비본드, 자본 기반 분배",
+   "paragraphs": [
+    {
+     "start": 1875,
+     "speaker": "해나 프라이",
+     "text": "What's your take on that? Do you think it would work? Is it realistic?",
+     "sentences": [
+      {
+       "start": 1875,
+       "text": "What's your take on that? Do you think it would work? Is it realistic?"
+      }
+     ]
+    },
+    {
+     "start": 1875,
+     "speaker": "알렉스 이마스",
+     "text": "Yeah, I mean, it's extremely realistic. In 2025, we had an executive order for the creation of a sovereign wealth fund, for example, in the United States. It hasn't been funded, but the infrastructure already exists. We have proposals for something called baby bonds by Derrick Hamilton and colleagues. And now there's actual legislation to back this up, where kids actually have an endowment. And this gets back to this idea that we used to be endowed with labor. If labor is no longer a productive endowment, what are we going to be endowed with? It has to be capital.",
+     "sentences": [
+      {
+       "start": 1875,
+       "text": "Yeah, I mean, it's extremely realistic."
+      },
+      {
+       "start": 1875,
+       "text": "In 2025, we had an executive order for the creation of a sovereign wealth fund, for example, in the United States."
+      },
+      {
+       "start": 1887,
+       "text": "It hasn't been funded, but the infrastructure already exists."
+      },
+      {
+       "start": 1887,
+       "text": "We have proposals for something called baby bonds by Derrick Hamilton and colleagues."
+      },
+      {
+       "start": 1898,
+       "text": "And now there's actual legislation to back this up, where kids actually have an endowment."
+      },
+      {
+       "start": 1898,
+       "text": "And this gets back to this idea that we used to be endowed with labor."
+      },
+      {
+       "start": 1908,
+       "text": "If labor is no longer a productive endowment, what are we going to be endowed with? It has to be capital."
+      }
+     ]
+    },
+    {
+     "start": 1908,
+     "speaker": "해나 프라이",
+     "text": "It has to be capital. But where does it come from, though? I mean, where is the funding for this? You can't just say, oh, now everyone has capital.",
+     "sentences": [
+      {
+       "start": 1908,
+       "text": "It has to be capital."
+      },
+      {
+       "start": 1908,
+       "text": "But where does it come from, though?"
+      },
+      {
+       "start": 1915,
+       "text": "I mean, where is the funding for this? You can't just say, oh, now everyone has capital."
+      }
+     ]
+    },
+    {
+     "start": 1915,
+     "speaker": "알렉스 이마스",
+     "text": "So there are different ways of funding it. There are voluntary ways of funding it. And there are already existing proposals where particularly AI firms agree to something called the windfall trust and things like that, where, as our profits increase, we will be giving more and more shares into this fund. So we will be funding the fund through increased productivity and increased profits. So that's the idea for things like the windfall fund. But here's the nice thing about all of this: the disruptive scenarios are tied at the hip with a growing economy. It's very difficult to get major disruption without a larger pie. So in some ways, when you're thinking about all of this, you're not asking an economy that's in the gutter to provide money for a lot of people. You're asking an economy that has completely exploded to provide money for people. So you shouldn't be thinking of a scenario where there's a bunch of people that are unemployed because of a recession. That's the typical scenario: when there are a lot of people who are unemployed, we're typically in a recession, and it's very difficult to actually fix that issue because we're in a recession. Nobody has any money, including firms. Here the firms are actually doing really, really well. And so it's a lot easier to make the case: let's redistribute parts of the gains.",
+     "sentences": [
+      {
+       "start": 1915,
+       "text": "So there are different ways of funding it."
+      },
+      {
+       "start": 1923,
+       "text": "There are voluntary ways of funding it."
+      },
+      {
+       "start": 1923,
+       "text": "And there are already existing proposals where particularly AI firms agree to something called the windfall trust and things like that, where, as our profits increase, we will be giving more and more shares into this fund."
+      },
+      {
+       "start": 1940,
+       "text": "So we will be funding the fund through increased productivity and increased profits."
+      },
+      {
+       "start": 1948,
+       "text": "So that's the idea for things like the windfall fund."
+      },
+      {
+       "start": 1948,
+       "text": "But here's the nice thing about all of this: the disruptive scenarios are tied at the hip with a growing economy."
+      },
+      {
+       "start": 1964,
+       "text": "It's very difficult to get major disruption without a larger pie."
+      },
+      {
+       "start": 1964,
+       "text": "So in some ways, when you're thinking about all of this, you're not asking an economy that's in the gutter to provide money for a lot of people."
+      },
+      {
+       "start": 1981,
+       "text": "You're asking an economy that has completely exploded to provide money for people."
+      },
+      {
+       "start": 1981,
+       "text": "So you shouldn't be thinking of a scenario where there's a bunch of people that are unemployed because of a recession."
+      },
+      {
+       "start": 1993,
+       "text": "That's the typical scenario: when there are a lot of people who are unemployed, we're typically in a recession, and it's very difficult to actually fix that issue because we're in a recession."
+      },
+      {
+       "start": 2003,
+       "text": "Nobody has any money, including firms."
+      },
+      {
+       "start": 2003,
+       "text": "Here the firms are actually doing really, really well."
+      },
+      {
+       "start": 2003,
+       "text": "And so it's a lot easier to make the case: let's redistribute parts of the gains."
+      }
+     ]
+    },
+    {
+     "start": 2018,
+     "speaker": "해나 프라이",
+     "text": "You make it sound so simple, but you're talking about corporation taxes, for example, which at the moment are extremely low. To do what you're describing, just as a lever that you could pull, you would have to really massively increase them.",
+     "sentences": [
+      {
+       "start": 2018,
+       "text": "You make it sound so simple, but you're talking about corporation taxes, for example, which at the moment are extremely low."
+      },
+      {
+       "start": 2018,
+       "text": "To do what you're describing, just as a lever that you could pull, you would have to really massively increase them."
+      }
+     ]
+    },
+    {
+     "start": 2031,
+     "speaker": "알렉스 이마스",
+     "text": "No. Well, you could increase them, but you don't necessarily need to increase them tremendously to do something like that. Again, the disruptive scenarios are ones where even moderately increased taxation will generate a lot of windfall, because you're taking a piece from exponential growth. And if you're taking a piece from exponential growth, the piece that you need to take as a percentage can be pretty small, even though it creates a huge amount of abundance.",
+     "sentences": [
+      {
+       "start": 2031,
+       "text": "No. Well, you could increase them, but you don't necessarily need to increase them tremendously to do something like that."
+      },
+      {
+       "start": 2031,
+       "text": "Again, the disruptive scenarios are ones where even moderately increased taxation will generate a lot of windfall, because you're taking a piece from exponential growth."
+      },
+      {
+       "start": 2050,
+       "text": "And if you're taking a piece from exponential growth, the piece that you need to take as a percentage can be pretty small, even though it creates a huge amount of abundance."
+      }
+     ]
+    },
+    {
+     "start": 2064,
+     "speaker": "해나 프라이",
+     "text": "The counterargument to that, though, is that most of the AI labs aren't even making profits yet.",
+     "sentences": [
+      {
+       "start": 2064,
+       "text": "The counterargument to that, though, is that most of the AI labs aren't even making profits yet."
+      }
+     ]
+    },
+    {
+     "start": 2064,
+     "speaker": "알렉스 이마스",
+     "text": "In the case where they continue not making profits, we will not be in the transformative scenario.",
+     "sentences": [
+      {
+       "start": 2064,
+       "text": "In the case where they continue not making profits, we will not be in the transformative scenario."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "start": 2075,
+   "title": "인기 정책 대 변혁 대응력, 음소득세 대 UBI",
+   "paragraphs": [
+    {
+     "start": 2075,
+     "speaker": "알렉스 이마스",
+     "text": "OK, fair. You're right, the two are tied at the hip.",
+     "sentences": [
+      {
+       "start": 2075,
+       "text": "OK, fair. You're right, the two are tied at the hip."
+      }
+     ]
+    },
+    {
+     "start": 2075,
+     "speaker": "해나 프라이",
+     "text": "The thing is that if you ask people, particularly in America, what interventions they most support, rather than this stuff that you're describing of increasing taxes, people are saying there should be retraining. There should be unemployment insurance. What's your take on those interventions?",
+     "sentences": [
+      {
+       "start": 2075,
+       "text": "The thing is that if you ask people, particularly in America, what interventions they most support, rather than this stuff that you're describing of increasing taxes, people are saying there should be retraining."
+      },
+      {
+       "start": 2091,
+       "text": "There should be unemployment insurance."
+      },
+      {
+       "start": 2091,
+       "text": "What's your take on those interventions?"
+      }
+     ]
+    },
+    {
+     "start": 2100,
+     "speaker": "알렉스 이마스",
+     "text": "So we actually talk about this in the paper quite a bit. It's the axis of popular support versus robustness to transformation. What we find is a negative correlation. The more popular the support for a policy, the less robust it is to transformation. And in a sense, you could see why that's happening. We've never had transformation before. People support things that are familiar, because it's comfortable, right? But the thing is, we talk about increasing unemployment insurance. We talk about things like retraining programs, and these are very, very good things to do for mild and maybe moderate transformative scenarios. They're just not enough. What is unemployment insurance going to do when there are no jobs? That's when you need something like the negative income tax. The negative income tax is nice because you only pay for it when somebody is unemployed. So when there are not a lot of people unemployed, it's a very cheap program. When there are a lot of people who are unemployed, it becomes a more expensive program. But again, you have a bigger pie. This is a version, I suppose, of universal basic income, but one that has a little bit more nuance to it. It becomes a universal basic income at the limit when nobody has a job. The thing about a universal basic income is that it could be worse than the disease in the mild and moderate transformative scenarios, where you're paying for an incredibly expensive program. But the thing about a universal basic income is that everybody gets it. CEOs of large corporations all of a sudden are collecting basic income. People who are employed at very good jobs are all of a sudden getting universal basic income. You don't want that sort of scenario where most people are employed and have enough money. You want a support program for people who need the support, and that's what the negative income tax does.",
+     "sentences": [
+      {
+       "start": 2100,
+       "text": "So we actually talk about this in the paper quite a bit."
+      },
+      {
+       "start": 2100,
+       "text": "It's the axis of popular support versus robustness to transformation."
+      },
+      {
+       "start": 2109,
+       "text": "What we find is a negative correlation."
+      },
+      {
+       "start": 2109,
+       "text": "The more popular the support for a policy, the less robust it is to transformation."
+      },
+      {
+       "start": 2117,
+       "text": "And in a sense, you could see why that's happening."
+      },
+      {
+       "start": 2117,
+       "text": "We've never had transformation before."
+      },
+      {
+       "start": 2117,
+       "text": "People support things that are familiar, because it's comfortable, right?"
+      },
+      {
+       "start": 2130,
+       "text": "But the thing is, we talk about increasing unemployment insurance."
+      },
+      {
+       "start": 2130,
+       "text": "We talk about things like retraining programs, and these are very, very good things to do for mild and maybe moderate transformative scenarios."
+      },
+      {
+       "start": 2142,
+       "text": "They're just not enough."
+      },
+      {
+       "start": 2142,
+       "text": "What is unemployment insurance going to do when there are no jobs?"
+      },
+      {
+       "start": 2142,
+       "text": "That's when you need something like the negative income tax."
+      },
+      {
+       "start": 2151,
+       "text": "The negative income tax is nice because you only pay for it when somebody is unemployed."
+      },
+      {
+       "start": 2151,
+       "text": "So when there are not a lot of people unemployed, it's a very cheap program."
+      },
+      {
+       "start": 2151,
+       "text": "When there are a lot of people who are unemployed, it becomes a more expensive program."
+      },
+      {
+       "start": 2165,
+       "text": "But again, you have a bigger pie."
+      },
+      {
+       "start": 2165,
+       "text": "This is a version, I suppose, of universal basic income, but one that has a little bit more nuance to it."
+      },
+      {
+       "start": 2174,
+       "text": "It becomes a universal basic income at the limit when nobody has a job."
+      },
+      {
+       "start": 2174,
+       "text": "The thing about a universal basic income is that it could be worse than the disease in the mild and moderate transformative scenarios, where you're paying for an incredibly expensive program."
+      },
+      {
+       "start": 2191,
+       "text": "But the thing about a universal basic income is that everybody gets it."
+      },
+      {
+       "start": 2191,
+       "text": "CEOs of large corporations all of a sudden are collecting basic income."
+      },
+      {
+       "start": 2202,
+       "text": "People who are employed at very good jobs are all of a sudden getting universal basic income."
+      },
+      {
+       "start": 2202,
+       "text": "You don't want that sort of scenario where most people are employed and have enough money."
+      },
+      {
+       "start": 2213,
+       "text": "You want a support program for people who need the support, and that's what the negative income tax does."
+      }
+     ]
+    },
+    {
+     "start": 2213,
+     "speaker": "해나 프라이",
+     "text": "Why do you think that one hasn't hit the public consciousness in the same way as universal basic income yet?",
+     "sentences": [
+      {
+       "start": 2213,
+       "text": "Why do you think that one hasn't hit the public consciousness in the same way as universal basic income yet?"
+      }
+     ]
+    },
+    {
+     "start": 2224,
+     "speaker": "알렉스 이마스",
+     "text": "It's hard to explain. It's like, here's a bunch of complexities that I need to talk you through. A universal basic income has a narrative. Hey, everybody gets some cash. Easy to explain. I think if there was a movement to say, hey, we're going to give everybody who needs it the support they need, people would likely say, hey, that's a pretty good program. Then you say, hey, it's called a negative income tax. And they will say, what the hell is a negative income tax? It sounds complicated.",
+     "sentences": [
+      {
+       "start": 2224,
+       "text": "It's hard to explain."
+      },
+      {
+       "start": 2224,
+       "text": "It's like, here's a bunch of complexities that I need to talk you through."
+      },
+      {
+       "start": 2224,
+       "text": "A universal basic income has a narrative."
+      },
+      {
+       "start": 2233,
+       "text": "Hey, everybody gets some cash."
+      },
+      {
+       "start": 2233,
+       "text": "Easy to explain."
+      },
+      {
+       "start": 2233,
+       "text": "I think if there was a movement to say, hey, we're going to give everybody who needs it the support they need, people would likely say, hey, that's a pretty good program."
+      },
+      {
+       "start": 2245,
+       "text": "Then you say, hey, it's called a negative income tax."
+      },
+      {
+       "start": 2245,
+       "text": "And they will say, what the hell is a negative income tax?"
+      },
+      {
+       "start": 2245,
+       "text": "It sounds complicated."
+      }
+     ]
+    },
+    {
+     "start": 2254,
+     "speaker": "해나 프라이",
+     "text": "Is your overall view then that it's not going to be one of these interventions that we need? Actually, we're probably going to need an array of interventions to help manage not just the end state that we end up in, but the transformation between here and there.",
+     "sentences": [
+      {
+       "start": 2254,
+       "text": "Is your overall view then that it's not going to be one of these interventions that we need?"
+      },
+      {
+       "start": 2254,
+       "text": "Actually, we're probably going to need an array of interventions to help manage not just the end state that we end up in, but the transformation between here and there."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t14",
+   "start": 2268,
+   "title": "단일 해법 없는 정책 패키지와 사전 준비",
+   "paragraphs": [
+    {
+     "start": 2268,
+     "speaker": "알렉스 이마스",
+     "text": "That's exactly what we talk about in the paper: there's no silver bullet. Every policy has an upside and a downside. Some of the downsides are that it'll be bad in the short term and good in the long term. Some of the downsides are that it's not robust to transformation. So what you really need is to mix policies that are not robust to transformation, which are easier and cheaper to implement, with policies that are robust to transformation but get implemented when the data triggers it. When there's a signal that this is actually what we need. And the issue is that we need to start thinking about those now, not later, when we're caught in a scenario where lots of disruption is happening and we don't have the infrastructure to implement this. So we really need to start creating the infrastructure around the entire package now.",
+     "sentences": [
+      {
+       "start": 2268,
+       "text": "That's exactly what we talk about in the paper: there's no silver bullet."
+      },
+      {
+       "start": 2268,
+       "text": "Every policy has an upside and a downside."
+      },
+      {
+       "start": 2268,
+       "text": "Some of the downsides are that it'll be bad in the short term and good in the long term."
+      },
+      {
+       "start": 2282,
+       "text": "Some of the downsides are that it's not robust to transformation."
+      },
+      {
+       "start": 2282,
+       "text": "So what you really need is to mix policies that are not robust to transformation, which are easier and cheaper to implement, with policies that are robust to transformation but get implemented when the data triggers it."
+      },
+      {
+       "start": 2300,
+       "text": "When there's a signal that this is actually what we need."
+      },
+      {
+       "start": 2300,
+       "text": "And the issue is that we need to start thinking about those now, not later, when we're caught in a scenario where lots of disruption is happening and we don't have the infrastructure to implement this."
+      },
+      {
+       "start": 2314,
+       "text": "So we really need to start creating the infrastructure around the entire package now."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t15",
+   "start": 2322,
+   "title": "급진적 풍요와 희소성: 물과 다이아몬드",
+   "paragraphs": [
+    {
+     "start": 2322,
+     "speaker": "알렉스 이마스",
+     "text": "And so when we feel like, look, this is what the data is screaming at us to do, we have this thing already to implement.",
+     "sentences": [
+      {
+       "start": 2322,
+       "text": "And so when we feel like, look, this is what the data is screaming at us to do, we have this thing already to implement."
+      }
+     ]
+    },
+    {
+     "start": 2322,
+     "speaker": "해나 프라이",
+     "text": "Well, let me think about the society question on another phrase that comes up a lot: radical abundance. On the surface, it sounds like a utopian vision of the future. What's your take?",
+     "sentences": [
+      {
+       "start": 2322,
+       "text": "Well, let me think about the society question on another phrase that comes up a lot: radical abundance."
+      },
+      {
+       "start": 2335,
+       "text": "On the surface, it sounds like a utopian vision of the future."
+      },
+      {
+       "start": 2335,
+       "text": "What's your take?"
+      }
+     ]
+    },
+    {
+     "start": 2335,
+     "speaker": "알렉스 이마스",
+     "text": "Yes and no. On the one hand, if you're just thinking about goods in market, then it sounds like a utopia, right? Because you can have potentially all of the sorts of things that we enjoy consuming every single day, just being extremely free. So the idea of radical abundance is that the things we want to consume are going to be really cheap, so we consume a lot of stuff. In some ways, again, let's compress the last 100 years into 10 years, we would feel like we've had radical abundance in food. For example, in comparison to 100 years ago, there is radical abundance in food. You can get a tangerine in July, right? That's radical abundance. Furniture: where was this table built? It wasn't built by a guy who took six months in his shed. It was built in a factory, and because it was built in a factory, it's much cheaper, so many people can have this table. If you could compress all of that into 10 years, that would feel like radical abundance. That's the kind of prediction, that it will happen all over the economy faster. So it would feel like we're in a situation where everything we want to consume is almost free or very cheap, so we can consume a lot more of it.",
+     "sentences": [
+      {
+       "start": 2335,
+       "text": "Yes and no."
+      },
+      {
+       "start": 2343,
+       "text": "On the one hand, if you're just thinking about goods in market, then it sounds like a utopia, right?"
+      },
+      {
+       "start": 2350,
+       "text": "Because you can have potentially all of the sorts of things that we enjoy consuming every single day, just being extremely free."
+      },
+      {
+       "start": 2358,
+       "text": "So the idea of radical abundance is that the things we want to consume are going to be really cheap, so we consume a lot of stuff."
+      },
+      {
+       "start": 2365,
+       "text": "In some ways, again, let's compress the last 100 years into 10 years, we would feel like we've had radical abundance in food."
+      },
+      {
+       "start": 2378,
+       "text": "For example, in comparison to 100 years ago, there is radical abundance in food."
+      },
+      {
+       "start": 2378,
+       "text": "You can get a tangerine in July, right?"
+      },
+      {
+       "start": 2386,
+       "text": "That's radical abundance."
+      },
+      {
+       "start": 2386,
+       "text": "Furniture: where was this table built?"
+      },
+      {
+       "start": 2386,
+       "text": "It wasn't built by a guy who took six months in his shed."
+      },
+      {
+       "start": 2396,
+       "text": "It was built in a factory, and because it was built in a factory, it's much cheaper, so many people can have this table."
+      },
+      {
+       "start": 2396,
+       "text": "If you could compress all of that into 10 years, that would feel like radical abundance."
+      },
+      {
+       "start": 2411,
+       "text": "That's the kind of prediction, that it will happen all over the economy faster."
+      },
+      {
+       "start": 2411,
+       "text": "So it would feel like we're in a situation where everything we want to consume is almost free or very cheap, so we can consume a lot more of it."
+      }
+     ]
+    },
+    {
+     "start": 2425,
+     "speaker": "해나 프라이",
+     "text": "But then does it mean that the cost of everything will reduce? I'm thinking here about the last 100 years. You're right. The price of a cheap TV is almost nothing in comparison to what it used to be. But at the same time, the price of medical care or of tuition, those things have gone up.",
+     "sentences": [
+      {
+       "start": 2425,
+       "text": "But then does it mean that the cost of everything will reduce?"
+      },
+      {
+       "start": 2425,
+       "text": "I'm thinking here about the last 100 years."
+      },
+      {
+       "start": 2425,
+       "text": "You're right."
+      },
+      {
+       "start": 2432,
+       "text": "The price of a cheap TV is almost nothing in comparison to what it used to be."
+      },
+      {
+       "start": 2432,
+       "text": "But at the same time, the price of medical care or of tuition, those things have gone up."
+      }
+     ]
+    },
+    {
+     "start": 2443,
+     "speaker": "알렉스 이마스",
+     "text": "So that's ultimately the question: what will be scarce is what will remain expensive. So it's the water-diamond paradox. I like talking about the water-diamond paradox because it illustrates this really well. Do we need water? Of course. Yes, everybody needs water. Water is the most valuable thing in the world. But is it expensive?",
+     "sentences": [
+      {
+       "start": 2443,
+       "text": "So that's ultimately the question: what will be scarce is what will remain expensive."
+      },
+      {
+       "start": 2443,
+       "text": "So it's the water-diamond paradox."
+      },
+      {
+       "start": 2453,
+       "text": "I like talking about the water-diamond paradox because it illustrates this really well."
+      },
+      {
+       "start": 2453,
+       "text": "Do we need water?"
+      },
+      {
+       "start": 2453,
+       "text": "Of course."
+      },
+      {
+       "start": 2460,
+       "text": "Yes, everybody needs water."
+      },
+      {
+       "start": 2460,
+       "text": "Water is the most valuable thing in the world."
+      },
+      {
+       "start": 2460,
+       "text": "But is it expensive?"
+      }
+     ]
+    },
+    {
+     "start": 2469,
+     "speaker": "해나 프라이",
+     "text": "No.",
+     "sentences": [
+      {
+       "start": 2469,
+       "text": "No."
+      }
+     ]
+    },
+    {
+     "start": 2469,
+     "speaker": "알렉스 이마스",
+     "text": "No. So it's not just value, it needs to be scarcity. It's not expensive because it's everywhere. Diamonds, on the other hand: do we need diamonds?",
+     "sentences": [
+      {
+       "start": 2469,
+       "text": "No."
+      },
+      {
+       "start": 2469,
+       "text": "So it's not just value, it needs to be scarcity."
+      },
+      {
+       "start": 2469,
+       "text": "It's not expensive because it's everywhere."
+      },
+      {
+       "start": 2477,
+       "text": "Diamonds, on the other hand: do we need diamonds?"
+      }
+     ]
+    },
+    {
+     "start": 2477,
+     "speaker": "해나 프라이",
+     "text": "Not unless you've got a drilling company.",
+     "sentences": [
+      {
+       "start": 2477,
+       "text": "Not unless you've got a drilling company."
+      }
+     ]
+    },
+    {
+     "start": 2477,
+     "speaker": "알렉스 이마스",
+     "text": "Exactly. A lot of people would say we don't need diamonds. And there's a wonderful little case study you could read about De Beers and all that stuff, where they're artificially creating scarcity.",
+     "sentences": [
+      {
+       "start": 2477,
+       "text": "Exactly."
+      },
+      {
+       "start": 2477,
+       "text": "A lot of people would say we don't need diamonds."
+      },
+      {
+       "start": 2477,
+       "text": "And there's a wonderful little case study you could read about De Beers and all that stuff, where they're artificially creating scarcity."
+      }
+     ]
+    },
+    {
+     "start": 2488,
+     "speaker": "해나 프라이",
+     "text": "Exactly. They're not valuable per se, but they're scarce and now they're expensive.",
+     "sentences": [
+      {
+       "start": 2488,
+       "text": "Exactly."
+      },
+      {
+       "start": 2488,
+       "text": "They're not valuable per se, but they're scarce and now they're expensive."
+      }
+     ]
+    },
+    {
+     "start": 2499,
+     "speaker": "알렉스 이마스",
+     "text": "So that's what happens to the economy. What happens with the technological shock: if there are no resource constraints, as in something that's in the ground that you have to mine, it'll become plentiful. And because it's cheap to produce, it'll become cheap. Other things, like you said, health: why is health expensive? It's scarce. Good doctors are hard to find. The procedures that people are now demanding are expensive to provide.",
+     "sentences": [
+      {
+       "start": 2499,
+       "text": "So that's what happens to the economy."
+      },
+      {
+       "start": 2499,
+       "text": "What happens with the technological shock: if there are no resource constraints, as in something that's in the ground that you have to mine, it'll become plentiful."
+      },
+      {
+       "start": 2513,
+       "text": "And because it's cheap to produce, it'll become cheap."
+      },
+      {
+       "start": 2513,
+       "text": "Other things, like you said, health: why is health expensive?"
+      },
+      {
+       "start": 2513,
+       "text": "It's scarce."
+      },
+      {
+       "start": 2521,
+       "text": "Good doctors are hard to find."
+      },
+      {
+       "start": 2521,
+       "text": "The procedures that people are now demanding are expensive to provide."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t16",
+   "start": 2528,
+   "title": "인간이 만든 것의 가치: 예술 연구",
+   "paragraphs": [
+    {
+     "start": 2528,
+     "speaker": "해나 프라이",
+     "text": "I'm also thinking about the scarcity point here, that there are certain human-created things that cannot be accelerated by the use of AI. A string quartet, for example, has been the same thing since Bach was composing. Does the economy then start to value those things more, because you can't have a radical abundance of string quartets? I mean, some people would say, can you have little C-3POs playing them?",
+     "sentences": [
+      {
+       "start": 2528,
+       "text": "I'm also thinking about the scarcity point here, that there are certain human-created things that cannot be accelerated by the use of AI."
+      },
+      {
+       "start": 2537,
+       "text": "A string quartet, for example, has been the same thing since Bach was composing."
+      },
+      {
+       "start": 2537,
+       "text": "Does the economy then start to value those things more, because you can't have a radical abundance of string quartets?"
+      },
+      {
+       "start": 2554,
+       "text": "I mean, some people would say, can you have little C-3POs playing them?"
+      }
+     ]
+    },
+    {
+     "start": 2554,
+     "speaker": "알렉스 이마스",
+     "text": "Yeah, no, I mean, sound-wise you probably can, but it's like this. This is such an important question: what determines what people value as their basic preference? And the reason for string quartets or live performance or something like that is that part of the value is that it's being done by a human. We have cars that are faster than runners. Why are we paying sprinters to run? Because we want to see the human feet. That human part is part of the value. So ultimately, the question is how much of the economy is like that, where part of the value in what's being produced is the fact that it's being produced by a human being. So that's a big question. Some can say it's a lot. Some can say it's very little. What I like to say is we don't know, because we don't have the data for it. But it's such an important question, because ultimately what we know will be scarce is humans, because the birth rate is much lower than the rate of replicating.",
+     "sentences": [
+      {
+       "start": 2554,
+       "text": "Yeah, no, I mean, sound-wise you probably can, but it's like this."
+      },
+      {
+       "start": 2563,
+       "text": "This is such an important question: what determines what people value as their basic preference?"
+      },
+      {
+       "start": 2563,
+       "text": "And the reason for string quartets or live performance or something like that is that part of the value is that it's being done by a human."
+      },
+      {
+       "start": 2578,
+       "text": "We have cars that are faster than runners."
+      },
+      {
+       "start": 2578,
+       "text": "Why are we paying sprinters to run?"
+      },
+      {
+       "start": 2587,
+       "text": "Because we want to see the human feet."
+      },
+      {
+       "start": 2587,
+       "text": "That human part is part of the value."
+      },
+      {
+       "start": 2587,
+       "text": "So ultimately, the question is how much of the economy is like that, where part of the value in what's being produced is the fact that it's being produced by a human being."
+      },
+      {
+       "start": 2605,
+       "text": "So that's a big question."
+      },
+      {
+       "start": 2605,
+       "text": "Some can say it's a lot."
+      },
+      {
+       "start": 2605,
+       "text": "Some can say it's very little."
+      },
+      {
+       "start": 2605,
+       "text": "What I like to say is we don't know, because we don't have the data for it."
+      },
+      {
+       "start": 2615,
+       "text": "But it's such an important question, because ultimately what we know will be scarce is humans, because the birth rate is much lower than the rate of replicating."
+      }
+     ]
+    },
+    {
+     "start": 2630,
+     "speaker": "해나 프라이",
+     "text": "I remember Demis saying we wouldn't bother putting on films based on a true story unless it meant something to us. I mean, you've done some research into this, on the value that people put on something that is created by humans.",
+     "sentences": [
+      {
+       "start": 2630,
+       "text": "I remember Demis saying we wouldn't bother putting on films based on a true story unless it meant something to us."
+      },
+      {
+       "start": 2636,
+       "text": "I mean, you've done some research into this, on the value that people put on something that is created by humans."
+      }
+     ]
+    },
+    {
+     "start": 2643,
+     "speaker": "알렉스 이마스",
+     "text": "Yes, exactly. So we actually ran a study about this, in the case of art. When photography first came out, artists were so devastated, because a lot of art was about saying, OK, we will now paint a photorealistic picture of this landscape or a portrait. Now you have photography, and somebody can say, hey, let me just take a picture. So artists who had put so much training and human capital, so many resources, into becoming very good at perfectly reproducing somebody's face, for example, all of a sudden felt like they would be out of a job. Turns out that's not what happened at all. We have more artists now than ever before. And what we found, when you run a study where people are asked how much they are willing to pay for an art piece, is this: we had a bunch of different types of art, from photorealistic art to abstract art. And we had conditions where this was made by a human being, and this was the only copy, versus this was made by an AI, and this is the only copy. We guarantee you this AI will no longer make these copies, and we ask for willingness to pay. And there was an astronomical difference between the two.",
+     "sentences": [
+      {
+       "start": 2643,
+       "text": "Yes, exactly."
+      },
+      {
+       "start": 2643,
+       "text": "So we actually ran a study about this, in the case of art."
+      },
+      {
+       "start": 2643,
+       "text": "When photography first came out, artists were so devastated, because a lot of art was about saying, OK, we will now paint a photorealistic picture"
+      },
+      {
+       "start": 2664,
+       "text": "of this landscape or a portrait."
+      },
+      {
+       "start": 2664,
+       "text": "Now you have photography, and somebody can say, hey, let me just take a picture."
+      },
+      {
+       "start": 2664,
+       "text": "So artists who had put so much training and human capital, so many resources, into becoming very good at perfectly reproducing somebody's face, for example, all of a sudden"
+      },
+      {
+       "start": 2683,
+       "text": "felt like they would be out of a job."
+      },
+      {
+       "start": 2683,
+       "text": "Turns out that's not what happened at all."
+      },
+      {
+       "start": 2683,
+       "text": "We have more artists now than ever before."
+      },
+      {
+       "start": 2683,
+       "text": "And what we found, when you run a study where people are asked how much they are willing to pay for an art piece, is this: we had a bunch"
+      },
+      {
+       "start": 2701,
+       "text": "of different types of art, from photorealistic art to abstract art."
+      },
+      {
+       "start": 2701,
+       "text": "And we had conditions where this was made by a human being,"
+      },
+      {
+       "start": 2710,
+       "text": "and this was the only copy, versus this was made by an AI, and this is the only copy."
+      },
+      {
+       "start": 2710,
+       "text": "We guarantee you this AI will no longer make these copies, and we ask for willingness to pay."
+      },
+      {
+       "start": 2717,
+       "text": "And there was an astronomical difference between the two."
+      }
+     ]
+    },
+    {
+     "start": 2717,
+     "speaker": "해나 프라이",
+     "text": "Even when there's only one, the AI one was just viewed as a commodity.",
+     "sentences": [
+      {
+       "start": 2717,
+       "text": "Even when there's only one, the AI one was just viewed as a commodity."
+      }
+     ]
+    },
+    {
+     "start": 2730,
+     "speaker": "알렉스 이마스",
+     "text": "It's a commodity. Whereas the human-produced one was scarce, and you felt some sort of connection to that piece because it was produced by another human being. Now, that's not the entire story. What we then did was to say, we're going to make copies of this. So the human version, we're going to make prints of this. So there would be 1,000 of these, and then the AI will produce 1,000 of these. So then we looked at willingness to pay in these scarcity conditions. And what you saw is that when the human one was basically reproduced, its value dropped, but the AI one did not, because the AI one was already viewed as a commodity. And so whatever AI creates doesn't have that premium that a human being would create. But the premium of what a human being can create can decrease if you get rid of this exclusivity and scarcity element.",
+     "sentences": [
+      {
+       "start": 2730,
+       "text": "It's a commodity."
+      },
+      {
+       "start": 2730,
+       "text": "Whereas the human-produced one was scarce, and you felt some sort of connection to that piece because it was produced by another human being."
+      },
+      {
+       "start": 2740,
+       "text": "Now, that's not the entire story."
+      },
+      {
+       "start": 2740,
+       "text": "What we then did was to say, we're going to make copies of this."
+      },
+      {
+       "start": 2740,
+       "text": "So the human version, we're going to make prints of this."
+      },
+      {
+       "start": 2748,
+       "text": "So there would be 1,000 of these, and then the AI will produce 1,000 of these."
+      },
+      {
+       "start": 2748,
+       "text": "So then we looked at willingness to pay in these scarcity conditions."
+      },
+      {
+       "start": 2756,
+       "text": "And what you saw is that when the human one was basically reproduced, its value dropped, but the AI one did not, because the AI one was already viewed as a commodity."
+      },
+      {
+       "start": 2769,
+       "text": "And so whatever AI creates doesn't have that premium that a human being would create."
+      },
+      {
+       "start": 2776,
+       "text": "But the premium of what a human being can create can decrease if you get rid of this exclusivity and scarcity element."
+      }
+     ]
+    },
+    {
+     "start": 2784,
+     "speaker": "해나 프라이",
+     "text": "So it's all kind of operating through this element of scarcity. Because then I think the extension of that idea is, OK, so there is value in the relational aspect of human to human.",
+     "sentences": [
+      {
+       "start": 2784,
+       "text": "So it's all kind of operating through this element of scarcity."
+      },
+      {
+       "start": 2784,
+       "text": "Because then I think the extension of that idea is, OK, so there is value in the relational aspect of human to human."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t17",
+   "start": 2796,
+   "title": "스타벅스 사례와 관계적 일자리의 미래",
+   "paragraphs": [
+    {
+     "start": 2796,
+     "speaker": "해나 프라이",
+     "text": "Does that mean then that the jobs that will exist for humans are only going to be the ballerinas and the artists? Is that all that's left for us?",
+     "sentences": [
+      {
+       "start": 2796,
+       "text": "Does that mean then that the jobs that will exist for humans are only going to be the ballerinas and the artists? Is that all that's left for us?"
+      }
+     ]
+    },
+    {
+     "start": 2805,
+     "speaker": "알렉스 이마스",
+     "text": "Those jobs will exist. But the question is, how many other jobs have this component? And my argument, in the sense that I'm conjecturing this, not in the sense that I have data to support it, is that there are going to be many jobs that are currently thought of as just the service provider that actually have this component. If you take a job, there are 90 different tasks that a job has. So let's say you take a doctor. A doctor takes notes, the doctor talks to the insurance company for you, the doctor does a whole bunch of stuff in the background. But one thing that the doctor definitely does is talk to you and ask you for your information, talk you through the potential diagnosis and things like that, and that is some of the value of what a doctor is. The job of being a doctor depends on that job being ultimately delivered by a human being, even if you automate everything else. So if that's the case, then you could see a lot of white collar work actually remaining white collar human work.",
+     "sentences": [
+      {
+       "start": 2805,
+       "text": "Those jobs will exist."
+      },
+      {
+       "start": 2805,
+       "text": "But the question is, how many other jobs have this component?"
+      },
+      {
+       "start": 2805,
+       "text": "And my argument, in the sense that I'm conjecturing this, not in the sense that I have data to support it, is that there are going to be many jobs that are currently thought of as just the service provider that actually have this component."
+      },
+      {
+       "start": 2821,
+       "text": "If you take a job, there are 90 different tasks that a job has."
+      },
+      {
+       "start": 2829,
+       "text": "So let's say you take a doctor."
+      },
+      {
+       "start": 2829,
+       "text": "A doctor takes notes, the doctor talks to the insurance company for you, the doctor does a whole bunch of stuff in the background."
+      },
+      {
+       "start": 2839,
+       "text": "But one thing that the doctor definitely does is talk to you and ask you for your information, talk you through the potential diagnosis and things like that, and that is some of the value of what a doctor is."
+      },
+      {
+       "start": 2852,
+       "text": "The job of being a doctor depends on that job being ultimately delivered by a human being, even if you automate everything else."
+      },
+      {
+       "start": 2852,
+       "text": "So if that's the case, then you could see a lot of white collar work actually remaining white collar human work."
+      }
+     ]
+    },
+    {
+     "start": 2867,
+     "speaker": "해나 프라이",
+     "text": "But there is hard evidence on this as well. I'm thinking about Starbucks here, where almost the entire Starbucks process could be automated. And yet they found that handwriting names on cups, having the staff there, making it feel more human, actually is what people want and drives demand in the first place.",
+     "sentences": [
+      {
+       "start": 2867,
+       "text": "But there is hard evidence on this as well."
+      },
+      {
+       "start": 2867,
+       "text": "I'm thinking about Starbucks here, where almost the entire Starbucks process could be automated."
+      },
+      {
+       "start": 2875,
+       "text": "And yet they found that handwriting names on cups, having the staff there, making it feel more human, actually is what people want and drives demand in the first place."
+      }
+     ]
+    },
+    {
+     "start": 2888,
+     "speaker": "알렉스 이마스",
+     "text": "Exactly. Starbucks is a great case study because they did go in the direction of, let's automate this whole thing. Let's make it easier and faster. And what the CEO decided was that actually that wasn't what people were going to Starbucks for. They wanted that interaction with a human being who would write their name on the coffee cup. And so they actually brought back baristas and decreased the amount of automation. So that's the other part: if this is part of people's value and preferences, then this will create new jobs around those preferences, because the other part of preferences will be satiated by commodities. So what is a relational new job? A lot of people like to give examples like lifestyle coach or something like that. I just don't know what those new jobs are, and we need to be comfortable being uncertain. But if it is a part of people's preferences, then the economy will create it.",
+     "sentences": [
+      {
+       "start": 2888,
+       "text": "Exactly."
+      },
+      {
+       "start": 2888,
+       "text": "Starbucks is a great case study because they did go in the direction of, let's automate this whole thing."
+      },
+      {
+       "start": 2896,
+       "text": "Let's make it easier and faster."
+      },
+      {
+       "start": 2896,
+       "text": "And what the CEO decided was that actually that wasn't what people were going to Starbucks for."
+      },
+      {
+       "start": 2896,
+       "text": "They wanted that interaction with a human being who would write their name on the coffee cup."
+      },
+      {
+       "start": 2912,
+       "text": "And so they actually brought back baristas and decreased the amount of automation."
+      },
+      {
+       "start": 2912,
+       "text": "So that's the other part: if this is part of people's value and preferences, then this will create new jobs around those preferences, because the other part of preferences will be satiated by commodities."
+      },
+      {
+       "start": 2927,
+       "text": "So what is a relational new job?"
+      },
+      {
+       "start": 2927,
+       "text": "A lot of people like to give examples like lifestyle coach or something like that."
+      },
+      {
+       "start": 2939,
+       "text": "I just don't know what those new jobs are, and we need to be comfortable being uncertain."
+      },
+      {
+       "start": 2939,
+       "text": "But if it is a part of people's preferences, then the economy will create it."
+      }
+     ]
+    },
+    {
+     "start": 2948,
+     "speaker": "해나 프라이",
+     "text": "I think there's something optimistic, though, in that evidence, ultimately, that these are the things that humans value, because it does indicate more towards the moderate scenario rather than the transformative one. And that's something that we talk about in that essay as well: that a transformative scenario on the level of automation can look moderate as far as thinking about what happens to human labor, if there are enough of these sorts of jobs which remain intact because of this sort of demand for human connection, or human premium in a sense. And that's really the ultimate question that we want to get data on, the extent to which this matters.",
+     "sentences": [
+      {
+       "start": 2948,
+       "text": "I think there's something optimistic, though, in that evidence, ultimately, that these are the things that humans value, because it does indicate more towards the moderate scenario rather than the transformative one."
+      },
+      {
+       "start": 2961,
+       "text": "And that's something that we talk about in that essay as well: that a transformative scenario on the level of automation can look moderate as far as thinking about what happens to human labor, if there are enough of these sorts of jobs which remain intact because of this sort of demand for human connection, or human premium in a sense."
+      },
+      {
+       "start": 2978,
+       "text": "And that's really the ultimate question that we want to get data on, the extent to which this matters."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "start": 2991,
+   "title": "인터뷰 마무리와 진행자의 정리",
+   "paragraphs": [
+    {
+     "start": 2991,
+     "speaker": "해나 프라이",
+     "text": "Thank you so much for joining me. That was an absolute delight.",
+     "sentences": [
+      {
+       "start": 2991,
+       "text": "Thank you so much for joining me. That was an absolute delight."
+      }
+     ]
+    },
+    {
+     "start": 2991,
+     "speaker": "알렉스 이마스",
+     "text": "Thank you so much. This was a real pleasure.",
+     "sentences": [
+      {
+       "start": 2991,
+       "text": "Thank you so much. This was a real pleasure."
+      }
+     ]
+    },
+    {
+     "start": 2991,
+     "speaker": "해나 프라이",
+     "text": "I think the interesting thing about Alex's perspective, though, is that the future of AI and the economy probably won't be as straightforward as the headline suggests. There are these real bottlenecks to AI transforming the economy, and bluntly, maybe that's not a bad thing. And while AI might end up making some human skills more valuable than before, it could also fundamentally change the relationship between work and income. Because if human labor is no longer the main engine of economic growth, how do we make sure that everyone shares in the benefits? Now, this is a question that goes so far beyond economics. It speaks to the kind of society that we want to build in the future. You have been listening to Google DeepMind, the podcast. That is our last interview for this year. But if you enjoyed that conversation, don't worry, we have got more than 50 episodes for you to catch up on. Thank you and we'll see you next time.",
+     "sentences": [
+      {
+       "start": 2991,
+       "text": "I think the interesting thing about Alex's perspective, though, is that the future of AI and the economy probably won't be as straightforward as the headline suggests."
+      },
+      {
+       "start": 3006,
+       "text": "There are these real bottlenecks to AI transforming the economy, and bluntly, maybe that's not a bad thing."
+      },
+      {
+       "start": 3006,
+       "text": "And while AI might end up making some human skills more valuable than before, it could also fundamentally change the relationship between work and income."
+      },
+      {
+       "start": 3020,
+       "text": "Because if human labor is no longer the main engine of economic growth, how do we make sure that everyone shares in the benefits?"
+      },
+      {
+       "start": 3032,
+       "text": "Now, this is a question that goes so far beyond economics."
+      },
+      {
+       "start": 3032,
+       "text": "It speaks to the kind of society that we want to build in the future."
+      },
+      {
+       "start": 3040,
+       "text": "You have been listening to Google DeepMind, the podcast."
+      },
+      {
+       "start": 3040,
+       "text": "That is our last interview for this year."
+      },
+      {
+       "start": 3040,
+       "text": "But if you enjoyed that conversation, don't worry, we have got more than 50 episodes for you to catch up on."
+      },
+      {
+       "start": 3050,
+       "text": "Thank you and we'll see you next time."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 54707,
+  "output_tokens": 23028,
+  "calls": 19,
+  "usd": 0.34
+ },
+ "keyTopics": [
+  "AI와 경제 성장",
+  "AI 일자리 영향",
+  "AGI 경제정책",
+  "소득 분배",
+  "희소성과 인간 가치"
+ ],
+ "category": "AI"
+}
