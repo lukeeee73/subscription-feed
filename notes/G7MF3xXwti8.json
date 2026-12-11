@@ -3,7 +3,14 @@
  "title": "Demis Hassabis in Conversation with MIT President Sally Kornbluth (December, 2026)",
  "channel": "McGovern Institute",
  "published": "",
- "updatedAt": "2026-12-11T05:25:02.616Z",
+ "wikiBase": "2026-12-11-demis-hassabis-in-conversation-with-mit-president",
+ "wikiDoc": {
+  "repo": "luke-brain",
+  "path": "notes/2026-12-11-demis-hassabis-in-conversation-with-mit-president-note.md",
+  "sentAt": "2026-12-11T05:25:06.099Z",
+  "hash": "3712289727"
+ },
+ "updatedAt": "2026-12-11T05:25:06.105Z",
  "notes": [
   {
    "id": "mxiibh7ylpv",
