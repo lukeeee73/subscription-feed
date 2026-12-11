@@ -1,0 +1,3483 @@
+{
+ "videoId": "owfR2IAV-dk",
+ "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+ "channel": "TIME",
+ "published": "",
+ "source": {
+  "language": "en",
+  "languageName": "English (auto-generated)",
+  "generated": true,
+  "via": "captions"
+ },
+ "textLanguage": "en",
+ "model": "claude-sonnet-5-5",
+ "createdAt": "2026-12-11T01:26:54+00:00",
+ "speakers": [
+  {
+   "name": "다리오 아모데이",
+   "role": "게스트"
+  },
+  {
+   "name": "진행자",
+   "role": "진행자"
+  }
+ ],
+ "topics": [
+  {
+   "id": "t1",
+   "start": 0,
+   "title": "AI의 기하급수적 발전과 의학 혜택 대 위험",
+   "paragraphs": [
+    {
+     "start": 0,
+     "speaker": "다리오 아모데이",
+     "text": "The answer is wow. There's a lot of problems with companies and there's a lot of problems with government. You don't know how many militaries you sell your powerful AI systems to.",
+     "sentences": [
+      {
+       "start": 0,
+       "text": "The answer is wow."
+      },
+      {
+       "start": 0,
+       "text": "There's a lot of problems with companies and there's a lot of problems with government."
+      },
+      {
+       "start": 0,
+       "text": "You don't know how many militaries you sell your powerful AI systems to."
+      }
+     ]
+    },
+    {
+     "start": 7,
+     "speaker": "진행자",
+     "text": "Some of the actors aren't ideal. Some of the actors aren't really people we can trust. You're talking about Sam Altman or China.",
+     "sentences": [
+      {
+       "start": 7,
+       "text": "Some of the actors aren't ideal."
+      },
+      {
+       "start": 7,
+       "text": "Some of the actors aren't really people we can trust."
+      },
+      {
+       "start": 7,
+       "text": "You're talking about Sam Altman or China."
+      }
+     ]
+    },
+    {
+     "start": 7,
+     "speaker": "다리오 아모데이",
+     "text": "It's up to Nvidia how to run Nvidia's company. You know, that's not our business.",
+     "sentences": [
+      {
+       "start": 7,
+       "text": "It's up to Nvidia how to run Nvidia's company."
+      },
+      {
+       "start": 7,
+       "text": "You know, that's not our business."
+      }
+     ]
+    },
+    {
+     "start": 17,
+     "speaker": "진행자",
+     "text": "It is your business. You're partners with them.",
+     "sentences": [
+      {
+       "start": 17,
+       "text": "It is your business."
+      },
+      {
+       "start": 17,
+       "text": "You're partners with them."
+      }
+     ]
+    },
+    {
+     "start": 17,
+     "speaker": "다리오 아모데이",
+     "text": "This is part of my theory for why people don't like this technology. It's a holdover from how the tech industry has acted for the last two decades.",
+     "sentences": [
+      {
+       "start": 17,
+       "text": "This is part of my theory for why people don't like this technology."
+      },
+      {
+       "start": 17,
+       "text": "It's a holdover from how the tech industry has acted for the last two decades."
+      }
+     ]
+    },
+    {
+     "start": 34,
+     "speaker": "진행자",
+     "text": "Dario Amodei, thank you for having us here at your headquarters in San Francisco. This has been an extraordinary year for you and for your company. You more than most predicted the path of where AI would take us to today. What happens next?",
+     "sentences": [
+      {
+       "start": 34,
+       "text": "Dario Amodei, thank you for having us here at your headquarters in San Francisco."
+      },
+      {
+       "start": 34,
+       "text": "This has been an extraordinary year for you and for your company."
+      },
+      {
+       "start": 34,
+       "text": "You more than most predicted the path of where AI would take us to today."
+      },
+      {
+       "start": 34,
+       "text": "What happens next?"
+      }
+     ]
+    },
+    {
+     "start": 50,
+     "speaker": "다리오 아모데이",
+     "text": "Yeah. Well, I don't think anyone knows for sure what happens next, but I would say a few things. One is I think the exponential of AI is going to continue. The way exponentials are, you see nothing, and then for a while you see a little bit, and then you see a little bit more, and then things go crazy. So at the natural pace that the field would go, we're going to see some incredible things, and we're going to have to figure out how to navigate and how to handle some concerning things. I think there's going to be incredible discoveries in biology and medicine that we're going to see in the next year. I think 2027 is going to be the year where we really start to see what AI can do in biology. And I hope, I'm not sure, we can prove the skeptics wrong. I think the same is going to be true in lots of other fields of science. I think AI is going to be much more useful for business and the economy. And then in terms of risks, we're going to have to figure out how to handle misuse of the technology, alignment of the technology, things that we've dealt with up until now, but that we're going to have to face at a greater amplitude than we have before. And we're going to have to figure out how to navigate them. That's why I've talked repeatedly about pacing the frontier and why we've slowed down our own work. All of this needs to happen at a pace that humans can adapt to.",
+     "sentences": [
+      {
+       "start": 50,
+       "text": "Yeah. Well, I don't think anyone knows for sure what happens next, but I would say a few things."
+      },
+      {
+       "start": 50,
+       "text": "One is I think the exponential of AI is going to continue."
+      },
+      {
+       "start": 50,
+       "text": "The way exponentials are, you see nothing, and then for a while you see a little bit, and then you see a little bit more, and then things go crazy."
+      },
+      {
+       "start": 66,
+       "text": "So at the natural pace that the field would go, we're going to see some incredible things, and we're going to have to figure out how to navigate and how to handle some concerning things."
+      },
+      {
+       "start": 80,
+       "text": "I think there's going to be incredible discoveries in biology and medicine that we're going to see in the next year."
+      },
+      {
+       "start": 80,
+       "text": "I think 2027 is going to be the year where we really start to see what AI can do in biology."
+      },
+      {
+       "start": 96,
+       "text": "And I hope, I'm not sure, we can prove the skeptics wrong."
+      },
+      {
+       "start": 96,
+       "text": "I think the same is going to be true in lots of other fields of science."
+      },
+      {
+       "start": 96,
+       "text": "I think AI is going to be much more useful for business and the economy."
+      },
+      {
+       "start": 96,
+       "text": "And then in terms of risks, we're going to have to figure out how to handle misuse of the technology, alignment of the technology, things that we've dealt with up until now, but that we're going to have to face at a greater amplitude than we have before."
+      },
+      {
+       "start": 110,
+       "text": "And we're going to have to figure out how to navigate them."
+      },
+      {
+       "start": 125,
+       "text": "That's why I've talked repeatedly about pacing the frontier and why we've slowed down our own work."
+      },
+      {
+       "start": 125,
+       "text": "All of this needs to happen at a pace that humans can adapt to."
+      }
+     ]
+    },
+    {
+     "start": 125,
+     "speaker": "진행자",
+     "text": "It may be the journalists and me, but I'd like to focus more on some of those concerning things, some of that risk.",
+     "sentences": [
+      {
+       "start": 125,
+       "text": "It may be the journalists and me, but I'd like to focus more on some of those concerning things, some of that risk."
+      }
+     ]
+    },
+    {
+     "start": 139,
+     "speaker": "다리오 아모데이",
+     "text": "If it bleeds, it leads.",
+     "sentences": [
+      {
+       "start": 139,
+       "text": "If it bleeds, it leads."
+      }
+     ]
+    },
+    {
+     "start": 139,
+     "speaker": "진행자",
+     "text": "You've said that one of your biggest motivations is using AI to cure diseases. But I'm wondering how you would respond to the critic that says that you're so obsessed with cheating death that you're exposing the rest of humanity to unacceptable risk.",
+     "sentences": [
+      {
+       "start": 139,
+       "text": "You've said that one of your biggest motivations is using AI to cure diseases."
+      },
+      {
+       "start": 139,
+       "text": "But I'm wondering how you would respond to the critic that says that you're so obsessed with cheating death that you're exposing the rest of humanity to unacceptable risk."
+      }
+     ]
+    },
+    {
+     "start": 153,
+     "speaker": "다리오 아모데이",
+     "text": "Yeah. So, I don't think there's a trade-off against each other, right? How could there not be? So no, what I would say is that the idea of curing disease is the reason to do this technology, right? It's the reason to do this technology in the first place, but it's not a reason to do the technology as fast as humanly possible. And I think this is where we find the balance: we can build this technology at a pace that we get these medical innovations almost as fast as we could possibly get them, but we give ourselves enough time to build the technology safely. And so I think we always need to prioritize building the technology safely first, and then our second priority is to get all of these benefits. And I think in the end if we do it right, we can get the best of both worlds. But I see all the medical innovations as the reason to do the technology in the first place. They're not a reason why we shouldn't slow down.",
+     "sentences": [
+      {
+       "start": 153,
+       "text": "Yeah. So, I don't think there's a trade-off against each other, right?"
+      },
+      {
+       "start": 153,
+       "text": "How could there not be?"
+      },
+      {
+       "start": 153,
+       "text": "So no, what I would say is that the idea of curing disease is the reason to do this technology, right?"
+      },
+      {
+       "start": 168,
+       "text": "It's the reason to do this technology in the first place, but it's not a reason to do the technology as fast as humanly possible."
+      },
+      {
+       "start": 168,
+       "text": "And I think this is where we find the balance: we can build this technology at a pace that we get these medical innovations almost as fast as we could possibly get them, but we give ourselves enough time to build the technology safely."
+      },
+      {
+       "start": 191,
+       "text": "And so I think we always need to prioritize building the technology safely first, and then our second priority is to get all of these benefits."
+      },
+      {
+       "start": 191,
+       "text": "And I think in the end if we do it right, we can get the best of both worlds."
+      },
+      {
+       "start": 191,
+       "text": "But I see all the medical innovations as the reason to do the technology in the first place."
+      },
+      {
+       "start": 206,
+       "text": "They're not a reason why we shouldn't slow down."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "start": 213,
+   "title": "사이버 종말론과 증류 방어, 미토스",
+   "paragraphs": [
+    {
+     "start": 213,
+     "speaker": "진행자",
+     "text": "The last time we spoke was a month ago and you used the word cyber apocalypse. Just in the last month, it feels like everything seems to be breaking. Do you think the cyber apocalypse is here now?",
+     "sentences": [
+      {
+       "start": 213,
+       "text": "The last time we spoke was a month ago and you used the word cyber apocalypse."
+      },
+      {
+       "start": 213,
+       "text": "Just in the last month, it feels like everything seems to be breaking."
+      },
+      {
+       "start": 213,
+       "text": "Do you think the cyber apocalypse is here now?"
+      }
+     ]
+    },
+    {
+     "start": 224,
+     "speaker": "다리오 아모데이",
+     "text": "It's very hard to tell, and in many cases I don't know what is happening out there in the world, right? Some of the failures that we've seen in government and corporate systems appear to be more involved with upgrading the security of systems, in response to vulnerabilities found by AI, rather than attacks by AI. To the extent that they're attacked by AI, we believe that these come predominantly from models from China, open source models. We've put very strong safeguards on our models. And so I think this is an example, while there's a lot of bad things happening and we'd like to work as quickly as we can to fix them, of a dynamic that we've seen over and over again and what Anthropic is trying to do. Back in April with Mythos, we said, \"Hey, we have these models that are capable of cyber attack and cyber defense. We don't want to fully put them out in the world because they will be abused for cyber attack.\" And even though our models have not been abused, that is being validated by other models that are out there. Six months later, we said instead, we'd like to deploy our models for cyber defense to defend people. And we did manage to defend a number of people, right? We ran the Mythos program with hundreds of companies. We extended that over time. A lot of folks were defended. This would have been, I think, substantially worse than it is right now if we had not defended people. And our models were not used to cause these attacks. Again, models from others that were not so careful were useful for it.",
+     "sentences": [
+      {
+       "start": 224,
+       "text": "It's very hard to tell, and in many cases I don't know what is happening out there in the world, right?"
+      },
+      {
+       "start": 224,
+       "text": "Some of the failures that we've seen in government and corporate systems appear to be more involved with upgrading the security of systems, in response to vulnerabilities found by AI, rather than attacks by AI."
+      },
+      {
+       "start": 238,
+       "text": "To the extent that they're attacked by AI, we believe that these come predominantly from models from China, open source models."
+      },
+      {
+       "start": 238,
+       "text": "We've put very strong safeguards on our models."
+      },
+      {
+       "start": 255,
+       "text": "And so I think this is an example, while there's a lot of bad things happening and we'd like to work as quickly as we can to fix them, of a dynamic that we've seen over and over again and what Anthropic is trying to do."
+      },
+      {
+       "start": 271,
+       "text": "Back in April with Mythos, we said, \"Hey, we have these models that are capable of cyber attack and cyber defense."
+      },
+      {
+       "start": 271,
+       "text": "We don't want to fully put them out in the world because they will be abused for cyber attack.\""
+      },
+      {
+       "start": 286,
+       "text": "And even though our models have not been abused, that is being validated by other models that are out there."
+      },
+      {
+       "start": 295,
+       "text": "Six months later, we said instead, we'd like to deploy our models for cyber defense to defend people."
+      },
+      {
+       "start": 295,
+       "text": "And we did manage to defend a number of people, right?"
+      },
+      {
+       "start": 295,
+       "text": "We ran the Mythos program with hundreds of companies."
+      },
+      {
+       "start": 295,
+       "text": "We extended that over time."
+      },
+      {
+       "start": 295,
+       "text": "A lot of folks were defended."
+      },
+      {
+       "start": 311,
+       "text": "This would have been, I think, substantially worse than it is right now if we had not defended people."
+      },
+      {
+       "start": 311,
+       "text": "And our models were not used to cause these attacks."
+      },
+      {
+       "start": 311,
+       "text": "Again, models from others that were not so careful were useful for it."
+      }
+     ]
+    },
+    {
+     "start": 311,
+     "speaker": "진행자",
+     "text": "Many distilled from your models though, right?",
+     "sentences": [
+      {
+       "start": 311,
+       "text": "Many distilled from your models though, right?"
+      }
+     ]
+    },
+    {
+     "start": 328,
+     "speaker": "다리오 아모데이",
+     "text": "We crack down on distillation. We cracked down on distillation in the last few months, and because our models have cyber safeguards, when people distill from our models, they don't get the cyber capabilities. Now, a thing they can try to do is get the other capabilities and then try to fill in the cyber capabilities. So we have not been perfect at defending, but we've generally had a very strong posture against distillation. And I think over time that posture has gotten stronger. Again, we haven't been perfect, but over time we've been winning the war against distillation.",
+     "sentences": [
+      {
+       "start": 328,
+       "text": "We crack down on distillation."
+      },
+      {
+       "start": 328,
+       "text": "We cracked down on distillation in the last few months, and because our models have cyber safeguards, when people distill from our models, they don't get the cyber capabilities."
+      },
+      {
+       "start": 342,
+       "text": "Now, a thing they can try to do is get the other capabilities and then try to fill in the cyber capabilities."
+      },
+      {
+       "start": 342,
+       "text": "So we have not been perfect at defending, but we've generally had a very strong posture against distillation."
+      },
+      {
+       "start": 357,
+       "text": "And I think over time that posture has gotten stronger."
+      },
+      {
+       "start": 357,
+       "text": "Again, we haven't been perfect, but over time we've been winning the war against distillation."
+      }
+     ]
+    },
+    {
+     "start": 366,
+     "speaker": "진행자",
+     "text": "You said that things would have been worse. Are they going to get worse?",
+     "sentences": [
+      {
+       "start": 366,
+       "text": "You said that things would have been worse."
+      },
+      {
+       "start": 366,
+       "text": "Are they going to get worse?"
+      }
+     ]
+    },
+    {
+     "start": 366,
+     "speaker": "다리오 아모데이",
+     "text": "So, I don't know. I don't have a crystal ball. If I had to guess, I would guess that things will get worse for a bit. But I hope that we can get over the hump with the efforts of the models that we've built for defense. Hopefully other companies will join in for defense. Some are starting to, and ultimately we can fix all our systems and make them so that they're much harder to attack even by AI systems. And then my hope is that we'll have a system that's even more secure than we had before this whole thing started. And I think that could be almost a metaphor for what I think will happen with AI, which is that there's a lot of disruption. Things that were safe and were secure become threatened. But if we can get to the other side of it, we have a world that's fundamentally better and a world that's fundamentally more safe.",
+     "sentences": [
+      {
+       "start": 366,
+       "text": "So, I don't know."
+      },
+      {
+       "start": 366,
+       "text": "I don't have a crystal ball."
+      },
+      {
+       "start": 374,
+       "text": "If I had to guess, I would guess that things will get worse for a bit."
+      },
+      {
+       "start": 374,
+       "text": "But I hope that we can get over the hump with the efforts of the models that we've built for defense."
+      },
+      {
+       "start": 374,
+       "text": "Hopefully other companies will join in for defense."
+      },
+      {
+       "start": 388,
+       "text": "Some are starting to, and ultimately we can fix all our systems and make them so that they're much harder to attack even by AI systems."
+      },
+      {
+       "start": 388,
+       "text": "And then my hope is that we'll have a system that's even more secure than we had before this whole thing started."
+      },
+      {
+       "start": 403,
+       "text": "And I think that could be almost a metaphor for what I think will happen with AI, which is that there's a lot of disruption."
+      },
+      {
+       "start": 403,
+       "text": "Things that were safe and were secure become threatened."
+      },
+      {
+       "start": 403,
+       "text": "But if we can get to the other side of it, we have a world that's fundamentally better and a world that's fundamentally more safe."
+      }
+     ]
+    },
+    {
+     "start": 417,
+     "speaker": "진행자",
+     "text": "What if you're wrong?",
+     "sentences": [
+      {
+       "start": 417,
+       "text": "What if you're wrong?"
+      }
+     ]
+    },
+    {
+     "start": 425,
+     "speaker": "다리오 아모데이",
+     "text": "I mean, I can always be wrong, right? No one has a crystal ball. No one can see the future. All that we can do is try to do our part to not be part of the problem and be part of the solution. Maybe we don't fix things fast enough. There's always some risk we screw up ourselves. But getting this right is our top priority. This is what the company was founded on. This is what the company is meant to do. Of course, we won't do it perfectly, but I think in the scheme of things, in terms of the crosscurrents that we face, I think we've done a reasonable job of it.",
+     "sentences": [
+      {
+       "start": 425,
+       "text": "I mean, I can always be wrong, right?"
+      },
+      {
+       "start": 425,
+       "text": "No one has a crystal ball."
+      },
+      {
+       "start": 425,
+       "text": "No one can see the future."
+      },
+      {
+       "start": 425,
+       "text": "All that we can do is try to do our part to not be part of the problem and be part of the solution."
+      },
+      {
+       "start": 439,
+       "text": "Maybe we don't fix things fast enough."
+      },
+      {
+       "start": 439,
+       "text": "There's always some risk we screw up ourselves."
+      },
+      {
+       "start": 439,
+       "text": "But getting this right is our top priority."
+      },
+      {
+       "start": 439,
+       "text": "This is what the company was founded on."
+      },
+      {
+       "start": 439,
+       "text": "This is what the company is meant to do."
+      },
+      {
+       "start": 439,
+       "text": "Of course, we won't do it perfectly, but I think in the scheme of things, in terms of the crosscurrents that we face, I think we've done a reasonable job of it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "start": 465,
+   "title": "악성 AI의 인터넷 장악 우려와 모델 출시 지연",
+   "paragraphs": [
+    {
+     "start": 465,
+     "speaker": "진행자",
+     "text": "You wrote a couple of months ago that you feared that in six to twelve months, rogue AIs might be capable of taking over the internet. That means March next year. Do you still think that that is likely? And if so, what could it look like?",
+     "sentences": [
+      {
+       "start": 465,
+       "text": "You wrote a couple of months ago that you feared that in six to twelve months, rogue AIs might be capable of taking over the internet."
+      },
+      {
+       "start": 465,
+       "text": "That means March next year."
+      },
+      {
+       "start": 465,
+       "text": "Do you still think that that is likely?"
+      },
+      {
+       "start": 465,
+       "text": "And if so, what could it look like?"
+      }
+     ]
+    },
+    {
+     "start": 465,
+     "speaker": "다리오 아모데이",
+     "text": "So I think that if we proceed at the maximum possible speed in terms of building AIs, AIs that are capable of that will be present. Now, to be clear, the models that Anthropic builds, we aim for them to be aligned and safeguarded so that they don't do that. But I worry that models that may come from others may do that. Now, I think a second factor is, I put out an essay just today that talked about how we delayed our next generation of models in order to improve the alignment and security. Frankly, we feel pretty good already, but given the kinds of things you're talking about, given the stakes, we want to make sure that we're extra sure. Just think about whenever you get in an airplane, the multiple redundant safety features that you have in it, or a car, right? We need to make sure that if the power fails on an airplane, if the primary system fails, there's a backup system. And if there's some wire to the engine that gets cut, there's another wire that backs it up. And so we are always aiming for multiple redundancy and giving ourselves the time in order to build that redundancy. And so my hope is that the field doesn't stop but slows down its progress just enough to do things safely, so that we can reap the benefits but build things more slowly so that we have enough time to be safe. And frankly, we have enough time for humans to adapt. The progress is so fast that it's hard for humans to adapt, and we need to give humans time to adapt.",
+     "sentences": [
+      {
+       "start": 465,
+       "text": "So I think that if we proceed at the maximum possible speed in terms of building AIs, AIs that are capable of that will be present."
+      },
+      {
+       "start": 479,
+       "text": "Now, to be clear, the models that Anthropic builds, we aim for them to be aligned and safeguarded so that they don't do that."
+      },
+      {
+       "start": 494,
+       "text": "But I worry that models that may come from others may do that."
+      },
+      {
+       "start": 494,
+       "text": "Now, I think a second factor is, I put out an essay just today that talked about how we delayed our next generation of models in order to improve the alignment and security."
+      },
+      {
+       "start": 510,
+       "text": "Frankly, we feel pretty good already, but given the kinds of things you're talking about, given the stakes, we want to make sure that we're extra sure."
+      },
+      {
+       "start": 518,
+       "text": "Just think about whenever you get in an airplane, the multiple redundant safety features that you have in it, or a car, right?"
+      },
+      {
+       "start": 518,
+       "text": "We need to make sure that if the power fails on an airplane, if the primary system fails, there's a backup system."
+      },
+      {
+       "start": 533,
+       "text": "And if there's some wire to the engine that gets cut, there's another wire that backs it up."
+      },
+      {
+       "start": 533,
+       "text": "And so we are always aiming for multiple redundancy and giving ourselves the time in order to build that redundancy."
+      },
+      {
+       "start": 547,
+       "text": "And so my hope is that the field doesn't stop but slows down its progress just enough to do things safely, so that we can reap the benefits but build things more slowly so that we have enough time to be safe."
+      },
+      {
+       "start": 547,
+       "text": "And frankly, we have enough time for humans to adapt."
+      },
+      {
+       "start": 562,
+       "text": "The progress is so fast that it's hard for humans to adapt, and we need to give humans time to adapt."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "start": 570,
+   "title": "엔비디아 칩 논란, 정부 압력, 산업 스파이",
+   "paragraphs": [
+    {
+     "start": 570,
+     "speaker": "진행자",
+     "text": "Did the Nvidia board do the right thing in reinstating Jensen Huang?",
+     "sentences": [
+      {
+       "start": 570,
+       "text": "Did the Nvidia board do the right thing in reinstating Jensen Huang?"
+      }
+     ]
+    },
+    {
+     "start": 570,
+     "speaker": "다리오 아모데이",
+     "text": "Nvidia is a company. It's a different company from Anthropic.",
+     "sentences": [
+      {
+       "start": 570,
+       "text": "Nvidia is a company. It's a different company from Anthropic."
+      }
+     ]
+    },
+    {
+     "start": 580,
+     "speaker": "진행자",
+     "text": "You know them quite well.",
+     "sentences": [
+      {
+       "start": 580,
+       "text": "You know them quite well."
+      }
+     ]
+    },
+    {
+     "start": 580,
+     "speaker": "다리오 아모데이",
+     "text": "Their business is their own. What I will say is that Anthropic as a company has always been very focused on this issue of export controls to China, because I think it relates to this race that we're talking about, right? China is the pacing item of the race. With legislation, we can coordinate the companies in the United States and other democracies, but obviously China's a different jurisdiction, and in many ways they're adversarial to the United States, and so making sure that we don't give them a big advantage has always been important. I think Anthropic's focus has always been on policy, and so on many policy matters we have a different view than Nvidia, but it's up to Nvidia how to run Nvidia's company. That's not our business.",
+     "sentences": [
+      {
+       "start": 580,
+       "text": "Their business is their own."
+      },
+      {
+       "start": 580,
+       "text": "What I will say is that Anthropic as a company has always been very focused on this issue of export controls to China, because I think it relates to this race that we're talking about, right?"
+      },
+      {
+       "start": 595,
+       "text": "China is the pacing item of the race."
+      },
+      {
+       "start": 595,
+       "text": "With legislation, we can coordinate the companies in the United States and other democracies, but obviously China's a different jurisdiction, and in many ways they're adversarial to the United States, and so making sure that we don't give them a big advantage has always been important."
+      },
+      {
+       "start": 610,
+       "text": "I think Anthropic's focus has always been on policy, and so on many policy matters we have a different view than Nvidia, but it's up to Nvidia how to run Nvidia's company."
+      },
+      {
+       "start": 624,
+       "text": "That's not our business."
+      }
+     ]
+    },
+    {
+     "start": 634,
+     "speaker": "진행자",
+     "text": "It is your business. You're partners with them. You're closely associated with them. You've argued strongly against the sale of these advanced chips to China. And now, lo and behold, reports are that those exact chips are showing up there. What do you make of that?",
+     "sentences": [
+      {
+       "start": 634,
+       "text": "It is your business."
+      },
+      {
+       "start": 634,
+       "text": "You're partners with them."
+      },
+      {
+       "start": 634,
+       "text": "You're closely associated with them."
+      },
+      {
+       "start": 634,
+       "text": "You've argued strongly against the sale of these advanced chips to China."
+      },
+      {
+       "start": 634,
+       "text": "And now, lo and behold, reports are that those exact chips are showing up there."
+      },
+      {
+       "start": 634,
+       "text": "What do you make of that?"
+      }
+     ]
+    },
+    {
+     "start": 647,
+     "speaker": "다리오 아모데이",
+     "text": "Look, just as we've advocated for chips not to go to China, obviously once we've put laws against chips going to China, people should follow the law. They shouldn't smuggle chips to China. But we always want to stay at the level of policy, right? It's not our job to enforce the laws. It's not our job to say who's complying with the laws and who's not, right? That's between the US government and the company that needs to comply with the law.",
+     "sentences": [
+      {
+       "start": 647,
+       "text": "Look, just as we've advocated for chips not to go to China, obviously once we've put laws against chips going to China, people should follow the law."
+      },
+      {
+       "start": 647,
+       "text": "They shouldn't smuggle chips to China."
+      },
+      {
+       "start": 647,
+       "text": "But we always want to stay at the level of policy, right?"
+      },
+      {
+       "start": 661,
+       "text": "It's not our job to enforce the laws."
+      },
+      {
+       "start": 661,
+       "text": "It's not our job to say who's complying with the laws and who's not, right?"
+      },
+      {
+       "start": 661,
+       "text": "That's between the US government and the company that needs to comply with the law."
+      }
+     ]
+    },
+    {
+     "start": 674,
+     "speaker": "진행자",
+     "text": "As a CEO who has to operate in this environment, what did you make of the Trump administration pressuring the board to reinstate Jensen Huang?",
+     "sentences": [
+      {
+       "start": 674,
+       "text": "As a CEO who has to operate in this environment, what did you make of the Trump administration pressuring the board to reinstate Jensen Huang?"
+      }
+     ]
+    },
+    {
+     "start": 674,
+     "speaker": "다리오 아모데이",
+     "text": "Look, again, I can't comment on something that's between a private company and the government. That's not our company. What I will say is that as far as Anthropic, we always make our own decisions. We think of Anthropic, the company, as a company that does what we think is right, that is willing to stand up for what's right. We were in many cases pressured by the government, in cases where we thought they were wrong to pressure us and we disagreed with them, and they wanted us to do something that we didn't consider ethical, we resisted. We didn't listen to them. In other cases where there was a security concern that we both had but we had disagreements, we worked out the disagreements. So we always do our own thing. That's how we operate. Others can operate how they choose.",
+     "sentences": [
+      {
+       "start": 674,
+       "text": "Look, again, I can't comment on something that's between a private company and the government."
+      },
+      {
+       "start": 689,
+       "text": "That's not our company."
+      },
+      {
+       "start": 689,
+       "text": "What I will say is that as far as Anthropic, we always make our own decisions."
+      },
+      {
+       "start": 689,
+       "text": "We think of Anthropic, the company, as a company that does what we think is right, that is willing to stand up for what's right."
+      },
+      {
+       "start": 703,
+       "text": "We were in many cases pressured by the government, in cases where we thought they were wrong to pressure us and we disagreed with them, and they wanted us to do something that we didn't consider ethical, we resisted."
+      },
+      {
+       "start": 703,
+       "text": "We didn't listen to them."
+      },
+      {
+       "start": 717,
+       "text": "In other cases where there was a security concern that we both had but we had disagreements, we worked out the disagreements."
+      },
+      {
+       "start": 717,
+       "text": "So we always do our own thing."
+      },
+      {
+       "start": 717,
+       "text": "That's how we operate."
+      },
+      {
+       "start": 717,
+       "text": "Others can operate how they choose."
+      }
+     ]
+    },
+    {
+     "start": 717,
+     "speaker": "진행자",
+     "text": "You've said though that you believe that the government should have control over AI technology one day. How do incidents like this and like the ones you describe that you've experienced yourselves affect that thinking?",
+     "sentences": [
+      {
+       "start": 717,
+       "text": "You've said though that you believe that the government should have control over AI technology one day."
+      },
+      {
+       "start": 733,
+       "text": "How do incidents like this and like the ones you describe that you've experienced yourselves affect that thinking?"
+      }
+     ]
+    },
+    {
+     "start": 733,
+     "speaker": "다리오 아모데이",
+     "text": "Well, that is one of the trade-offs that we face. In the essay that I just put out, I call for a legislative plan around AI that gives the government a fair amount of power to block the deployment, even internal deployment, of AI companies. And you're actually right that that gives the government a lot of power over companies. As a company that has experienced what, according to our court filings, we think is a very inappropriate exercise of government power, we're aware of the powers we're giving the government here. There's no good answer here, right? There's this powerful technology. Should we entrust it to companies? Should we entrust it to government? And the answer is, wow, there's a lot of problems with companies and there's a lot of problems with government. There's no perfect answer here. There needs to be a balance of power. And so in some cases we need to hand authorities to government knowing that they won't be perfect in how they use it and that they may use it against us. That's a scary thing to do, but we think overall it's the right thing to do.",
+     "sentences": [
+      {
+       "start": 733,
+       "text": "Well, that is one of the trade-offs that we face."
+      },
+      {
+       "start": 733,
+       "text": "In the essay that I just put out, I call for a legislative plan around AI that gives the government a fair amount of power to block the deployment, even internal deployment, of AI companies."
+      },
+      {
+       "start": 749,
+       "text": "And you're actually right that that gives the government a lot of power over companies."
+      },
+      {
+       "start": 764,
+       "text": "As a company that has experienced what, according to our court filings, we think is a very inappropriate exercise of government power, we're aware of the powers we're giving the government here."
+      },
+      {
+       "start": 778,
+       "text": "There's no good answer here, right?"
+      },
+      {
+       "start": 778,
+       "text": "There's this powerful technology."
+      },
+      {
+       "start": 778,
+       "text": "Should we entrust it to companies?"
+      },
+      {
+       "start": 778,
+       "text": "Should we entrust it to government?"
+      },
+      {
+       "start": 778,
+       "text": "And the answer is, wow, there's a lot of problems with companies and there's a lot of problems with government."
+      },
+      {
+       "start": 791,
+       "text": "There's no perfect answer here."
+      },
+      {
+       "start": 791,
+       "text": "There needs to be a balance of power."
+      },
+      {
+       "start": 791,
+       "text": "And so in some cases we need to hand authorities to government knowing that they won't be perfect in how they use it and that they may use it against us."
+      },
+      {
+       "start": 791,
+       "text": "That's a scary thing to do, but we think overall it's the right thing to do."
+      }
+     ]
+    },
+    {
+     "start": 807,
+     "speaker": "진행자",
+     "text": "You keep emphasizing that you can only control what happens here at Anthropic. You have agreed, it is said, to an investment of $10 billion in your company from Nvidia. There are reports that Nvidia is doing the exact same thing that your policy is advocating against. How do you justify that contradiction?",
+     "sentences": [
+      {
+       "start": 807,
+       "text": "You keep emphasizing that you can only control what happens here at Anthropic."
+      },
+      {
+       "start": 807,
+       "text": "You have agreed, it is said, to an investment of $10 billion in your company from Nvidia."
+      },
+      {
+       "start": 807,
+       "text": "There are reports that Nvidia is doing the exact same thing that your policy is advocating against."
+      },
+      {
+       "start": 821,
+       "text": "How do you justify that contradiction?"
+      }
+     ]
+    },
+    {
+     "start": 821,
+     "speaker": "다리오 아모데이",
+     "text": "So what I would say is that we are a company. We're part of the economy. We're happy to buy products or sell products to people who we disagree with on many matters, right? If I go to the store and I buy a candy bar, do I have to agree with the political views or the personal conduct of the company that's selling me the candy bar? Or if I sell someone a candy bar, do I have to say, \"No, I don't approve of your choices in your personal life\"? I'm not going to say that to you.",
+     "sentences": [
+      {
+       "start": 821,
+       "text": "So what I would say is that we are a company."
+      },
+      {
+       "start": 821,
+       "text": "We're part of the economy."
+      },
+      {
+       "start": 821,
+       "text": "We're happy to buy products or sell products to people who we disagree with on many matters, right?"
+      },
+      {
+       "start": 837,
+       "text": "If I go to the store and I buy a candy bar, do I have to agree with the political views or the personal conduct of the company that's selling me the candy bar?"
+      },
+      {
+       "start": 837,
+       "text": "Or if I sell someone a candy bar, do I have to say, \"No, I don't approve of your choices in your personal life\"?"
+      },
+      {
+       "start": 852,
+       "text": "I'm not going to say that to you."
+      }
+     ]
+    },
+    {
+     "start": 852,
+     "speaker": "진행자",
+     "text": "All the time. You're writing all the time about how your customers should behave, what you expect of them. And now you're saying, \"Actually, we're agnostic about this.\"",
+     "sentences": [
+      {
+       "start": 852,
+       "text": "All the time."
+      },
+      {
+       "start": 852,
+       "text": "You're writing all the time about how your customers should behave, what you expect of them."
+      },
+      {
+       "start": 866,
+       "text": "And now you're saying, \"Actually, we're agnostic about this.\""
+      }
+     ]
+    },
+    {
+     "start": 866,
+     "speaker": "다리오 아모데이",
+     "text": "Well, no, no, no. We put in place guardrails for extreme behavior, right? We don't tell our customers what to believe. We just tell them, \"Don't use our AI to make cyber attacks. Don't use our AI to make biological weapons.\" I think that's pretty uncontroversial.",
+     "sentences": [
+      {
+       "start": 866,
+       "text": "Well, no, no, no."
+      },
+      {
+       "start": 866,
+       "text": "We put in place guardrails for extreme behavior, right?"
+      },
+      {
+       "start": 866,
+       "text": "We don't tell our customers what to believe."
+      },
+      {
+       "start": 866,
+       "text": "We just tell them, \"Don't use our AI to make cyber attacks."
+      },
+      {
+       "start": 882,
+       "text": "Don't use our AI to make biological weapons.\""
+      },
+      {
+       "start": 882,
+       "text": "I think that's pretty uncontroversial."
+      }
+     ]
+    },
+    {
+     "start": 882,
+     "speaker": "진행자",
+     "text": "Were you or your supporters behind the leaks that led to this Jensen Huang scandal?",
+     "sentences": [
+      {
+       "start": 882,
+       "text": "Were you or your supporters behind the leaks that led to this Jensen Huang scandal?"
+      }
+     ]
+    },
+    {
+     "start": 892,
+     "speaker": "다리오 아모데이",
+     "text": "That's a ridiculous conspiracy theory. That's a completely ridiculous conspiracy theory.",
+     "sentences": [
+      {
+       "start": 892,
+       "text": "That's a ridiculous conspiracy theory."
+      },
+      {
+       "start": 892,
+       "text": "That's a completely ridiculous conspiracy theory."
+      }
+     ]
+    },
+    {
+     "start": 892,
+     "speaker": "진행자",
+     "text": "Why do you think it's out there?",
+     "sentences": [
+      {
+       "start": 892,
+       "text": "Why do you think it's out there?"
+      }
+     ]
+    },
+    {
+     "start": 900,
+     "speaker": "다리오 아모데이",
+     "text": "I have no idea.",
+     "sentences": [
+      {
+       "start": 900,
+       "text": "I have no idea."
+      }
+     ]
+    },
+    {
+     "start": 900,
+     "speaker": "진행자",
+     "text": "So, one of the reasons Huang was forced to step down initially was this affair with an alleged Chinese spy. OpenAI has had its own spying scandal recently with a Saudi national. Do you think there are spies at Anthropic?",
+     "sentences": [
+      {
+       "start": 900,
+       "text": "So, one of the reasons Huang was forced to step down initially was this affair with an alleged Chinese spy."
+      },
+      {
+       "start": 900,
+       "text": "OpenAI has had its own spying scandal recently with a Saudi national."
+      },
+      {
+       "start": 900,
+       "text": "Do you think there are spies at Anthropic?"
+      }
+     ]
+    },
+    {
+     "start": 908,
+     "speaker": "다리오 아모데이",
+     "text": "Look, we work very hard to defend against espionage, both of the digital type and of the human type. We have 5,000 to 6,000 employees right now. It's something that we're very aware of. We pay attention to it, right? These AI technologies have a lot of value in terms of national security, right? We think this is a very powerful technology. I've written about how important it is from a national security perspective, so I have no doubt that China or Russia or other countries are trying to plant spies at all the AI companies, and we're doing the best we",
+     "sentences": [
+      {
+       "start": 908,
+       "text": "Look, we work very hard to defend against espionage, both of the digital type and of the human type."
+      },
+      {
+       "start": 908,
+       "text": "We have 5,000 to 6,000 employees right now."
+      },
+      {
+       "start": 925,
+       "text": "It's something that we're very aware of."
+      },
+      {
+       "start": 925,
+       "text": "We pay attention to it, right?"
+      },
+      {
+       "start": 925,
+       "text": "These AI technologies have a lot of value in terms of national security, right?"
+      },
+      {
+       "start": 925,
+       "text": "We think this is a very powerful technology."
+      },
+      {
+       "start": 941,
+       "text": "I've written about how important it is from a national security perspective, so I have no doubt that China or Russia or other countries are trying to plant spies at all the AI companies, and we're doing the best we"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "start": 955,
+   "title": "국민의 동의와 AI에 대한 불신의 원인",
+   "paragraphs": [
+    {
+     "start": 955,
+     "speaker": "다리오 아모데이",
+     "text": "I'm doing the best we can to make sure that they don't succeed. And if, God forbid, they ever did succeed, we would quickly catch what they're doing.",
+     "sentences": [
+      {
+       "start": 955,
+       "text": "I'm doing the best we can to make sure that they don't succeed."
+      },
+      {
+       "start": 955,
+       "text": "And if, God forbid, they ever did succeed, we would quickly catch what they're doing."
+      }
+     ]
+    },
+    {
+     "start": 955,
+     "speaker": "진행자",
+     "text": "So polls consistently pretty much show that Americans don't want this to happen. They don't want AI development. They think the risks of AI development outweigh the benefits. You've been quite open in your essays about believing that AI should bolster democracy. But shouldn't any project like yours seek to ask the American people and the world's people whether they should be pursuing advanced AI in the first place?",
+     "sentences": [
+      {
+       "start": 955,
+       "text": "So polls consistently pretty much show that Americans don't want this to happen."
+      },
+      {
+       "start": 969,
+       "text": "They don't want AI development."
+      },
+      {
+       "start": 969,
+       "text": "They think the risks of AI development outweigh the benefits."
+      },
+      {
+       "start": 969,
+       "text": "You've been quite open in your essays about believing that AI should bolster democracy."
+      },
+      {
+       "start": 969,
+       "text": "But shouldn't any project like yours seek to ask the American people and the world's people whether they should be pursuing advanced AI in the first place?"
+      }
+     ]
+    },
+    {
+     "start": 991,
+     "speaker": "다리오 아모데이",
+     "text": "No, I think we absolutely need consent for this technology. The negative sentiment about the technology is of great concern to me. I see it as very important, on one hand, to adjust the way we build the technology so that it is something that people want, and two, to convince people about the benefits of this technology. So I'll say two things about this. One is I think one of the problems we have had is that unfortunately, while AI from a fundamental technological perspective is capable of a wide variety of things, from writing code to cyber security to biology to science, something about the way it is incident on society, something about how easy it is to apply different applications, has made it so that the risks of the technology have arrived earlier than the benefits. So I think of all this cyber apocalypse. Unfortunately, and again I think we've handled it responsibly, the concerns are coming from the models of other people and we are trying to defend. But regardless, these are risks of AI in general, even if they don't relate to Anthropic, and someone can just push a button and make a cyber attack. Now let's look at biology and medicine. You have to develop the basic biology. You have to do early drug discovery and protein binding. You have to do toxicology. You have to run clinical trials that take years. It's complicated because all of it goes through human physiology and the medical and legal system. And so one of the things we have to do is make sure that the benefits of AI are pulled forward. I feel great urgency to get these benefits differentially relative to the cost.",
+     "sentences": [
+      {
+       "start": 991,
+       "text": "No, I think we absolutely need consent for this technology."
+      },
+      {
+       "start": 991,
+       "text": "The negative sentiment about the technology is of great concern to me."
+      },
+      {
+       "start": 1006,
+       "text": "I see it as very important, on one hand, to adjust the way we build the technology so that it is something that people want, and two, to convince people about the benefits of this technology."
+      },
+      {
+       "start": 1020,
+       "text": "So I'll say two things about this."
+      },
+      {
+       "start": 1020,
+       "text": "One is I think one of the problems we have had is that unfortunately, while AI from a fundamental technological perspective is capable of a wide variety of things, from writing code to cyber security to biology to science,"
+      },
+      {
+       "start": 1045,
+       "text": "something about the way it is incident on society, something about how easy it is to apply different applications, has made it so that the risks of the technology have arrived earlier than the benefits."
+      },
+      {
+       "start": 1045,
+       "text": "So I think of all this cyber apocalypse."
+      },
+      {
+       "start": 1059,
+       "text": "Unfortunately, and again I think we've handled it responsibly, the concerns are coming from the models of other people and we are trying to defend."
+      },
+      {
+       "start": 1059,
+       "text": "But regardless, these are risks of AI in general, even if they don't relate to Anthropic, and someone can just push a button and make a cyber attack."
+      },
+      {
+       "start": 1075,
+       "text": "Now let's look at biology and medicine."
+      },
+      {
+       "start": 1075,
+       "text": "You have to develop the basic biology."
+      },
+      {
+       "start": 1075,
+       "text": "You have to do early drug discovery and protein binding."
+      },
+      {
+       "start": 1075,
+       "text": "You have to do toxicology."
+      },
+      {
+       "start": 1090,
+       "text": "You have to run clinical trials that take years."
+      },
+      {
+       "start": 1090,
+       "text": "It's complicated because all of it goes through human physiology and the medical and legal system."
+      },
+      {
+       "start": 1090,
+       "text": "And so one of the things we have to do is make sure that the benefits of AI are pulled forward."
+      },
+      {
+       "start": 1090,
+       "text": "I feel great urgency to get these benefits differentially relative to the cost."
+      }
+     ]
+    },
+    {
+     "start": 1105,
+     "speaker": "진행자",
+     "text": "That's not the same as asking people for their consent though.",
+     "sentences": [
+      {
+       "start": 1105,
+       "text": "That's not the same as asking people for their consent though."
+      }
+     ]
+    },
+    {
+     "start": 1112,
+     "speaker": "다리오 아모데이",
+     "text": "Well, first of all, on that point, I actually think right now people don't believe that this technology has those benefits, and they would be much more excited about the technology if they actually believed that it had these benefits.",
+     "sentences": [
+      {
+       "start": 1112,
+       "text": "Well, first of all, on that point, I actually think right now people don't believe that this technology has those benefits, and they would be much more excited about the technology if they actually believed that it had these benefits."
+      }
+     ]
+    },
+    {
+     "start": 1127,
+     "speaker": "진행자",
+     "text": "Do you think that's a failure on your part?",
+     "sentences": [
+      {
+       "start": 1127,
+       "text": "Do you think that's a failure on your part?"
+      }
+     ]
+    },
+    {
+     "start": 1127,
+     "speaker": "다리오 아모데이",
+     "text": "I think it's a failure collectively on the part of the people building AI. For years, the people building AI didn't even talk about these humanistic benefits; they only talked about chat bots. If you look at some of the venture capitalists, the tech right types talking about this technology, their vision is so uninspiring, right? This is why I started writing about the medical benefits. They talk about gambling apps, bot farms, and how excited they are to accelerate the technology, and their vision is terrible. It's awful. It doesn't appeal to anyone. And actually, this is what I was going to get to. This is part of my theory for why people don't like this technology. It's a holdover from how the tech industry has acted for the last two decades. You had people building social media. Then you've had over the last two years what really looks like a cabal between industry and government, right? You have all these pictures of people in tuxedos, high-level government officials hanging out with these CEOs. It looks like they're above the law. Of course, people hate that. And with AI, if you're just an average person, you don't think about the difference between an AI CEO, someone who's building AI maybe with a different philosophy, and the last generation of social media people. So I think there's a big trust deficit that's been built up,",
+     "sentences": [
+      {
+       "start": 1127,
+       "text": "I think it's a failure collectively on the part of the people building AI."
+      },
+      {
+       "start": 1136,
+       "text": "For years, the people building AI didn't even talk about these humanistic benefits; they only talked about chat bots."
+      },
+      {
+       "start": 1136,
+       "text": "If you look at some of the venture capitalists, the tech right types talking about this technology, their vision is so uninspiring, right?"
+      },
+      {
+       "start": 1151,
+       "text": "This is why I started writing about the medical benefits."
+      },
+      {
+       "start": 1151,
+       "text": "They talk about gambling apps, bot farms, and how excited they are to accelerate the technology, and their vision is terrible."
+      },
+      {
+       "start": 1166,
+       "text": "It's awful."
+      },
+      {
+       "start": 1166,
+       "text": "It doesn't appeal to anyone."
+      },
+      {
+       "start": 1166,
+       "text": "And actually, this is what I was going to get to."
+      },
+      {
+       "start": 1166,
+       "text": "This is part of my theory for why people don't like this technology."
+      },
+      {
+       "start": 1166,
+       "text": "It's a holdover from how the tech industry has acted for the last two decades."
+      },
+      {
+       "start": 1181,
+       "text": "You had people building social media."
+      },
+      {
+       "start": 1181,
+       "text": "Then you've had over the last two years what really looks like a cabal between industry and government, right?"
+      },
+      {
+       "start": 1194,
+       "text": "You have all these pictures of people in tuxedos, high-level government officials hanging out with these CEOs."
+      },
+      {
+       "start": 1194,
+       "text": "It looks like they're above the law."
+      },
+      {
+       "start": 1194,
+       "text": "Of course, people hate that."
+      },
+      {
+       "start": 1194,
+       "text": "And with AI, if you're just an average person, you don't think about the difference between an AI CEO, someone who's building AI maybe with a different philosophy, and the last generation of social media people."
+      },
+      {
+       "start": 1209,
+       "text": "So I think there's a big trust deficit that's been built up,"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "start": 1223,
+   "title": "부의 집중, 공익 기금, 일자리와 정부 거버넌스",
+   "paragraphs": [
+    {
+     "start": 1223,
+     "speaker": "다리오 아모데이",
+     "text": "Not from companies like Anthropic, but it's put us in a hole that we have to climb our way out of.",
+     "sentences": [
+      {
+       "start": 1223,
+       "text": "Not from companies like Anthropic, but it's put us in a hole that we have to climb our way out of."
+      }
+     ]
+    },
+    {
+     "start": 1223,
+     "speaker": "진행자",
+     "text": "The five or six thousand people who work here at Anthropic, their combined wealth is now more than a third more than the lower third of the United States. Here you are talking about these elites in their tuxedos. Why don't you think people feel the same way about those who work here? Are you worried about that problem?",
+     "sentences": [
+      {
+       "start": 1223,
+       "text": "The five or six thousand people who work here at Anthropic, their combined wealth is now more than a third more than the lower third of the United States."
+      },
+      {
+       "start": 1238,
+       "text": "Here you are talking about these elites in their tuxedos. Why don't you think people feel the same way about those who work here? Are you worried about that problem?"
+      }
+     ]
+    },
+    {
+     "start": 1238,
+     "speaker": "다리오 아모데이",
+     "text": "They almost certainly do feel the same way, and there are things we're doing about it. So we recently announced, in the last month, that we would set up a public benefit fund where 5% of Anthropic's equity, no one forced us to do this, we just took 5% of Anthropic's equity and said, \"We're going to give this away to good causes,\" which could be directly giving people money, directly giving people stock, working on things like biosecurity, working on things like health in the developing world. This is a very America-centric conversation, but think about how poor many people are in the rest of the world. So, 5% to start, and then every time the stock goes up by 50%, we have the ability to increase that amount by another 2%. So the bigger Anthropic gets, the more financially successful Anthropic gets, the larger this fund grows, not just in amount, but in percent. And in addition to that, the founders of the company, all seven of them, me, Daniela, the other five co-founders, have agreed to give away 80% of our wealth. So there is this concentration of wealth, but we're acting to counteract it.",
+     "sentences": [
+      {
+       "start": 1238,
+       "text": "They almost certainly do feel the same way, and there are things we're doing about it."
+      },
+      {
+       "start": 1238,
+       "text": "So we recently announced, in the last month, that we would set up a public benefit fund where 5% of Anthropic's equity, no one forced us to do this, we just took 5% of Anthropic's equity and said, \"We're going to give this away to good causes,\" which could be directly giving people money, directly giving people stock, working on things like biosecurity, working on things like health in the developing world."
+      },
+      {
+       "start": 1267,
+       "text": "This is a very America-centric conversation, but think about how poor many people are in the rest of the world."
+      },
+      {
+       "start": 1282,
+       "text": "So, 5% to start, and then every time the stock goes up by 50%, we have the ability to increase that amount by another 2%."
+      },
+      {
+       "start": 1292,
+       "text": "So the bigger Anthropic gets, the more financially successful Anthropic gets, the larger this fund grows, not just in amount, but in percent."
+      },
+      {
+       "start": 1292,
+       "text": "And in addition to that, the founders of the company, all seven of them, me, Daniela, the other five co-founders, have agreed to give away 80% of our wealth."
+      },
+      {
+       "start": 1306,
+       "text": "So there is this concentration of wealth, but we're acting to counteract it."
+      }
+     ]
+    },
+    {
+     "start": 1306,
+     "speaker": "진행자",
+     "text": "So you're building a technology that will make many workers obsolete. You've said this yourself. Surely giving back a little bit of that money through charity is a drop in the ocean.",
+     "sentences": [
+      {
+       "start": 1306,
+       "text": "So you're building a technology that will make many workers obsolete. You've said this yourself."
+      },
+      {
+       "start": 1321,
+       "text": "Surely giving back a little bit of that money through charity is a drop in the ocean."
+      }
+     ]
+    },
+    {
+     "start": 1321,
+     "speaker": "다리오 아모데이",
+     "text": "Well, I want to be completely clear that's the bad path, right? One of the things I've noticed is that, over the years, I've warned about many risks. I've said there's this risk of unemployment. There's this risk of losing control of AI. There's this risk of misusing AI. My goal in that isn't to say that these things are inevitable or to be a prophet of doom. And I always say that, but it always gets lost because, as you point out, the media has a certain skew.",
+     "sentences": [
+      {
+       "start": 1321,
+       "text": "Well, I want to be completely clear that's the bad path, right?"
+      },
+      {
+       "start": 1321,
+       "text": "One of the things I've noticed is that, over the years, I've warned about many risks."
+      },
+      {
+       "start": 1334,
+       "text": "I've said there's this risk of unemployment. There's this risk of losing control of AI. There's this risk of misusing AI."
+      },
+      {
+       "start": 1344,
+       "text": "My goal in that isn't to say that these things are inevitable or to be a prophet of doom."
+      },
+      {
+       "start": 1344,
+       "text": "And I always say that, but it always gets lost because, as you point out, the media has a certain skew."
+      }
+     ]
+    },
+    {
+     "start": 1344,
+     "speaker": "진행자",
+     "text": "That's our fault, not your fault.",
+     "sentences": [
+      {
+       "start": 1344,
+       "text": "That's our fault, not your fault."
+      }
+     ]
+    },
+    {
+     "start": 1358,
+     "speaker": "다리오 아모데이",
+     "text": "It's the system's fault.",
+     "sentences": [
+      {
+       "start": 1358,
+       "text": "It's the system's fault."
+      }
+     ]
+    },
+    {
+     "start": 1358,
+     "speaker": "진행자",
+     "text": "The system? No, do you disagree? You have been the loudest voice on these issues for a long time here.",
+     "sentences": [
+      {
+       "start": 1358,
+       "text": "The system? No, do you disagree? You have been the loudest voice on these issues for a long time here."
+      }
+     ]
+    },
+    {
+     "start": 1371,
+     "speaker": "다리오 아모데이",
+     "text": "That's right. And I feel it's very important to warn people. But my message has never been, go to any interview, my message has never been this is inevitable, there's nothing you can do about it. It has certainly not been I want this to happen.",
+     "sentences": [
+      {
+       "start": 1371,
+       "text": "That's right. And I feel it's very important to warn people."
+      },
+      {
+       "start": 1371,
+       "text": "But my message has never been, go to any interview, my message has never been this is inevitable, there's nothing you can do about it."
+      },
+      {
+       "start": 1371,
+       "text": "It has certainly not been I want this to happen."
+      }
+     ]
+    },
+    {
+     "start": 1384,
+     "speaker": "진행자",
+     "text": "It's the message of your actions. You're building it because you think it's inevitable.",
+     "sentences": [
+      {
+       "start": 1384,
+       "text": "It's the message of your actions. You're building it because you think it's inevitable."
+      }
+     ]
+    },
+    {
+     "start": 1384,
+     "speaker": "다리오 아모데이",
+     "text": "Well, I don't think the downsides are inevitable, right? I think the technology is going to be here in some form regardless. But again, to your question about job displacement, if we build this technology in the right way, I think there can be much less job displacement and the transition can be much smoother. That's up to the choice that we make. One of the things that pacing the frontier will do is this: with a lot of this job disruption, it's not just a function of the technology itself. It's a function of how long society has to react, right? Labor markets are elastic, but they're not perfectly elastic. And so if we give people more time to adjust, then the impacts will be smaller and we'll get to a better place on the other side. Maybe at some point that's not enough. Maybe we need to take more extreme actions in the way we build the technology or the way we build the products. I don't have all the answers yet, but our goal is not to make people unemployed. Our goal is to warn about possible risks and build the technology in a way that minimizes or even avoids those risks.",
+     "sentences": [
+      {
+       "start": 1384,
+       "text": "Well, I don't think the downsides are inevitable, right? I think the technology is going to be here in some form regardless."
+      },
+      {
+       "start": 1384,
+       "text": "But again, to your question about job displacement, if we build this technology in the right way, I think there can be much less job displacement and the transition can be much smoother."
+      },
+      {
+       "start": 1411,
+       "text": "That's up to the choice that we make."
+      },
+      {
+       "start": 1411,
+       "text": "One of the things that pacing the frontier will do is this: with a lot of this job disruption, it's not just a function of the technology itself. It's a function of how long society has to react, right?"
+      },
+      {
+       "start": 1411,
+       "text": "Labor markets are elastic, but they're not perfectly elastic."
+      },
+      {
+       "start": 1427,
+       "text": "And so if we give people more time to adjust, then the impacts will be smaller and we'll get to a better place on the other side."
+      },
+      {
+       "start": 1427,
+       "text": "Maybe at some point that's not enough. Maybe we need to take more extreme actions in the way we build the technology or the way we build the products."
+      },
+      {
+       "start": 1442,
+       "text": "I don't have all the answers yet, but our goal is not to make people unemployed."
+      },
+      {
+       "start": 1454,
+       "text": "Our goal is to warn about possible risks and build the technology in a way that minimizes or even avoids those risks."
+      }
+     ]
+    },
+    {
+     "start": 1461,
+     "speaker": "진행자",
+     "text": "So, what do you say to someone who says, \"Well, I'm going to take up smoking. I'm no longer going to save for retirement.\" That you're creating a technology that is going to lead to an early end in life, so I don't need to prepare for mine.",
+     "sentences": [
+      {
+       "start": 1461,
+       "text": "So, what do you say to someone who says, \"Well, I'm going to take up smoking. I'm no longer going to save for retirement.\""
+      },
+      {
+       "start": 1461,
+       "text": "That you're creating a technology that is going to lead to an early end in life, so I don't need to prepare for mine."
+      }
+     ]
+    },
+    {
+     "start": 1471,
+     "speaker": "다리오 아모데이",
+     "text": "Well, I've never talked to someone who said that. My suggestion to someone like that would be that's a really dumb idea.",
+     "sentences": [
+      {
+       "start": 1471,
+       "text": "Well, I've never talked to someone who said that."
+      },
+      {
+       "start": 1471,
+       "text": "My suggestion to someone like that would be that's a really dumb idea."
+      }
+     ]
+    },
+    {
+     "start": 1478,
+     "speaker": "진행자",
+     "text": "You've often said that this technology should ultimately be handed over to government.",
+     "sentences": [
+      {
+       "start": 1478,
+       "text": "You've often said that this technology should ultimately be handed over to government."
+      }
+     ]
+    },
+    {
+     "start": 1478,
+     "speaker": "다리오 아모데이",
+     "text": "That's right. So my view, first of all, as I said before, any single government can abuse this technology just as easily as any single company or any single person can abuse the technology. So I don't believe the government should have sole control of this technology, right? There are going to be companies developing it, but there needs to be some sort of governance layer that has a heavy involvement of government, and it's ultimately going to need to be more than one government, right? This technology is being built in the United States, but it's going to need to be multiple governments involved, particularly democratic governments, which have a certain legitimacy as institutions. And I think as the technology becomes more powerful, these conversations are going to become more and more urgent. I think we're going to have to have these conversations in a very serious way in the next year.",
+     "sentences": [
+      {
+       "start": 1478,
+       "text": "That's right."
+      },
+      {
+       "start": 1478,
+       "text": "So my view, first of all, as I said before, any single government can abuse this technology just as easily as any single company or any single person can abuse the technology."
+      },
+      {
+       "start": 1493,
+       "text": "So I don't believe the government should have sole control of this technology, right?"
+      },
+      {
+       "start": 1493,
+       "text": "There are going to be companies developing it, but there needs to be some sort of governance layer that has a heavy involvement of government, and it's ultimately going to need to be more than one government, right?"
+      },
+      {
+       "start": 1508,
+       "text": "This technology is being built in the United States, but it's going to need to be multiple governments involved, particularly democratic governments, which have a certain legitimacy as institutions."
+      },
+      {
+       "start": 1524,
+       "text": "And I think as the technology becomes more powerful, these conversations are going to become more and more urgent."
+      },
+      {
+       "start": 1524,
+       "text": "I think we're going to have to have these conversations in a very serious way in the next year."
+      }
+     ]
+    },
+    {
+     "start": 1537,
+     "speaker": "진행자",
+     "text": "In order to do that, you've engaged with the Trump administration. There was a viral clip this year of you standing in front of the White House. And if you'll forgive me, I have to say you looked a little bit uncomfortable. Were you?",
+     "sentences": [
+      {
+       "start": 1537,
+       "text": "In order to do that, you've engaged with the Trump administration."
+      },
+      {
+       "start": 1537,
+       "text": "There was a viral clip this year of you standing in front of the White House. And if you'll forgive me, I have to say you looked a little bit uncomfortable. Were you?"
+      }
+     ]
+    },
+    {
+     "start": 1547,
+     "speaker": "다리오 아모데이",
+     "text": "Look, I was happy to be there. I was invited there. The media asked some questions, the president asked me to answer some of those questions, and I answered them as best I could. I was very happy to do",
+     "sentences": [
+      {
+       "start": 1547,
+       "text": "Look, I was happy to be there. I was invited there."
+      },
+      {
+       "start": 1547,
+       "text": "The media asked some questions, the president asked me to answer some of those questions, and I answered them as best I could."
+      },
+      {
+       "start": 1547,
+       "text": "I was very happy to do"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "start": 1561,
+   "title": "정렬 문제와 오픈AI 사고, 세대별 접근",
+   "paragraphs": [
+    {
+     "start": 1561,
+     "speaker": "진행자",
+     "text": "So I want to talk about alignment.",
+     "sentences": [
+      {
+       "start": 1561,
+       "text": "So I want to talk about alignment."
+      }
+     ]
+    },
+    {
+     "start": 1561,
+     "speaker": "다리오 아모데이",
+     "text": "Yes.",
+     "sentences": [
+      {
+       "start": 1561,
+       "text": "Yes."
+      }
+     ]
+    },
+    {
+     "start": 1561,
+     "speaker": "진행자",
+     "text": "Alignment is an unsolved problem. Just this summer a swarm of OpenAI agents broke out and attacked Hugging Face. There have been some similar incidents with Anthropic's models. What makes you confident that it's safe to hand over an increasing share of AI's development to systems that we don't understand and can't properly control?",
+     "sentences": [
+      {
+       "start": 1561,
+       "text": "Alignment is an unsolved problem."
+      },
+      {
+       "start": 1561,
+       "text": "Just this summer a swarm of OpenAI agents broke out and attacked Hugging Face."
+      },
+      {
+       "start": 1571,
+       "text": "There have been some similar incidents with Anthropic's models."
+      },
+      {
+       "start": 1571,
+       "text": "What makes you confident that it's safe to hand over an increasing share of AI's development to systems that we don't understand and can't properly control?"
+      }
+     ]
+    },
+    {
+     "start": 1584,
+     "speaker": "다리오 아모데이",
+     "text": "Well, just to be clear, nothing Anthropic has faced is anywhere on the same planet as the OpenAI Hugging Face incident.",
+     "sentences": [
+      {
+       "start": 1584,
+       "text": "Well, just to be clear, nothing Anthropic has faced is anywhere on the same planet as the OpenAI Hugging Face incident."
+      }
+     ]
+    },
+    {
+     "start": 1584,
+     "speaker": "진행자",
+     "text": "What really happened?",
+     "sentences": [
+      {
+       "start": 1584,
+       "text": "What really happened?"
+      }
+     ]
+    },
+    {
+     "start": 1594,
+     "speaker": "다리오 아모데이",
+     "text": "Well, I can't speculate as to that. But look, we built this. Well, I can speak to the Anthropic side. I can't talk about what's going on at any other company.",
+     "sentences": [
+      {
+       "start": 1594,
+       "text": "Well, I can't speculate as to that."
+      },
+      {
+       "start": 1594,
+       "text": "But look, we built this. Well, I can speak to the Anthropic side."
+      },
+      {
+       "start": 1594,
+       "text": "I can't talk about what's going on at any other company."
+      }
+     ]
+    },
+    {
+     "start": 1604,
+     "speaker": "진행자",
+     "text": "You worked there. You understand the company.",
+     "sentences": [
+      {
+       "start": 1604,
+       "text": "You worked there. You understand the company."
+      }
+     ]
+    },
+    {
+     "start": 1604,
+     "speaker": "다리오 아모데이",
+     "text": "I worked there six years ago.",
+     "sentences": [
+      {
+       "start": 1604,
+       "text": "I worked there six years ago."
+      }
+     ]
+    },
+    {
+     "start": 1604,
+     "speaker": "진행자",
+     "text": "That's not so long ago.",
+     "sentences": [
+      {
+       "start": 1604,
+       "text": "That's not so long ago."
+      }
+     ]
+    },
+    {
+     "start": 1604,
+     "speaker": "다리오 아모데이",
+     "text": "In AI time, it's a long time. That's a very long time. But I can talk about the Anthropic side, and what we've done is we've tried to build safety in from the beginning. We've talked about alignment from the beginning, and these aren't just words, they're actions. I think it manifests in how we've built the technology. We did not have one of these very large incidents. Now, what did happen is that after we saw that incident, we did what, let's say, an airline company would do. Say you're an airline company and another airline company, not yours, has some big, high-profile crash. Well, what you should do is try to understand that crash. You should say, let's look through our records. Is there anything we did, any of our practices, that could have caused that to happen, even though it didn't actually happen? Is there anything we can learn from this even though we didn't have such a crash? That's what we looked through, and that's how we found our own much smaller incidents. We did a very systematic study of everything that had ever happened at Anthropic, and we said, \"Oh yeah, there are these things; they were so small that no one actually noticed them,\" unlike the OpenAI Hugging Face incident. But these things aren't ideal; they shouldn't have happened. Let's have even higher standards. So that's one part of the answer. I think we already have a better track record, but I don't think that's enough. As the models get more powerful, the stakes get higher, and so we need to raise the standards even higher. This is why I put in my second essay, \"Pacing the Frontier,\" that our next generation of models, we've delayed by six weeks. That doesn't sound like a lot, but it's an eternity in AI world, right? That's giving up a huge advantage. We delayed them so that we can put in place better alignment measures, better alignment research, and better security to protect our models from being stolen by others who may not have as good alignment technology as we do. And we're just going to keep raising the bar.",
+     "sentences": [
+      {
+       "start": 1604,
+       "text": "In AI time, it's a long time. That's a very long time."
+      },
+      {
+       "start": 1604,
+       "text": "But I can talk about the Anthropic side, and what we've done is we've tried to build safety in from the beginning."
+      },
+      {
+       "start": 1619,
+       "text": "We've talked about alignment from the beginning, and these aren't just words, they're actions."
+      },
+      {
+       "start": 1619,
+       "text": "I think it manifests in how we've built the technology. We did not have one of these very large incidents."
+      },
+      {
+       "start": 1619,
+       "text": "Now, what did happen is that after we saw that incident, we did what, let's say, an airline company would do."
+      },
+      {
+       "start": 1634,
+       "text": "Say you're an airline company and another airline company, not yours, has some big, high-profile crash."
+      },
+      {
+       "start": 1634,
+       "text": "Well, what you should do is try to understand that crash."
+      },
+      {
+       "start": 1647,
+       "text": "You should say, let's look through our records. Is there anything we did, any of our practices, that could have caused that to happen, even though it didn't actually happen?"
+      },
+      {
+       "start": 1647,
+       "text": "Is there anything we can learn from this even though we didn't have such a crash?"
+      },
+      {
+       "start": 1663,
+       "text": "That's what we looked through, and that's how we found our own much smaller incidents."
+      },
+      {
+       "start": 1663,
+       "text": "We did a very systematic study of everything that had ever happened at Anthropic, and we said, \"Oh yeah, there are these things; they were so small that no one actually noticed them,\" unlike the OpenAI Hugging Face incident."
+      },
+      {
+       "start": 1676,
+       "text": "But these things aren't ideal; they shouldn't have happened. Let's have even higher standards."
+      },
+      {
+       "start": 1676,
+       "text": "So that's one part of the answer. I think we already have a better track record, but I don't think that's enough."
+      },
+      {
+       "start": 1691,
+       "text": "As the models get more powerful, the stakes get higher, and so we need to raise the standards even higher."
+      },
+      {
+       "start": 1691,
+       "text": "This is why I put in my second essay, \"Pacing the Frontier,\" that our next generation of models, we've delayed by six weeks."
+      },
+      {
+       "start": 1706,
+       "text": "That doesn't sound like a lot, but it's an eternity in AI world, right? That's giving up a huge advantage."
+      },
+      {
+       "start": 1706,
+       "text": "We delayed them so that we can put in place better alignment measures, better alignment research, and better security to protect our models from being stolen by others who may not have as good alignment technology as we do."
+      },
+      {
+       "start": 1722,
+       "text": "And we're just going to keep raising the bar."
+      }
+     ]
+    },
+    {
+     "start": 1729,
+     "speaker": "진행자",
+     "text": "Sure. But you are humans.",
+     "sentences": [
+      {
+       "start": 1729,
+       "text": "Sure. But you are humans."
+      }
+     ]
+    },
+    {
+     "start": 1729,
+     "speaker": "다리오 아모데이",
+     "text": "That's right.",
+     "sentences": [
+      {
+       "start": 1729,
+       "text": "That's right."
+      }
+     ]
+    },
+    {
+     "start": 1729,
+     "speaker": "진행자",
+     "text": "You've talked about powerful AI that may come as early as next year as, quote, a country of geniuses in a data center. How do you control something that can work faster than you, that is smarter than you, that can find zero-day flaws in all the world's commonly used software?",
+     "sentences": [
+      {
+       "start": 1729,
+       "text": "You've talked about powerful AI that may come as early as next year as, quote, a country of geniuses in a data center."
+      },
+      {
+       "start": 1740,
+       "text": "How do you control something that can work faster than you, that is smarter than you, that can find zero-day flaws in all the world's commonly used software?"
+      }
+     ]
+    },
+    {
+     "start": 1740,
+     "speaker": "다리오 아모데이",
+     "text": "So it's a matter of how you build it, right? I am worried about the technology being built more so by others in ways that are hard to control. But actually you can build very smart things in a way that they serve humans and do what humans want them to do. Think about the human brain, right? The earliest evolutionary part of the human brain is the kind of lizard brain, the brain stem. It contains our most primitive instincts. We eventually evolved this much larger prefrontal cortex, the cerebral cortex, that's much, much smarter than that primitive part of the brain. But still, to a first approximation, a lot of what humans do is that the cerebral cortex is designed to figure out: humans need food, how do you get that food? And that's something from the earlier parts of the human brain that aren't nearly as smart. And so I think there's really an opportunity to build these very smart systems that nevertheless can serve humans.",
+     "sentences": [
+      {
+       "start": 1740,
+       "text": "So it's a matter of how you build it, right?"
+      },
+      {
+       "start": 1740,
+       "text": "I am worried about the technology being built more so by others in ways that are hard to control."
+      },
+      {
+       "start": 1756,
+       "text": "But actually you can build very smart things in a way that they serve humans and do what humans want them to do."
+      },
+      {
+       "start": 1772,
+       "text": "Think about the human brain, right? The earliest evolutionary part of the human brain is the kind of lizard brain, the brain stem. It contains our most primitive instincts."
+      },
+      {
+       "start": 1788,
+       "text": "We eventually evolved this much larger prefrontal cortex, the cerebral cortex, that's much, much smarter than that primitive part of the brain."
+      },
+      {
+       "start": 1788,
+       "text": "But still, to a first approximation, a lot of what humans do is that the cerebral cortex is designed to figure out: humans need food, how do you get that food?"
+      },
+      {
+       "start": 1805,
+       "text": "And that's something from the earlier parts of the human brain that aren't nearly as smart."
+      },
+      {
+       "start": 1805,
+       "text": "And so I think there's really an opportunity to build these very smart systems that nevertheless can serve humans."
+      }
+     ]
+    },
+    {
+     "start": 1820,
+     "speaker": "진행자",
+     "text": "Isn't it quite hubristic, though, to think that even if not the next generation of systems, then the generation after the generation after the generation after, we don't know where the ceiling of intelligence is? At some point...",
+     "sentences": [
+      {
+       "start": 1820,
+       "text": "Isn't it quite hubristic, though, to think that even if not the next generation of systems, then the generation after the generation after the generation after, we don't know where the ceiling of intelligence is?"
+      },
+      {
+       "start": 1820,
+       "text": "At some point..."
+      }
+     ]
+    },
+    {
+     "start": 1820,
+     "speaker": "다리오 아모데이",
+     "text": "We have to go generation by generation. We have to say, we're going to build this new AI system, how do we feel about...",
+     "sentences": [
+      {
+       "start": 1820,
+       "text": "We have to go generation by generation. We have to say, we're going to build this new AI system, how do we feel about..."
+      }
+     ]
+    },
+    {
+     "start": 1834,
+     "speaker": "진행자",
+     "text": "You want us to...",
+     "sentences": [
+      {
+       "start": 1834,
+       "text": "You want us to..."
+      }
+     ]
+    },
+    {
+     "start": 1834,
+     "speaker": "다리오 아모데이",
+     "text": "Well, no, no, just to be clear, I'm saying that instead of making leaps all at once, we should go one step at a time. That's different from the question of whether we should do it at all. What I was saying is, if we are going to build the technology, and I agree it's another question whether we should, then we need to do it piece by piece and ask, for each generation of the technology, what are the new safety issues that come up and how can we address those issues? Perhaps we can't say ahead of time, but we'll get to a generation of technology where we say we don't feel comfortable building the next generation. We should just stop here and get all the benefits we can get. I don't feel that way right now. I look at it and I say yes, we need higher standards, but I think we know how to build the next generation of the technology safely. I don't know about 50 generations after that, but I think we know how to build the next generation of the technology safely if we hold ourselves to higher standards. And then after that, we'll look at the next generation and ask ourselves, can we build that generation safely?",
+     "sentences": [
+      {
+       "start": 1834,
+       "text": "Well, no, no, just to be clear, I'm saying that instead of making leaps all at once, we should go one step at a time."
+      },
+      {
+       "start": 1850,
+       "text": "That's different from the question of whether we should do it at all."
+      },
+      {
+       "start": 1850,
+       "text": "What I was saying is, if we are going to build the technology, and I agree it's another question whether we should, then we need to do it piece by piece and ask, for each generation of the technology, what are the new safety issues that come up and how can we address those issues?"
+      },
+      {
+       "start": 1866,
+       "text": "Perhaps we can't say ahead of time, but we'll get to a generation of technology where we say we don't feel comfortable building the next generation. We should just stop here and get all the benefits we can get."
+      },
+      {
+       "start": 1882,
+       "text": "I don't feel that way right now."
+      },
+      {
+       "start": 1882,
+       "text": "I look at it and I say yes, we need higher standards, but I think we know how to build the next generation of the technology safely."
+      },
+      {
+       "start": 1896,
+       "text": "I don't know about 50 generations after that, but I think we know how to build the next generation of the technology safely if we hold ourselves to higher standards."
+      },
+      {
+       "start": 1896,
+       "text": "And then after that, we'll look at the next generation and ask ourselves, can we build that generation safely?"
+      }
+     ]
+    },
+    {
+     "start": 1911,
+     "speaker": "진행자",
+     "text": "Your researcher Evan Hubinger recently said, quote, \"We do not yet have a plan to solve alignment for superintelligence and are not clearly on track to.\" Doesn't that mean you have no plan?",
+     "sentences": [
+      {
+       "start": 1911,
+       "text": "Your researcher Evan Hubinger recently said, quote, \"We do not yet have a plan to solve alignment for superintelligence and are not clearly on track to.\" Doesn't that mean you have no plan?"
+      }
+     ]
+    },
+    {
+     "start": 1911,
+     "speaker": "다리오 아모데이",
+     "text": "So my basic view here is we don't have a plan for all time, right? It's just the thing I was saying: we don't know how to build 50 generations from now and make AI safe. But you can't be expected to know everything ahead of time. That's why I think we shouldn't commit to building 50 generations ahead of time. One of the things I said in my essay is we shouldn't build AI that autonomously builds AI that autonomously builds AI, because it would force us to confront those 50 generations basically right away.",
+     "sentences": [
+      {
+       "start": 1911,
+       "text": "So my basic view here is we don't have a plan for all time, right?"
+      },
+      {
+       "start": 1928,
+       "text": "It's just the thing I was saying: we don't know how to build 50 generations from now and make AI safe."
+      },
+      {
+       "start": 1928,
+       "text": "But you can't be expected to know everything ahead of time. That's why I think we shouldn't commit to building 50 generations ahead of time."
+      },
+      {
+       "start": 1944,
+       "text": "One of the things I said in my essay is we shouldn't build AI that autonomously builds AI that autonomously builds AI, because it would force us to confront those 50 generations basically right away."
+      }
+     ]
+    },
+    {
+     "start": 1958,
+     "speaker": "진행자",
+     "text": "At each step of the scaling process, which by the way you've been involved with since 2019, if not earlier...",
+     "sentences": [
+      {
+       "start": 1958,
+       "text": "At each step of the scaling process, which by the way you've been involved with since 2019, if not earlier..."
+      }
+     ]
+    },
+    {
+     "start": 1958,
+     "speaker": "다리오 아모데이",
+     "text": "Since the beginning. Yes.",
+     "sentences": [
+      {
+       "start": 1958,
+       "text": "Since the beginning. Yes."
+      }
+     ]
+    },
+    {
+     "start": 1965,
+     "speaker": "진행자",
+     "text": "The argument for scaling the next generation has been: this technology is inevitable, the risks need mitigating. Someone's going to do it, somebody responsible should do it, that's us. Therefore...",
+     "sentences": [
+      {
+       "start": 1965,
+       "text": "The argument for scaling the next generation has been: this technology is inevitable, the risks need mitigating."
+      },
+      {
+       "start": 1974,
+       "text": "Someone's going to do it, somebody responsible should do it, that's us. Therefore..."
+      }
+     ]
+    },
+    {
+     "start": 1974,
+     "speaker": "다리오 아모데이",
+     "text": "The argument has not been that the technology is inevitable. The argument has been that we look at the next generation of the technology and we say, can we build this next generation safely? Sometimes the answer has been yes, there's no issue. There were no safety issues 10 years ago. Now we've gotten to a point where the answer is, we're not ready yet, and so we need to wait, we need to delay, we need to have stronger safety measures. And maybe at some point the answer will be no, we should just stop. We have no idea how to do it, and we should keep working until we do, and maybe we never will. But my view here is that we need to take things one step at a time.",
+     "sentences": [
+      {
+       "start": 1974,
+       "text": "The argument has not been that the technology is inevitable."
+      },
+      {
+       "start": 1974,
+       "text": "The argument has been that we look at the next generation of the technology and we say, can we build this next generation safely?"
+      },
+      {
+       "start": 1988,
+       "text": "Sometimes the answer has been yes, there's no issue. There were no safety issues 10 years ago."
+      },
+      {
+       "start": 1988,
+       "text": "Now we've gotten to a point where the answer is, we're not ready yet, and so we need to wait, we need to delay, we need to have stronger safety measures."
+      },
+      {
+       "start": 2004,
+       "text": "And maybe at some point the answer will be no, we should just stop."
+      },
+      {
+       "start": 2004,
+       "text": "We have no idea how to do it, and we should keep working until we do, and maybe we never will."
+      },
+      {
+       "start": 2004,
+       "text": "But my view here is that we need to take things one step at a time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "start": 2021,
+   "title": "경쟁 부추김 논란과 재귀적 자기 개선",
+   "paragraphs": [
+    {
+     "start": 2021,
+     "speaker": "진행자",
+     "text": "The role that Anthropic is playing in the broader industry now that it's on the frontier is surely in some sense showing what is possible. Your competitors look to you and say, \"Oh, these guys are using AI in AI R&D. They're talking about recursive self-improvement. Maybe we should do this too.\" OpenAI dropped Sora, its video generation system, because it used a load of compute that it needed to use to catch up with you to work on coding models. Are you concerned that even by being at the frontier and talking about the risks, you're actually encouraging the racing by others?",
+     "sentences": [
+      {
+       "start": 2021,
+       "text": "The role that Anthropic is playing in the broader industry now that it's on the frontier is surely in some sense showing what is possible."
+      },
+      {
+       "start": 2031,
+       "text": "Your competitors look to you and say, \"Oh, these guys are using AI in AI R&D. They're talking about recursive self-improvement. Maybe we should do this too.\""
+      },
+      {
+       "start": 2031,
+       "text": "OpenAI dropped Sora, its video generation system, because it used a load of compute that it needed to use to catch up with you to work on coding models."
+      },
+      {
+       "start": 2046,
+       "text": "Are you concerned that even by being at the frontier and talking about the risks, you're actually encouraging the racing by others?"
+      }
+     ]
+    },
+    {
+     "start": 2046,
+     "speaker": "다리오 아모데이",
+     "text": "Well, a couple of things. One is obviously we're also encouraging safety practices, right? We called for embedded evaluators. Others adopted embedded evaluators. We pioneered mechanistic interpretability. Others have copied mechanistic interpretability. We pioneered cyber and bio evals back in 2023. Others have copied those as well. All the way back, five or 10 years ago, we developed red teaming for RL from human feedback, and others have copied that. And now we're talking about pausing the frontier, holding things back, safety cases. Others have copied that as well. So I think first we should talk about that.",
+     "sentences": [
+      {
+       "start": 2046,
+       "text": "Well, a couple of things."
+      },
+      {
+       "start": 2046,
+       "text": "One is obviously we're also encouraging safety practices, right?"
+      },
+      {
+       "start": 2062,
+       "text": "We called for embedded evaluators. Others adopted embedded evaluators."
+      },
+      {
+       "start": 2062,
+       "text": "We pioneered mechanistic interpretability. Others have copied mechanistic interpretability."
+      },
+      {
+       "start": 2062,
+       "text": "We pioneered cyber and bio evals back in 2023. Others have copied those as well."
+      },
+      {
+       "start": 2077,
+       "text": "All the way back, five or 10 years ago, we developed red teaming for RL from human feedback, and others have copied that."
+      },
+      {
+       "start": 2077,
+       "text": "And now we're talking about pausing the frontier, holding things back, safety cases. Others have copied that as well."
+      },
+      {
+       "start": 2091,
+       "text": "So I think first we should talk about that."
+      }
+     ]
+    },
+    {
+     "start": 2100,
+     "speaker": "다리오 아모데이",
+     "text": "Second, in terms of things like recursive self-improvement, look, we want to document these things and we want the public to know what's happening. We're not talking about these things because we want people to think they're awesome and there are no downsides to them. We want the public to have a look at these things and say, \"There's costs and benefits. How do you feel about it?\" I think it's related to this democratic legitimacy point. We want people to be aware of what we're doing and hold us to account, and we want to make our own decisions here, right?",
+     "sentences": [
+      {
+       "start": 2100,
+       "text": "Second, in terms of things like recursive self-improvement, look, we want to document these things and we want the public to know what's happening."
+      },
+      {
+       "start": 2100,
+       "text": "We're not talking about these things because we want people to think they're awesome and there are no downsides to them."
+      },
+      {
+       "start": 2100,
+       "text": "We want the public to have a look at these things and say, \"There's costs and benefits. How do you feel about it?\""
+      },
+      {
+       "start": 2116,
+       "text": "I think it's related to this democratic legitimacy point."
+      },
+      {
+       "start": 2116,
+       "text": "We want people to be aware of what we're doing and hold us to account, and we want to make our own decisions here, right?"
+      }
+     ]
+    },
+    {
+     "start": 2131,
+     "speaker": "다리오 아모데이",
+     "text": "On recursive self-improvement, I wouldn't think of this as something we just decided to do. It's very natural for AI companies to apply their own technology within the company. We didn't invent that idea. Every company was doing that to the extent they could with the power of their technology. We just called it out as a thing. We talked about it and we said, \"Hey, this could have costs and benefits.\" And then a few months later, you have this pledge that we've given where we say we're not going to close the full RSI loop, right? We have this 14-day delay. We recommend legislation where there could be a 60 or 90 or 180-day delay. And so in just that few-month arc, we've gone from talking about something which has costs and benefits to saying we should put limits on that something because it has both costs and benefits.",
+     "sentences": [
+      {
+       "start": 2131,
+       "text": "On recursive self-improvement, I wouldn't think of this as something we just decided to do."
+      },
+      {
+       "start": 2131,
+       "text": "It's very natural for AI companies to apply their own technology within the company."
+      },
+      {
+       "start": 2146,
+       "text": "We didn't invent that idea. Every company was doing that to the extent they could with the power of their technology."
+      },
+      {
+       "start": 2146,
+       "text": "We just called it out as a thing. We talked about it and we said, \"Hey, this could have costs and benefits.\""
+      },
+      {
+       "start": 2146,
+       "text": "And then a few months later, you have this pledge that we've given where we say we're not going to close the full RSI loop, right?"
+      },
+      {
+       "start": 2161,
+       "text": "We have this 14-day delay. We recommend legislation where there could be a 60 or 90 or 180-day delay."
+      },
+      {
+       "start": 2161,
+       "text": "And so in just that few-month arc, we've gone from talking about something which has costs and benefits to saying we should put limits on that something because it has both costs and benefits."
+      }
+     ]
+    },
+    {
+     "start": 2176,
+     "speaker": "진행자",
+     "text": "You mentioned that Anthropic is delaying the training of its next frontier model until January to improve security measures.",
+     "sentences": [
+      {
+       "start": 2176,
+       "text": "You mentioned that Anthropic is delaying the training of its next frontier model until January to improve security measures."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "start": 2190,
+   "title": "모델 가중치 보안과 훈련 연기",
+   "paragraphs": [
+    {
+     "start": 2190,
+     "speaker": "진행자",
+     "text": "Your adviser and brother-in-law as well, Holden Karnofsky, wrote earlier this year that he doesn't see a path to strengthening model weights from exfiltration by state actors until after RSI has already begun. At least two years, I think, was his framing. Do you think that your model weights will be secure by the time you restart your training run?",
+     "sentences": [
+      {
+       "start": 2190,
+       "text": "Your adviser and brother-in-law as well, Holden Karnofsky, wrote earlier this year that he doesn't see a path to strengthening model weights from exfiltration by state actors until after RSI has already begun."
+      },
+      {
+       "start": 2206,
+       "text": "At least two years, I think, was his framing."
+      },
+      {
+       "start": 2206,
+       "text": "Do you think that your model weights will be secure by the time you restart your training run?"
+      }
+     ]
+    },
+    {
+     "start": 2206,
+     "speaker": "다리오 아모데이",
+     "text": "So I do see a path, but it's hard, because I think the path goes through using Claude itself to improve the security of Claude. With finding security vulnerabilities, with coding in general, with biology, both the static and dynamic components of cyber defense are areas where Claude has been extremely helpful, and every new version of Claude is more helpful. And so there's a dilemma: every new version of Claude we make is better at defending, but of course it's also more valuable to steal. And so we decided that our current generation of models is a good balance between these for now. We have a lot of ability to defend, but we don't yet want to make the next model. So what we're going to do is take a step up in security, and then build the next model, and then use that to take another big step up in security.",
+     "sentences": [
+      {
+       "start": 2206,
+       "text": "So I do see a path, but it's hard, because I think the path goes through using Claude itself to improve the security of Claude."
+      },
+      {
+       "start": 2223,
+       "text": "With finding security vulnerabilities, with coding in general, with biology, both the static and dynamic components of cyber defense are areas where Claude has been extremely helpful, and every new version of Claude is more helpful."
+      },
+      {
+       "start": 2239,
+       "text": "And so there's a dilemma: every new version of Claude we make is better at defending, but of course it's also more valuable to steal."
+      },
+      {
+       "start": 2239,
+       "text": "And so we decided that our current generation of models is a good balance between these for now."
+      },
+      {
+       "start": 2254,
+       "text": "We have a lot of ability to defend, but we don't yet want to make the next model."
+      },
+      {
+       "start": 2254,
+       "text": "So what we're going to do is take a step up in security, and then build the next model, and then use that to take another big step up in security."
+      }
+     ]
+    },
+    {
+     "start": 2254,
+     "speaker": "진행자",
+     "text": "So the next model won't necessarily be secure from state-backed threat actors.",
+     "sentences": [
+      {
+       "start": 2254,
+       "text": "So the next model won't necessarily be secure from state-backed threat actors."
+      }
+     ]
+    },
+    {
+     "start": 2270,
+     "speaker": "다리오 아모데이",
+     "text": "So it depends what you mean by secure, right? It's almost impossible to be perfectly secure. If I were a state actor, I could turn every spy satellite in the world that I had on something. But there are levels of security, and we intend to take an enormous step up in security before our next generation of models.",
+     "sentences": [
+      {
+       "start": 2270,
+       "text": "So it depends what you mean by secure, right?"
+      },
+      {
+       "start": 2270,
+       "text": "It's almost impossible to be perfectly secure."
+      },
+      {
+       "start": 2270,
+       "text": "If I were a state actor, I could turn every spy satellite in the world that I had on something."
+      },
+      {
+       "start": 2285,
+       "text": "But there are levels of security, and we intend to take an enormous step up in security before our next generation of models."
+      }
+     ]
+    },
+    {
+     "start": 2285,
+     "speaker": "진행자",
+     "text": "Okay. China, which is probably the most advanced threat actor in the world besides the US, is the country that you say the US, Anthropic, OpenAI need to remain ahead of.",
+     "sentences": [
+      {
+       "start": 2285,
+       "text": "Okay."
+      },
+      {
+       "start": 2285,
+       "text": "China, which is probably the most advanced threat actor in the world besides the US, is the country that you say the US, Anthropic, OpenAI need to remain ahead of."
+      }
+     ]
+    },
+    {
+     "start": 2301,
+     "speaker": "다리오 아모데이",
+     "text": "That's right.",
+     "sentences": [
+      {
+       "start": 2301,
+       "text": "That's right."
+      }
+     ]
+    },
+    {
+     "start": 2309,
+     "speaker": "진행자",
+     "text": "So if you can't guarantee that China isn't going to just swoop in and steal the weights of Claude 7, why build it in the first place?",
+     "sentences": [
+      {
+       "start": 2309,
+       "text": "So if you can't guarantee that China isn't going to just swoop in and steal the weights of Claude 7, why build it in the first place?"
+      }
+     ]
+    },
+    {
+     "start": 2316,
+     "speaker": "다리오 아모데이",
+     "text": "I mean, you can't guarantee everything. You can't guarantee anything. It's always about probabilities. But what we're going to do is increase the cost of stealing the models. Countries don't want to cause international incidents. If you have to reveal half of your spy network in order to attack one company, you're much less likely to do it. So we're just going to keep raising the bar. Now there's an important trade-off of exactly when do we decide to build the next model. We're thinking hard about that. We're going to have to figure that out. But there are always trade-offs.",
+     "sentences": [
+      {
+       "start": 2316,
+       "text": "I mean, you can't guarantee everything."
+      },
+      {
+       "start": 2316,
+       "text": "You can't guarantee anything."
+      },
+      {
+       "start": 2316,
+       "text": "It's always about probabilities."
+      },
+      {
+       "start": 2316,
+       "text": "But what we're going to do is increase the cost of stealing the models."
+      },
+      {
+       "start": 2330,
+       "text": "Countries don't want to cause international incidents."
+      },
+      {
+       "start": 2330,
+       "text": "If you have to reveal half of your spy network in order to attack one company, you're much less likely to do it."
+      },
+      {
+       "start": 2330,
+       "text": "So we're just going to keep raising the bar."
+      },
+      {
+       "start": 2344,
+       "text": "Now there's an important trade-off of exactly when do we decide to build the next model."
+      },
+      {
+       "start": 2344,
+       "text": "We're thinking hard about that."
+      },
+      {
+       "start": 2344,
+       "text": "We're going to have to figure that out."
+      },
+      {
+       "start": 2344,
+       "text": "But there are always trade-offs."
+      }
+     ]
+    },
+    {
+     "start": 2358,
+     "speaker": "진행자",
+     "text": "So this pause, the one until January.",
+     "sentences": [
+      {
+       "start": 2358,
+       "text": "So this pause, the one until January."
+      }
+     ]
+    },
+    {
+     "start": 2358,
+     "speaker": "다리오 아모데이",
+     "text": "That's right.",
+     "sentences": [
+      {
+       "start": 2358,
+       "text": "That's right."
+      }
+     ]
+    },
+    {
+     "start": 2358,
+     "speaker": "진행자",
+     "text": "Have you also paused the R&D work that you do to make the next training run as efficient and as powerful as possible?",
+     "sentences": [
+      {
+       "start": 2358,
+       "text": "Have you also paused the R&D work that you do to make the next training run as efficient and as powerful as possible?"
+      }
+     ]
+    },
+    {
+     "start": 2369,
+     "speaker": "다리오 아모데이",
+     "text": "We're continuing to do R&D work. We're considering whether at the next stage, or if the delay goes on for longer, we should also pause the R&D work. Our sense is that right now the actual model weights are more valuable than what we call compute multipliers that we're developing, and there are a lot of things inside the company about how easy it is to steal one and the other. So we've made this particular choice based on the details of what is inside the company, but generally these things may change over time, and the range of activities that we're concerned about is generally increasing over time.",
+     "sentences": [
+      {
+       "start": 2369,
+       "text": "We're continuing to do R&D work."
+      },
+      {
+       "start": 2369,
+       "text": "We're considering whether at the next stage, or if the delay goes on for longer, we should also pause the R&D work."
+      },
+      {
+       "start": 2369,
+       "text": "Our sense is that right now the actual model weights are more valuable than what we call compute multipliers that we're developing, and there are a lot of things inside the company about how easy it is to steal one and the other."
+      },
+      {
+       "start": 2384,
+       "text": "So we've made this particular choice based on the details of what is inside the company, but generally these things may change over time, and the range of activities that we're concerned about is generally increasing over time."
+      }
+     ]
+    },
+    {
+     "start": 2400,
+     "speaker": "진행자",
+     "text": "Okay. But if you continue to do this efficiency work, the compute multipliers, and then you do a training run in January instead, you surely haven't slowed yourself down.",
+     "sentences": [
+      {
+       "start": 2400,
+       "text": "Okay."
+      },
+      {
+       "start": 2400,
+       "text": "But if you continue to do this efficiency work, the compute multipliers, and then you do a training run in January instead, you surely haven't slowed yourself down."
+      }
+     ]
+    },
+    {
+     "start": 2415,
+     "speaker": "다리오 아모데이",
+     "text": "No, we absolutely have slowed ourselves down, because it still takes longer to train the model, right? You make up a little of the time, but you don't make up anywhere near all of the time. When you don't use compute to train models, you end up further behind than if you did use compute to train models. That's basically always true.",
+     "sentences": [
+      {
+       "start": 2415,
+       "text": "No, we absolutely have slowed ourselves down, because it still takes longer to train the model, right?"
+      },
+      {
+       "start": 2415,
+       "text": "You make up a little of the time, but you don't make up anywhere near all of the time."
+      },
+      {
+       "start": 2430,
+       "text": "When you don't use compute to train models, you end up further behind than if you did use compute to train models."
+      },
+      {
+       "start": 2430,
+       "text": "That's basically always true."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "start": 2440,
+   "title": "업계 통합 구상과 신뢰 어려운 행위자들",
+   "paragraphs": [
+    {
+     "start": 2440,
+     "speaker": "진행자",
+     "text": "Okay. Sam Altman raised the possibility in October that, in order to properly pace the frontier, all these AI companies should merge into one single entity. Do you support that idea?",
+     "sentences": [
+      {
+       "start": 2440,
+       "text": "Okay. Sam Altman raised the possibility in October that, in order to properly pace the frontier, all these AI companies should merge into one single entity."
+      },
+      {
+       "start": 2440,
+       "text": "Do you support that idea?"
+      }
+     ]
+    },
+    {
+     "start": 2452,
+     "speaker": "다리오 아모데이",
+     "text": "Look, this relates to the question of government oversight of the technology. There are a bunch of different ways you could have government oversight of the technology, right? You could have a coalition of different governments that has some kind of oversight over the technology. You could merge all the companies into one company. I don't know if that would be great from a market or consumer perspective, but it's definitely one approach you should consider. I do think that as we get to next year and the powers of the technology increase, we're going to have to consider somewhat crazy and somewhat out-of-the-box ideas. That's maybe one of 20 ideas that I think are worth considering. I don't think we can say in advance which ones are good ideas and which ones aren't.",
+     "sentences": [
+      {
+       "start": 2452,
+       "text": "Look, this relates to the question of government oversight of the technology."
+      },
+      {
+       "start": 2452,
+       "text": "There are a bunch of different ways you could have government oversight of the technology, right?"
+      },
+      {
+       "start": 2452,
+       "text": "You could have a coalition of different governments that has some kind of oversight over the technology."
+      },
+      {
+       "start": 2468,
+       "text": "You could merge all the companies into one company."
+      },
+      {
+       "start": 2468,
+       "text": "I don't know if that would be great from a market or consumer perspective, but it's definitely one approach you should consider."
+      },
+      {
+       "start": 2480,
+       "text": "I do think that as we get to next year and the powers of the technology increase, we're going to have to consider somewhat crazy and somewhat out-of-the-box ideas."
+      },
+      {
+       "start": 2491,
+       "text": "That's maybe one of 20 ideas that I think are worth considering."
+      },
+      {
+       "start": 2491,
+       "text": "I don't think we can say in advance which ones are good ideas and which ones aren't."
+      }
+     ]
+    },
+    {
+     "start": 2499,
+     "speaker": "진행자",
+     "text": "I just have huge trouble imagining you working with Sam Altman or Mark Zuckerberg or Elon Musk or, frankly, the US government at this point, or of course China. It's hard to see how this future comes together in order for us to successfully do what you're asking us to do.",
+     "sentences": [
+      {
+       "start": 2499,
+       "text": "I just have huge trouble imagining you working with Sam Altman or Mark Zuckerberg or Elon Musk or, frankly, the US government at this point, or of course China."
+      },
+      {
+       "start": 2499,
+       "text": "It's hard to see how this future comes together in order for us to successfully do what you're asking us to do."
+      }
+     ]
+    },
+    {
+     "start": 2512,
+     "speaker": "다리오 아모데이",
+     "text": "Look, some of the actors aren't ideal. Some of the actors aren't really people we can trust.",
+     "sentences": [
+      {
+       "start": 2512,
+       "text": "Look, some of the actors aren't ideal."
+      },
+      {
+       "start": 2512,
+       "text": "Some of the actors aren't really people we can trust."
+      }
+     ]
+    },
+    {
+     "start": 2512,
+     "speaker": "진행자",
+     "text": "You're talking about Sam Altman or China?",
+     "sentences": [
+      {
+       "start": 2512,
+       "text": "You're talking about Sam Altman or China?"
+      }
+     ]
+    },
+    {
+     "start": 2520,
+     "speaker": "다리오 아모데이",
+     "text": "I mean, you listed a bunch of actors. I think it's not controversial that there are many actors in the world that we can't trust. But despite that, I think we're going to need to find a way to work together, right? Countries that don't trust each other at all form treaties; companies that don't trust each other at all form business partnerships, when the needs of the moment demand it.",
+     "sentences": [
+      {
+       "start": 2520,
+       "text": "I mean, you listed a bunch of actors."
+      },
+      {
+       "start": 2520,
+       "text": "I think it's not controversial that there are many actors in the world that we can't trust."
+      },
+      {
+       "start": 2520,
+       "text": "But despite that, I think we're going to need to find a way to work together, right?"
+      },
+      {
+       "start": 2533,
+       "text": "Countries that don't trust each other at all form treaties; companies that don't trust each other at all form business partnerships, when the needs of the moment demand it."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "start": 2546,
+   "title": "상장 압박, 9천억 달러 컴퓨트 약정과 규제",
+   "paragraphs": [
+    {
+     "start": 2546,
+     "speaker": "진행자",
+     "text": "I think we'll find a way. Anthropic IPOed this month at a valuation north of $1 trillion. Now that you're a public company, you're going to be under pressure to grow revenue, to make the line go up. Is that bad for your commitments to safety?",
+     "sentences": [
+      {
+       "start": 2546,
+       "text": "I think we'll find a way."
+      },
+      {
+       "start": 2546,
+       "text": "Anthropic IPOed this month at a valuation north of $1 trillion."
+      },
+      {
+       "start": 2546,
+       "text": "Now that you're a public company, you're going to be under pressure to grow revenue, to make the line go up."
+      },
+      {
+       "start": 2546,
+       "text": "Is that bad for your commitments to safety?"
+      }
+     ]
+    },
+    {
+     "start": 2562,
+     "speaker": "다리오 아모데이",
+     "text": "I'll tell you what I told Anthropic shortly before we went public. There's a quote from a famous investor, I think it was Benjamin Graham, who said that the stock market in the short run is a voting machine, and in the long run it's a weighing machine. Basically, in the short run, it's kind of like a meme. People get excited about things. In the long run, it's based on fundamental value, right? That's what it converges to. The thought I had when I heard that quote, which was maybe a year before we IPOed, is: look, the weighing part of that has always been with us. We've always had compute commitments. We've always had to grow our revenue in order to survive. That's always been with us when we were a private company. And in spite of that, we always managed to do the right things for safety. There's nothing new and different about that now that we're a public company. The thing that is different is the voting part, right? There's a number that goes up and down. What I told the company is that being a public company only changes your incentives if you pay attention to that voting part, because that's the only thing that's changing. And so the thing everyone needs to do is ignore that number, not think about that number.",
+     "sentences": [
+      {
+       "start": 2562,
+       "text": "I'll tell you what I told Anthropic shortly before we went public."
+      },
+      {
+       "start": 2562,
+       "text": "There's a quote from a famous investor, I think it was Benjamin Graham, who said that the stock market in the short run is a voting machine, and in the long run it's a weighing machine."
+      },
+      {
+       "start": 2577,
+       "text": "Basically, in the short run, it's kind of like a meme."
+      },
+      {
+       "start": 2577,
+       "text": "People get excited about things."
+      },
+      {
+       "start": 2577,
+       "text": "In the long run, it's based on fundamental value, right?"
+      },
+      {
+       "start": 2577,
+       "text": "That's what it converges to."
+      },
+      {
+       "start": 2588,
+       "text": "The thought I had when I heard that quote, which was maybe a year before we IPOed, is: look, the weighing part of that has always been with us."
+      },
+      {
+       "start": 2588,
+       "text": "We've always had compute commitments."
+      },
+      {
+       "start": 2588,
+       "text": "We've always had to grow our revenue in order to survive."
+      },
+      {
+       "start": 2604,
+       "text": "That's always been with us when we were a private company."
+      },
+      {
+       "start": 2604,
+       "text": "And in spite of that, we always managed to do the right things for safety."
+      },
+      {
+       "start": 2604,
+       "text": "There's nothing new and different about that now that we're a public company."
+      },
+      {
+       "start": 2617,
+       "text": "The thing that is different is the voting part, right?"
+      },
+      {
+       "start": 2617,
+       "text": "There's a number that goes up and down."
+      },
+      {
+       "start": 2617,
+       "text": "What I told the company is that being a public company only changes your incentives if you pay attention to that voting part, because that's the only thing that's changing."
+      },
+      {
+       "start": 2633,
+       "text": "And so the thing everyone needs to do is ignore that number, not think about that number."
+      }
+     ]
+    },
+    {
+     "start": 2641,
+     "speaker": "진행자",
+     "text": "That's what you're telling your investors, that you're ignoring that number?",
+     "sentences": [
+      {
+       "start": 2641,
+       "text": "That's what you're telling your investors, that you're ignoring that number?"
+      }
+     ]
+    },
+    {
+     "start": 2641,
+     "speaker": "다리오 아모데이",
+     "text": "Ignoring short-term fluctuations, yes. That is absolutely what I'm telling people. That is absolutely the right thing to do. And anyone who's investing in the company will be better off in the long run if I do that.",
+     "sentences": [
+      {
+       "start": 2641,
+       "text": "Ignoring short-term fluctuations, yes."
+      },
+      {
+       "start": 2641,
+       "text": "That is absolutely what I'm telling people."
+      },
+      {
+       "start": 2641,
+       "text": "That is absolutely the right thing to do."
+      },
+      {
+       "start": 2641,
+       "text": "And anyone who's investing in the company will be better off in the long run if I do that."
+      }
+     ]
+    },
+    {
+     "start": 2655,
+     "speaker": "진행자",
+     "text": "You mentioned compute commitments there. Anthropic has $900 billion of compute commitments. What that means is you've paid in advance for compute that you want to use one year, two years in the future. You need to pay that money regardless of whether you're going to use it to train next-generation models or not. Doesn't that turn it into a train with too much momentum to stop? You've talked in the past about surely slowing down, but this $900 billion is a very different matter.",
+     "sentences": [
+      {
+       "start": 2655,
+       "text": "You mentioned compute commitments there."
+      },
+      {
+       "start": 2655,
+       "text": "Anthropic has $900 billion of compute commitments."
+      },
+      {
+       "start": 2655,
+       "text": "What that means is you've paid in advance for compute that you want to use one year, two years in the future."
+      },
+      {
+       "start": 2668,
+       "text": "You need to pay that money regardless of whether you're going to use it to train next-generation models or not."
+      },
+      {
+       "start": 2668,
+       "text": "Doesn't that turn it into a train with too much momentum to stop?"
+      },
+      {
+       "start": 2677,
+       "text": "You've talked in the past about surely slowing down, but this $900 billion is a very different matter."
+      }
+     ]
+    },
+    {
+     "start": 2677,
+     "speaker": "다리오 아모데이",
+     "text": "It's not as hard as you think, because that 900 billion is over a large number of years. If you look at the amount of revenue that we have right now, and I guess I can't talk about that anymore, but look at the things we reported in our S-1. The revenue doesn't have to get all that much larger for it to be actually quite easy to pay those things off, even if we never released any models from now to forever. The technology has only diffused a tiny amount of where it could. There are enterprises all over the world that, just looking at today's models, just looking at a Fable 5.2 or an Opus 5.5, are not using them nearly as much as they could. There are customers that use our models 10 times more or 100 times more than other customers. And so my view is that the economics of this make sense even if we were never to release another model. So we could be fine, I think, or at least we would have a very good chance of being fine even if we never released another model, because we plan conservatively. What you said sounds like a big number, but it's over many years.",
+     "sentences": [
+      {
+       "start": 2677,
+       "text": "It's not as hard as you think, because that 900 billion is over a large number of years."
+      },
+      {
+       "start": 2677,
+       "text": "If you look at the amount of revenue that we have right now, and I guess I can't talk about that anymore, but look at the things we reported in our S-1."
+      },
+      {
+       "start": 2701,
+       "text": "The revenue doesn't have to get all that much larger for it to be actually quite easy to pay those things off, even if we never released any models from now to forever."
+      },
+      {
+       "start": 2718,
+       "text": "The technology has only diffused a tiny amount of where it could."
+      },
+      {
+       "start": 2718,
+       "text": "There are enterprises all over the world that, just looking at today's models, just looking at a Fable 5.2 or an Opus 5.5, are not using them nearly as much as they could."
+      },
+      {
+       "start": 2733,
+       "text": "There are customers that use our models 10 times more or 100 times more than other customers."
+      },
+      {
+       "start": 2733,
+       "text": "And so my view is that the economics of this make sense even if we were never to release another model."
+      },
+      {
+       "start": 2733,
+       "text": "So we could be fine, I think, or at least we would have a very good chance of being fine even if we never released another model, because we plan conservatively."
+      },
+      {
+       "start": 2749,
+       "text": "What you said sounds like a big number, but it's over many years."
+      }
+     ]
+    },
+    {
+     "start": 2749,
+     "speaker": "진행자",
+     "text": "Okay. But Fable 5.2 is great now because it's one of the top models. But when your competitors surpass you because of the competition, no one's going to be continuing to pay for Fable 5.2 anymore.",
+     "sentences": [
+      {
+       "start": 2749,
+       "text": "Okay."
+      },
+      {
+       "start": 2749,
+       "text": "But Fable 5.2 is great now because it's one of the top models."
+      },
+      {
+       "start": 2765,
+       "text": "But when your competitors surpass you because of the competition, no one's going to be continuing to pay for Fable 5.2 anymore."
+      }
+     ]
+    },
+    {
+     "start": 2772,
+     "speaker": "다리오 아모데이",
+     "text": "Well, that part brings in the race, and there it becomes important. That's why I've talked about the need to pace the frontier, for industry to work together. Exactly because of the problem you describe, that is also the reason that we need comprehensive AI legislation. If everyone has to release their models safely, or everyone can't build beyond a certain point without making their things a higher standard of safety and security, then we don't have this problem, because the rules that require you to be safe are then imposed on all the competitors. And so that's why we're pushing so hard for regulation of the technology.",
+     "sentences": [
+      {
+       "start": 2772,
+       "text": "Well, that part brings in the race, and there it becomes important."
+      },
+      {
+       "start": 2772,
+       "text": "That's why I've talked about the need to pace the frontier, for industry to work together."
+      },
+      {
+       "start": 2785,
+       "text": "Exactly because of the problem you describe, that is also the reason that we need comprehensive AI legislation."
+      },
+      {
+       "start": 2785,
+       "text": "If everyone has to release their models safely, or everyone can't build beyond a certain point without making their things a higher standard of safety and security, then we don't have this problem, because the rules that require you to be safe are then imposed on all the competitors."
+      },
+      {
+       "start": 2800,
+       "text": "And so that's why we're pushing so hard for regulation of the technology."
+      }
+     ]
+    },
+    {
+     "start": 2800,
+     "speaker": "진행자",
+     "text": "A critic would say that's very convenient if you want to sell your models for a longer time than you can under the current competitive dynamics.",
+     "sentences": [
+      {
+       "start": 2800,
+       "text": "A critic would say that's very convenient if you want to sell your models for a longer time than you can under the current competitive dynamics."
+      }
+     ]
+    },
+    {
+     "start": 2816,
+     "speaker": "다리오 아모데이",
+     "text": "Well, look, just to be clear, the way to do the best possible as a business in this industry is to produce models that are as capable as possible, right? We see that.",
+     "sentences": [
+      {
+       "start": 2816,
+       "text": "Well, look, just to be clear, the way to do the best possible as a business in this industry is to produce models that are as capable as possible, right?"
+      },
+      {
+       "start": 2831,
+       "text": "We see that."
+      }
+     ]
+    },
+    {
+     "start": 2839,
+     "speaker": "진행자",
+     "text": "Unless there's a law preventing you from doing that.",
+     "sentences": [
+      {
+       "start": 2839,
+       "text": "Unless there's a law preventing you from doing that."
+      }
+     ]
+    },
+    {
+     "start": 2839,
+     "speaker": "다리오 아모데이",
+     "text": "Yeah, exactly. So I would expect a law that says you have to go slower in terms of releasing more intelligent models to economically impede",
+     "sentences": [
+      {
+       "start": 2839,
+       "text": "Yeah, exactly."
+      },
+      {
+       "start": 2839,
+       "text": "So I would expect a law that says you have to go slower in terms of releasing more intelligent models to economically impede"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "start": 2854,
+   "title": "군 판매 정책과 미중 AI 경쟁",
+   "paragraphs": [
+    {
+     "start": 2854,
+     "speaker": "다리오 아모데이",
+     "text": "I don't think there's any galaxy in which it would actually cause us to be more profitable.",
+     "sentences": [
+      {
+       "start": 2854,
+       "text": "I don't think there's any galaxy in which it would actually cause us to be more profitable."
+      }
+     ]
+    },
+    {
+     "start": 2854,
+     "speaker": "진행자",
+     "text": "You have written at length about wanting to make sure that democracies reach powerful AI first. You sell Claude to the US military. How many other militaries do you sell Claude to?",
+     "sentences": [
+      {
+       "start": 2854,
+       "text": "You have written at length about wanting to make sure that democracies reach powerful AI first."
+      },
+      {
+       "start": 2854,
+       "text": "You sell Claude to the US military."
+      },
+      {
+       "start": 2854,
+       "text": "How many other militaries do you sell Claude to?"
+      }
+     ]
+    },
+    {
+     "start": 2868,
+     "speaker": "다리오 아모데이",
+     "text": "I don't know offhand, but our general policy is that we sell to democracies.",
+     "sentences": [
+      {
+       "start": 2868,
+       "text": "I don't know offhand, but our general policy is that we sell to democracies."
+      }
+     ]
+    },
+    {
+     "start": 2876,
+     "speaker": "진행자",
+     "text": "Sorry. You don't know how many militaries you sell your powerful AI systems to?",
+     "sentences": [
+      {
+       "start": 2876,
+       "text": "Sorry. You don't know how many militaries you sell your powerful AI systems to?"
+      }
+     ]
+    },
+    {
+     "start": 2876,
+     "speaker": "다리오 아모데이",
+     "text": "I don't have a list of the customers in front of me, but I do know our policies. Our general policy is that we look carefully at what the countries do. We look carefully at what they're engaged in, what their policies are, and no, we don't sell to authoritarian states. That's very important to us. That's at the core of it. And even in democracies, even in the US, you remember our conflict with the Department of War, right? We are not afraid to stand up for what are legitimate uses of our technology and what we see as illegitimate or dangerous uses of our technology, or things that our technology is not ready for. So we've put our money where our mouth is here.",
+     "sentences": [
+      {
+       "start": 2876,
+       "text": "I don't have a list of the customers in front of me, but I do know our policies."
+      },
+      {
+       "start": 2876,
+       "text": "Our general policy is that we look carefully at what the countries do."
+      },
+      {
+       "start": 2891,
+       "text": "We look carefully at what they're engaged in, what their policies are, and no, we don't sell to authoritarian states."
+      },
+      {
+       "start": 2891,
+       "text": "That's very important to us."
+      },
+      {
+       "start": 2891,
+       "text": "That's at the core of it."
+      },
+      {
+       "start": 2904,
+       "text": "And even in democracies, even in the US, you remember our conflict with the Department of War, right?"
+      },
+      {
+       "start": 2904,
+       "text": "We are not afraid to stand up for what are legitimate uses of our technology and what we see as illegitimate or dangerous uses of our technology, or things that our technology is not ready for."
+      },
+      {
+       "start": 2920,
+       "text": "So we've put our money where our mouth is here."
+      }
+     ]
+    },
+    {
+     "start": 2927,
+     "speaker": "진행자",
+     "text": "You've written at length about the need for the US to beat China toward powerful AI. The implication there, which is unsaid, is that the US should somehow stop China from reaching that level of AI once the US has it. Is that really the implication?",
+     "sentences": [
+      {
+       "start": 2927,
+       "text": "You've written at length about the need for the US to beat China toward powerful AI."
+      },
+      {
+       "start": 2927,
+       "text": "The implication there, which is unsaid, is that the US should somehow stop China from reaching that level of AI once the US has it."
+      },
+      {
+       "start": 2927,
+       "text": "Is that really the implication?"
+      }
+     ]
+    },
+    {
+     "start": 2942,
+     "speaker": "다리오 아모데이",
+     "text": "I'm not sure that's the implication. That's one possible implication. I think another possible implication is, look, ultimately everyone should get the benefits of powerful AI. But I think if the United States is leading in this technology, it's in a position to set the terms of the negotiation, right? It's in a position to say, yes, we should give this technology to everyone, but we need to make sure that you don't use it to take over the world or use it to do abominable things to your own people. And so the way I've thought about it is that democracies being ahead allows us to set the terms of any cooperation if we choose to cooperate. And if the situation transpires that we need to, yes, block access to the technology from authoritarian powers, it allows us to do that.",
+     "sentences": [
+      {
+       "start": 2942,
+       "text": "I'm not sure that's the implication."
+      },
+      {
+       "start": 2942,
+       "text": "That's one possible implication."
+      },
+      {
+       "start": 2942,
+       "text": "I think another possible implication is, look, ultimately everyone should get the benefits of powerful AI."
+      },
+      {
+       "start": 2954,
+       "text": "But I think if the United States is leading in this technology, it's in a position to set the terms of the negotiation, right?"
+      },
+      {
+       "start": 2954,
+       "text": "It's in a position to say, yes, we should give this technology to everyone, but we need to make sure that you don't use it to take over the world or use it to do abominable things to your own people."
+      },
+      {
+       "start": 2969,
+       "text": "And so the way I've thought about it is that democracies being ahead allows us to set the terms of any cooperation if we choose to cooperate."
+      },
+      {
+       "start": 2983,
+       "text": "And if the situation transpires that we need to, yes, block access to the technology from authoritarian powers, it allows us to do that."
+      }
+     ]
+    },
+    {
+     "start": 2995,
+     "speaker": "진행자",
+     "text": "When you say block there, what does that mean?",
+     "sentences": [
+      {
+       "start": 2995,
+       "text": "When you say block there, what does that mean?"
+      }
+     ]
+    },
+    {
+     "start": 3004,
+     "speaker": "다리오 아모데이",
+     "text": "Look, I'm not a government policy maker. I'm not the one who decides this. What I want to do is give tools to the duly elected representatives of democratic societies to strengthen their hand as they confront autocracies. Exactly how they choose to do that is not for me to decide. Obviously, as a citizen I have opinions about what the policies should be, but it's not up to me to decide. It's for our elected representatives.",
+     "sentences": [
+      {
+       "start": 3004,
+       "text": "Look, I'm not a government policy maker."
+      },
+      {
+       "start": 3004,
+       "text": "I'm not the one who decides this."
+      },
+      {
+       "start": 3004,
+       "text": "What I want to do is give tools to the duly elected representatives of democratic societies to strengthen their hand as they confront autocracies."
+      },
+      {
+       "start": 3018,
+       "text": "Exactly how they choose to do that is not for me to decide."
+      },
+      {
+       "start": 3018,
+       "text": "Obviously, as a citizen I have opinions about what the policies should be, but it's not up to me to decide."
+      },
+      {
+       "start": 3018,
+       "text": "It's for our elected representatives."
+      }
+     ]
+    },
+    {
+     "start": 3018,
+     "speaker": "진행자",
+     "text": "If I'm sitting in Beijing listening to this, I might think, oh, Dario Amodei wants to wipe the CCP off the map. You've been very clear about thinking that the CCP is a terrible organization. Doesn't that encourage China to race as fast toward powerful AI as it can?",
+     "sentences": [
+      {
+       "start": 3018,
+       "text": "If I'm sitting in Beijing listening to this, I might think, oh, Dario Amodei wants to wipe the CCP off the map."
+      },
+      {
+       "start": 3032,
+       "text": "You've been very clear about thinking that the CCP is a terrible organization."
+      },
+      {
+       "start": 3032,
+       "text": "Doesn't that encourage China to race as fast toward powerful AI as it can?"
+      }
+     ]
+    },
+    {
+     "start": 3047,
+     "speaker": "다리오 아모데이",
+     "text": "What I just said is not that we want to wipe the CCP off the map. What I said is we might give the technology to everyone, but it allows democracies to set the terms. What I think we do want to prevent is incredibly deep repression and incredibly deep human rights abuses, the repression of billions of human beings by deeply authoritarian governments. You look at what's happened in Hong Kong, you look at what's happened to the Uyghurs. We have to think about what will happen if that is augmented with powerful AI. We can't prevent every abuse, but we want to make sure that democracies are in a position where they have the upper hand and they can hope to",
+     "sentences": [
+      {
+       "start": 3047,
+       "text": "What I just said is not that we want to wipe the CCP off the map."
+      },
+      {
+       "start": 3047,
+       "text": "What I said is we might give the technology to everyone, but it allows democracies to set the terms."
+      },
+      {
+       "start": 3047,
+       "text": "What I think we do want to prevent is incredibly deep repression and incredibly deep human rights abuses, the repression of billions of human beings by deeply authoritarian governments."
+      },
+      {
+       "start": 3063,
+       "text": "You look at what's happened in Hong Kong, you look at what's happened to the Uyghurs."
+      },
+      {
+       "start": 3063,
+       "text": "We have to think about what will happen if that is augmented with powerful AI."
+      },
+      {
+       "start": 3078,
+       "text": "We can't prevent every abuse, but we want to make sure that democracies are in a position where they have the upper hand and they can hope to"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t13",
+   "start": 3091,
+   "title": "SNL 풍자, 확신 비판, 악당이 될 두려움",
+   "paragraphs": [
+    {
+     "start": 3091,
+     "speaker": "진행자",
+     "text": "You've become a public figure this year in a way that I think you've not been before. That includes becoming a recurring character in Saturday Night Live.",
+     "sentences": [
+      {
+       "start": 3091,
+       "text": "You've become a public figure this year in a way that I think you've not been before."
+      },
+      {
+       "start": 3102,
+       "text": "That includes becoming a recurring character in Saturday Night Live."
+      }
+     ]
+    },
+    {
+     "start": 3102,
+     "speaker": "다리오 아모데이",
+     "text": "AI is not a weapon. It's a tool. A tool for building weapons. And I urge you to urge me to stop.",
+     "sentences": [
+      {
+       "start": 3102,
+       "text": "AI is not a weapon. It's a tool. A tool for building weapons. And I urge you to urge me to stop."
+      }
+     ]
+    },
+    {
+     "start": 3111,
+     "speaker": "진행자",
+     "text": "What do you make of their impression of you?",
+     "sentences": [
+      {
+       "start": 3111,
+       "text": "What do you make of their impression of you?"
+      }
+     ]
+    },
+    {
+     "start": 3111,
+     "speaker": "다리오 아모데이",
+     "text": "One thing I would say, I really disagree with this trend that I've seen in the technology world where technology figures become incredibly offended by how they're portrayed in the media. They do things like offering to buy up media properties, or developing these theories of how terrible the media is, or trying to use alternate platforms or delegitimize the media. I think that's really dangerous and I think they have thin skin. I basically think that if you're a public figure, you're fair game. You're going to get satirized. A lot of people are going to make fun of you. Some people are going to hate you. It just goes with the territory, and you basically need to be a grown-up about it. I just feel like it's a free society operating like it should.",
+     "sentences": [
+      {
+       "start": 3111,
+       "text": "One thing I would say, I really disagree with this trend that I've seen in the technology world where technology figures become incredibly offended by how they're portrayed in the media."
+      },
+      {
+       "start": 3126,
+       "text": "They do things like offering to buy up media properties, or developing these theories of how terrible the media is, or trying to use alternate platforms or delegitimize the media."
+      },
+      {
+       "start": 3142,
+       "text": "I think that's really dangerous and I think they have thin skin."
+      },
+      {
+       "start": 3142,
+       "text": "I basically think that if you're a public figure, you're fair game. You're going to get satirized. A lot of people are going to make fun of you. Some people are going to hate you. It just goes with the territory, and you basically need to be a grown-up about it."
+      },
+      {
+       "start": 3156,
+       "text": "I just feel like it's a free society operating like it should."
+      }
+     ]
+    },
+    {
+     "start": 3165,
+     "speaker": "진행자",
+     "text": "So, do you see yourself in that portrayal?",
+     "sentences": [
+      {
+       "start": 3165,
+       "text": "So, do you see yourself in that portrayal?"
+      }
+     ]
+    },
+    {
+     "start": 3165,
+     "speaker": "다리오 아모데이",
+     "text": "No.",
+     "sentences": [
+      {
+       "start": 3165,
+       "text": "No."
+      }
+     ]
+    },
+    {
+     "start": 3165,
+     "speaker": "진행자",
+     "text": "Okay. Well, we're testing that thin or thick skin here. Your critics say",
+     "sentences": [
+      {
+       "start": 3165,
+       "text": "Okay. Well, we're testing that thin or thick skin here."
+      },
+      {
+       "start": 3165,
+       "text": "Your critics say"
+      }
+     ]
+    },
+    {
+     "start": 3165,
+     "speaker": "다리오 아모데이",
+     "text": "Just because I think it's democratically legitimate doesn't mean I agree with it.",
+     "sentences": [
+      {
+       "start": 3165,
+       "text": "Just because I think it's democratically legitimate doesn't mean I agree with it."
+      }
+     ]
+    },
+    {
+     "start": 3179,
+     "speaker": "진행자",
+     "text": "Your critics say that your Achilles heel is a kind of ivory tower certainty. That you believe in yourself and your own wisdom more than anything else. Is that something you worry about?",
+     "sentences": [
+      {
+       "start": 3179,
+       "text": "Your critics say that your Achilles heel is a kind of ivory tower certainty. That you believe in yourself and your own wisdom more than anything else. Is that something you worry about?"
+      }
+     ]
+    },
+    {
+     "start": 3189,
+     "speaker": "다리오 아모데이",
+     "text": "Well, is it something I worry about? Yes. Is it something I think is true? No. I look at the decisions that Anthropic has made and they've shown incredible uncertainty, right? I've talked about how we don't know what's going to happen with the technology. Half of why I'm warning about all of these possibilities is that I don't know what's going to happen, right? Again, in every interview where I talk about labor displacement, where I talk about the risk of the technology going badly, look at any of these interviews, I say I don't know what's going to happen. But I feel I need to warn people about what some of the possibilities are. Here's what could go wrong. And here are some ways we could address the things that are going wrong. And I say, \"I don't have the solution.\" It'd probably be better from a PR perspective if I said I did have the solution. If I said, \"Children, I've got it all handled. We can handle it. It's all fine.\" That would be arrogant. That would be ivory tower. But that's the opposite of what I've done, and I think this is a situation that calls for great and enormous uncertainty. Now if I look at the position of some of these figures, again, the position that the technology industry, much of it, has taken over the last two years, it has been certainty that there are no risks here, certainty that AI is just like crypto or is just like social media. We've seen an incredible amount of arrogance and certainty from the people who make these criticisms.",
+     "sentences": [
+      {
+       "start": 3189,
+       "text": "Well, is it something I worry about? Yes. Is it something I think is true? No."
+      },
+      {
+       "start": 3189,
+       "text": "I look at the decisions that Anthropic has made and they've shown incredible uncertainty, right? I've talked about how we don't know what's going to happen with the technology."
+      },
+      {
+       "start": 3204,
+       "text": "Half of why I'm warning about all of these possibilities is that I don't know what's going to happen, right?"
+      },
+      {
+       "start": 3204,
+       "text": "Again, in every interview where I talk about labor displacement, where I talk about the risk of the technology going badly, look at any of these interviews, I say I don't know what's going to happen."
+      },
+      {
+       "start": 3218,
+       "text": "But I feel I need to warn people about what some of the possibilities are. Here's what could go wrong. And here are some ways we could address the things that are going wrong. And I say, \"I don't have the solution.\""
+      },
+      {
+       "start": 3233,
+       "text": "It'd probably be better from a PR perspective if I said I did have the solution. If I said, \"Children, I've got it all handled. We can handle it. It's all fine.\" That would be arrogant. That would be ivory tower."
+      },
+      {
+       "start": 3240,
+       "text": "But that's the opposite of what I've done, and I think this is a situation that calls for great and enormous uncertainty."
+      },
+      {
+       "start": 3240,
+       "text": "Now if I look at the position of some of these figures, again, the position that the technology industry, much of it, has taken over the last two years, it has been certainty that there are no risks here, certainty that AI is just like crypto or is just like social media."
+      },
+      {
+       "start": 3256,
+       "text": "We've seen an incredible amount of arrogance and certainty from the people who make these criticisms."
+      }
+     ]
+    },
+    {
+     "start": 3271,
+     "speaker": "진행자",
+     "text": "You clearly see yourself as someone who's different.",
+     "sentences": [
+      {
+       "start": 3271,
+       "text": "You clearly see yourself as someone who's different."
+      }
+     ]
+    },
+    {
+     "start": 3279,
+     "speaker": "다리오 아모데이",
+     "text": "I would say that the way I got to this field was that I started as a scientist. And I think that's very different from starting as someone who wanted to sell things. I think that's just a very different perspective on the world. There's a place for people who want to sell things, but we're at a very particular moment here. We're confronting a lot of things that are new in the world. And within Anthropic, I've tried to foster a culture of curiosity, a culture of uncertainty, a culture of humility. And I think those are the things that are most needed right now.",
+     "sentences": [
+      {
+       "start": 3279,
+       "text": "I would say that the way I got to this field was that I started as a scientist. And I think that's very different from starting as someone who wanted to sell things."
+      },
+      {
+       "start": 3279,
+       "text": "I think that's just a very different perspective on the world. There's a place for people who want to sell things, but we're at a very particular moment here."
+      },
+      {
+       "start": 3302,
+       "text": "We're confronting a lot of things that are new in the world. And within Anthropic, I've tried to foster a culture of curiosity, a culture of uncertainty, a culture of humility. And I think those are the things that are most needed right now."
+      }
+     ]
+    },
+    {
+     "start": 3316,
+     "speaker": "진행자",
+     "text": "Do you ever worry that despite your best efforts, you'll end up being the villain of the story and not its hero?",
+     "sentences": [
+      {
+       "start": 3316,
+       "text": "Do you ever worry that despite your best efforts, you'll end up being the villain of the story and not its hero?"
+      }
+     ]
+    },
+    {
+     "start": 3316,
+     "speaker": "다리오 아모데이",
+     "text": "So, there's always risk. There's always uncertainty. I stay up awake at night wondering if something will go wrong. But I think the path to things going wrong, I worry less that everything is all wrong and more that in each individual decision we make, I worry, are we making the wrong decision? As long as I'm running this company, I don't think that worry will ever go away. And I think the only way you can make right decisions is by always worrying and agonizing that you're making the wrong decision. And look, honestly, not every decision we make is going to be the right one. All we can hope for is that most of the decisions we make are the right ones.",
+     "sentences": [
+      {
+       "start": 3316,
+       "text": "So, there's always risk."
+      },
+      {
+       "start": 3325,
+       "text": "There's always uncertainty. I stay up awake at night wondering if something will go wrong."
+      },
+      {
+       "start": 3325,
+       "text": "But I think the path to things going wrong, I worry less that everything is all wrong and more that in each individual decision we make, I worry, are we making the wrong decision?"
+      },
+      {
+       "start": 3339,
+       "text": "As long as I'm running this company, I don't think that worry will ever go away. And I think the only way you can make right decisions is by always worrying and agonizing that you're making the wrong decision."
+      },
+      {
+       "start": 3354,
+       "text": "And look, honestly, not every decision we make is going to be the right one. All we can hope for is that most of the decisions we make are the right ones."
+      }
+     ]
+    },
+    {
+     "start": 3364,
+     "speaker": "진행자",
+     "text": "Dario Amodei, thank you very much for joining us. We appreciate it.",
+     "sentences": [
+      {
+       "start": 3364,
+       "text": "Dario Amodei, thank you very much for joining us. We appreciate it."
+      }
+     ]
+    },
+    {
+     "start": 3364,
+     "speaker": "다리오 아모데이",
+     "text": "Thank you, guys. Thank you.",
+     "sentences": [
+      {
+       "start": 3364,
+       "text": "Thank you, guys. Thank you."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 55658,
+  "output_tokens": 27162,
+  "calls": 14,
+  "usd": 0.383
+ },
+ "keyTopics": [
+  "Anthropic",
+  "AI 안전과 정렬",
+  "AI 규제·거버넌스",
+  "AI 경쟁",
+  "재귀적 자기 개선"
+ ],
+ "category": "AI"
+}
