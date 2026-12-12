@@ -79,7 +79,6 @@ a { color: inherit; text-decoration: none; }
 .thumb.art { display: grid; align-content: end; padding: 10px 12px; }
 .thumb.art .site { font: 700 11px var(--num); opacity: .7; }
 .thumb.art .big { font: 700 18px/1.2 var(--num); overflow-wrap: anywhere; }
-.row.watched .thumb img { opacity: .4; filter: grayscale(1); }
 .lnk { min-width: 0; display: grid; gap: 6px; align-content: center; }
 .ttl { font-size: 18px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ch, .why { font-size: 13px; opacity: .72; overflow-wrap: anywhere; }
@@ -323,7 +322,6 @@ a { color: inherit; text-decoration: none; }
     if (HAS_N.has(v.id)) fls.append(el("span", { class: "fl" }, "메모"));
     if (seen) fls.append(el("span", { class: "fl seen" }, art ? "읽음" : "봤음"));
     lnk.append(fls);
-    [thumb, lnk].forEach(a => a.addEventListener("click", () => { watched.add(v.id); store.set("feed.watched", [...watched]); }));
     wrap.append(thumb, lnk, menu(v, seen));
     return wrap;
   }
