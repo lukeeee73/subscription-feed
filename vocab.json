@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T13:50:05.086Z",
+ "updatedAt": "2026-12-13T13:58:17.513Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -102,6 +102,23 @@
    },
    "createdAt": "2026-12-13T13:50:03.760Z",
    "updatedAt": "2026-12-13T13:50:03.760Z"
+  },
+  {
+   "id": "wmxlwsji9c4fe",
+   "text": "endowment",
+   "key": "endowment",
+   "sentence": "So no one has the endowment, as you describe, and thus there's no consumption.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 1355,
+    "si": 261
+   },
+   "createdAt": "2026-12-13T13:58:16.257Z",
+   "updatedAt": "2026-12-13T13:58:16.257Z"
   }
  ]
 }
