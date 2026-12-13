@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T13:25:57.882Z",
+ "updatedAt": "2026-12-13T13:26:55.291Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -51,6 +51,23 @@
    },
    "createdAt": "2026-12-13T13:25:56.613Z",
    "updatedAt": "2026-12-13T13:25:56.613Z"
+  },
+  {
+   "id": "wmxlvo7623o0y",
+   "text": "pediatrician",
+   "key": "pediatrician",
+   "sentence": "So I took my kid to the pediatrician a few weeks ago.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 602,
+    "si": 122
+   },
+   "createdAt": "2026-12-13T13:26:54.026Z",
+   "updatedAt": "2026-12-13T13:26:54.026Z"
   }
  ]
 }
