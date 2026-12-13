@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T13:19:44.631Z",
+ "updatedAt": "2026-12-13T13:25:57.882Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -34,6 +34,23 @@
    },
    "createdAt": "2026-12-13T13:19:43.286Z",
    "updatedAt": "2026-12-13T13:19:43.286Z"
+  },
+  {
+   "id": "wmxlvmyv93agq",
+   "text": "ether",
+   "key": "ether",
+   "sentence": "It seems to have disappeared into the ether.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 561,
+    "si": 109
+   },
+   "createdAt": "2026-12-13T13:25:56.613Z",
+   "updatedAt": "2026-12-13T13:25:56.613Z"
   }
  ]
 }
