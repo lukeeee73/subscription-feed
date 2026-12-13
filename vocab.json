@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T13:29:36.307Z",
+ "updatedAt": "2026-12-13T13:50:05.086Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -85,6 +85,23 @@
    },
    "createdAt": "2026-12-13T13:29:35.050Z",
    "updatedAt": "2026-12-13T13:29:35.050Z"
+  },
+  {
+   "id": "wmxlwhzhsggib",
+   "text": "wriggle",
+   "key": "wriggle",
+   "sentence": "You can't wriggle out of this one.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 1279,
+    "si": 248
+   },
+   "createdAt": "2026-12-13T13:50:03.760Z",
+   "updatedAt": "2026-12-13T13:50:03.760Z"
   }
  ]
 }
