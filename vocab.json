@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T13:17:31.703Z",
+ "updatedAt": "2026-12-13T13:19:44.631Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -17,6 +17,23 @@
    },
    "createdAt": "2026-12-13T13:17:30.486Z",
    "updatedAt": "2026-12-13T13:17:30.486Z"
+  },
+  {
+   "id": "wmxlveyt255ge",
+   "text": "aggregate",
+   "key": "aggregate",
+   "sentence": "In the aggregate statistics, nothing's happening if you look at the entire market.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 428,
+    "si": 77
+   },
+   "createdAt": "2026-12-13T13:19:43.286Z",
+   "updatedAt": "2026-12-13T13:19:43.286Z"
   }
  ]
 }
