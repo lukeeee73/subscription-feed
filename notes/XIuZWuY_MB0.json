@@ -3,7 +3,7 @@
  "title": "AI, jobs and the future of the economy",
  "channel": "Google DeepMind",
  "published": "",
- "updatedAt": "2026-12-13T13:26:06.563Z",
+ "updatedAt": "2026-12-13T13:59:57.382Z",
  "notes": [
   {
    "id": "mxlv92shfdx",
@@ -70,6 +70,340 @@
    "updatedAt": "2026-12-13T13:23:24.040Z"
   },
   {
+   "id": "mxlvpsz6p4f",
+   "text": "",
+   "anchor": {
+    "ia": 116,
+    "ib": 120,
+    "start": 586,
+    "end": 600,
+    "topic": "새 직업보다 직무 내용의 변화",
+    "topicId": "t4",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "A job is a bunch of different stuff that a person does. But the title is software engineer. So you unpack it. You have 30 things, let's say. And what we're seeing is that those 30 things are changing a lot."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:28:08.946Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlvt6ydwiy",
+   "text": "",
+   "anchor": {
+    "ia": 146,
+    "ib": 149,
+    "start": 681,
+    "end": 717,
+    "topic": "예측 대신 시나리오와 나이트적 불확실성",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "We should be looking at aggregate forecasts, but at an individual level, I don't think I have a particular ability to make a prediction. I think what I do have a potential comparative advantage in is to start with particular scenarios and work my way backwards into saying, what are the kind of conditions that we need for that scenario to come about? What sort of data do we need to collect in order to determine whether that scenario is going to play out? And I think right now this is a very valuable skill because of the fact that right now, I think we're in a place of such high epistemic uncertainty."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:30:47.029Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlvtf31bz9",
+   "text": "",
+   "anchor": {
+    "ia": 152,
+    "ib": 155,
+    "start": 729,
+    "end": 739,
+    "topic": "예측 대신 시나리오와 나이트적 불확실성",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "Here's what the forecast is. Here what you have to do is to say, look, here are the potential scenarios. We definitely don't want these scenarios to happen. What should we do in order to avoid these scenarios?"
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:30:57.565Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlvytztt6v",
+   "text": "",
+   "anchor": {
+    "ia": 162,
+    "ib": 166,
+    "start": 775,
+    "end": 797,
+    "topic": "AGI 경제정책: 경미한 충격 시나리오",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "One of the scenarios you can imagine is that, despite having AGI, the disruption is kind of mild. So you still have jobs that are familiar to us. Now, they might look extremely different when you break out the tasks. People are doing very different things, but you still have a lot of human employment. AI is built into almost every facet of life, but people are still doctors, lawyers, et cetera."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:35:10.169Z"
+  },
+  {
+   "id": "mxlvzc4h4km",
+   "text": "",
+   "anchor": {
+    "ia": 174,
+    "ib": 174,
+    "start": 836,
+    "end": 844,
+    "topic": "AGI 경제정책: 경미한 충격 시나리오",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "Here, because disruption is relatively mild, we advocate for a policy package that looks like the expansion of existing programs."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:35:33.665Z"
+  },
+  {
+   "id": "mxlw7cvk46w",
+   "text": "",
+   "anchor": {
+    "ia": 180,
+    "ib": 181,
+    "start": 865,
+    "end": 888,
+    "topic": "중간 시나리오: 전화교환원 사례와 음소득세",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "The middle scenario is that the economy still looks like the economy, in that you still have firms competing in the marketplace. You have some human employment, maybe even significant human employment, but the jobs are very different."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:41:47.888Z",
+   "c": "y"
+  },
+  {
+   "id": "mxlw7pegbwb",
+   "text": "",
+   "anchor": {
+    "ia": 189,
+    "ib": 197,
+    "start": 930,
+    "end": 980,
+    "topic": "중간 시나리오: 전화교환원 사례와 음소득세",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "So if a person got fired or laid off, it wouldn't just be, oh, they can be slotted into these new jobs. We saw this a bit in a very isolated case with phone operators. Between the 20s and the 50s, phone operators were basically phased out completely. This was a good job, being a phone operator. You had training, it paid well, it had good benefits. And essentially within a generation that job was gone. So we can look at phone operators as almost a little Petri dish of what might happen in these medium disruption scenarios. A lot of people did find jobs, but they were worse jobs than what they had before. And there was a significant minority that just was unemployed."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:42:04.120Z",
+   "c": "y"
+  },
+  {
+   "id": "mxlw9248st7",
+   "text": "",
+   "anchor": {
+    "ia": 198,
+    "ib": 201,
+    "start": 980,
+    "end": 998,
+    "topic": "중간 시나리오: 전화교환원 사례와 음소득세",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "The reason we didn't see this in the aggregate statistics is because this was only one job. It wasn't a huge job. And there were a lot more other jobs being created than destroyed. So in the aggregate statistics, the fact that phone operators were phased out didn't really show up."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:43:07.256Z",
+   "c": "y"
+  },
+  {
+   "id": "mxlwa2g84vx",
+   "text": "",
+   "anchor": {
+    "ia": 210,
+    "ib": 211,
+    "start": 1040,
+    "end": 1075,
+    "topic": "중간 시나리오: 전화교환원 사례와 음소득세",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "And in that case, we talk about something like a negative income tax, where if you aren't in the labor force, there is a floor with which you're getting support, or universal basic services, where you have access to medicine, you have access to other sorts of services that you would need. But at the same time, the way that these programs work is that you're still incentivized to go and get retrained and go back into the labor force, because the economy demands people to keep working and to keep contributing productively."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:43:54.344Z",
+   "c": "y"
+  },
+  {
+   "id": "mxlwa9i84qr",
+   "text": "",
+   "anchor": {
+    "ia": 215,
+    "ib": 216,
+    "start": 1100,
+    "end": 1112,
+    "topic": "중간 시나리오: 전화교환원 사례와 음소득세",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "So beyond the 2%, right, you can get 4% or 5%. You can get higher than 5%, depending on how diffusion works and things like that."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:44:03.488Z",
+   "c": "y"
+  },
+  {
+   "id": "mxlwer8wqqb",
+   "text": "",
+   "anchor": {
+    "ia": 225,
+    "ib": 225,
+    "start": 1151,
+    "end": 1164,
+    "topic": "변혁 시나리오: 노동 가치의 단절",
+    "topicId": "t8",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "So the transformative scenario is one where basically human labor and the ability of humans to participate in the economy becomes divorced from the productive part of the economy."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:47:33.104Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlwfkunr1h",
+   "text": "",
+   "anchor": {
+    "ia": 228,
+    "ib": 228,
+    "start": 1177,
+    "end": 1189,
+    "topic": "변혁 시나리오: 노동 가치의 단절",
+    "topicId": "t8",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "The idea of the transformative scenario is that this breaks, that my ability to basically participate in markets is no longer there in a way where I can actually get a return from that market."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:48:11.471Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlwge5zb9o",
+   "text": "",
+   "anchor": {
+    "ia": 234,
+    "ib": 234,
+    "start": 1210,
+    "end": 1220,
+    "topic": "변혁 시나리오: 노동 가치의 단절",
+    "topicId": "t8",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "Technology has always been a complement to human labor, as in it is used by humans to create something."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:48:49.463Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlwgxdk7he",
+   "text": "",
+   "anchor": {
+    "ia": 235,
+    "ib": 239,
+    "start": 1219,
+    "end": 1244,
+    "topic": "변혁 시나리오: 노동 가치의 단절",
+    "topicId": "t8",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "But AI is fundamentally different. This is the part that I want to stress as much as I can. This technology is different on a fundamental level from previous technologies, in the sense that it's very easy to see when you interact with it that it is a stand-in for human labor, in many cases a complete replacement. And that's what makes it really different."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:49:14.360Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlwkuzgb5d",
+   "text": "",
+   "anchor": {
+    "ia": 252,
+    "ib": 252,
+    "start": 1299,
+    "end": 1311,
+    "topic": "변혁 시나리오: 노동 가치의 단절",
+    "topicId": "t8",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "many jobs, where as long as the economy is still in control of human beings, at the end of the day, in some parts there will be jobs that are valued because a human is doing it."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:52:17.884Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlwkethi2j",
+   "text": "",
+   "anchor": {
+    "ia": 254,
+    "ib": 255,
+    "start": 1311,
+    "end": 1333,
+    "topic": "변혁 시나리오: 노동 가치의 단절",
+    "topicId": "t8",
+    "quote": [
+     {
+      "speaker": "해나 프라이",
+      "text": "Because there's also the question, in this transformative scenario where the value of human labor is essentially zero, of what is it that is driving the economy."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:51:56.933Z",
+   "c": "b"
+  },
+  {
    "id": "mxlv9mfs7uc",
    "kind": "link",
    "refs": [
@@ -79,6 +413,57 @@
    "text": "given exponential growth, 지수적 성장이라는 점은 무시하지 말아야 한다. 우리가 150년동안 2%씩 성장하면서 얼마나 많은 분야가 개편되고 그 과정에서 많은 사람들이 피해를 보았다는 점을 고려해야 한다. ",
    "createdAt": "2026-12-13T13:15:33.976Z",
    "updatedAt": "2026-12-13T13:17:05.147Z"
+  },
+  {
+   "id": "mxlvthsdoxd",
+   "kind": "link",
+   "refs": [
+    "mxlvt6ydwiy",
+    "mxlvtf31bz9"
+   ],
+   "text": "다양한 시나리오를 만들고, 그 시나리오 중 특정 미래를 선택, 회피하기 위해 우리가 사회가 가야 할 방향을 정한다는 관점에서 경제학의 의미가 생길 것이라고 말한다. ",
+   "createdAt": "2026-12-13T13:31:01.069Z",
+   "updatedAt": "2026-12-13T13:32:28.701Z"
+  },
+  {
+   "id": "mxlvzfci037",
+   "kind": "link",
+   "refs": [
+    "mxlvytztt6v",
+    "mxlvzc4h4km"
+   ],
+   "text": "첫 번째 가장 ai로 인한 경제의 효과가 미미한 경우, 직업의 역할이 변화되었지만 그 역할의 직함은 바뀌지 않는다. 역할이 바뀌며 사람들이 바뀐 역할에 적응할 수 있도록 기존 사회보장제도의 연장선같은 제도들을 마련한다. ",
+   "createdAt": "2026-12-13T13:35:37.842Z",
+   "updatedAt": "2026-12-13T13:37:04.632Z"
+  },
+  {
+   "id": "mxlwad2gytk",
+   "kind": "link",
+   "refs": [
+    "mxlw7pegbwb",
+    "mxlwa2g84vx",
+    "mxlwa9i84qr",
+    "mxlw9248st7",
+    "mxlw7cvk46w"
+   ],
+   "text": "두 번째인 중간 중요한 것은 그래도 인간은 여전히 중요한가? 이다. 사회가 인간에게 다시 트레이닝의 과정을 거쳐서 사회로 나가기를 희망한다. ai의 효과는 GDP에서 보이는가? 경제가 2% 성장하는 것은 무엇을 의미하는가? 라는 생각이 든다.",
+   "createdAt": "2026-12-13T13:44:08.104Z",
+   "updatedAt": "2026-12-13T13:46:35.196Z"
+  },
+  {
+   "id": "mxlwla1h333",
+   "kind": "link",
+   "refs": [
+    "mxlwer8wqqb",
+    "mxlwfkunr1h",
+    "mxlwgxdk7he",
+    "mxlwge5zb9o",
+    "mxlwkuzgb5d",
+    "mxlwkethi2j"
+   ],
+   "text": "마지막 세 번째 시나리오는 생산성에서 human's capability 가 AI를 이길 수 없는 경우 생산성 측면에서 의미를 가졌던 일들은 사라질 것이고, 인간이 하므로 의미가 있었던 일들은 살아남을 것이다. 그래서 마지막 질문은 그러면 인간 사회를 이끌어가는 것은 무엇인가?이다. 결국 본질은 인간의 문제를 해결하고, 인간의 행복함을 위해서 일 것 같다. 세상 모든 질병을 해결하고, 빈부격차 같은 것들을 해결할까? 우리가 배웠던 자본주의가 잘 살 수 있었던 이유는 경쟁과 자유였다. 경쟁과 자유가 없는 세상에서 인간은 과연 행복할 수 있나? 항상 그랬듯 우리는 경쟁하지 않을까? 초기 인류가 사바나에서 살아남기 위해서 내재된 우리의 본능이 과연 그런 세상에서 살 수 있을까?",
+   "createdAt": "2026-12-13T13:52:37.397Z",
+   "updatedAt": "2026-12-13T13:57:50.155Z"
   }
  ]
 }
