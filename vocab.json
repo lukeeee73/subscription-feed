@@ -1,0 +1,22 @@
+{
+ "updatedAt": "2026-12-13T13:17:31.703Z",
+ "items": [
+  {
+   "id": "wmxlvc4c6hdvo",
+   "text": "canary",
+   "key": "canary",
+   "sentence": "Well, let me ask you about that disruption for a minute, because there are people who are saying that graduate-level jobs, entry-level jobs, are really the canary in the coal mine.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 331,
+    "si": 58
+   },
+   "createdAt": "2026-12-13T13:17:30.486Z",
+   "updatedAt": "2026-12-13T13:17:30.486Z"
+  }
+ ]
+}
