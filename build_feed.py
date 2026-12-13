@@ -4,6 +4,7 @@
 - 저장함: saved.json (피드 페이지에서 URL을 붙여 넣어 저장한 영상과 글). 영상의 발행일·설명은 여기서 채우고,
   글({kind: "article", id: "art-…", url})의 제목·사이트·날짜는 articles/ID.json(fetch_article.py가 만든 본문)에서 읽어
   feed.json의 saved에 넣는다. 대본·글 파일에 붙은 카테고리·핵심 주제(classify.py)도 함께 넣는다. saved.json 자체는 브라우저만 고친다 (봇이 고치면 충돌 난다).
+- 위키로 보낸 노트(notes/ID.json의 wikiDoc)는 보낸 시각과 그 뒤에 고쳤는지를 wiki에 넣는다 (저장함 줄에 표시)
 - feed.json도 같이 쓴다 (영상 상세 페이지 watch.html과 make_transcript.py가 읽는다)
 """
 import datetime
@@ -111,6 +112,34 @@ def saved_videos(previous):
     return out
 
 
+def wiki_state():
+    """notes/ID.json에 적힌 위키 전송 기록 → {ID: {sentAt, path, edited}}. 위키로 보낸 적 없는 노트는 빠진다.
+    edited: 보낸 뒤에 노트를 다시 저장했는지 (보낼 때 같이 저장되는 몇 초는 빼고 본다)."""
+    out = {}
+    d = os.path.join(ROOT, "notes")
+    if not os.path.isdir(d):
+        return out
+    def ts(iso):
+        try:
+            return datetime.datetime.fromisoformat((iso or "").replace("Z", "+00:00")).timestamp()
+        except ValueError:
+            return None
+    for f in sorted(os.listdir(d)):
+        if not f.endswith(".json"):
+            continue
+        try:
+            n = json.load(open(os.path.join(d, f), encoding="utf-8"))
+        except Exception:
+            continue
+        w = n.get("wikiDoc") or {}
+        if not w.get("sentAt"):
+            continue
+        sent, upd = ts(w["sentAt"]), ts(n.get("updatedAt"))
+        out[f[:-5]] = {"sentAt": w["sentAt"], "path": w.get("path") or "",
+                       "edited": bool(sent and upd and upd - sent > 10)}
+    return out
+
+
 def saved_article(it):
     """글 하나: 본문을 이미 가져왔으면 거기서 제목·사이트·날짜를, 아니면 저장할 때 적힌 것을 쓴다."""
     a = {}
@@ -143,7 +172,8 @@ def main():
     saved = saved_videos(previous)
     data = {"builtAt": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
             "saved": saved,
-            "transcripts": ids_in("transcripts"), "articles": ids_in("articles"), "notes": ids_in("notes")}
+            "transcripts": ids_in("transcripts"), "articles": ids_in("articles"), "notes": ids_in("notes"),
+            "wiki": wiki_state()}
     with open(os.path.join(ROOT, "feed.json"), "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False)
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")

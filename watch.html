@@ -2009,9 +2009,11 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     else if (hashStr(docBlock(savedMeta.wikiBase || videoBase())) === d.hash) { text = "위키와 같음 ✓"; cls = "ok"; }
     else { text = "위키에 보낸 뒤 바뀜"; cls = "dirty"; }
     const n = wikiItems().length, cut = notes.length - n;
-    w.textContent = text + (text && cut ? " · " + cut + "개는 빠짐(읽은 곳 뒤·위키 제외)" : "");
+    // 마지막으로 보낸 때 (한국 시간). 같지 않을 때도 언제 보냈는지 알 수 있게 늘 붙인다
+    const sent = text && d && d.sentAt ? new Date(new Date(d.sentAt).getTime() + 9 * 3600e3).toISOString() : "";
+    w.textContent = text + (sent ? " · " + sent.slice(5, 10).replace("-", ".") + " " + sent.slice(11, 16) + " 보냄" : "") + (text && cut ? " · " + cut + "개는 빠짐(읽은 곳 뒤·위키 제외)" : "");
     w.className = "status " + cls;
-    w.title = d ? d.path : "";
+    w.title = d ? (sent ? "위키로 보낸 때 " + sent.slice(0, 16).replace("T", " ") + " (한국 시간)\n" : "") + d.path : "";
   }
   async function sha256hex(text) {
     const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
