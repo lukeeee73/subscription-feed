@@ -1172,13 +1172,20 @@
    "paragraphs": [
     {
      "start": 1121,
-     "speaker": "해나 프라이",
-     "text": "Yeah, and to me, that's the number one question. I completely agree with you that that's the fundamental question about what the future looks like for everybody: how we deal with these questions of inequality and distribution. But we've only done two of the scenarios, right? And I don't want to forget the third one, because you also talk about this transformative scenario where essentially human labor is really extremely minimal overall.",
+     "speaker": "알렉스 이마스",
+     "text": "Yeah, and to me, that's the number one question.",
      "sentences": [
       {
        "start": 1121,
        "text": "Yeah, and to me, that's the number one question."
-      },
+      }
+     ]
+    },
+    {
+     "start": 1123,
+     "speaker": "해나 프라이",
+     "text": "I completely agree with you that that's the fundamental question about what the future looks like for everybody: how we deal with these questions of inequality and distribution. But we've only done two of the scenarios, right? And I don't want to forget the third one, because you also talk about this transformative scenario where essentially human labor is really extremely minimal overall.",
+     "sentences": [
       {
        "start": 1121,
        "text": "I completely agree with you that that's the fundamental question about what the future looks like for everybody: how we deal with these questions of inequality and distribution."
@@ -1342,8 +1349,8 @@
     },
     {
      "start": 1279,
-     "speaker": "해나 프라이",
-     "text": "And the third one, I have a bit more questions about, just because of the idea that there might be jobs, and maybe many jobs, where as long as the economy is still in control of human beings, at the end of the day, in some parts there will be jobs that are valued because a human is doing it. If that's the case, then the transformative scenario will look closer to the moderate scenario, even though what we think of as productive parts of the economy are not being done by humans anymore. Because there's also the question, in this transformative scenario where the value of human labor is essentially zero, of what is it that is driving the economy.",
+     "speaker": "알렉스 이마스",
+     "text": "And the third one, I have a bit more questions about, just because of the idea that there might be jobs, and maybe many jobs, where as long as the economy is still in control of human beings, at the end of the day, in some parts there will be jobs that are valued because a human is doing it. If that's the case, then the transformative scenario will look closer to the moderate scenario, even though what we think of as productive parts of the economy are not being done by humans anymore.",
      "sentences": [
       {
        "start": 1279,
@@ -1356,7 +1363,14 @@
       {
        "start": 1311,
        "text": "If that's the case, then the transformative scenario will look closer to the moderate scenario, even though what we think of as productive parts of the economy are not being done by humans anymore."
-      },
+      }
+     ]
+    },
+    {
+     "start": 1322,
+     "speaker": "해나 프라이",
+     "text": "Because there's also the question, in this transformative scenario where the value of human labor is essentially zero, of what is it that is driving the economy.",
+     "sentences": [
       {
        "start": 1311,
        "text": "Because there's also the question, in this transformative scenario"
@@ -3048,5 +3062,5 @@
   "희소성과 인간 가치"
  ],
  "category": "AI",
- "edited": "2026-12-13T13:23:48.668Z"
+ "edited": "2026-12-13T13:51:45.236Z"
 }
