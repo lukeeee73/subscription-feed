@@ -1,0 +1,84 @@
+{
+ "videoId": "XIuZWuY_MB0",
+ "title": "AI, jobs and the future of the economy",
+ "channel": "Google DeepMind",
+ "published": "",
+ "updatedAt": "2026-12-13T13:26:06.563Z",
+ "notes": [
+  {
+   "id": "mxlv92shfdx",
+   "text": "",
+   "anchor": {
+    "ia": 42,
+    "ib": 46,
+    "start": 266,
+    "end": 283,
+    "topic": "솔로의 역설과 창조적 파괴로서의 2% 성장",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "The stylized fact for over the last 150 years is that we've been at a 2% growth rate. And people say, wow, 2%, that doesn't sound like a lot. That's a lot. That's an exponential growth number. 2% is a huge number because it's exponential."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:15:08.513Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlv9k9sxlt",
+   "text": "",
+   "anchor": {
+    "ia": 51,
+    "ib": 57,
+    "start": 299,
+    "end": 331,
+    "topic": "솔로의 역설과 창조적 파괴로서의 2% 성장",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "Underneath that 2% is an incredible amount of creative destruction. It's jobs going in, it's jobs going out. Sectors completely changing. So when people talk about the fact that AI is going to cause disruption, or this technology will cause disruption, without the disruption we don't have growth. It's a complicated picture, because disruption is obviously very painful for many people. But at the same time, you don't have increasing standards of living. You start having decreasing standards of living without that creative destruction."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:15:31.168Z",
+   "c": "b"
+  },
+  {
+   "id": "mxlvi8jabsn",
+   "text": "이게 실제 문제가 되는 부분이다. 경험을 많이 가지고 있는 사람만이 낼 수 있는 가치가 있고, 그렇지 않은 가치가 있지 않을까?",
+   "anchor": {
+    "ia": 78,
+    "ib": 82,
+    "start": 432,
+    "end": 449,
+    "topic": "신입 일자리 위기론과 실제 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "Software engineering is actually doing really well. It's actually increasing in terms of hiring, but a lot of that's coming from senior roles. So that's the big question. Are we seeing companies saying, look, we need more of this, but we actually need the senior people who already have experience? That creates a lot of issues in the economy."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-13T13:22:15.862Z",
+   "c": "b",
+   "updatedAt": "2026-12-13T13:23:24.040Z"
+  },
+  {
+   "id": "mxlv9mfs7uc",
+   "kind": "link",
+   "refs": [
+    "mxlv92shfdx",
+    "mxlv9k9sxlt"
+   ],
+   "text": "given exponential growth, 지수적 성장이라는 점은 무시하지 말아야 한다. 우리가 150년동안 2%씩 성장하면서 얼마나 많은 분야가 개편되고 그 과정에서 많은 사람들이 피해를 보았다는 점을 고려해야 한다. ",
+   "createdAt": "2026-12-13T13:15:33.976Z",
+   "updatedAt": "2026-12-13T13:17:05.147Z"
+  }
+ ]
+}
