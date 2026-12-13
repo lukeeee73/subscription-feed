@@ -447,7 +447,7 @@
     {
      "start": 449,
      "speaker": "해나 프라이",
-     "text": "It's interesting because this is certainly the public mood, that the entry level jobs market is incredibly difficult if you're a recent graduate. So it's interesting that it's not showing up as clearly or conclusively in the statistics as the feeling of it might be. It's not even showing up for entry level work?",
+     "text": "It's interesting because this is certainly the public mood, that the entry level jobs market is incredibly difficult if you're a recent graduate. So it's interesting that it's not showing up as clearly or conclusively in the statistics as the feeling of it might be.",
      "sentences": [
       {
        "start": 449,
@@ -456,7 +456,14 @@
       {
        "start": 460,
        "text": "So it's interesting that it's not showing up as clearly or conclusively in the statistics as the feeling of it might be."
-      },
+      }
+     ]
+    },
+    {
+     "start": 467,
+     "speaker": "알렉스 이마스",
+     "text": "It's not even showing up for entry level work?",
+     "sentences": [
       {
        "start": 460,
        "text": "It's not even showing up for entry level work?"
@@ -3040,5 +3047,6 @@
   "소득 분배",
   "희소성과 인간 가치"
  ],
- "category": "AI"
+ "category": "AI",
+ "edited": "2026-12-13T13:23:48.668Z"
 }
