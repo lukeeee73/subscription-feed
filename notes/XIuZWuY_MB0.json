@@ -3,7 +3,15 @@
  "title": "AI, jobs and the future of the economy",
  "channel": "Google DeepMind",
  "published": "",
- "updatedAt": "2026-12-13T13:59:57.382Z",
+ "wikiBase": "2026-12-14-ai-jobs-and-the-future-of-the-economy",
+ "wikiDoc": {
+  "repo": "luke-brain",
+  "path": "notes/2026-12-14-ai-jobs-and-the-future-of-the-economy-note.md",
+  "sentAt": "2026-12-14T11:59:55.033Z",
+  "hash": "3975679663"
+ },
+ "updatedAt": "2026-12-14T11:59:57.124Z",
+ "overall": "가치의 분배와, 인간의 존재에 대해 많은 생각을 하게 됨. 가장 설득력있던 부분은 ai가 만들어내는 지수적 가치를 다른 사람들과 나누게 되면 그 부분은 굉장히 큰 자산이 될 것이라는 것이다. \n추가로 ai의 생산성 향상은 GDP에서 잡히지 않을 수도 있겠다는 생각이 든다. 그래서 다양한 데이터를 바탕으로 면밀히 관찰해야 함을 배웠다. \n사람들의 취향이 존재한다면 시장 경제는 그 취향에 가치를 부여할 것이다. 라는 말이 가장 인상깊었다. ",
  "notes": [
   {
    "id": "mxlv92shfdx",
@@ -404,6 +412,364 @@
    "c": "b"
   },
   {
+   "id": "mxn6xp06vzu",
+   "text": "",
+   "anchor": {
+    "ia": 441,
+    "ib": 448,
+    "start": 2443,
+    "end": 2469,
+    "topic": "급진적 풍요와 희소성: 물과 다이아몬드",
+    "topicId": "t15",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "So that's ultimately the question: what will be scarce is what will remain expensive. So it's the water-diamond paradox. I like talking about the water-diamond paradox because it illustrates this really well. Do we need water? Of course. Yes, everybody needs water. Water is the most valuable thing in the world. But is it expensive?"
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:29:58.998Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn6yr6u9is",
+   "text": "",
+   "anchor": {
+    "ia": 460,
+    "ib": 466,
+    "start": 2499,
+    "end": 2528,
+    "topic": "급진적 풍요와 희소성: 물과 다이아몬드",
+    "topicId": "t15",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "So that's what happens to the economy. What happens with the technological shock: if there are no resource constraints, as in something that's in the ground that you have to mine, it'll become plentiful. And because it's cheap to produce, it'll become cheap. Other things, like you said, health: why is health expensive? It's scarce. Good doctors are hard to find. The procedures that people are now demanding are expensive to provide."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:30:48.486Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7bpcu6bu",
+   "text": "",
+   "anchor": {
+    "ia": 467,
+    "ib": 469,
+    "start": 2528,
+    "end": 2554,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "해나 프라이",
+      "text": "I'm also thinking about the scarcity point here, that there are certain human-created things that cannot be accelerated by the use of AI. A string quartet, for example, has been the same thing since Bach was composing. Does the economy then start to value those things more, because you can't have a radical abundance of string quartets?"
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:40:52.638Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7buie9ib",
+   "text": "",
+   "anchor": {
+    "ia": 473,
+    "ib": 473,
+    "start": 2569,
+    "end": 2578,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "And the reason for string quartets or live performance or something like that is that part of the value is that it's being done by a human."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:40:59.318Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7cosupig",
+   "text": "",
+   "anchor": {
+    "ia": 478,
+    "ib": 478,
+    "start": 2592,
+    "end": 2605,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "So ultimately, the question is how much of the economy is like that, where part of the value in what's being produced is the fact that it's being produced by a human being."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:41:38.574Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7d6ximwn",
+   "text": "",
+   "anchor": {
+    "ia": 483,
+    "ib": 483,
+    "start": 2615,
+    "end": 2630,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "But it's such an important question, because ultimately what we know will be scarce is humans, because the birth rate is much lower than the rate of replicating."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:42:02.070Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7im3a15i",
+   "text": "",
+   "anchor": {
+    "ia": 495,
+    "ib": 495,
+    "start": 2691,
+    "end": 2701,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "And what we found, when you run a study where people are asked how much they are willing to pay for an art piece, is this: we had a bunch"
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:46:14.998Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7iprqxea",
+   "text": "",
+   "anchor": {
+    "ia": 496,
+    "ib": 496,
+    "start": 2701,
+    "end": 2706,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "of different types of art, from photorealistic art to abstract art."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:46:19.766Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7iu0m619",
+   "text": "",
+   "anchor": {
+    "ia": 497,
+    "ib": 497,
+    "start": 2705,
+    "end": 2710,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "And we had conditions where this was made by a human being,"
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:46:25.270Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7iwaekuv",
+   "text": "",
+   "anchor": {
+    "ia": 498,
+    "ib": 498,
+    "start": 2710,
+    "end": 2714,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "and this was the only copy, versus this was made by an AI, and this is the only copy."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:46:28.214Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7j3rasnx",
+   "text": "",
+   "anchor": {
+    "ia": 499,
+    "ib": 499,
+    "start": 2713,
+    "end": 2717,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "We guarantee you this AI will no longer make these copies, and we ask for willingness to pay."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:46:37.894Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7j1weqkz",
+   "text": "",
+   "anchor": {
+    "ia": 500,
+    "ib": 500,
+    "start": 2717,
+    "end": 2718,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "And there was an astronomical difference between the two."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:46:35.486Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7jcja33i",
+   "text": "",
+   "anchor": {
+    "ia": 505,
+    "ib": 508,
+    "start": 2741,
+    "end": 2756,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "What we then did was to say, we're going to make copies of this. So the human version, we're going to make prints of this. So there would be 1,000 of these, and then the AI will produce 1,000 of these. So then we looked at willingness to pay in these scarcity conditions."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:46:49.270Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7jfna7hp",
+   "text": "",
+   "anchor": {
+    "ia": 508,
+    "ib": 511,
+    "start": 2752,
+    "end": 2784,
+    "topic": "인간이 만든 것의 가치: 예술 연구",
+    "topicId": "t16",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "So then we looked at willingness to pay in these scarcity conditions. And what you saw is that when the human one was basically reproduced, its value dropped, but the AI one did not, because the AI one was already viewed as a commodity. And so whatever AI creates doesn't have that premium that a human being would create. But the premium of what a human being can create can decrease if you get rid of this exclusivity and scarcity element."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:46:53.302Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7pm0tjnh",
+   "text": "",
+   "anchor": {
+    "ia": 518,
+    "ib": 521,
+    "start": 2821,
+    "end": 2852,
+    "topic": "스타벅스 사례와 관계적 일자리의 미래",
+    "topicId": "t17",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "If you take a job, there are 90 different tasks that a job has. So let's say you take a doctor. A doctor takes notes, the doctor talks to the insurance company for you, the doctor does a whole bunch of stuff in the background. But one thing that the doctor definitely does is talk to you and ask you for your information, talk you through the potential diagnosis and things like that, and that is some of the value of what a doctor is."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:51:41.501Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7r3babja",
+   "text": "",
+   "anchor": {
+    "ia": 522,
+    "ib": 522,
+    "start": 2852,
+    "end": 2860,
+    "topic": "스타벅스 사례와 관계적 일자리의 미래",
+    "topicId": "t17",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "The job of being a doctor depends on that job being ultimately delivered by a human being, even if you automate everything else."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:52:50.566Z",
+   "c": "b"
+  },
+  {
+   "id": "mxn7tctaybm",
+   "text": "가장 핵심이라고 생각함. ",
+   "anchor": {
+    "ia": 537,
+    "ib": 537,
+    "start": 2943,
+    "end": 2948,
+    "topic": "스타벅스 사례와 관계적 일자리의 미래",
+    "topicId": "t17",
+    "quote": [
+     {
+      "speaker": "알렉스 이마스",
+      "text": "But if it is a part of people's preferences, then the economy will create it."
+     }
+    ],
+    "tv": "2026-12-11T15:33:51+00:00"
+   },
+   "createdAt": "2026-12-14T11:54:36.190Z",
+   "c": "b",
+   "updatedAt": "2026-12-14T11:54:43.004Z"
+  },
+  {
    "id": "mxlv9mfs7uc",
    "kind": "link",
    "refs": [
@@ -464,6 +830,38 @@
    "text": "마지막 세 번째 시나리오는 생산성에서 human's capability 가 AI를 이길 수 없는 경우 생산성 측면에서 의미를 가졌던 일들은 사라질 것이고, 인간이 하므로 의미가 있었던 일들은 살아남을 것이다. 그래서 마지막 질문은 그러면 인간 사회를 이끌어가는 것은 무엇인가?이다. 결국 본질은 인간의 문제를 해결하고, 인간의 행복함을 위해서 일 것 같다. 세상 모든 질병을 해결하고, 빈부격차 같은 것들을 해결할까? 우리가 배웠던 자본주의가 잘 살 수 있었던 이유는 경쟁과 자유였다. 경쟁과 자유가 없는 세상에서 인간은 과연 행복할 수 있나? 항상 그랬듯 우리는 경쟁하지 않을까? 초기 인류가 사바나에서 살아남기 위해서 내재된 우리의 본능이 과연 그런 세상에서 살 수 있을까?",
    "createdAt": "2026-12-13T13:52:37.397Z",
    "updatedAt": "2026-12-13T13:57:50.155Z"
+  },
+  {
+   "id": "mxn73jlhs64",
+   "kind": "link",
+   "refs": [
+    "mxn6xp06vzu",
+    "mxn6yr6u9is"
+   ],
+   "text": "결국 scarcity의 문제로 귀결되지만, 모든 scarcity가 value로 이어지진 않는다. 그러면 value는 어떻게 정해지는지가 궁금하다. ",
+   "createdAt": "2026-12-14T11:34:31.925Z",
+   "updatedAt": "2026-12-14T11:35:31.518Z"
+  },
+  {
+   "id": "mxn7jr4evnf",
+   "kind": "link",
+   "refs": [
+    "mxn7bpcu6bu",
+    "mxn7buie9ib",
+    "mxn7cosupig",
+    "mxn7d6ximwn",
+    "mxn7im3a15i",
+    "mxn7iwaekuv",
+    "mxn7iprqxea",
+    "mxn7iu0m619",
+    "mxn7j3rasnx",
+    "mxn7j1weqkz",
+    "mxn7jcja33i",
+    "mxn7jfna7hp"
+   ],
+   "text": "이 대목을 보면서 인간이 인간의 창작물에 더 큰 가치를 두는 이유는 ai에 대한 반감과 인간은 인간의 감상과 생각에 공감할 수 있기 때문이라는 생각이 들었다. 서로 다른 종 끼리 친해지지 않는 야생동물처럼 우리도 ai를 의식있는 존재로 인식하게 되는 경우, 다른 종 간의 완벽한 공감과 소통은 힘들기 때문 아닐까라는 생각이 든다. ",
+   "createdAt": "2026-12-14T11:47:08.174Z",
+   "updatedAt": "2026-12-14T11:49:35.755Z"
   }
  ]
 }
