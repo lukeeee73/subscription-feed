@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-13T13:58:17.513Z",
+ "updatedAt": "2026-12-14T03:04:56.484Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -119,6 +119,23 @@
    },
    "createdAt": "2026-12-13T13:58:16.257Z",
    "updatedAt": "2026-12-13T13:58:16.257Z"
+  },
+  {
+   "id": "wmxmow6gucu7l",
+   "text": "satiable",
+   "key": "satiable",
+   "sentence": "It turns out that if you don't have satiable preferences, in the sense that you still want more rather than less of almost anything, economic growth can still go 20%, 30%, even though 95% of society is not consuming anything.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 1380,
+    "si": 265
+   },
+   "createdAt": "2026-12-14T03:04:55.230Z",
+   "updatedAt": "2026-12-14T03:04:55.230Z"
   }
  ]
 }
