@@ -1,0 +1,120 @@
+"""Run with python tests/reading.py and Playwright + Chromium. No live requests."""
+import json
+import shutil
+from pathlib import Path
+from urllib.parse import urlparse
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+video = "1NHPDzpfR6Y"
+url = "https://reader.test/watch.html?v=" + video
+# Keep the fake server across reloads. Expose sentence selection without mouse coordinates.
+hooks = """
+  Object.assign(window, {
+    mark: (i, text) => { addItem(makeAnchor(i, i), text, false); },
+    stopAt: i => setRead(sentEnd(i)),
+    nextLit: i => sents[i].el.classList.contains("vflash"),
+    sendWiki, saveNotes
+  });
+  getFile = async (repo, path) => JSON.parse(sessionStorage.getItem(path));
+  putFile = async (repo, path, text, msg, sha) => {
+    if (window.delay) await new Promise(resolve => window.finish = resolve);
+    const old = await getFile(repo, path);
+    if (window.fail || (old && sha !== old.sha)) throw Object.assign(Error("conflict"), {status:409});
+    const key = crypto.randomUUID();
+    sessionStorage.setItem(path, JSON.stringify({text, sha:key}));
+    return key;
+  };
+  wikiBranch = "main";
+  commitFiles = async (repo, branch, build) => {
+    for (const f of await build("head")) sessionStorage.setItem(f.path, JSON.stringify({text:f.content}));
+    if (window.failAfterWiki) window.fail = true;
+  };
+  loadTranscript = async () => loadJSON("transcripts/" + id + ".json");
+  player = () => {};
+  Vocab.sync = () => {};
+"""
+
+
+def serve(route):
+    parsed = urlparse(route.request.url)
+    path = parsed.path.lstrip("/")
+    if parsed.hostname != "reader.test" or path.startswith("notes/"):
+        return route.fulfill(status=404)
+    if path == "watch.html":
+        html = (ROOT / path).read_text().replace("  inTurn(async function init()", hooks + "  inTurn(async function init()")
+        return route.fulfill(body=html, content_type="text/html")
+    if path == "auth.js":
+        return route.fulfill(body='window.FeedAuth={token:()=>"test",init(){},verify:()=>({ok:true})}', content_type="application/javascript")
+    if (ROOT / path).is_file():
+        return route.fulfill(path=ROOT / path)
+    route.fulfill(status=404)
+
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=shutil.which("chromium"))
+    page = browser.new_page(viewport={"width": 1400, "height": 900})
+    errors = []
+    page.on("pageerror", lambda err: errors.append(str(err)))
+    page.route("**/*", serve)
+    page.set_default_timeout(8000)
+    js = page.evaluate
+
+    def read(path):
+        return js("p => JSON.parse(sessionStorage.getItem(p)).text", path)
+
+    def feed():
+        return json.loads(read("notes/" + video + ".json"))
+
+    page.goto(url)
+    page.wait_for_selector("#autosave")
+    js("mark(3, 'first note'); stopAt(7)")
+    assert not js("document.querySelector('#autosave').checked")
+    page.reload()
+    page.wait_for_selector("#continue")
+    js("sendWiki()")
+    path = feed()["wikiDoc"]["path"]
+    assert "first note" in read(path)
+    js("p => sessionStorage.setItem(p, JSON.stringify({text:JSON.parse(sessionStorage[p]).text+'outside'}))", path)
+    page.reload()
+    page.click("#continue")
+    assert js("nextLit(8)")
+    js("mark(13, 'second note')")
+    page.check("#autosave")
+    page.wait_for_function("document.querySelector('#status').textContent.startsWith('저장됨')")
+    assert len(feed()["notes"]) == 2
+    js("sendWiki()")
+    assert feed()["wikiDoc"]["path"] == path
+    doc = read(path)
+    assert doc.count("first note") == doc.count("second note") == 1 and doc.endswith("outside")
+    js("window.delay=true; mark(18,'third'); void saveNotes()")
+    js("mark(19,'fourth'); window.delay=false; finish()")
+    page.wait_for_function("document.querySelector('#status').textContent.includes('추가한')")
+    assert len(feed()["notes"]) == 3
+    js("window.failAfterWiki=true; sendWiki()")
+    assert "피드에 저장되지" in page.inner_text("#status")
+    assert "fourth" in read(path)
+    js("window.fail=false; saveNotes()")
+    js("p => sessionStorage[p]=sessionStorage[p].replace('first note','external')", path)
+    js("sendWiki()")
+    assert "전송을 멈췄" in page.inner_text("#status") and "external" in read(path)
+    js("""() => {
+      const key = 'notes/1NHPDzpfR6Y.json';
+      const file = JSON.parse(sessionStorage[key]);
+      file.sha = 'other-tab';
+      sessionStorage[key] = JSON.stringify(file);
+      mark(22, 'unsaved local');
+    }""")
+    assert not js("saveNotes()")
+    assert "다른 저장본" in page.inner_text("#status")
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.reload()
+    page.wait_for_selector("#continue")
+    with page.expect_download() as download:
+        page.get_by_text("초안 내려받기").click()
+    assert "unsaved local" in download.value.path().read_text()
+    assert len(feed()["notes"]) == 4
+    assert not errors, errors
+    print("PASS: draft, resume, autosave, cumulative wiki, concurrent edits, failure and conflict")
+    browser.close()
