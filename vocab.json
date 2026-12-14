@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T03:21:30.566Z",
+ "updatedAt": "2026-12-14T03:23:31.230Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -153,6 +153,23 @@
    },
    "createdAt": "2026-12-14T03:21:29.162Z",
    "updatedAt": "2026-12-14T03:21:29.162Z"
+  },
+  {
+   "id": "wmxmpk2965rgb",
+   "text": "butler",
+   "key": "butler",
+   "sentence": "Meade calls this the Butler economy. It's the economy where most people are butlers to the rich.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 1811,
+    "si": 329
+   },
+   "createdAt": "2026-12-14T03:23:29.514Z",
+   "updatedAt": "2026-12-14T03:23:29.514Z"
   }
  ]
 }
