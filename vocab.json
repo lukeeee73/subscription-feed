@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T03:04:56.484Z",
+ "updatedAt": "2026-12-14T03:21:30.566Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -136,6 +136,23 @@
    },
    "createdAt": "2026-12-14T03:04:55.230Z",
    "updatedAt": "2026-12-14T03:04:55.230Z"
+  },
+  {
+   "id": "wmxmphhe2ew0r",
+   "text": "kaput",
+   "key": "kaput",
+   "sentence": "The social side completely goes kaput.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "XIuZWuY_MB0",
+    "title": "AI, jobs and the future of the economy",
+    "t": 1717,
+    "si": 310
+   },
+   "createdAt": "2026-12-14T03:21:29.162Z",
+   "updatedAt": "2026-12-14T03:21:29.162Z"
   }
  ]
 }
