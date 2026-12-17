@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T07:47:15.534Z",
+ "updatedAt": "2026-12-17T07:49:20.052Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -238,6 +238,23 @@
    },
    "createdAt": "2026-12-17T07:47:14.403Z",
    "updatedAt": "2026-12-17T07:47:14.403Z"
+  },
+  {
+   "id": "wmxr9dgsili6y",
+   "text": "bolster",
+   "key": "bolster",
+   "sentence": "You've been quite open in your essays about believing that AI should bolster democracy.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "owfR2IAV-dk",
+    "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+    "t": 975,
+    "si": 193
+   },
+   "createdAt": "2026-12-17T07:49:18.786Z",
+   "updatedAt": "2026-12-17T07:49:18.786Z"
   }
  ]
 }
