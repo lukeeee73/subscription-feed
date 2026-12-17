@@ -1,0 +1,32 @@
+{
+ "articleId": "art-a0595c8133",
+ "url": "https://www.anthropic.com/news/public-benefit-fund",
+ "title": "Investing in the public benefit",
+ "channel": "Anthropic",
+ "published": "2026-10-18",
+ "updatedAt": "2026-12-17T13:26:28.704Z",
+ "overall": " ",
+ "notes": [
+  {
+   "id": "mxrleszemyq",
+   "text": "",
+   "anchor": {
+    "ia": 0,
+    "ib": 0,
+    "start": 0,
+    "end": 1,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Today, we’re committing a portion of Anthropic’s shares to the Anthropic Public Benefit Fund, a new wholly owned entity with a structure that increases the stake as the company grows."
+     }
+    ],
+    "tv": "2026-12-17T13:21:00+00:00"
+   },
+   "createdAt": "2026-12-17T13:26:16.634Z",
+   "c": "y"
+  }
+ ]
+}
