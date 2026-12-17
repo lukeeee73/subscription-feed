@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T07:49:20.052Z",
+ "updatedAt": "2026-12-17T07:58:59.384Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -255,6 +255,23 @@
    },
    "createdAt": "2026-12-17T07:49:18.786Z",
    "updatedAt": "2026-12-17T07:49:18.786Z"
+  },
+  {
+   "id": "wmxr9pvnxdaw1",
+   "text": "cabal",
+   "key": "cabal",
+   "sentence": "Then you've had over the last two years what really looks like a cabal between industry and government, right?",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "owfR2IAV-dk",
+    "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+    "t": 1184,
+    "si": 226
+   },
+   "createdAt": "2026-12-17T07:58:57.933Z",
+   "updatedAt": "2026-12-17T07:58:57.933Z"
   }
  ]
 }
