@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-14T03:23:31.230Z",
+ "updatedAt": "2026-12-17T07:29:59.645Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -170,6 +170,23 @@
    },
    "createdAt": "2026-12-14T03:23:29.514Z",
    "updatedAt": "2026-12-14T03:23:29.514Z"
+  },
+  {
+   "id": "wmxr8olfu798h",
+   "text": "hump",
+   "key": "hump",
+   "sentence": "But I hope that we can get over the hump with the efforts of the models that we've built for defense.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "owfR2IAV-dk",
+    "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+    "t": 378,
+    "si": 73
+   },
+   "createdAt": "2026-12-17T07:29:58.410Z",
+   "updatedAt": "2026-12-17T07:29:58.410Z"
   }
  ]
 }
