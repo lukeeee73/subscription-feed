@@ -4,7 +4,14 @@
  "title": "Investing in the public benefit",
  "channel": "Anthropic",
  "published": "2026-10-18",
- "updatedAt": "2026-12-17T13:41:12.297Z",
+ "wikiBase": "2026-10-18-investing-in-the-public-benefit-art-a0595c8133",
+ "wikiDoc": {
+  "repo": "luke-brain",
+  "path": "notes/2026-10-18-investing-in-the-public-benefit-art-a0595c8133-note.md",
+  "sentAt": "2026-12-17T13:47:37.385Z",
+  "hash": "1714833546"
+ },
+ "updatedAt": "2026-12-17T13:47:37.387Z",
  "notes": [
   {
    "id": "mxrleszemyq",
