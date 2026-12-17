@@ -283,7 +283,12 @@ body.focusing { --fb: 48px; padding-top: 48px; }
 .para.k-li p::before { content: ""; position: absolute; left: 6px; top: .85em; width: 6px; height: 6px; background: var(--k); }
 .para.k-quote p { border-left: 3px solid var(--k); padding-left: 16px; color: var(--g); }
 .para.k-pre p { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; background: color-mix(in srgb, var(--k) 5%, transparent); padding: 10px 12px; }
-.fig { margin: 4px 0; }
+.fig { margin: 4px 0; scroll-margin-top: 80px; }
+.fig.pick img { outline: 2px solid var(--k); }
+.fig.lit img { outline: 2px dashed var(--k); }
+.photo-tools { display:flex; align-items:center; gap:16px; font-size:13px; color:var(--g); }
+.photo-tools button { min-height:40px; }
+body.linking .photo-tools .write { display:none; }
 .fig img { display: block; max-width: 100%; height: auto; }
 .fig figcaption { font-size: 13px; color: var(--g); margin-top: 6px; }
 .paste { display: grid; gap: 8px; }
@@ -847,7 +852,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
 
   // ---- 재생 위치 따라 문장 굵게 + 화면 따라가기 ----
   // sents: [{ t: 시작 초, el: 문장 span, row: 문단, topic }]
-  let sents = [], nowIdx = -1, lastUser = 0, hashDone = false;
+  let photos = [], sents = [], nowIdx = -1, lastUser = 0, hashDone = false;
   ["wheel", "touchmove"].forEach(ev => addEventListener(ev, () => { lastUser = Date.now(); }, { passive: true }));
   addEventListener("keydown", e => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key) && !/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) lastUser = Date.now(); });
   $("follow").checked = store.get("watch.follow", true);
@@ -908,6 +913,37 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     const i = T.speakers.findIndex(s => s.name === name);
     return "var(--c" + ((i < 0 ? 0 : i) % 6) + ")";
   }
+  // 그림은 문장 번호를 차지하지 않는다. 같은 주소가 반복되면 등장 순서로 구별한다.
+  const photoOf = a => a?.image && photos.find(f => f.p.src === a.image && f.occurrence === a.occurrence);
+  const photoLabel = a => a.image ? "사진 " + (photoOf(a)?.num || a.num) : at(a.start);
+  function photoRow(p, topic, pi) {
+    const num = photos.length + 1, occurrence = photos.filter(f => f.p.src === p.src).length;
+    const row = el("figure", { class: "fig", id: "photo-" + num });
+    const start = sents.length - 0.5;
+    const f = { p, row, num, occurrence, start, topic, pi };
+    photos.push(f);
+    row.append(el("img", { src: p.src, alt: p.alt || "사진 " + num, loading: "lazy", referrerpolicy: "no-referrer" }));
+    if (p.alt) row.append(el("figcaption", {}, p.alt));
+    if (!owner) return row;
+    const tools = el("div", { class: "photo-tools" });
+    const write = el("button", { class: "linkbtn write", type: "button" }, "사진 메모");
+    const link = el("button", { class: "linkbtn", type: "button", "aria-pressed": "false" }, "연결");
+    const current = () => notes.find(n => photoOf(n.anchor) === f);
+    const anchor = f.anchor = { image: p.src, num, occurrence, start, topic: topic.title, topicId: topic.id };
+    write.onclick = () => {
+      const n = current();
+      if (n) openMemo(n, true); else addItem(anchor, "", true);
+    };
+    link.onclick = () => {
+      const key = current()?.id || row.id;
+      if (!linking) startLink([key]); else toggleLinkPick({ id: key });
+    };
+    f.link = link;
+    tools.append(el("span", {}, "사진 " + num), write, link);
+    row.append(tools);
+    return row;
+  }
+
   function renderTranscript() {
     document.body.classList.remove("no-t");
     main.replaceChildren();
@@ -924,7 +960,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     }
 
     const jump = $("jump"); jump.replaceChildren();
-    sents = []; nowIdx = -1;
+    photos = []; sents = []; nowIdx = -1;
     let shown = 0;
     T.topics.forEach((t, n) => {
       const sec = el("section", { class: "topic", id: t.id });
@@ -953,13 +989,8 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       }
       let prev = null;
       t.paragraphs.forEach((p, pi) => {
-        // 글의 그림: 문장이 없어 표시할 수 없고 보기만 한다
         if (p.kind === "img") {
-          if (!p.src) return;
-          const fig = el("figure", { class: "fig" });
-          fig.append(el("img", { src: p.src, alt: p.alt || "", loading: "lazy", referrerpolicy: "no-referrer" }));
-          if (p.alt) fig.append(el("figcaption", {}, p.alt));
-          sec.append(fig);
+          if (p.src) sec.append(photoRow(p, t, pi));
           return;
         }
         const row = el("div", { class: "para" + (!ART && p.speaker === prev ? " same" : "") + (p.kind && p.kind !== "p" ? " k-" + p.kind : "") });
@@ -1265,7 +1296,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       await gh("/repos/" + OWNER + "/" + REPO + "/actions/workflows/" + WORKFLOW + "/dispatches",
         { method: "POST", body: JSON.stringify({ ref: "main", inputs: ART ? { article_id: id, url: articleUrl() } : { video_id: id, source } }) });
       store.set("feed.pending." + id, Date.now());
-      if (T && ART) { T = null; sents = []; }
+      if (T && ART) { T = null; photos = []; sents = []; }
       renderMissing({ run: { status: "queued", html_url: "https://github.com/" + OWNER + "/" + REPO + "/actions/workflows/" + WORKFLOW } });
       poll();
     } catch (e) {
@@ -1345,7 +1376,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     return makeAnchor(Math.max(0, i - 1), i);
   }
   function anchorRange(an) {
-    if (!an || !sents.length) return null;
+    if (!an || an.image || !sents.length) return null;
     if (an.ia != null && an.tv === (T.createdAt || "") && an.ib < sents.length) return [an.ia, an.ib];
     let a = -1, b = -1;
     sents.forEach((x, i) => { if (x.t >= an.start - 0.5 && x.t < an.end) { if (a < 0) a = i; b = i; } });
@@ -1361,16 +1392,25 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   const isLink = n => n.kind === "link";
   const linksOf = n => notes.filter(L => isLink(L) && (L.refs || []).includes(n.id));
   const linkRefs = L => (L.refs || []).map(noteById).filter(x => x && x.anchor).sort((a, b) => a.anchor.start - b.anchor.start);
-  function linkSpot(L) {   // 연결 노트가 붙을 문장 번호: 이어 준 하이라이트 중 가장 뒤의 끝 문장
-    let best = null;
-    linkRefs(L).forEach(x => { const r = anchorRange(x.anchor); if (r && (best == null || r[1] > best)) best = r[1]; });
-    return best;
+  function anchorRow(a) {
+    if (a?.image) return photoOf(a)?.row;
+    const r = anchorRange(a);
+    return r && sents[r[1]].row;
   }
-  const placed = n => isLink(n) ? linkSpot(n) != null : !!anchorRange(n.anchor);
+  function linkSpot(L) {
+    let last = null;
+    for (const x of linkRefs(L)) {
+      const row = anchorRow(x.anchor);
+      if (row && (!last || last.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING)) last = row;
+    }
+    return last;
+  }
+  const placed = n => !!(isLink(n) ? linkSpot(n) : anchorRow(n.anchor));
 
   // 인용: 저장된 것, 없으면 (시점으로만 만든 표시라도) 지금 대본에서 그 시간의 문장
   function quoteFor(n) {
     const a = n.anchor; if (!a) return [];
+    if (a.image) return [];
     if (a.quote && a.quote.length) return a.quote;
     const r = anchorRange(a);
     return r ? quoteOf(r[0], r[1]) : [];
@@ -1395,6 +1435,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   const inRead = n => {
     if (readUntil == null || !n.anchor) return true;
     const a = n.anchor;
+    if (a.image) return (photoOf(a)?.start ?? a.start) < readUntil;
     return (a.tv === T?.createdAt && sents[a.ia] ? sents[a.ia].t : a.start) < readUntil;
   };
   function setRead(sec) {
@@ -1412,6 +1453,12 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     const below = (row, node) => { (tail.get(row) || row).after(node); tail.set(row, node); };
     notes.forEach(n => {
       if (isLink(n)) return;
+      const photo = photoOf(n.anchor);
+      if (photo) {
+        const has = !!n.text?.trim();
+        if (has || owner) below(photo.row, memoBlock(n, has));
+        return;
+      }
       const r = anchorRange(n.anchor); if (!r) return;
       const has = !!(n.text || "").trim(), cc = colorCls(n), lk = linksOf(n).length > 0;
       for (let i = r[0]; i <= r[1]; i++) {
@@ -1422,7 +1469,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       if (!owner && !has) return;
       below(sents[r[1]].row, memoBlock(n, has));
     });
-    notes.filter(isLink).forEach(L => { const i = linkSpot(L); if (i != null && (owner || (L.text || "").trim())) below(sents[i].row, linkBlock(L)); });
+    notes.filter(isLink).forEach(L => { const i = linkSpot(L); if (i != null && (owner || (L.text || "").trim())) below(i, linkBlock(L)); });
     if (linking) drawLinking();
     if (readUntil != null) {
       let last = -1; sents.forEach((x, i) => { if (x.t < readUntil) last = i; });
@@ -1448,8 +1495,8 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     });
     ta.addEventListener("focus", () => setActive(n.id));
     const foot = el("div", { class: "mfoot" });
-    const ts = el("button", { class: "linkbtn mono", type: "button", title: ART ? "그 대목으로" : "그 시점부터 재생" }, at(n.anchor.start));
-    ts.addEventListener("click", () => seek(n.anchor.start));
+    const ts = el("button", { class: "linkbtn mono", type: "button", title: ART ? "그 대목으로" : "그 시점부터 재생" }, photoLabel(n.anchor));
+    ts.addEventListener("click", () => n.anchor.image ? jumpToAnchor(n) : seek(n.anchor.start));
     const del = el("button", { class: "linkbtn", type: "button" }, "지우기");
     del.addEventListener("click", () => removeItem(n));
     const close = el("button", { class: "linkbtn", type: "button" }, "접기");
@@ -1463,14 +1510,14 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     const box = el("div", { class: "lrefs" });
     linkRefs(L).forEach(x => {
       const b = el("button", { class: "lref", type: "button", title: "그 대목으로" });
-      b.append(el("span", { class: "t" }, at(x.anchor.start)), el("span", { class: "q " + colorCls(x) }, clip(quoteText(x), 90)));
+      b.append(el("span", { class: "t" }, photoLabel(x.anchor)), el("span", { class: "q " + colorCls(x) }, clip(quoteText(x), 90)));
       b.addEventListener("click", () => jumpToAnchor(x));
       box.append(b);
     });
     return box;
   }
   function lightLink(L, on) {
-    linkRefs(L).forEach(x => { const r = anchorRange(x.anchor); if (r) for (let i = r[0]; i <= r[1]; i++) sents[i].el.classList.toggle("lit", on); });
+    linkRefs(L).forEach(x => { photoOf(x.anchor)?.row.classList.toggle("lit", on); const r = anchorRange(x.anchor); if (r) for (let i = r[0]; i <= r[1]; i++) sents[i].el.classList.toggle("lit", on); });
   }
   // 대본 안의 연결 칸: 내 생각만 쓴다. 무엇을 이었는지는 칸에 올리거나 쓰는 동안 대본의 대목들에 점선 테두리로 보인다
   function linkBlock(L) {
@@ -1529,6 +1576,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   }
   function jumpToAnchor(n) {
     if (!n.anchor) return;
+    if (n.anchor.image) { photoOf(n.anchor)?.row.scrollIntoView({ block: "center" }); return; }
     const r = anchorRange(n.anchor);
     seek(n.anchor.start);
     if (!r) return;
@@ -1562,9 +1610,9 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     }
     const am = el("div", { class: "ameta" });
     if (n.anchor) {
-      const tj = el("button", { class: "linkbtn tsj", type: "button", title: ART ? "그 대목으로" : "그 시점부터 재생" }, ART ? at(n.anchor.start) : fmt(n.anchor.start) + "–" + fmt(n.anchor.end));
+      const tj = el("button", { class: "linkbtn tsj", type: "button", title: ART ? "그 대목으로" : "그 시점부터 재생" }, ART ? photoLabel(n.anchor) : fmt(n.anchor.start) + "–" + fmt(n.anchor.end));
       tj.addEventListener("click", () => jumpToAnchor(n));
-      am.append(tj, el("span", {}, n.anchor.topic ? "· " + n.anchor.topic : !qt.length ? "· 영상 시점" : ""));
+      am.append(tj, el("span", {}, n.anchor.topic ? "· " + n.anchor.topic : n.anchor.image ? "· 원본 사진 없음" : !qt.length ? "· 영상 시점" : ""));
       if (!inRead(n)) am.append(el("span", { class: "flag" }, "읽은 곳 뒤"));
     } else if (n.kind !== "flow" && !isLink(n)) am.append(el("span", {}, "대목 없음"));
     if (owner && n.kind !== "flow" && !isLink(n)) {
@@ -1744,6 +1792,14 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   }
   function drawLinking() {
     sents.forEach(x => x.el.classList.remove("pick"));
+    photos.forEach(f => {
+      const picked = !!linking && (linking.ids.has(f.row.id) || [...linking.ids].some(key => photoOf(noteById(key)?.anchor) === f));
+      f.row.classList.toggle("pick", picked);
+      if (f.link) {
+        f.link.textContent = linking ? (picked ? "선택 해제" : "사진 선택") : "연결";
+        f.link.setAttribute("aria-pressed", String(picked));
+      }
+    });
     const bar = $("linkbar");
     if (!linking) { bar.hidden = true; document.body.classList.remove("linking"); return; }
     linking.ids.forEach(nid => { const r = anchorRange((noteById(nid) || {}).anchor); if (r) for (let i = r[0]; i <= r[1]; i++) sents[i].el.classList.add("pick"); });
@@ -1752,12 +1808,18 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     go.disabled = k < 2; go.addEventListener("click", finishLink);
     const no = el("button", { type: "button" }, "취소");
     no.addEventListener("click", () => { linking = null; drawLinking(); });
-    bar.replaceChildren(el("span", {}, (k < 2 ? "이을 하이라이트를 누르거나 새로 칠하세요" : "이을 대목") + " · " + k + "개"), go, no);
+    bar.replaceChildren(el("span", {}, (k < 2 ? (photos.length ? "사진이나 문장을 선택하세요" : "이을 하이라이트를 누르거나 새로 칠하세요") : "이을 대목") + " · " + k + "개"), go, no);
     bar.hidden = false;
   }
   function toggleLinkPick(n) { if (linking.ids.has(n.id)) linking.ids.delete(n.id); else linking.ids.add(n.id); drawLinking(); }
   function finishLink() {
-    const ids = [...linking.ids].filter(noteById), editId = linking.editId;
+    const ids = [...linking.ids].map(key => {
+      const f = photos.find(photo => photo.row.id === key);
+      if (!f) return key;
+      const n = { id: newId(), text: "", createdAt: new Date().toISOString(), anchor: f.anchor };
+      notes.push(n);
+      return n.id;
+    }).filter(noteById), editId = linking.editId;
     linking = null; drawLinking();
     if (ids.length < 2) return;
     let L = editId && noteById(editId);
@@ -1822,7 +1884,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     item("메모", s => addItem(makeAnchor(s.a, s.b), "", true, hlColor));
     if (!ART) item("화자 바꾸기", s => speakerMenu({ a: s.a, b: s.b }, s.rect.left, s.rect.bottom));
     const act = activeId && noteById(activeId);
-    if (act && !anchorRange(act.anchor) && act.kind !== "flow") item("고른 메모의 대목으로", s => setAnchor(act, makeAnchor(s.a, s.b)));
+    if (act && !act.anchor?.image && !anchorRange(act.anchor) && act.kind !== "flow") item("고른 메모의 대목으로", s => setAnchor(act, makeAnchor(s.a, s.b)));
     const hit = notesIn(r.a, r.b);
     if (hit.length) item(hit.length > 1 ? "하이라이트 지우기 (" + hit.length + ")" : "하이라이트 지우기", () => removeItems(hit));
     item("여기까지 읽음", s => setRead(sentEnd(s.b)));
@@ -1970,6 +2032,57 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   function TEXT_EN() { return !ART && !!T && T.textLanguage === "en"; }
   function fullName() { return ART ? "글 본문" : TEXT_EN() ? "영어 전문" : "한국어 전문"; }
   function fullHow() { return TEXT_EN() ? "자막을 Claude가 영어 그대로 다듬음" : "자막을 Claude가 옮김"; }
+  // 저장된 파일명은 URL의 SHA-256과 실제 그림 형식으로 정한다.
+  let imageFiles = new Map();
+  async function prepareImages() {
+    const urls = [...new Set(photos.map(f => f.p.src))];
+    if (!urls.length) return 0;
+    const stems = await Promise.all(urls.map(sha256hex));
+    const repo = "/repos/" + OWNER + "/" + WIKI_REPO;
+    async function inspect() {
+      const response = await gh(repo + "/contents/raw/assets/" + id + "?ref=" + encodeURIComponent(wikiBranch), { okStatus: [404] });
+      const files = response.ok ? await response.json() : [];
+      const byStem = new Map(files.filter(f => /^[0-9a-f]{64}\.(png|jpg|webp|gif|avif)$/.test(f.name))
+        .map(f => [f.name.split(".")[0], f.name]));
+      imageFiles = new Map();
+      stems.forEach((stem, i) => { if (byStem.has(stem)) imageFiles.set(urls[i], byStem.get(stem)); });
+      return urls.length - imageFiles.size;
+    }
+    setStatus("위키에 보관한 사진을 확인하는 중…");
+    if (!await inspect()) return 0;
+    const workflow = repo + "/actions/workflows/article-images.yml", request = newId();
+    setStatus("사진 " + urls.length + "개를 위키에 보관하는 중…");
+    await gh(workflow + "/dispatches", { method: "POST", body: JSON.stringify({
+      ref: wikiBranch, inputs: { article: id, request }
+    }) });
+    const deadline = Date.now() + 9 * 60 * 1000;
+    let run;
+    while (Date.now() < deadline) {
+      await new Promise(resolve => setTimeout(resolve, 4000));
+      if (run) run = await (await gh(repo + "/actions/runs/" + run.id)).json();
+      else {
+        const list = await (await gh(workflow + "/runs?event=workflow_dispatch&per_page=30")).json();
+        run = list.workflow_runs.find(x => x.display_title === "글 사진 " + id + " " + request);
+      }
+      if (run?.status === "completed") {
+        const missing = await inspect();
+        if (missing && !confirm("사진 " + urls.length + "개 중 " + missing + "개를 보관하지 못했습니다. 누락된 사진은 원본 링크로 보내시겠어요? 취소하면 나중에 다시 보낼 수 있습니다.")) {
+          throw new Error("사진 보관이 끝나지 않아 본문과 노트 전송을 취소했습니다.");
+        }
+        return missing;
+      }
+    }
+    throw new Error("사진 보관이 지연되고 있습니다. 잠시 후 다시 보내 주세요.");
+  }
+  function imageMarkdown(src, alt, raw = false) {
+    const file = imageFiles.get(src);
+    const label = (alt || "사진").replace(/[\[\]\\\r\n]/g, " ");
+    if (!file) return "[" + label + " · 원본 링크](<" + src.replace(/>/g, "%3E") + ">)";
+    return "![" + label + "](" + (raw ? "../" : "../raw/") + "assets/" + id + "/" + file + ")";
+  }
+  function photoLines(f) {
+    return ["[사진 " + f.num + "](" + pageUrl(f.row.id) + ")", "", imageMarkdown(f.p.src, f.p.alt || "사진 " + f.num), ""];
+  }
   function articleMarkdown() {
     const L = ["# " + V().title, "", "- 원문: " + articleUrl(), "- 사이트: " + (T.site || ""),
       "- 작성자: " + (T.author || ""), "- 발행: " + (kstDate(T.published) || "모름"), ""];
@@ -1977,7 +2090,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       if (tp.title) L.push("## " + tp.title, "");
       tp.paragraphs.forEach(p => {
         const text = p.text || "";
-        if (p.kind === "img") L.push("[" + (p.alt || "이미지") + "](<" + p.src + ">)", "");
+        if (p.kind === "img") L.push(imageMarkdown(p.src, p.alt, true), "");
         else if (p.kind === "pre") L.push("    " + text.replace(/\n/g, "\n    "), "");
         else L.push(({ h3: "### ", li: "- ", quote: "> " }[p.kind] || "") + text, "");
       });
@@ -2013,6 +2126,10 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   function sourceMarkdown(base, rawPath, stems, existing) {
     let swapped = swapBlock(existing, LSTART, LEND, noteLinks(stems));
     if (swapped) {
+      if (ART && photos.length) {
+        return swapped.replace(/^raw: raw\/articles\/.*$/m, "raw: " + rawPath)
+          .replace(/^- 원본: raw\/articles\/.*$/m, "- 원본: " + rawPath);
+      }
       // 처음엔 대본 없이 넣었다가 나중에 대본이 생겼으면 원본 경로를 대본으로 바꾼다
       if (!ART && T && /^raw: .*-info\.md\s*$/m.test(swapped))
         swapped = swapped.replace(/^raw: .*$/m, "raw: " + rawPath).replace(/^- 원본: .*$/m, "- 원본: " + rawPath + " (" + fullName() + ")")
@@ -2042,7 +2159,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
   const wikiItems = () => notes.filter(n => eligible(n) && (!isLink(n) || linkRefs(n).every(eligible)));
   // ## 사실 (대본 있음): 표시한 대목이 든 문단과 그 앞뒤 문단을 주제 순서대로. 표시한 문장은 ==…==.
   function factLines(items) {
-    const L = [], loose = [];
+    const L = [], loose = [], included = new Set();
     if (sents.length) {
       const rows = [], rowOf = [];   // rows: [{ a, b, topic, speaker }] 문단마다 문장 범위
       sents.forEach((x, i) => {
@@ -2052,10 +2169,16 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       });
       const marked = new Set(), keep = new Set();
       items.forEach(n => {
+        if (n.anchor?.image) return;
         const r = anchorRange(n.anchor);
         if (!r) { if (n.anchor) loose.push(n); return; }
         for (let i = r[0]; i <= r[1]; i++) marked.add(i);
         const tp = sents[r[0]].topic;
+        for (const f of photos) {
+          const first = sents[r[0]], last = sents[r[1]];
+          if (first.ti === last.ti && f.topic.id === tp && f.pi >= first.pi - 1 && f.pi <= last.pi + 1 &&
+              (readUntil == null || f.start < readUntil) && !notes.some(x => photoOf(x.anchor) === f)) included.add(f);
+        }
         for (let k = rowOf[r[0]] - 1; k <= rowOf[r[1]] + 1; k++) {
           const row = rows[k]; if (!row) continue;
           const own = k >= rowOf[r[0]] && k <= rowOf[r[1]];
@@ -2082,6 +2205,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
         };
         ks.forEach(k => { if (run.length && k !== run[run.length - 1] + 1) flush(); run.push(k); });
         flush();
+        for (const f of included) if (f.topic === tp) L.push(...photoLines(f));
       });
     } else items.forEach(n => { if (n.anchor) loose.push(n); });
     // 대본에서 자리를 찾지 못한 대목(대본 없이 본 영상, 대본을 다시 만들어 어긋난 것): 시점과 저장해 둔 문장·받아 적은 내용
@@ -2099,12 +2223,25 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     const items = wikiItems(), v = V();
     const L = [START, "# " + v.title, "", "## 사실", ""];
     L.push(...factLines(items));
+    for (const n of items) {
+      if (!n.anchor?.image || n.text?.trim() || items.some(x => isLink(x) && x.refs.includes(n.id))) continue;
+      const f = photoOf(n.anchor);
+      if (f) L.push(...photoLines(f));
+    }
     L.push("- 위치: [[" + base + "]]" + (T ? " · [" + fullName() + "](" + pageUrl() + ")" : " · 영상 시점 (대본 없음)"));
     L.push("- 읽은 곳: " + (readUntil == null ? "표시 없음 (표시한 대목 전부)" : "처음부터 " + at(readUntil) + "까지. 그 뒤는 아직 읽지 않았다."));
     L.push("", "## 내 생각", "");
     if (overall.trim()) L.push(overall.trim(), "");
     items.filter(n => n.kind !== "flow" && !isLink(n) && (n.text || "").trim()).forEach(n => {
       const a = n.anchor, q = clip(quoteText(n), 240);
+      if (a?.image) {
+        const f = photoOf(a);
+        L.push("### " + photoLabel(a), "");
+        if (f) L.push(...photoLines(f));
+        else L.push(imageMarkdown(a.image, photoLabel(a)), "");
+        L.push(n.text.trim(), "");
+        return;
+      }
       L.push("### " + (a ? positionLink(a.start) + (a.topic ? " · " + a.topic : "") : "대목 없는 메모"), "");
       if (q) L.push("> " + q, "");
       L.push(n.text.trim(), "");
@@ -2112,8 +2249,13 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     // 연결: 떨어진 대목을 이어 본 생각. 이은 대목(시점·인용)을 먼저 적고 그 아래에 내 생각
     items.filter(n => isLink(n) && linkRefs(n).length).forEach(k => {
       const refs = linkRefs(k);
-      L.push("### 연결 · " + refs.map(x => at(x.anchor.start)).join(" ↔ "), "");
-      refs.forEach(x => L.push("- " + positionLink(x.anchor.start) + (x.anchor.topic ? " · " + x.anchor.topic : "") + " — " + clip(quoteText(x), 200)));
+      L.push("### 연결 · " + refs.map(x => photoLabel(x.anchor)).join(" ↔ "), "");
+      refs.forEach(x => {
+        const f = photoOf(x.anchor);
+        if (f) L.push(...photoLines(f));
+        else if (x.anchor.image) L.push(imageMarkdown(x.anchor.image, photoLabel(x.anchor)), "");
+        else L.push("- " + positionLink(x.anchor.start) + (x.anchor.topic ? " · " + x.anchor.topic : "") + " — " + clip(quoteText(x), 200));
+      });
       L.push("");
       if ((k.text || "").trim()) L.push(k.text.trim(), "");
     });
@@ -2139,6 +2281,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     let text = "", cls = "";
     if (!owner) text = "";
     else if (ART && !T) text = "본문을 가져오면 위키로 보낼 수 있습니다.";
+    else if (d?.missing) { text = "사진 " + d.missing + "개는 원본 링크 · 다시 보내기 가능"; cls = "dirty"; }
     else if (!hasWikiContent()) text = d ? "위키에 보낸 문서가 있음" : "";
     else if (!d) text = "아직 위키에 안 보냄";
     else if (hashStr(docBlock(savedMeta.wikiBase || wikiBaseName())) === d.hash) { text = "위키와 같음 ✓"; cls = "ok"; }
@@ -2190,7 +2333,12 @@ body.focusing { --fb: 48px; padding-top: 48px; }
       if (!wikiBranch) wikiBranch = (await (await gh("/repos/" + OWNER + "/" + WIKI_REPO)).json()).default_branch;
       // 한 번 정한 이름은 계속 쓴다 (나중에 대본이 생겨도 같은 원문 카드에 붙도록)
       const base = savedMeta.wikiBase || wikiBaseName();
-      const rawName = (ART ? "articles/" : "youtube/") + base + (T ? "" : "-info") + ".md", rawPath = "raw/" + rawName, srcPath = "sources/" + base + ".md";
+      const missing = ART ? await prepareImages() : 0;
+      if (revision !== version) throw new Error("편집 내용이 바뀌었어요. 다시 보내 주세요.");
+      setStatus("위키에 본문과 노트를 저장하는 중…");
+      // 예전 링크 전용 원본은 보존하고, 사진 구성이 달라지면 별도 원본을 추가한다.
+      const suffix = ART && photos.length ? "-images-" + (await sha256hex(JSON.stringify(photos.map(f => imageFiles.get(f.p.src) || f.p.src)))).slice(0, 12) : "";
+      const rawName = (ART ? "articles/" : "youtube/") + base + suffix + (T ? "" : "-info") + ".md", rawPath = "raw/" + rawName, srcPath = "sources/" + base + ".md";
       const block = docBlock(base), sentHash = hashStr(block);
       let path = sentDoc() ? sentDoc().path : "notes/" + base + "-note.md";
       await commitFiles(WIKI_REPO, wikiBranch, async head => {
@@ -2224,14 +2372,16 @@ body.focusing { --fb: 48px; padding-top: 48px; }
         return files;
       }, (ART ? "article: " : "youtube: ") + V().title + " — 노트 (" + (countText() || (ART && !overall.trim() ? "본문" : "전체 생각")) + ")");
       savedMeta.wikiBase = base;
-      savedMeta.wikiDoc = { repo: WIKI_REPO, path, sentAt: new Date().toISOString(), hash: sentHash };
+      savedMeta.wikiDoc = { repo: WIKI_REPO, path, sentAt: new Date().toISOString(), hash: sentHash,
+        images: photos.length ? Object.fromEntries(imageFiles) : undefined, missing: missing || undefined };
       dirty = true; keepDraft();
       drawWikiState();
       if (revision !== version || !await persistNotes()) {
         setStatus("위키 전송 완료 · 피드에 저장되지 않은 변경이 있어요. 저장을 다시 눌러 주세요.", "err");
         return;
       }
-      setStatus("위키에 보냈습니다 (" + WIKI_REPO + "/" + path + ")", "ok");
+      setStatus("위키에 보냈습니다 (" + WIKI_REPO + "/" + path + ")" +
+        (photos.length ? " · 사진 " + imageFiles.size + "개 보관" + (missing ? " · 링크 " + missing + "개" : "") : ""), missing ? "dirty" : "ok");
     } catch (e) {
       setStatus("위키 보내기 실패: " + e.message + (e.status === 403 || e.status === 404 ? " (토큰에 " + WIKI_REPO + " 쓰기 권한이 있는지 확인)" : ""), "err");
     } finally {
@@ -2282,11 +2432,12 @@ body.focusing { --fb: 48px; padding-top: 48px; }
     dirty = tDirty = false;
     T = await loadTranscript();
     await loadNotes();
+    imageFiles = new Map(Object.entries(sentDoc()?.images || {}));
     header();
     // 대본이 없어도 영상 + 노트로 쓸 수 있다 (노트는 영상 시점에 붙는다)
     $("notes").hidden = true; $("notes-open").hidden = true; document.body.classList.remove("notes-on");
     document.body.classList.toggle("no-t", !T);
-    if (!T) { sents = []; nowIdx = -1; $("jump").hidden = true; $("follow-wrap").hidden = true; $("memos-wrap").hidden = true; }
+    if (!T) { photos = []; sents = []; nowIdx = -1; $("jump").hidden = true; $("follow-wrap").hidden = true; $("memos-wrap").hidden = true; }
     renderNotes();
     if (owner) setStatus(dirty ? "저장 안 한 변경이 있습니다 (이 브라우저에는 임시 보관됨)" : noteCount() ? countText() + " 저장되어 있음" : "", dirty ? "dirty" : "");
     if (T) {
