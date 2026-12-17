@@ -1,0 +1,35 @@
+{
+ "articleId": "art-4f8bbfbc1a",
+ "url": "https://x.com/addyosmani/status/2132737146096353512?a=2uUbfhlQPPi4Nwu91hs&s=46",
+ "finalUrl": "https://x.com/addyosmani/status/2132737146096353512?a=2uUbfhlQPPi4Nwu91hs&s=46",
+ "title": "JavaScript is not available.",
+ "site": "x.com",
+ "author": "",
+ "published": "2026-01-01",
+ "lang": "ko",
+ "excerpt": "",
+ "createdAt": "2026-12-17T09:02:10+00:00",
+ "source": {
+  "via": "web",
+  "extractor": "trafilatura 2.4.0"
+ },
+ "speakers": [],
+ "topics": [
+  {
+   "id": "t1",
+   "title": "",
+   "start": 0,
+   "paragraphs": [
+    {
+     "text": "We’ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com. You can see a list of supported browsers in our Help Center."
+    },
+    {
+     "text": "Help Center"
+    },
+    {
+     "text": "Terms of Service Privacy Policy Cookie Policy Imprint Ads Info © 2026 X Corp."
+    }
+   ]
+  }
+ ]
+}
