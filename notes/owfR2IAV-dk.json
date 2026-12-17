@@ -1,0 +1,247 @@
+{
+ "videoId": "owfR2IAV-dk",
+ "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+ "channel": "TIME",
+ "published": "",
+ "updatedAt": "2026-12-17T08:18:33.775Z",
+ "notes": [
+  {
+   "id": "mxr95iropvh",
+   "text": "",
+   "anchor": {
+    "ia": 164,
+    "ib": 166,
+    "start": 852,
+    "end": 866,
+    "topic": "엔비디아 칩 논란, 정부 압력, 산업 스파이",
+    "topicId": "t4",
+    "quote": [
+     {
+      "speaker": "진행자",
+      "text": "All the time. You're writing all the time about how your customers should behave, what you expect of them. And now you're saying, \"Actually, we're agnostic about this.\""
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T07:43:08.100Z",
+   "c": "y"
+  },
+  {
+   "id": "mxr95mqpy05",
+   "text": "",
+   "anchor": {
+    "ia": 167,
+    "ib": 172,
+    "start": 866,
+    "end": 882,
+    "topic": "엔비디아 칩 논란, 정부 압력, 산업 스파이",
+    "topicId": "t4",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "Well, no, no, no. We put in place guardrails for extreme behavior, right? We don't tell our customers what to believe. We just tell them, \"Don't use our AI to make cyber attacks. Don't use our AI to make biological weapons.\" I think that's pretty uncontroversial."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T07:43:13.249Z",
+   "c": "y"
+  },
+  {
+   "id": "mxr9hu7pe5h",
+   "text": "",
+   "anchor": {
+    "ia": 200,
+    "ib": 200,
+    "start": 1045,
+    "end": 1057,
+    "topic": "국민의 동의와 AI에 대한 불신의 원인",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "something about the way it is incident on society, something about how easy it is to apply different applications, has made it so that the risks of the technology have arrived earlier than the benefits."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T07:52:42.805Z",
+   "c": "b"
+  },
+  {
+   "id": "mxr9i9dex2n",
+   "text": "",
+   "anchor": {
+    "ia": 205,
+    "ib": 205,
+    "start": 1078,
+    "end": 1083,
+    "topic": "국민의 동의와 AI에 대한 불신의 원인",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "You have to develop the basic biology."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T07:53:02.450Z",
+   "c": "b"
+  },
+  {
+   "id": "mxr9i7mshky",
+   "text": "",
+   "anchor": {
+    "ia": 206,
+    "ib": 206,
+    "start": 1082,
+    "end": 1088,
+    "topic": "국민의 동의와 AI에 대한 불신의 원인",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "You have to do early drug discovery and protein binding."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T07:53:00.196Z",
+   "c": "b"
+  },
+  {
+   "id": "mxr9ibwd5su",
+   "text": "",
+   "anchor": {
+    "ia": 208,
+    "ib": 208,
+    "start": 1090,
+    "end": 1093,
+    "topic": "국민의 동의와 AI에 대한 불신의 원인",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "You have to run clinical trials that take years."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T07:53:05.725Z",
+   "c": "b"
+  },
+  {
+   "id": "mxr9idr50lh",
+   "text": "",
+   "anchor": {
+    "ia": 209,
+    "ib": 209,
+    "start": 1092,
+    "end": 1097,
+    "topic": "국민의 동의와 AI에 대한 불신의 원인",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "It's complicated because all of it goes through human physiology and the medical and legal system."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T07:53:08.129Z",
+   "c": "b"
+  },
+  {
+   "id": "mxr9igppr5x",
+   "text": "",
+   "anchor": {
+    "ia": 210,
+    "ib": 210,
+    "start": 1096,
+    "end": 1102,
+    "topic": "국민의 동의와 AI에 대한 불신의 원인",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "And so one of the things we have to do is make sure that the benefits of AI are pulled forward."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T07:53:11.965Z",
+   "c": "b"
+  },
+  {
+   "id": "mxra1su3z9o",
+   "text": "Ai 기업들 또는 ai를 활용해서 잠재적으로 다른 사람들의 일자리에 위협을 줄 수 있는 기업들은 이런 방향으로 가는건가? 이런식으로라도 노력을 하는게 뭔 의미인건가 싶을 수도 있겠지만, 지수적 성장을 고려하면 꽤 큰 가치일 수도 있을 것이다.",
+   "anchor": {
+    "ia": 236,
+    "ib": 240,
+    "start": 1243,
+    "end": 1306,
+    "topic": "부의 집중, 공익 기금, 일자리와 정부 거버넌스",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "So we recently announced, in the last month, that we would set up a public benefit fund where 5% of Anthropic's equity, no one forced us to do this, we just took 5% of Anthropic's equity and said, \"We're going to give this away to good causes,\" which could be directly giving people money, directly giving people stock, working on things like biosecurity, working on things like health in the developing world. This is a very America-centric conversation, but think about how poor many people are in the rest of the world. So, 5% to start, and then every time the stock goes up by 50%, we have the ability to increase that amount by another 2%. So the bigger Anthropic gets, the more financially successful Anthropic gets, the larger this fund grows, not just in amount, but in percent. And in addition to that, the founders of the company, all seven of them, me, Daniela, the other five co-founders, have agreed to give away 80% of our wealth."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T08:08:14.139Z",
+   "c": "b",
+   "updatedAt": "2026-12-17T08:12:09.570Z"
+  },
+  {
+   "id": "mxrabacnpr7",
+   "text": "우리의 노동시장은 어떤 모습이고 무엇이 탄력성을 막는가? ",
+   "anchor": {
+    "ia": 259,
+    "ib": 261,
+    "start": 1412,
+    "end": 1434,
+    "topic": "부의 집중, 공익 기금, 일자리와 정부 거버넌스",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "다리오 아모데이",
+      "text": "One of the things that pacing the frontier will do is this: with a lot of this job disruption, it's not just a function of the technology itself. It's a function of how long society has to react, right? Labor markets are elastic, but they're not perfectly elastic. And so if we give people more time to adjust, then the impacts will be smaller and we'll get to a better place on the other side."
+     }
+    ],
+    "tv": "2026-12-11T01:26:54+00:00"
+   },
+   "createdAt": "2026-12-17T08:15:36.743Z",
+   "c": "b",
+   "updatedAt": "2026-12-17T08:17:13.495Z"
+  },
+  {
+   "id": "mxr95po4tk7",
+   "kind": "link",
+   "refs": [
+    "mxr95iropvh",
+    "mxr95mqpy05"
+   ],
+   "text": "Ai 모델을 만드는 회사가 사용자가 무엇을 하고, 무엇을 할 수 없게끔 지정하는 현실에서 저 질문은 꼭 필요하다고 생각한다. 이 대목에서 말하는 주제는 시이버 공격과 생화학 무기지만, 추후에 이 주제가 아니라, 역사와 사회가 인정하는 가치에 대해 편향적인 답변을 제공할 가능성도 존재한다. 그러면 결국 GPU의 주인이 사람들이 보는 세상의 창문을 마음대로 옮기는 현상이 보이지 않을까?",
+   "createdAt": "2026-12-17T07:43:17.044Z",
+   "updatedAt": "2026-12-17T07:46:11.117Z"
+  },
+  {
+   "id": "mxr9inihond",
+   "kind": "link",
+   "refs": [
+    "mxr9hu7pe5h",
+    "mxr9i7mshky",
+    "mxr9i9dex2n",
+    "mxr9ibwd5su",
+    "mxr9idr50lh",
+    "mxr9igppr5x"
+   ],
+   "text": "이득을 보는 사람마다 관점이 다르다. 개발자들의 경우 힘들게 작성하던 코드가 빠르게 나오는 것을 보며, ai의 가속화된 발전에 찬성할 것이다. 반면, ai가 아직 실생활에서 주는 큰 이점을 경험하지 못 했다면 반대여론이 심할 것이라고 생각한다. 이 부분에서 다리오의 의견에 동의한다. 그러나 미래의 이익만을 주장하며, 반대의견에도 불구하고 발전을 진행한다면 더욱 큰 소란이 발생할 것이다. ",
+   "createdAt": "2026-12-17T07:53:20.777Z",
+   "updatedAt": "2026-12-17T07:57:06.907Z"
+  }
+ ]
+}
