@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T07:47:12.772Z",
+ "updatedAt": "2026-12-17T07:47:15.534Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -221,6 +221,23 @@
    },
    "createdAt": "2026-12-17T07:47:11.228Z",
    "updatedAt": "2026-12-17T07:47:11.228Z"
+  },
+  {
+   "id": "wmxr9astfqgrj",
+   "text": "espionage",
+   "key": "espionage",
+   "sentence": "Look, we work very hard to defend against espionage, both of the digital type and of the human type.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "owfR2IAV-dk",
+    "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+    "t": 908,
+    "si": 181
+   },
+   "createdAt": "2026-12-17T07:47:14.403Z",
+   "updatedAt": "2026-12-17T07:47:14.403Z"
   }
  ]
 }
