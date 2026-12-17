@@ -324,14 +324,14 @@ a { color: inherit; text-decoration: none; }
     if (art) fls.append(el("span", { class: "fl" }, HAS_A.has(v.id) ? "글" : "글 · 본문 전"));
     if (HAS_T.has(v.id)) fls.append(el("span", { class: "fl" }, "대본"));
     if (HAS_N.has(v.id)) fls.append(el("span", { class: "fl" }, "메모"));
-    // 위키: 보낸 날(한국 시간) / 보낸 뒤 고쳤으면 '고침' / 메모만 있고 아직 안 보냈으면 '위키 전'. 글은 아직 위키로 못 보낸다
+    // 위키: 보낸 날(한국 시간) / 보낸 뒤 고쳤으면 '고침' / 메모만 있고 아직 안 보냈으면 '위키 전'
     const w = WIKI[v.id];
     if (w) {
       const t = kst(w.sentAt).toISOString();
       const f = el("span", { class: "fl wiki" + (w.edited ? " edited" : ""), title: "위키로 보냄 " + t.slice(0, 16).replace("T", " ") + " (한국 시간)" + (w.edited ? " · 보낸 뒤 노트를 고쳐 다시 보내야 같아짐" : "") + (w.path ? "\n" + w.path : "") },
         "위키 " + t.slice(5, 10).replace("-", ".") + " " + t.slice(11, 16) + (w.edited ? " · 고침" : " ✓"));
       fls.append(f);
-    } else if (!art && HAS_N.has(v.id)) fls.append(el("span", { class: "fl wiki todo" }, "위키 전"));
+    } else if (HAS_N.has(v.id)) fls.append(el("span", { class: "fl wiki todo" }, "위키 전"));
     if (seen) fls.append(el("span", { class: "fl seen" }, art ? "읽음" : "봤음"));
     lnk.append(fls);
     wrap.append(thumb, lnk, menu(v, seen));
