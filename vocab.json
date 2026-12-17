@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T07:58:59.384Z",
+ "updatedAt": "2026-12-17T10:59:57.674Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -272,6 +272,23 @@
    },
    "createdAt": "2026-12-17T07:58:57.933Z",
    "updatedAt": "2026-12-17T07:58:57.933Z"
+  },
+  {
+   "id": "wmxrg6lzc1ank",
+   "text": "exfiltration",
+   "key": "exfiltration",
+   "sentence": "Your adviser and brother-in-law as well, Holden Karnofsky, wrote earlier this year that he doesn't see a path to strengthening model weights from exfiltration by state actors until after RSI has already begun.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "owfR2IAV-dk",
+    "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+    "t": 2190,
+    "si": 379
+   },
+   "createdAt": "2026-12-17T10:59:56.232Z",
+   "updatedAt": "2026-12-17T10:59:56.232Z"
   }
  ]
 }
