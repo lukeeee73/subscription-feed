@@ -4,8 +4,7 @@
  "title": "Investing in the public benefit",
  "channel": "Anthropic",
  "published": "2026-10-18",
- "updatedAt": "2026-12-17T13:26:28.704Z",
- "overall": " ",
+ "updatedAt": "2026-12-17T13:41:12.297Z",
  "notes": [
   {
    "id": "mxrleszemyq",
@@ -27,6 +26,28 @@
    },
    "createdAt": "2026-12-17T13:26:16.634Z",
    "c": "y"
+  },
+  {
+   "id": "mxrlntwfzsa",
+   "text": "LLC는 limited liability company 이며 한국말로는 유한책임회사라고 부른다. 이는 법적, 세무적으로 유연해서 특정 계층에 직접 현금 제공을 할 수 있다. 반대로 501(c)는 비영리 자선단체이므로 제한이 크다. ",
+   "anchor": {
+    "ia": 9,
+    "ib": 9,
+    "start": 9,
+    "end": 10,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "We’re establishing the Anthropic Public Benefit Fund as an LLC—rather than a 501(c)(3) or other format—to give adjustability between different forms of giving."
+     }
+    ],
+    "tv": "2026-12-17T13:21:00+00:00"
+   },
+   "createdAt": "2026-12-17T13:33:17.727Z",
+   "c": "b",
+   "updatedAt": "2026-12-17T13:34:59.610Z"
   }
  ]
 }
