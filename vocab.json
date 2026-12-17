@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T07:36:16.485Z",
+ "updatedAt": "2026-12-17T07:47:12.772Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -204,6 +204,23 @@
    },
    "createdAt": "2026-12-17T07:36:15.007Z",
    "updatedAt": "2026-12-17T07:36:15.007Z"
+  },
+  {
+   "id": "wmxr9aqd8bpj2",
+   "text": "alleged",
+   "key": "alleged",
+   "sentence": "So, one of the reasons Huang was forced to step down initially was this affair with an alleged Chinese spy.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "owfR2IAV-dk",
+    "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+    "t": 900,
+    "si": 178
+   },
+   "createdAt": "2026-12-17T07:47:11.228Z",
+   "updatedAt": "2026-12-17T07:47:11.228Z"
   }
  ]
 }
