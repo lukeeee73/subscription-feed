@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T07:29:59.645Z",
+ "updatedAt": "2026-12-17T07:36:16.485Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -187,6 +187,23 @@
    },
    "createdAt": "2026-12-17T07:29:58.410Z",
    "updatedAt": "2026-12-17T07:29:58.410Z"
+  },
+  {
+   "id": "wmxr8wo0v5grh",
+   "text": "smuggle",
+   "key": "smuggle",
+   "sentence": "They shouldn't smuggle chips to China.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "owfR2IAV-dk",
+    "title": "Dario Amodei Is TIME’s 2026 Person of the Year",
+    "t": 655,
+    "si": 123
+   },
+   "createdAt": "2026-12-17T07:36:15.007Z",
+   "updatedAt": "2026-12-17T07:36:15.007Z"
   }
  ]
 }
