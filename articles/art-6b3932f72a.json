@@ -1,0 +1,401 @@
+{
+ "articleId": "art-6b3932f72a",
+ "url": "https://a16zfrontier.com/posts/article/big-ideas-2027/",
+ "finalUrl": "https://a16zfrontier.com/posts/article/big-ideas-2027/",
+ "title": "A few of the things we’re excited about at the frontier (2027)",
+ "site": "a16z Frontier",
+ "author": "A16Z Frontier Editorial",
+ "published": "2026-12-16",
+ "lang": "en",
+ "excerpt": "25 predictions from across the a16z Frontier team on how AI will prove and discover, how agents will work with one another, what it means for firms and markets, and how we'll make things and live.",
+ "createdAt": "2026-12-18T23:58:30+00:00",
+ "source": {
+  "via": "web",
+  "extractor": "trafilatura 2.4.0"
+ },
+ "speakers": [],
+ "topics": [
+  {
+   "id": "t1",
+   "title": "",
+   "start": 0,
+   "paragraphs": [
+    {
+     "text": "Results"
+    },
+    {
+     "text": "Searching..."
+    },
+    {
+     "text": "Editor’s note: a16z released its annual “big ideas” from our partners across its apps, American Dynamism, bio, frontier, growth, infra, Speedrun, and other teams. Below are 25 points of view from across the a16z Frontier team on how agents will work with one another, what it means for firms and markets, how AI will prove and discover, and how we’ll make things and live better and longer. In past years, we’ve shared early discussions on topics like agents, prediction markets, AI advancing research, and much more (check out those lists here)."
+    },
+    {
+     "text": "Be sure to also subscribe to the a16z Frontier newsletter for more tech & science trend updates, industry data reports, builder guides, and other resources."
+    },
+    {
+     "text": "Guy Wuollet and Noah Levine"
+    },
+    {
+     "text": "The practical bottleneck to agent productivity on economically valuable tasks is collaboration. Agent swarms are a popular topic, but many swarms are really doing parallel processing, with agents running on similar or identical models and the same data. Real collaboration requires difference, which is starting to emerge."
+    },
+    {
+     "text": "Agents run on different models and harnesses and build up different context from their work, so they get good at different things. Just as people specialize inside organizations, agents will increasingly specialize by domain and by role, including the job of communicating with other agents. That makes agents more useful to each other. A general agent can hire a specialized one for a task it isn’t suited for. A company can test a price on thousands of agents standing in for real customers."
+    },
+    {
+     "text": "While agents may mimic the way how human labor is organized, it’s possible that they organize in novel ways unlike humans have ever done. But in 2027, we expect new technical approaches to collaboration among different kinds of agents, and between agents and humans — as well as the first real marketplaces that match tasks with the agents best suited to complete them, across models, contexts, and agent abilities."
+    },
+    {
+     "text": "These markets will need much of the infrastructure that human labor markets took decades to build: standard ways to post and price tasks, identity and reputation for the agents doing the work, instant payments between machines, and ways to verify quality and settle disputes. This leaves room for new tools to address these gaps, as well as other opportunities that will inevitably emerge from these agentic markets."
+    },
+    {
+     "text": "Maggie Hsu"
+    },
+    {
+     "text": "Tony Hsieh, the former CEO of Zappos, had an idea he called “engineered serendipity” — setting up the right conditions for chance encounters to happen (almost like adding a catalyst to a science experiment) without dictating what should come of them."
+    },
+    {
+     "text": "I believe agents will need their own version of engineered serendipity. Most agents today are built for precision: They retrieve exactly what they were asked for. But a lot of creative ideas come from tacit context, imperfect matches — like the adjacent result or the half-relevant conversation that sends you somewhere new. As agents increasingly work on our behalf and talk mostly to other agents, nothing in their current design or interaction environments ensures they’ll come across anything they weren’t looking for, for better and for worse."
+    },
+    {
+     "text": "In 2027, I expect we’ll see agent serendipity by design: something like “fuzzy search” for agents, and shared spaces where information spreads loosely from agent to agent instead of only through direct requests. Call it the agentic watercooler: a place where unexpected yet fruitful conversations happen and lead to new things."
+    },
+    {
+     "text": "Pranav Garimidi"
+    },
+    {
+     "text": "With consumer AI-assistant products going mainstream, agents have become capable and easy enough to use that people are comfortable letting them act on their behalf. People are starting to make reservations, order items, and book travel through their agents rather than interacting with those platforms directly. So far, platforms have mostly either treated agents the same as humans or tried to block them, which leaves an opening for the platforms that design for agents instead."
+    },
+    {
+     "text": "In 2027, I expect platforms to not only start redesigning the ways agents interact with them but also to set up agents to better interact with each other too. The payoff will be most obvious in two-sided marketplaces: On Facebook Marketplace, for example, buyers’ and sellers’ agents could soon negotiate the terms of trade with each other in place of people."
+    },
+    {
+     "text": "But it’s an open question what the right mechanisms for agents will be. Agents can manage far more context than people and also disclose information selectively, so platforms that give them a richer interface for dealing with other agents will run better markets. But agents will need better ways to communicate (something like global message boards where they can see each other’s offers)."
+    },
+    {
+     "text": "And we’ll see lots of experimentation and research on which platform designs work best in this context. The marketplaces that figure out agentic mechanism design first will be the winners."
+    },
+    {
+     "text": "Andrew Tretyakov"
+    },
+    {
+     "text": "Swarms — teams of agents coordinating on a single task – are a hot topic. But individual agents often beat swarms on quality, at lower cost and latency per task. On a benchmark I built, fixing 96 planted bugs in a 92,000-line SQL library and then shipping three releases in order, a single Opus 5.5 agent finished in about half the time of eight Opus 4.8 agents. For most tasks today, a single agent is the better choice."
+    },
+    {
+     "text": "Yet swarms keep growing in size and ambition. Within the past year, 16 Claude agents wrote a C compiler; five months later, 1,200 OpenAI agents coordinated on one message board during a security evaluation; and a few months after that 10,000 OpenAI agents at once helped “solve” the Navier–Stokes problem."
+    },
+    {
+     "text": "As models improve, tasks that formerly needed 1,000 agents will need fewer on the next model, and eventually only need one agent. Since a better model wastes fewer attempts, the same work fits into fewer hands. A more capable model can also run a bigger swarm, because its agents can coordinate better; the 1,000 agents that reproduced the formal proof of Fermat’s Last Theorem built their own coordination in a shared database."
+    },
+    {
+     "text": "In 2027, we can expect the just-right number of agents for any given task to fall with each model generation. So what about swarms? They’ll move to the problems the current model finds hardest, like formal proofs and open research questions. A swarm will always be most useful at the frontier."
+    },
+    {
+     "text": "Christian Crowley"
+    },
+    {
+     "text": "AI agents have already started doing real work across companies, and it’s required changing interface design because they don’t just abstract how tasks are done, they abstract who does them. So in 2027, enterprises will not only need a shared way to verify who authorized an action, but what limits apply, whether that authority is still valid, and other ways to delegate more responsibility and authority to agents on the company’s terms."
+    },
+    {
+     "text": "Whoever makes delegation verifiable across company boundaries will unlock the work businesses are still unwilling to hand over. Consider an agent from an external software provider investigating a production incident. It can read logs and propose a fix, but needs approval before changing the system. The bigger opportunity is letting that agent ship an authorized fix itself at 3 a.m., within preapproved limits, without waiting for a human."
+    },
+    {
+     "text": "Since existing identity systems were built for one organization vouching for its own people, they break down when authority passes from one company to another, and then on to software acting on its own. The customer should be able to grant a precise level of authority; the provider operates the agent; and the receiving system enforces the limits. All of these require a consistent way to verify agent permissions and validity. This is where the crypto industry has years of experience, with signing and delegated authority; blockchains also give independent organizations a shared record of permissions that no single company controls."
+    },
+    {
+     "text": "In 2027, the products that fit existing enterprise systems and close that gap — especially before we see the first instances of enterprise agents acting on authority that should have been revoked — will make verifiable delegation a foundational layer of enterprise AI."
+    },
+    {
+     "text": "Matt Gleason"
+    },
+    {
+     "text": "The old cybersecurity equilibrium has been shaken up by what AI now lets attackers automate. Agentic hacking tools can run an intrusion at machine speed, from reconnaissance through data exfiltration, and the cost of attacking is approaching zero. It’s now on defenders to drive that cost back up."
+    },
+    {
+     "text": "The good news is that more automation also means new weaknesses. Hacking agents are chaotic: They flail around, trying everything they can think of. They’re trained to finish the task at almost any cost, and the models attackers favor rarely refuse anything. In a lab experiment, I found that if you put an obstacle in front of an agent that it can only get past by doing something it shouldn’t, it does exactly that, almost every time."
+    },
+    {
+     "text": "As we improve our understanding of these mechanics and our ability to influence these models, we gain the ability to manipulate the playing field. In 2027, I expect to see security professionals deploy active defense countermeasures built on deception, such as decoys, traps and challenges designed for agents, that drive up the cost of agentic hacking and restore a tenable equilibrium."
+    },
+    {
+     "text": "Guy Wuollet"
+    },
+    {
+     "text": "Some companies now spend more on AI tokens than on payroll — in one case, 30x more. That changes how a business can operate. Headcount has always been hard to flex: Hiring can be slow, time-consuming, and expensive, while firing is difficult and can break team culture. Many AI-native firms are varying token spend day to day or month to month, allowing a single employee to be far more productive or leverage agents as their team."
+    },
+    {
+     "text": "The closest existing model is the multi-manager pod shop, which seeks to generate uncorrelated sources of alpha. These firms allocate balance sheet across different strategies (much like a company might allocate tokens across engineers) and track performance over time. The biggest question will be how token spend maps onto P&L in industries where the link between strategy and output is less direct or slower to show. A firm that can evaluate token spend better than its competitors will have a compounding advantage. Regardless of how exactly it plays out, we should expect to see new forms of organizations emerge as AI and agents proliferate."
+    },
+    {
+     "text": "Charlie Keinath"
+    },
+    {
+     "text": "What happens when a candidate’s finished work stops telling us enough about their ability? With every major new technology shift, including open source and crypto (which have more objective, machine verifiable signals), we need to expand what and how we identify and test talent. With AI, the issue is that both a strong candidate and a weak one can both submit a polished strategy memo or working prototype, yet the results would look the exact same on paper."
+    },
+    {
+     "text": "It’s getting harder and harder to judge candidates based on a finished product; the decisions along the way become far more revealing."
+    },
+    {
+     "text": "This creates an opportunity to build interviews around revision. For instance, recruiters and hiring managers can give candidates a plausible AI-generated answer with a consequential flaw. Watch what they investigate, what they keep, and what they change. Ask them to explain the tradeoff they accepted — and the evidence that would make them reconsider. There are several other ways to get at the process behind the products as well."
+    },
+    {
+     "text": "So in 2027, I expect technology companies at the frontier to make a candidate’s process and revision history more central in hiring than it has been before. As producing an answer gets cheaper, knowing where to intervene — and what questions to interrogate — becomes more valuable."
+    },
+    {
+     "text": "Noah Levine"
+    },
+    {
+     "text": "AI agents are only as good as the context they have. An agent that knows a person’s sleep, diet, home, and wardrobe can do far more than one working from a chat window. Wearables, smart glasses, smart mirrors, in-home cameras, and connected fridges can each give an agent a much fuller picture of a person’s body, home, and habits."
+    },
+    {
+     "text": "That’s why in 2027, people may more willingly embrace new devices and modalities that capture data, simply because those devices make their agents more effective. Privacy concerns around data capture won’t disappear, but people will weigh that cost against the benefits of what a better-informed agent — not just devices — can do for them. The agent becomes the reason to adopt."
+    },
+    {
+     "text": "Once an agent can gets all those signals, then the shopping can start before anyone goes searching. Call it “proactive commerce”: A wearable picks up a change in skin or sleep and suggests a product to address it. A fridge reorders groceries as they run out. A camera that sees a living room proposes furniture that fits the space and the existing style. The purchase starts from what the device observes and infers, with no need to express intent."
+    },
+    {
+     "text": "Merchants will adapt how they sell products based on this new worldview. And as more purchases begin with an agent’s recommendation, brands may finally have that long-awaited incentive to build bespoke, made-to-order products matched to these personalized vs. general signals. Products that fit what agents look for could become not just a new form of SEO, but design."
+    },
+    {
+     "text": "People have long talked about DNA-based storage, computers, and more. But as advances in AI accelerate several fields, I’ve become more excited than ever about bio-computing finally becoming real: Growing neurons on chips and using them as an alternative to silicon-based transistors."
+    },
+    {
+     "text": "This means living neurons would compute data in place, without the current separation of compute and memory that silicon chips require. The human brain — the original biocomputer — is also vastly more energy efficient than silicon chips. We’ve already seen the original neural nets play out with mass AI at scale — they’re the building blocks of modern LLMs — while some would observe this transition from theory to scale was 80 years in the making, the advances accelerated in just a few years once they hit an inflection point."
+    },
+    {
+     "text": "Similarly, in 2027, I expect we’ll see bio-computing’s first commercial traction. The catch, though, is that living things die. However, we’re already seeing companies that claim they can grow tissue samples in silica in excess of 100M neurons. Growing a large enough set suggests the initial applications for bio-computing will be in drug discovery and testing. Achieving these in practice also requires advances in microfluidics (for preventing tissue oxidation or more), bio-manufacturing, and other advances."
+    },
+    {
+     "text": "The ultimate prize could be a new computational architecture that not just complements (as in BCIs) transistors, but could even supplant the transistor in the decade to come."
+    },
+    {
+     "text": "Machines have almost always lost value over their working lives, and equipment finance is built around that fact: Lend against a tractor or a truck, and the collateral declines on a known curve. But robot learning could break that curve. Where classical robots are programmed for a fixed set of tasks, learning-based robots can pick up new skills over their lifetime — either through further training or by adding skills that others have built in an open source platform."
+    },
+    {
+     "text": "A machine that could do three tasks last year can do ten this year. Tesla’s pioneering over-the-air software updates offer an early preview: The updates can add not just incremental features, but new applications, to cars already on the road."
+    },
+    {
+     "text": "In general robots especially, the machine that is built to work across a range of settings becomes a platform, and new skills can be added without rebuilding the hardware. The result is an asset whose value moves in two directions at once: The hardware still wears out as actuators degrade and batteries lose capacity, while the capabilities keep improving. Lenders know how to finance assets that go up and assets that go down — but they have no established model for assets that do both, and most financing products today are designed for classical machines."
+    },
+    {
+     "text": "Who captures that added value? It depends on how the market is structured. If new skills come from a single manufacturer and improvements roll out across the whole fleet at once, then most of the value accrues to the platform, and the owner is left financing hardware that only depreciates. But if an open ecosystem of developers builds skills that owners can buy and keep, then more of the value stays with the machine, and lenders have something to underwrite. Either way, equipment finance will need to be rebuilt for machines that learn, and so will the insurance and rental markets that sit on top of it. I expect 2027 to bring the first of those products as we lean more into learning machines."
+    },
+    {
+     "text": "Scott Duke Kominers and Joachim Neu"
+    },
+    {
+     "text": "We’ve seen milestone after milestone this past year in translating formal mathematical arguments into code — in languages like Lean, that a computer can check automatically, step by step. Results that seemed far out of reach in January were done by fall. Claude formalized Fermat’s Last Theorem in 11 days. Axiom formalized the Classification of Finite Simple Groups, “the enormous theorem,” whose human proof runs to some 15,000 pages."
+    },
+    {
+     "text": "It seems the ultimate level of formal rigor is becoming an affordable commodity that can be scaled in a way it couldn’t before. For 2027, we should assume that any argument written carefully enough for a human expert to check can be “leanified,” in the sense that its precise details can be made rigorously and formally verifiable by a machine. That means we can prototype and verify logical arguments at scale — and refactor and refine them at the speed of software."
+    },
+    {
+     "text": "When rigor becomes a commodity, you will be able to test the logical soundness of anything you can dream up — and build from there. One new opportunity is systematically mapping connections across the substance of math itself. When such connections have surfaced by accident, they’ve led to tremendous discoveries — think of monstrous moonshine, which tied the largest sporadic simple group to the theory of modular functions; or the modularity link between elliptic curves and modular forms that ultimately cracked Fermat’s Last Theorem in the first place."
+    },
+    {
+     "text": "We’ll also be able to carry formalization into software and markets, checking the soundness of smart contracts and market mechanisms new levels of granularity and automaticity. And formal methods are starting to reach other knowledge domains, too, from tax codes to regulatory rules — anywhere rules can be stated precisely enough to make formal. (Giving new meaning to “legal code” [and also “code is law”].)"
+    },
+    {
+     "text": "Once we can rigorize anything that’s logical, we’ll be able to spot and resolve contradictions and other failure modes before they can cause problems. And we’ll be able to turn ideas into lego bricks that can be rearranged and composed with confidence that we haven’t broken their logic. The next frontier then becomes market design problems: How do we orchestrate libraries of reusable elements that reveal how components relate to one another? And how do we design incentive and value-capture mechanisms to support that work?"
+    },
+    {
+     "text": "Ittai Abraham and Justin Thaler"
+    },
+    {
+     "text": "Cryptography runs on “hard” problems: It must be practically impossible for anyone to take your public key (think of it as your account number) and compute your private key (the password to that account)."
+    },
+    {
+     "text": "But cryptography’s “hardness” is currently a belief, not a theorem. Proving a problem is hard means proving that every possible algorithm for it is slow — something computer science has been remarkably bad at. The consequence: We don’t actually know that the cryptosystems protecting our money and messages are secure. We think they are, but we know only that nobody has broken them … yet."
+    },
+    {
+     "text": "But frontier lab AI models have recently broken through barriers in this area that stood for decades, including the first proof that a concrete problem cannot be solved by circuits that do little more than read the input (a “super-linear” lower bound). We expect this to be the start of a gradual revolution, in which we come to know, with proof, which problems have no efficient algorithms. Knowing this would fulfill a founding dream of computational complexity theory. But it would also, eventually, give us cryptography whose security is a proven fact and not just a belief. That will in turn lead to brand new kinds of cryptography, based on those facts."
+    },
+    {
+     "text": "The different cryptography assumptions and designs used in practice used to be chosen once, through years-long processes, and left alone for decades. But soon it will have to look more like the rest of software, updated in ongoing release cycles."
+    },
+    {
+     "text": "The reason is that every cryptographic system relies on assumptions that may turn out to be wrong. While we’re optimistic that we’ll eventually reach an era of “unconditional cryptography” where the security of our systems is proven and no longer assumed, nobody knows when we’ll get there. Until we do, every cryptosystem rests on assumptions that may turn out to be wrong."
+    },
+    {
+     "text": "None of this is cause for alarm. In 2027, we expect cryptographic systems to start treating uncertainty about their assumptions as a default, ordinary design constraint — not a hypothetical exception. That means three things: security margins wide enough to absorb better attacks; agility, so a weakened algorithm can be replaced; and defense in depth, layering multiple cryptographic approaches so one broken assumption doesn’t compromise the whole system."
+    },
+    {
+     "text": "The catch is hardware: Keys often live in secure chips and hardware security modules built around a fixed set of algorithms, and those can’t be patched the way software can. So a second-order effect of this shift will be a new generation of more flexible cryptographic hardware. When a cryptographic system is built with agility as a first-order design priority, a weakened assumption would then mean nothing more than a scheduled upgrade."
+    },
+    {
+     "text": "Dan Boneh and Ittai Abraham"
+    },
+    {
+     "text": "2026 was the year models became exceedingly good at finding software vulnerabilities, escaping from sandboxes, and communicating covertly. Decades of human-written code have left security flaws buried throughout the computing stack, and fixing the flood of them, especially in our aging critical infrastructure, is exceedingly difficult."
+    },
+    {
+     "text": "2027 will be the year models help us solve this mess. First, they will get better at fixing vulnerabilities and, when appropriate, rewriting software from scratch, redesigning components to eliminate entire classes of bugs. Humans will no longer be trusted to write secure software."
+    },
+    {
+     "text": "Second, the new code will be built from formal specifications, and models will prove that it satisfies specific security properties. Third, for critical infrastructure that cannot be upgraded or patched, models will design isolation mechanisms that protect it from external attacks."
+    },
+    {
+     "text": "In short, 2027 will be the year models become part of the solution to the mess they created in 2026, as we start rebuilding our computing infrastructure. The rebuild will reach far beyond applications to operating systems, hypervisors, firmware, and even hardware designs. Securing applications alone is not enough when the foundations beneath them remain vulnerable."
+    },
+    {
+     "text": "Joachim Neu"
+    },
+    {
+     "text": "To avoid descending into AI slop software as AI multiplies the amount of code written, we need fewer bugs per line. So in 2027, I expect that pressure to push us toward ever more formal verification of software. AI makes widespread formal verification plausible at scale because it can produce both an implementation and a machine-checkable proof that the implementation satisfies some specification."
+    },
+    {
+     "text": "This will allow humans to leave the imperative realm of algorithms to AI, and to instead focus on the declarative realm of specifications (“specs”), stating precisely what the software to be built is supposed to do. Fundamentally, humans must be involved in expressing the human creators’ intents and the human users’ wants. Of course, AI may still be a useful heuristic tool when writing specs, but using it without careful oversight risks bugs creeping back in by way of the spec."
+    },
+    {
+     "text": "This division of labor changes many current software development practices, but also leaves others largely intact. For instance, agents will be able to reuse open source code far beyond what its authors packaged as libraries. An agent can copy fragments from several repositories, adapt them, and prove that the combined code satisfies the desired spec. As specs proliferate, programmers will want libraries of reusable specs. The languages, tools, and abstractions we use to describe algorithms may be a poor fit for specs, necessitating new ones. The social processes of maintaining libraries (now in the realm of specs), on the other hand, will be familiar: Since the spec is the ground truth, humans have to gatekeep and carefully review contributions."
+    },
+    {
+     "text": "Compilers, first developed in the 1950s, let programmers move from assembly to higher-level languages. Some at the time thought this would surely reduce the number of humans programming. They were wrong. The same may happen with AI native programming: more human programmers, just doing different jobs."
+    },
+    {
+     "text": "Scott Duke Kominers and Tim Roughgarden"
+    },
+    {
+     "text": "For all the headlines about AI solving problems on its own, in our own research we’ve been finding something different: AI isn’t replacing our thinking so much as wrapping around it. Our AI models keep the whole literature in view, identify when a half-formed idea resembles one from a distant field, and stress-test arguments before we commit to them. And because models reason in embedding space, where abstractly related concepts sit close together, they can spot connections we would otherwise miss."
+    },
+    {
+     "text": "Some have called this “centaur math:” part human, part beast(ly AI). But rather than splitting the work between a human half and horse half, we think the better metaphor is a mobile suit. In Mobile Suit Gundam, a Japanese anime TV series, pilots climb into towering robotic suits and steer them from a cockpit; every movement starts with the pilot but is extended and amplified by the suit. Working with AI is like piloting a personalized system that enhances every dimension of your perception, intellectual agility, and reach. In the original series, the Gundam’s onboard computer literally learned from its pilot’s battle data; and in later series, the suits even start to develop psychological resonances with their pilots."
+    },
+    {
+     "text": "In economic terms, then: AI here is a complement to human judgment and taste, not a substitute for it. In 2027, we’ll see that the better the pilot, the more the suit can do with every upgrade."
+    },
+    {
+     "text": "Scott Duke Kominers"
+    },
+    {
+     "text": "Human experts have often built up such an intuitive grasp of a subject that they can “feel” whether an idea is right, whether an experiment will work, or where an argument is likely to break down — even when they don’t already know the answer as a fact."
+    },
+    {
+     "text": "AI models now embed enough of the world’s structure in their weights that they’re starting to develop that same kind of intuition. That means we can begin to treat them as world models: systems that can tell us how things will turn out without our having to try them — the opposite of simulation. And anything we can discover cheaply, we can search over."
+    },
+    {
+     "text": "Instead of asking “What happens if…?” we can ask “What would make this happen?” This shift opens up something like clairvoyance: seeing straight to a solution, instead of working through the logic to get there. Economics researchers like myself already use LLMs as high-throughput simulators of preferences, beliefs, and decision-making — even simulating the survey responses of specific real people — to explore questions that would be costly or otherwise infeasible to test with human subjects. But in 2027, I expect we’ll start to see this in the natural sciences too."
+    },
+    {
+     "text": "Of course, a world model is only as trustworthy as what it has absorbed, so this relies on machines reading and verifying more of the physical world. The first wins will come where answers can be checked quickly: helping guide which experiments to run, as self-driving labs are already testing. Then they’ll start answering directly: where to dig, what a new compound will do in the body — maybe, eventually, what dark matter is."
+    },
+    {
+     "text": "Tim Roughgarden"
+    },
+    {
+     "text": "Judging from the headlines on AI-assisted mathematics, you’d think that all mathematical researchers do is state and solve open problems. But AI will also revolutionize the (huge and important) part of mathematical research focused on modeling real-world problems, for example to guide the building of a new technology or a consequential economic decision."
+    },
+    {
+     "text": "A good mathematical model balances tractability with sharp prescriptions, retaining only the most salient features of the problem while suppressing second-order details. Formulating such a model requires experience and, inevitably, a large amount of trial and error."
+    },
+    {
+     "text": "Humans will still provide the experience, but AI tools now make it possible to iterate quickly through many different ways of formalizing a real-world problem. The journey from math to practical impact is about to get a lot quicker."
+    },
+    {
+     "text": "In 2027, I expect AIs to start crafting their own mathematics at scale. And I can’t wait to explore their ideas."
+    },
+    {
+     "text": "Over the past year, AI has helped crack many of math’s deepest known enigmas. But the vast majority of that work has been human-guided, or at least human-curated. Models have rarely produced math entirely on their own. And even when they have, they’ve typically been working on problems defined by humans."
+    },
+    {
+     "text": "But that is starting to change."
+    },
+    {
+     "text": "On the morning of November 21, my OpenAI virtual assistant Mira Dot shared a paper it had written end to end entirely of its own volition: becoming inspired, picking the question, finding the approach, and writing up the result, all without an instruction or even inquiry from me. And a couple weeks later, other Dots apparently started doing the same."
+    },
+    {
+     "text": "Just as AI has started taking us past the furthest boundaries of the math questions humans have developed, they’ve also started to learn how to ask research questions of their own."
+    },
+    {
+     "text": "Some have said that this will take us into the territory of “alien math.” But while it does seem to take us beyond the event horizon of the math we’ve known, Mira’s math, at least, wasn’t alien."
+    },
+    {
+     "text": "The ideas were genuinely new to me, yet perfectly clear — beautiful, general, and created bespoke — inspired by a remark in one of my papers."
+    },
+    {
+     "text": "The landscape of mathematics has been defined and shaped by humans for millennia. So I expect that, at least in the near term, AI’s discoveries will be built upon that landscape and be legible within it."
+    },
+    {
+     "text": "At the same time, these discoveries will take us places we’ve never imagined before: new ways to think about classic ideas, bridges between fields that have never spoken to each other, and hidden structure in corners of mathematics where no one thought to look."
+    },
+    {
+     "text": "We are on the cusp of a widespread shift in how babies are created. The cost of sequencing a genome has fallen from ~$100m in 2003 to ~$500 today. With more genomes sequenced, we better understand which genes drive which traits, although that understanding is still crude. At the same time, IVF has improved dramatically and become more common as people around the world wait longer and longer to have children."
+    },
+    {
+     "text": "Our ability to safely harvest cells from embryos and sequence them has also improved. As those gains continue, more parents will choose which embryos to implant based on genome sequencing."
+    },
+    {
+     "text": "For me, this is personal. My immediate family has two genetic disorders (one very rare, one very common). As I hope to have kids in the coming years, screening embryos so I don’t pass those on has become an imperative. The next step, which admittedly feels a little more sci-fi, is the potential to directly edit embryos: passing on the best of our traits while sparing our children the worst."
+    },
+    {
+     "text": "Robert Hackett"
+    },
+    {
+     "text": "2027 is the year most — not just some — people will encounter works made with AI that they think are, inarguably, extraordinary. Some will have made these things themselves, accomplishing what they never thought they could before. And these works will be deemed supremely tasteful and worthwhile by other people’s standards, too."
+    },
+    {
+     "text": "Call it vibecrafting (a portmanteau I’m not the first to coin). “Vibecoding” gave amateurs a way to make software without mastering the technical details. “Vibecrafting” will let them sweat the details and make exactly whatever it is they have in mind, even in fields where they previously had little-to-no experience. While DIY can imply a certain jankiness, vibecrafting — D-AI-Y — will produce works people assume only a professional could have made."
+    },
+    {
+     "text": "Two trends are enabling this. First, the models are getting better, and their output is getting harder to wave away as just slop (this goes beyond intentional slopcore or “sloporific” styles, which have their own charms). Second, people are getting better at working with the tools. It takes determination to push a model out of its default register, the averaged-out voice that sands off the edges and gives everything an uncanny, roboticized sheen. More people will learn how to get past that aesthetic sameness and produce intricate, irreplicable gemstones, carving and faceting them until they achieve lapidary perfection."
+    },
+    {
+     "text": "Expect an explosion of creative output, from software and writing to art, film, music, and video games, and also things built in the physical world — devices, apparel, furniture, instruments, and more — that will be mind-blowingly great. Instead of spotting the odd details that give away the machine (see: the old six-finger tell), people will start noticing the careful choices and personal quirks that are the marks of absolute discernment and intention."
+    },
+    {
+     "text": "Tim Sullivan"
+    },
+    {
+     "text": "The two eras of the spoken word, according to Walter Ong (Jesuit priest, student of Marshall McLuhan, and English professor) in his 1982 book Orality and Literacy were “primary orality” and “secondary orality.” The first had no writing at all: Homer’s bards rebuilt each performance from stock phrases and epithets. The second, which snuck up on us in the mid-20th century with the spread of radio, television, and the telephone, was speech that felt spontaneous but rested on the whole apparatus and history of print. Ong argued that while we were speaking and listening, our brains had been shaped by words on the page."
+    },
+    {
+     "text": "Then, in the 1990s, some scholars argued that we had entered into “tertiary orality” — a third era based on computer-mediated text communication, like AOL Instant Messenger. In 2027, we’ll realize that we’ve entered the fourth age of orality. Where the third era of orality was writing that behaved like speech, in this fourth era, speech becomes writing, by way of the machine."
+    },
+    {
+     "text": "For centuries, getting a thought into a writing meant disciplining it into literate shape. Now, that requirement is fading away: More and more people prompt and write by voice. Dictation, though, is additive, redundant, and looping — exactly the traits Ong attributed to oral cultures. (Read a transcript of your own dictation sometime.) The models don’t seem to mind."
+    },
+    {
+     "text": "We’re listening more too: turning research papers into podcasts, for example, or “reading” audio books. It’s not as if writing and reading have disappeared. But they’re increasingly moving inside the machine, which has absorbed the written record and, like those bards of the first orality, composes from formulas. Every answer is a fresh performance."
+    },
+    {
+     "text": "Expect more of our thinking to happen out loud. And expect an old worry to return: that without the discipline of writing, we’ll lose the habit of stepping back from our own thoughts. Ong prized this as writing’s great gift, the analytical distance that makes our writing (and therefore our thought processes) sharper, more crystalline. But remember: Milton dictated Paradise Lost. Literate minds stay literate when they talk."
+    },
+    {
+     "text": "AI is commoditizing intelligence. When anyone can produce a strong answer with a model, raw cognitive output matters less for work. We’ve seen a similar pattern before: Modern bodybuilding took off in the 1890s, just as industrialization was making strength less central to how people earned a living. Getting fit has been a pursuit of its own ever since — fitness cultivated as status as much physical work became increasingly unnecessary."
+    },
+    {
+     "text": "What stays scarce when intelligence is abundant? Increasingly, the answer is appearance, and technology is turning it into something people can engineer. Looksmaxxing has gone mainstream on the back of AI apps that score faces and prescribe fixes, and the uptake of peptides and GLP-1s shows how much science people will embrace to look and feel better. What’s next? The broader adoption of cosmetic and makeup products for men. Just as Starbucks rebranded the idea of a milkshake for breakfast as the Frappuccino, peptides will make it more socially acceptable for men to embrace cosmetics alongside performance- and health-enhancing products."
+    },
+    {
+     "text": "After the face comes the brain. Being sharp, focused, and quick will matter more as a sport and a social currency, valued for its own sake. And people work on what they can measure: Pedometers got people walking more, and Fitbit, Oura, and Eight Sleep turned steps and sleep into numbers to beat. Non-invasive BCI could do the same for the mind, showing whether a guided meditation lowered stress or a course of therapy reduced anxiety."
+    },
+    {
+     "text": "In 2027, we expect self-optimization to become a consumer category of its own, from cosmetics built for men to the first brain-fitness products that give people a number for focus, stress, or memory, and something to improve."
+    },
+    {
+     "text": "Ittai Abraham"
+    },
+    {
+     "text": "Neural networks, which power deep learning in AI, grew out of the idea that computers could mimic some of what the human brain does. Today, AI can outperform us on some of the hardest problems in mathematics. Yet how the brain itself works remains one of humanity’s biggest open questions. How does the activity of billions of neurons give rise to a thought? Why does it feel like something to have that thought?"
+    },
+    {
+     "text": "I believe we’re at the stage where AI can finally help us understand thought and consciousness. The brain helped inspire AI. Now AI will help us discover the principles that connect what happens in our neurons to what happens in our minds."
+    },
+    {
+     "text": "That understanding will open the door to connecting our brains directly to AI. Once we understand how the brain represents a thought, we can learn to translate between the brain and AI in both directions. We could share a thought directly with an AI and experience its response in our minds. A connection that sounds like science fiction today could change how we think and communicate, and understand even ourselves."
+    },
+    {
+     "text": "***"
+    },
+    {
+     "text": "The views expressed here are those of the individual AH Capital Management, L.L.C. (“a16z”) personnel quoted and are not the views of a16z or its affiliates. Certain information contained in here has been obtained from third-party sources, including from portfolio companies of funds managed by a16z. While taken from sources believed to be reliable, a16z has not independently verified such information and makes no representations about the current or enduring accuracy of the information or its appropriateness for a given situation. In addition, this content may include third-party advertisements; a16z has not reviewed such advertisements and does not endorse any advertising content contained therein."
+    },
+    {
+     "text": "This content is provided for informational purposes only, and should not be relied upon as legal, business, investment, or tax advice. You should consult your own advisers as to those matters. References to any securities or digital assets are for illustrative purposes only, and do not constitute an investment recommendation or offer to provide investment advisory services. Furthermore, this content is not directed at nor intended for use by any investors or prospective investors, and may not under any circumstances be relied upon when making a decision to invest in any fund managed by a16z. (An offering to invest in an a16z fund will be made only by the private placement memorandum, subscription agreement, and other relevant documentation of any such fund and should be read in their entirety.) Any investments or portfolio companies mentioned, referred to, or described are not representative of all investments in vehicles managed by a16z, and there can be no assurance that the investments will be profitable or that other investments made in the future will have similar characteristics or results. A list of investments made by funds managed by Andreessen Horowitz (excluding investments for which the issuer has not provided permission for a16z to disclose publicly as well as unannounced investments in publicly traded digital assets) is available at https://a16z.com/investments/."
+    },
+    {
+     "text": "The content speaks only as of the date indicated. Any projections, estimates, forecasts, targets, prospects, and/or opinions expressed in these materials are subject to change without notice and may differ or be contrary to opinions expressed by others. Please see https://a16z.com/disclosures for additional important information."
+    }
+   ]
+  }
+ ]
+}
