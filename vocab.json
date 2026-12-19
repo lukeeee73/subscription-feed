@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T00:25:33.307Z",
+ "updatedAt": "2026-12-19T00:37:45.820Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -306,6 +306,23 @@
    },
    "createdAt": "2026-12-19T00:25:31.825Z",
    "updatedAt": "2026-12-19T00:25:31.825Z"
+  },
+  {
+   "id": "wmxtou5nho810",
+   "text": "cusp",
+   "key": "cusp",
+   "sentence": "Note, however, that tool adoption is not random: if employees on the cusp of driving some big new project decide to tool up for it, for example, this would bias our estimates.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-ac92bb3d5c",
+    "title": "How employment is changing at Anthropic",
+    "t": 89,
+    "si": 89
+   },
+   "createdAt": "2026-12-19T00:37:44.094Z",
+   "updatedAt": "2026-12-19T00:37:44.094Z"
   }
  ]
 }
