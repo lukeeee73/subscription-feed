@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T00:37:45.820Z",
+ "updatedAt": "2026-12-19T01:23:48.657Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -323,6 +323,23 @@
    },
    "createdAt": "2026-12-19T00:37:44.094Z",
    "updatedAt": "2026-12-19T00:37:44.094Z"
+  },
+  {
+   "id": "wmxtqh00t1345",
+   "text": "deluge",
+   "key": "deluge",
+   "sentence": "The deluge of Claude text needs organizing.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-ac92bb3d5c",
+    "title": "How employment is changing at Anthropic",
+    "t": 137,
+    "si": 137
+   },
+   "createdAt": "2026-12-19T01:23:29.501Z",
+   "updatedAt": "2026-12-19T01:23:29.501Z"
   }
  ]
 }
