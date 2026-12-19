@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T02:00:05.412Z",
+ "updatedAt": "2026-12-19T02:03:26.770Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -374,6 +374,23 @@
    },
    "createdAt": "2026-12-19T02:00:03.755Z",
    "updatedAt": "2026-12-19T02:00:03.755Z"
+  },
+  {
+   "id": "wmxtrwcq6cjjl",
+   "text": "prerogative",
+   "key": "prerogative",
+   "sentence": "The post-World War II union-management settlement forged in the 1950s rested on exactly this kind of bargain: labor unions like the United Auto Workers and the United Steel Workers allowed management prerogative over work reorganization (and even intensification) in return for pay increases tied to productivity increases and to a rich array of benefits.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-ac92bb3d5c",
+    "title": "How employment is changing at Anthropic",
+    "t": 223,
+    "si": 223
+   },
+   "createdAt": "2026-12-19T02:03:25.422Z",
+   "updatedAt": "2026-12-19T02:03:25.422Z"
   }
  ]
 }
