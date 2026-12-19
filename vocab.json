@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T01:23:48.657Z",
+ "updatedAt": "2026-12-19T01:25:17.269Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -340,6 +340,23 @@
    },
    "createdAt": "2026-12-19T01:23:29.501Z",
    "updatedAt": "2026-12-19T01:23:29.501Z"
+  },
+  {
+   "id": "wmxtqj0codx7b",
+   "text": "triage",
+   "key": "triage",
+   "sentence": "One engineer set up an agent chief of staff to triage agent requests.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-ac92bb3d5c",
+    "title": "How employment is changing at Anthropic",
+    "t": 141,
+    "si": 141
+   },
+   "createdAt": "2026-12-19T01:25:03.240Z",
+   "updatedAt": "2026-12-19T01:25:03.240Z"
   }
  ]
 }
