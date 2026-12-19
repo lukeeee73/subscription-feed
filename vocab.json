@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T01:25:17.269Z",
+ "updatedAt": "2026-12-19T02:00:05.412Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -357,6 +357,23 @@
    },
    "createdAt": "2026-12-19T01:25:03.240Z",
    "updatedAt": "2026-12-19T01:25:03.240Z"
+  },
+  {
+   "id": "wmxtrs14b99f4",
+   "text": "upheavals",
+   "key": "upheavals",
+   "sentence": "What can we learn from Anthropic about how to manage AI upheavals in a way that serves the humans working around them?",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-ac92bb3d5c",
+    "title": "How employment is changing at Anthropic",
+    "t": 214,
+    "si": 214
+   },
+   "createdAt": "2026-12-19T02:00:03.755Z",
+   "updatedAt": "2026-12-19T02:00:03.755Z"
   }
  ]
 }
