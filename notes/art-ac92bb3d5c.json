@@ -4,7 +4,23 @@
  "title": "How employment is changing at Anthropic",
  "channel": "Anthropic",
  "published": "2026-10-16",
- "updatedAt": "2026-12-19T02:25:53.560Z",
+ "wikiBase": "2026-10-16-how-employment-is-changing-at-anthropic-art-ac92bb3d5c",
+ "wikiDoc": {
+  "repo": "luke-brain",
+  "path": "notes/2026-10-16-how-employment-is-changing-at-anthropic-art-ac92bb3d5c-note.md",
+  "sentAt": "2026-12-19T02:26:25.661Z",
+  "hash": "3510980211",
+  "images": {
+   "https://assets.claude.com/164be0e20d6b2acfe62e955314f8a3597f79ed15.png?w=2560&q=70&fm=webp&fit=max": "c36a303fed11f9ee648d07281410e3993ea968a08965811d6bd785829b1929d1.webp",
+   "https://assets.claude.com/042b829f8c8850b596dfb6feaa323d1e911b21bb.png?w=2560&q=70&fm=webp&fit=max": "d5646a5bc492665dd8d177b3ebb22dc46d244d713489ff7efd01e6b6a61bae09.webp",
+   "https://assets.claude.com/1865c3a561e790824826f29a27c771ce62c67eaf.png?w=2560&q=70&fm=webp&fit=max": "f89d409e5aa7756ee34014eb4367669e313a88570ebef28f16e30d6b9064a68f.webp",
+   "https://assets.claude.com/15abba062e588ec86e0f9466f16bccbc701444e3.png?w=2560&q=70&fm=webp&fit=max": "40b7811caa1639f30d6f1c4adb2d6d4fed6e455f7da0758b6b5427220ccf8bd5.webp",
+   "https://assets.claude.com/f68fdd1f18d36b4e45e17f0aaaa49541bade7dcd.png?w=2560&q=70&fm=webp&fit=max": "286950ae45985e1e55dc4c6595e76b515732059f55a7d5c87923e81f744ac253.webp",
+   "https://assets.claude.com/1eb1610d350eeae63bf6300c5a17b66a42667da6.png?w=2560&q=70&fm=webp&fit=max": "bab1c80d8c999d9c72d133a5634698390b5d5668e10e6b61376fd967d9091330.webp",
+   "https://assets.claude.com/94aede8c44a52ad7ecf8efdc9cb72156d72b7c6d.png?w=2560&q=70&fm=webp&fit=max": "f5fe5cf66fc9c4a41699cbac7792539f2b3739e01c97e8aa22d4534c10b68ff4.webp"
+  }
+ },
+ "updatedAt": "2026-12-19T02:26:25.665Z",
  "overall": "에이전트들의 작업을 모니터링 할 수 있고, 판단할 수 있는 경험을 많이 해야 하며, 그 과정을 투명하게 보여주는게 좋을 것 같다. ",
  "notes": [
   {
