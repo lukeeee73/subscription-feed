@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T10:59:57.674Z",
+ "updatedAt": "2026-12-19T00:25:33.307Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -289,6 +289,23 @@
    },
    "createdAt": "2026-12-17T10:59:56.232Z",
    "updatedAt": "2026-12-17T10:59:56.232Z"
+  },
+  {
+   "id": "wmxtoegmpcxix",
+   "text": "clerical",
+   "key": "clerical",
+   "sentence": "A combination of agent assistants, automated review and ticket service outsourcing has left Anthropic clerical-light even as it has grown rapidly.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-ac92bb3d5c",
+    "title": "How employment is changing at Anthropic",
+    "t": 58,
+    "si": 58
+   },
+   "createdAt": "2026-12-19T00:25:31.825Z",
+   "updatedAt": "2026-12-19T00:25:31.825Z"
   }
  ]
 }
