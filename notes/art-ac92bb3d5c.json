@@ -1,0 +1,486 @@
+{
+ "articleId": "art-ac92bb3d5c",
+ "url": "https://www.anthropic.com/research/employment-at-anthropic",
+ "title": "How employment is changing at Anthropic",
+ "channel": "Anthropic",
+ "published": "2026-10-16",
+ "updatedAt": "2026-12-19T02:25:53.560Z",
+ "overall": "에이전트들의 작업을 모니터링 할 수 있고, 판단할 수 있는 경험을 많이 해야 하며, 그 과정을 투명하게 보여주는게 좋을 것 같다. ",
+ "notes": [
+  {
+   "id": "mxtnlm6wbd5",
+   "text": "",
+   "anchor": {
+    "ia": 9,
+    "ib": 10,
+    "start": 9,
+    "end": 11,
+    "topic": "Key findings",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Even among non-technical employees, reading all the output of their Claude agents would take half their work week. In response, employees turn to “meta-work,” of building visibility tools and monitoring agent pipelines."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T00:03:06.008Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtnmmhjf9d",
+   "text": "",
+   "anchor": {
+    "ia": 11,
+    "ib": 11,
+    "start": 11,
+    "end": 12,
+    "topic": "Key findings",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Changes in work organization are reflected in shifting priorities among hiring managers, who increasingly emphasize autonomy and judgment, relative to technical domain expertise and implementation."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T00:03:53.047Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtnswf8eb6",
+   "text": "",
+   "anchor": {
+    "ia": 23,
+    "ib": 26,
+    "start": 23,
+    "end": 27,
+    "topic": "Introduction",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "A defining feature of working in an AI-heavy organization is constant pressure to streamline oneself out of this bottleneck position when possible. One engineer described work as facing “an army of Claudes, with every one asking for my attention.” Employees at Anthropic remain critical. But the nature of their contributions has changed."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T00:08:45.860Z",
+   "c": "y"
+  },
+  {
+   "id": "mxtngjj1i7n",
+   "text": "",
+   "anchor": {
+    "image": "https://assets.claude.com/164be0e20d6b2acfe62e955314f8a3597f79ed15.png?w=2560&q=70&fm=webp&fit=max",
+    "num": 1,
+    "occurrence": 0,
+    "start": 44.5,
+    "topic": "Labor demand at the frontier",
+    "topicId": "t4"
+   },
+   "createdAt": "2026-12-18T23:59:09.277Z"
+  },
+  {
+   "id": "mxtq4i82k22",
+   "text": "Ai룰 사용하는 사람들과 사용하지 않는 사람들간의 인식의 차이가 크게 존재한다.",
+   "anchor": {
+    "ia": 115,
+    "ib": 115,
+    "start": 115,
+    "end": 116,
+    "topic": "Bottlenecks and process: new and old tasks in an AI-intensive workplace",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "As of August, employees at Anthropic expected that AI will be able to do 75% of their work by 2030, compared to 28% for other Americans."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T01:13:46.562Z",
+   "c": "b",
+   "updatedAt": "2026-12-19T01:14:37.227Z"
+  },
+  {
+   "id": "mxtqpcg1ea7",
+   "text": "아직 왜 그런건지 모르겠다. 책임을 지는 인간들끼리 대화를 하는 것인가? 각자 에이전트를 부리는 사람들은 에이전트가 자신보다 더 뛰어난 측면을 인정한거 아닌가? 자신보다 더 뛰어난 존재들의 결과를 그보다 더 못한 사람들은 사람들끼리 모여 결정하는 것인가? 궁금하다",
+   "anchor": {
+    "ia": 149,
+    "ib": 153,
+    "start": 149,
+    "end": 154,
+    "topic": "Bottlenecks and process: new and old tasks in an AI-intensive workplace",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "One employee explained that, increasingly, chasing down bugs “uncovers these organizational or systemic or tech debt things that actually require some amount of human convening and decision-making and governance to solve.” In interview after interview, employees described face-to-face coordination as indispensable. Based on calendar data, the median employee spends 20% more time in meetings than a year ago. Part of this reflects the growth of the company, and a shift toward meeting-intensive non-technical roles. But even among employees in technical individual contributor roles, meeting time is up 16% over the past year."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T01:29:58.849Z",
+   "c": "b",
+   "updatedAt": "2026-12-19T01:33:09.772Z"
+  },
+  {
+   "id": "mxtquzk2zd0",
+   "text": "인간적인 부분이 많이 존재하는 sales같은 직업에서는 아직 인간의 역할이 더 존재할 것같다.",
+   "anchor": {
+    "ia": 157,
+    "ib": 159,
+    "start": 157,
+    "end": 160,
+    "topic": "Bottlenecks and process: new and old tasks in an AI-intensive workplace",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Engineers described becoming leaders and managers of agents; non-technical employees described doing more and more of the strategic parts of their job: “that 20% that was strategic becomes 90% of the job.” But for many non-technical roles, core implementation work is also interpersonal: a sales call, an interview, cross-functional alignment on a complex problem. All of this remains human."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T01:34:22.082Z",
+   "c": "b",
+   "updatedAt": "2026-12-19T01:35:05.307Z"
+  },
+  {
+   "id": "mxtr2i3nlfp",
+   "text": "이 관점에서 ai 안경 같은 ai 디바이스는 필요할 것 이라고 생각한다. 내가 현재 보고 듣고 느끼는 것을 ai에게 전달할 필요가 있기 때문이다. 이 관점에서 메나나 OpenAI의 웨어러블 디바이스는 앞으로 중요한 역할을 할 것이다.",
+   "anchor": {
+    "ia": 174,
+    "ib": 174,
+    "start": 174,
+    "end": 175,
+    "topic": "Bottlenecks and process: new and old tasks in an AI-intensive workplace",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "The need to feed AI context requires observability of human work and decisions."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T01:40:12.707Z",
+   "c": "b",
+   "updatedAt": "2026-12-19T01:41:38.484Z"
+  },
+  {
+   "id": "mxtr5zkmv1r",
+   "text": "",
+   "anchor": {
+    "ia": 179,
+    "ib": 179,
+    "start": 179,
+    "end": 180,
+    "topic": "Bottlenecks and process: new and old tasks in an AI-intensive workplace",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "The clearest change is increased emphasis on whether candidates have demonstrated creative use of AI tools."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T01:42:55.318Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtr6espov6",
+   "text": "",
+   "anchor": {
+    "ia": 180,
+    "ib": 182,
+    "start": 180,
+    "end": 183,
+    "topic": "Bottlenecks and process: new and old tasks in an AI-intensive workplace",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "In 2024, hiring managers noted candidates' track record on AI tooling in around 5% of assessments for technical roles, and 7% for non-technical roles. By 2026, these rates had tripled for technical roles and quadrupled for non-technical roles. Hiring managers increasingly focus on whether candidates effectively use AI."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T01:43:15.049Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtr9l7vpmb",
+   "text": "Domain specific expertise보다 autonomy와 judgement가 더 중요해지며, 비개발 직군에서도 판단력을 더 많이 본다는 것이다. 그러면 어떤 product를 개발하는데 있었던 선택의 과정, 창의성을 표현하는게 중요항 것이다. 그런데 아직 autonomy라는 말이 아직 추상적으로 느껴진다.",
+   "anchor": {
+    "ia": 184,
+    "ib": 188,
+    "start": 184,
+    "end": 189,
+    "topic": "Bottlenecks and process: new and old tasks in an AI-intensive workplace",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Among interviews for technical candidates, the single biggest increases were in comments on applicants’ autonomy and judgment. Discussion of domain expertise shrank as a share of overall assessment. As one manager explained, “I expect models to continue to be jagged, so for my team I want them to be fungible across domains.” Similarly, for non-technical candidates, customer and mission orientation increased, while discussion of execution skills fell. Increasingly, hiring managers assess applicants based on their judgment and commitment, rather than the domain-specific skills and execution automated by AI tools."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T01:45:43.339Z",
+   "c": "b",
+   "updatedAt": "2026-12-19T01:48:55.807Z"
+  },
+  {
+   "id": "mxtrqqz1qlt",
+   "text": "",
+   "anchor": {
+    "ia": 211,
+    "ib": 211,
+    "start": 211,
+    "end": 212,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Overall, Anthropic’s revenue growth relative to its employment growth has sped past even the rapid early productivity growth of a prior generation of technology companies."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T01:59:03.950Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtrt5lm58u",
+   "text": "",
+   "anchor": {
+    "ia": 214,
+    "ib": 214,
+    "start": 214,
+    "end": 215,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "What can we learn from Anthropic about how to manage AI upheavals in a way that serves the humans working around them?"
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:00:56.218Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtrtag178y",
+   "text": "",
+   "anchor": {
+    "ia": 218,
+    "ib": 218,
+    "start": 218,
+    "end": 219,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "First, widespread stock ownership gives employees a strong interest in the company’s success."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:01:02.497Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtrz0wswif",
+   "text": "",
+   "anchor": {
+    "ia": 222,
+    "ib": 222,
+    "start": 222,
+    "end": 223,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "If individual contributors are expected to “manage agents,” “make VP-level decisions” and be “their own business line,” as interviewees put it, then aligning their interests with the organization is crucial."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:05:30.076Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtrz7lz849",
+   "text": "",
+   "anchor": {
+    "ia": 223,
+    "ib": 223,
+    "start": 223,
+    "end": 224,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "The post-World War II union-management settlement forged in the 1950s rested on exactly this kind of bargain: labor unions like the United Auto Workers and the United Steel Workers allowed management prerogative over work reorganization (and even intensification) in return for pay increases tied to productivity increases and to a rich array of benefits."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:05:38.759Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtrzj6zxgl",
+   "text": "",
+   "anchor": {
+    "ia": 227,
+    "ib": 227,
+    "start": 227,
+    "end": 228,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Second, Anthropic is standing up an ongoing early warning system to monitor jobs facing AI-driven transformation."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:05:53.771Z",
+   "c": "b"
+  },
+  {
+   "id": "mxts1g766jf",
+   "text": "",
+   "anchor": {
+    "ia": 231,
+    "ib": 231,
+    "start": 231,
+    "end": 232,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "As companies across the economy reorient to an accelerated pace of work reorganization, effective systems for guiding internal employee reallocation will become increasingly valuable."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:07:23.202Z",
+   "c": "b"
+  },
+  {
+   "id": "mxts1sa38x1",
+   "text": "",
+   "anchor": {
+    "ia": 232,
+    "ib": 232,
+    "start": 232,
+    "end": 233,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Turning to the external labor market to meet every new task demanded by AI advances will be a stronger bottleneck the faster AI advances."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:07:38.859Z",
+   "c": "b"
+  },
+  {
+   "id": "mxts4p3suu9",
+   "text": "",
+   "anchor": {
+    "ia": 236,
+    "ib": 238,
+    "start": 236,
+    "end": 239,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "A well-functioning labor market should shift workers into their most productive positions, whether that is at their current employer or another one. Commitments to reallocate incumbent workers could make employers hesitant to take a risk on hiring new employees. In normal economic conditions, particularly intensely competitive ones, such commitments could be costly."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:09:54.712Z",
+   "c": "b"
+  },
+  {
+   "id": "mxts5gzf9hi",
+   "text": "",
+   "anchor": {
+    "ia": 239,
+    "ib": 239,
+    "start": 239,
+    "end": 240,
+    "topic": "What employers can do",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "But prioritizing reallocation forces AI-adopting companies to consider ways that AI can create new tasks for new products and new markets, rather than funneling AI applications into replacing human workers to save on labor costs."
+     }
+    ],
+    "tv": "2026-12-17T13:46:20+00:00"
+   },
+   "createdAt": "2026-12-19T02:10:30.843Z",
+   "c": "b"
+  },
+  {
+   "id": "mxtr6r7vp28",
+   "kind": "link",
+   "refs": [
+    "mxtr5zkmv1r",
+    "mxtr6espov6"
+   ],
+   "text": "AI를 어떻게 창의적이게 사용하는가가 새로운 포폴이 될 것으로 예상된다.",
+   "createdAt": "2026-12-19T01:43:31.148Z",
+   "updatedAt": "2026-12-19T01:43:58.558Z"
+  },
+  {
+   "id": "mxtsf8ci0k2",
+   "kind": "link",
+   "refs": [
+    "mxtrtag178y",
+    "mxtrz7lz849",
+    "mxtrz0wswif"
+   ],
+   "text": "노동자와 회사의 이해를 일치시키기 위해 노동자에게 지분을 더 많이 준다는 것도 좋은 주장이다. 그러나 플랫폼이 갖고 있는 해자와 데이터로 인해, 플랫폼을 나서면 일할 수 없는 노동자들에게도 회사의 이해를 일치시켜야 할 회사의 동기가 있을지는 모르겠다.",
+   "createdAt": "2026-12-19T02:18:06.210Z",
+   "updatedAt": "2026-12-19T02:19:40.199Z"
+  },
+  {
+   "id": "mxtshfsza4o",
+   "kind": "link",
+   "refs": [
+    "mxtrzj6zxgl",
+    "mxts1g766jf",
+    "mxts1sa38x1",
+    "mxts4p3suu9",
+    "mxts5gzf9hi"
+   ],
+   "text": "일자리를 미리 재편하는 것이 장기적으로 직업의 안정성을 높이는 일이라는 주장에 동의한다. 그렇게 하기 위해서는 직무가 어떻게 바뀌고 있으며, 새로운 시장은 무엇인지를 빠르게 알 필요가 있을 것 같다.",
+   "createdAt": "2026-12-19T02:19:49.187Z",
+   "updatedAt": "2026-12-19T02:21:23.154Z"
+  }
+ ]
+}
