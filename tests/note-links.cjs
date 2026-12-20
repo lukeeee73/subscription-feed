@@ -13,7 +13,7 @@ before(async () => {
 });
 after(async () => { await browser?.close(); });
 
-async function reader(t, { article = false, owner = true } = {}) {
+async function reader(t, { article = false, owner = true, setup } = {}) {
   const id = article ? "art-sample1" : "samplevideo";
   const page = await browser.newPage({
     viewport: article ? { width: 375, height: 812 } : { width: 1280, height: 800 },
@@ -30,11 +30,13 @@ async function reader(t, { article = false, owner = true } = {}) {
   const mark = (i, text = "") => ({
     id: "m" + i, text, c: "y", anchor: { ia: i, ib: i, tv: "", start: i, end: i + 1, topic: "밤하늘" }
   });
+  let sha = "base";
   const file = { notes: [
     mark(1), mark(3), mark(5), mark(8, "개인 메모"), mark(19), mark(21),
     { kind: "link", id: "a", refs: ["m1", "m3"], text: "나의 관찰 기록", skip: true },
     { kind: "link", id: "b", refs: ["m1", "m5"], text: "별의 거리" }
   ] };
+  setup?.(doc, file);
   await page.addInitScript(owner => {
     if (location.host !== "localhost") return;
     if (owner) localStorage.setItem("feed.ghToken", JSON.stringify("mock"));
@@ -50,9 +52,10 @@ async function reader(t, { article = false, owner = true } = {}) {
     if (path.endsWith("/notes/" + id + ".json")) {
       if (req.method() === "PUT") {
         file.notes = JSON.parse(Buffer.from(req.postDataJSON().content, "base64")).notes;
-        return json({ content: { sha: "next" } });
+        sha = "next";
+        return json({ content: { sha } });
       }
-      return json(owner ? { sha: "base", content: Buffer.from(JSON.stringify(file)).toString("base64") } : file);
+      return json(owner ? { sha, content: Buffer.from(JSON.stringify(file)).toString("base64") } : file);
     }
     if (path.endsWith("/" + id + ".json")) return json(doc);
     if (path.endsWith("/vocab.json")) return json({ content: "" });
@@ -144,6 +147,94 @@ test("보기만 할 때는 연결을 바꿀 수 없다", async t => {
   assert.ok(await page.locator("#selmenu").isHidden());
   assert.ok(await page.locator("#find-notes").isHidden());
   assert.equal(await draft(), null);
+});
+
+test("공통 단어가 없으면 같은 주제의 노트 한 개만 제안한다", async t => {
+  const { page, select, click, draft } = await reader(t, {
+    setup(doc, file) {
+      doc.topics.push({ id: "ground", title: "지구", start: 48, paragraphs: [{ speaker: "A", start: 48, text: "비가 내린다." }] });
+      file.notes.find(n => n.id === "m8").anchor.topic = "지구";
+    }
+  });
+  await select(48);
+  await click("기존 노트에 추가");
+  assert.equal(await page.locator(".reason").count(), 1);
+  assert.match(await page.locator(".pick-result").first().textContent(), /같은 주제.*지구.*개인 메모/);
+  assert.equal(await draft(), null);
+});
+
+test("사진 설명에서 단어를 찾고, 선택한 노트에만 사진을 추가한다", async t => {
+  const { page, choose, draft } = await reader(t, {
+    article: true,
+    setup(doc) {
+      doc.topics[0].paragraphs.push({ kind: "img", src: "https://example.invalid/test.jpg", alt: "망원경의 단면" });
+    }
+  });
+  await page.locator("#photo-1 [aria-pressed]").click();
+  await page.locator("#linkbar").getByText("기존 노트에 추가").click();
+  assert.match(await choose("나의 관찰").textContent(), /추천.*망원경/);
+  assert.equal(await draft(), null);
+  await choose("나의 관찰").click();
+  const notes = await draft();
+  const photo = notes.find(n => n.anchor?.image);
+  assert.deepEqual(notes.find(n => n.id === "a").refs, ["m1", "m3", photo.id]);
+  assert.deepEqual(notes.find(n => n.id === "b").refs, ["m1", "m5"]);
+});
+
+test("추천은 최근 순서보다 공통 단어를 우선하고, 검색과 취소는 원본을 건드리지 않는다", async t => {
+  const { page, select, click, choose, draft } = await reader(t, {
+    article: true,
+    setup(doc, file) {
+      file.notes.find(n => n.id === "b").createdAt = "2026-01-01";
+      file.notes.find(n => n.id === "a").createdAt = "2026-11-01";
+      doc.topics[0].paragraphs[26].text = "천체까지의 거리를 어떻게 측정할 수 있을까요?";
+      doc.topics[0].paragraphs[27].text = "망원경으로 빛을 모읍니다.";
+    }
+  });
+  const first = page.locator(".pick-result:visible").first();
+  await select(26);
+  await click("기존 노트에 추가");
+  assert.match(await first.textContent(), /추천.*거리.*별의 거리/);
+  assert.equal(await page.locator(".pick-result").count(), 3);
+  await page.locator("#pick-query").fill("망원경");
+  assert.match(await first.textContent(), /나의 관찰 기록/);
+  assert.equal(await choose("별의 거리").count(), 0);
+  await page.locator("#pick-close").click();
+  await select(27);
+  await click("기존 노트에 추가");
+  assert.match(await first.textContent(), /추천.*망원경.*나의 관찰 기록/);
+  await page.locator("#pick-close").click();
+  assert.equal(await draft(), null);
+  await page.locator("#notes-open").click();
+  await click("노트 찾기");
+  assert.equal(await page.locator(".reason").count(), 0);
+  assert.match(await first.textContent(), /나의 관찰 기록/);
+});
+
+test("영어 대소문자와 복수형, 추천 상한, 이미 연결한 대목과 무관한 문장 처리", async t => {
+  const { page, select, click, choose, sentence, draft } = await reader(t, {
+    setup(doc, file) {
+      const p = doc.topics[0].paragraphs;
+      p[19].text = "How do AGENTS coordinate?";
+      p[23].text = "It is really just about this.";
+      for (const i of [8, 21, 1, 3]) file.notes.find(n => n.id === "m" + i).text = "Agent design " + i;
+      file.notes.push({ kind: "link", id: "c", refs: ["m19", "m5"], text: "Agent memo" });
+      file.notes.push({ kind: "link", id: "d", refs: ["m5", "m21"], text: "새로운 연구" });
+      file.notes.push({ id: "m9", anchor: { ia: 9, ib: 9, tv: "", start: 9, end: 10 }, text: "It is about this" });
+    }
+  });
+  await select(23);
+  await click("기존 노트에 추가");
+  assert.equal(await page.locator(".reason").count(), 0);
+  await page.locator("#pick-close").click();
+  await sentence(19).click();
+  await click("기존 노트에 추가");
+  assert.equal(await page.locator(".reason").count(), 3);
+  assert.match(await page.locator(".reason").first().textContent(), /agent/);
+  assert.equal(await choose("Agent memo").locator(".reason").count(), 0);
+  assert.ok(await choose("Agent memo").isDisabled());
+  await page.locator(".pick-result:has(.reason)").first().click();
+  assert.ok((await draft()).some(n => n.id !== "c" && n.refs?.includes("m19")));
 });
 
 test("저장 요청 도중에 추가한 대목은 임시 보관본에 남는다", async t => {
