@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T02:03:26.770Z",
+ "updatedAt": "2026-12-20T13:37:59.316Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -391,6 +391,23 @@
    },
    "createdAt": "2026-12-19T02:03:25.422Z",
    "updatedAt": "2026-12-19T02:03:25.422Z"
+  },
+  {
+   "id": "wmxvw5e5e6l2u",
+   "text": "vouching",
+   "key": "vouching",
+   "sentence": "Since existing identity systems were built for one organization vouching for its own people, they break down when authority passes from one company to another, and then on to software acting on its own.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 63,
+    "si": 63
+   },
+   "createdAt": "2026-12-20T13:37:57.986Z",
+   "updatedAt": "2026-12-20T13:37:57.986Z"
   }
  ]
 }
