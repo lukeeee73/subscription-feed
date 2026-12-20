@@ -100,7 +100,7 @@ with sync_playwright() as pw:
     page.wait_for_selector(".memo.link")
     assert page.input_value("#photo-1 + .memo textarea") == "첫 번째 그래프"
     page.click("#photo-4 [aria-pressed]")
-    page.click("#linkbar button:not(.go)")
+    page.locator("#linkbar").get_by_text("취소", exact=True).click()
     assert not page.locator(".fig.pick").count()
     page.click("#notes-open")
     page.click("#wiki")

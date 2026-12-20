@@ -137,6 +137,7 @@ main { display: grid; gap: 36px; min-width: 0; padding: 24px max(16px, env(safe-
 body.memos-off .memo:not(.force) { display: none; }
 .readline { margin: 10px 0 10px 100px; display: flex; gap: 0 12px; flex-wrap: wrap; align-items: center; font-size: 13px; font-weight: 700; border-top: 2px solid var(--k); padding-top: 4px; }
 .selmenu { position: absolute; z-index: 30; display: flex; background: var(--k); color: var(--w); border: 2px solid var(--k); }
+.selmenu:not(.dock) { width: max-content; max-width: calc(100vw - 16px); flex-wrap: wrap; }
 .selmenu button { background: transparent; border: 0; min-height: 40px; padding: 0 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
 .selmenu button:hover { background: var(--w); color: var(--k); }
 /* 하이라이트 색 고르기: 메뉴 안의 세 칸. 지금 색은 흰 테두리 */
@@ -178,6 +179,36 @@ body.menu-docked .notes-tab { visibility: hidden; }
 .linkbar button.go { background: var(--w); color: var(--k); }
 .linkbar button:disabled { opacity: .45; cursor: default; }
 body.linking .s.anch { cursor: copy; }
+body.linking .notes-tab { visibility: hidden; }
+/* 노트 찾기와 대목 추가에 같은 목록을 쓴다. 검색창을 고정하고 결과만 스크롤한다. */
+html:has(#note-picker[open]) { overflow: hidden; }
+#note-picker { width: min(540px, 100% - 24px); max-height: min(80dvh, 680px); padding: 0; border: 2px solid var(--k);
+  background: var(--w); color: var(--k); box-shadow: 5px 5px 0 var(--k); }
+#note-picker[open] { display: flex; flex-direction: column; }
+#note-picker::backdrop { background: #0007; }
+.pick-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 16px 20px; }
+.pick-head h2 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+.pick-head p { grid-column: 1/-1; margin: 0; font-size: 14px; padding-left: 10px; border-left: 3px solid var(--k);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.pick-head button:focus-visible { outline: none; background: var(--k); color: var(--w); }
+.pick-head input { grid-column: 1/-1; width: 100%; font: inherit; font-size: 16px; padding: 7px 10px; border: 1px solid var(--g); border-radius: 0; background: var(--w); color: var(--k); }
+.pick-head input:focus { outline: 1px solid var(--k); outline-offset: 0; border-color: var(--k); }
+.pick-results { overflow-y: auto; overscroll-behavior: contain; border-top: 2px solid var(--k); }
+.pick-results p { margin: 0; padding: 12px 20px; font-size: 13px; color: var(--g); }
+.pick-result { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; width: 100%; padding: 14px 20px;
+  border: 0; border-bottom: 1px solid var(--g2); background: none; text-align: left; cursor: pointer; line-height: 1.5; }
+.pick-result:last-child { border: 0; }
+.pick-result .where { font-size: 12px; color: var(--g); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick-result .preview { grid-column: 1; font-size: 15px; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pick-result b { grid-column: 2; grid-row: 1/3; align-self: center; font-size: 13px; }
+.pick-result:is(:hover,:focus-visible):enabled { background: var(--k); color: var(--w); outline-offset: -3px; }
+.pick-result:is(:hover,:focus-visible):enabled .where { color: inherit; }
+.pick-result:disabled { color: var(--g); cursor: default; }
+@media (max-width: 640px) {
+  .linkbar { padding: 6px 8px; gap: 6px; justify-content: center; font-size: 12px; }
+  .linkbar button { padding: 0 7px; }
+  .pick-head, .pick-result { padding: 12px 14px; }
+}
 
 /* 생각 칸: 넓은 화면은 레일에서 영상 아래 남은 높이를 다 쓴다. 좁은 화면은 아래에서 올라온다. */
 .notes { position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; height: 60vh; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; overscroll-behavior: contain;
@@ -254,7 +285,7 @@ body.focusing { --fb: 48px; padding-top: 48px; }
 .tpop input[type=number] { width: 60px; }
 .tpop input.goal { width: 100%; }
 .tpop .big { font: 700 22px var(--num); }
-.toast { position: fixed; z-index: 40; left: 50%; top: calc(16px + var(--fb, 0px)); transform: translateX(-50%); max-width: calc(100vw - 32px); background: var(--k); color: var(--w);
+.toast { position: fixed; z-index: 40; left: 50%; top: calc(16px + var(--fb, 0px)); transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); background: var(--k); color: var(--w);
   border: 2px solid var(--w); box-shadow: 0 0 0 2px var(--k); padding: 10px 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; font-size: 14px; }
 .toast button { font-size: 13px; font-weight: 700; min-height: 32px; border: 2px solid var(--w); background: transparent; color: var(--w); padding: 0 10px; cursor: pointer; }
 
@@ -327,7 +358,7 @@ body.linking .photo-tools .write { display:none; }
   color-scheme: dark;
 }
 [data-theme="dark"] body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-[data-theme="dark"] .textcol, [data-theme="dark"] .tpop { --k: var(--ink); --w: var(--paper); --g: var(--g-paper); }
+[data-theme="dark"] .textcol, [data-theme="dark"] .tpop, [data-theme="dark"] #note-picker { --k: var(--ink); --w: var(--paper); --g: var(--g-paper); }
 [data-theme="dark"] .side { box-shadow: inset -1px 0 0 #2a2a2a; }
 [data-theme="dark"] .readbar { --k: var(--ink); --w: var(--paper); }
 [data-theme="dark"] .card .lref .q { color: var(--w); }
@@ -364,6 +395,7 @@ body.linking .photo-tools .write { display:none; }
       </div>
       <div class="notes" id="notes" hidden aria-label="생각">
         <div class="nhead"><label for="overall">생각</label><span class="nmeta" id="notes-meta"></span><span class="grow"></span>
+          <button class="linkbtn" type="button" id="find-notes" hidden>노트 찾기</button>
           <button class="linkbtn" type="button" id="notes-hide">닫기</button></div>
         <div class="obox" id="obox"><textarea id="overall"></textarea></div>
         <div class="ntools" id="ntools" hidden>
@@ -410,6 +442,15 @@ body.linking .photo-tools .write { display:none; }
 <div class="selmenu" id="selmenu" hidden role="menu"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="linkbar" id="linkbar" hidden role="status"></div>
+<dialog id="note-picker" aria-labelledby="pick-title">
+  <div class="pick-head">
+    <h2 id="pick-title"></h2>
+    <button class="btn ghost small" id="pick-close" type="button">닫기</button>
+    <p id="pick-source" hidden></p>
+    <input id="pick-query" type="search" autocomplete="off" aria-label="노트 검색" placeholder="노트 내용, 인용문, 주제 검색">
+  </div>
+  <div class="pick-results" id="pick-results"></div>
+</dialog>
 <div class="readbar" id="readbar" hidden aria-hidden="true"><div class="rb-fill" id="rb-fill"></div></div>
 
 <script src="focus.js"></script>
@@ -669,13 +710,16 @@ body.linking .photo-tools .write { display:none; }
       });
     } catch (e) {}
   }
-  function toast(msg, actions) {
+  let toastTimer;
+  function toast(msg, actions, duration) {
+    clearTimeout(toastTimer);
     const t = $("toast"); t.replaceChildren(el("span", {}, msg));
     (actions || []).forEach(([label, fn]) => {
       const b = typeof fn === "string" ? el("a", { href: fn }, label) : el("button", { type: "button" }, label);
       b.addEventListener("click", () => { t.hidden = true; typeof fn === "function" && fn(); }); t.append(b);
     });
     t.hidden = false;
+    if (duration) toastTimer = setTimeout(() => { t.hidden = true; }, duration);
   }
   const statsText = () => { const s = F.today(); return "오늘 집중 " + Math.round(s.ms / 60000) + "분" + (s.n ? " · " + s.n + "번" : "") + (s.streak > 1 ? " · " + s.streak + "일 연속" : ""); };
   const pageInfo = () => ({ kind: ART ? "article" : "video", id, title: V().title, href: location.pathname + location.search });
@@ -857,7 +901,7 @@ body.linking .photo-tools .write { display:none; }
   addEventListener("keydown", e => { if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(e.key) && !/TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) lastUser = Date.now(); });
   $("follow").checked = store.get("watch.follow", true);
   $("follow").addEventListener("change", () => { store.set("watch.follow", $("follow").checked); if ($("follow").checked) { lastUser = 0; if (nowIdx >= 0) scrollToEl(sents[nowIdx].el, true); } });
-  function stickOffset() { return fbPx() + (wide() ? 0 : $("side").offsetHeight); }
+  function stickOffset() { return fbPx() + (wide() || ART ? 0 : $("side").offsetHeight); }
   function scrollToEl(node, middle) {
     const avail = innerHeight - stickOffset();
     const y = node.getBoundingClientRect().top + scrollY - stickOffset() - (middle ? avail * 0.3 : 12);
@@ -884,7 +928,7 @@ body.linking .photo-tools .write { display:none; }
     const r = cur.el.getBoundingClientRect();
     const bottom = !wide() && !$("notes").hidden ? $("notes").getBoundingClientRect().top : innerHeight;
     const out = r.top < stickOffset() + 8 || r.bottom > bottom - 24;
-    if ($("follow").checked && playing && !typing && Date.now() - lastUser > 5000 && (out || !prev || prev.row !== cur.row)) scrollToEl(cur.el, true);
+    if ($("follow").checked && playing && !typing && !linking && !$("note-picker").open && Date.now() - lastUser > 5000 && (out || !prev || prev.row !== cur.row)) scrollToEl(cur.el, true);
   }
 
   // 문장 나누기와 시간 붙이기. 문장마다 start가 있으면 그것을 기준점으로 쓰고,
@@ -1390,8 +1434,10 @@ body.linking .photo-tools .write { display:none; }
   let linking = null;   // 연결 고르는 중: { ids: Set, editId: 고치는 연결 노트 id | null }
   const colorCls = n => n && n.c && n.c !== "g" ? "c-" + n.c : "";
   const isLink = n => n.kind === "link";
+  const isNoteTarget = n => isLink(n) || (n.kind !== "flow" && n.anchor && (n.text || "").trim());
+  const noteTargets = (exclude = []) => notes.filter(n => isNoteTarget(n) && !exclude.includes(n));
   const linksOf = n => notes.filter(L => isLink(L) && (L.refs || []).includes(n.id));
-  const linkRefs = L => (L.refs || []).map(noteById).filter(x => x && x.anchor).sort((a, b) => a.anchor.start - b.anchor.start);
+  const linkRefs = L => (L.refs || []).map(noteById).filter(x => x && !isLink(x) && x.anchor).sort((a, b) => a.anchor.start - b.anchor.start);
   function anchorRow(a) {
     if (a?.image) return photoOf(a)?.row;
     const r = anchorRange(a);
@@ -1531,11 +1577,13 @@ body.linking .photo-tools .write { display:none; }
     ta.addEventListener("focus", () => { setActive(L.id); lightLink(L, true); });
     ta.addEventListener("blur", () => lightLink(L, false));
     const foot = el("div", { class: "mfoot" });
+    const refs = el("button", { class: "linkbtn", type: "button" }, "이은 대목 " + linkRefs(L).length + "개");
+    refs.addEventListener("click", () => browsePassages(L));
     const edit = el("button", { class: "linkbtn", type: "button" }, "잇는 대목 고치기");
     edit.addEventListener("click", () => startLink((L.refs || []).filter(noteById), L.id));
     const del = el("button", { class: "linkbtn", type: "button" }, "연결 지우기");
     del.addEventListener("click", () => removeItems([L]));
-    foot.append(edit, skipToggle(L), el("span", { class: "grow" }), del);
+    foot.append(refs, edit, skipToggle(L), el("span", { class: "grow" }), del);
     box.append(ta, foot);
     return box;
   }
@@ -1574,12 +1622,12 @@ body.linking .photo-tools .write { display:none; }
     const c = $("card-" + n.id);
     if (c) { c.scrollIntoView({ block: "nearest" }); const tas = c.querySelectorAll("textarea"); if (focus) (tas[tas.length - 1] || c).focus({ preventScroll: true }); }
   }
-  function jumpToAnchor(n) {
+  function jumpToAnchor(n, play = true) {
     if (!n.anchor) return;
     if (n.anchor.image) { photoOf(n.anchor)?.row.scrollIntoView({ block: "center" }); return; }
     const r = anchorRange(n.anchor);
-    seek(n.anchor.start);
-    if (!r) return;
+    if (play && !ART) seek(n.anchor.start);
+    if (!r) { if (!play) openMemo(n, false); return; }
     lastUser = Date.now();
     scrollToEl(sents[r[0]].el, true);
     for (let i = r[0]; i <= r[1]; i++) { const e = sents[i].el; e.classList.add("flash"); setTimeout(() => e.classList.remove("flash"), 1600); }
@@ -1656,10 +1704,14 @@ body.linking .photo-tools .write { display:none; }
   }
   const counts = () => { const l = notes.filter(isLink).length, m = notes.filter(n => !isLink(n) && (n.text || "").trim()).length; return { m, l, h: notes.length - m - l }; };
   const countText = () => { const c = counts(); return [c.h ? "하이라이트 " + c.h : "", c.m ? "메모 " + c.m : "", c.l ? "연결 " + c.l : ""].filter(Boolean).join(" · "); };
+  function updateNoteMeta() {
+    $("notes-meta").textContent = countText();
+    $("find-notes").hidden = !owner || !T || !notes.some(isNoteTarget);
+  }
   function renderList() {
     // 대본 안에 자리가 있는 표시는 대본에서 바로 보인다. 여기에는 자리가 없는 메모(대본 없이 본 영상, 시점 없는 메모, 흐름 메모)만 둔다.
     $("nlist").replaceChildren(...notes.filter(n => !placed(n)).map(card));
-    $("notes-meta").textContent = countText();
+    updateNoteMeta();
     $("notes-open").textContent = "생각" + (notes.length ? " " + notes.length : "");
     const ri = $("readinfo");
     ri.hidden = readUntil == null;
@@ -1672,6 +1724,14 @@ body.linking .photo-tools .write { display:none; }
     if (readUntil != null) {
       const later = notes.filter(n => !inRead(n)).length;
       ri.replaceChildren(el("span", {}, at(readUntil) + "까지 읽음" + (later ? " · 뒤의 표시 " + later + "개는 위키에서 빠짐" : "")));
+      if (!$("resume").hidden && !$("continue").hidden) {
+        const resume = el("button", { class: "linkbtn", type: "button" }, "이어서 읽기");
+        resume.addEventListener("click", () => {
+          if (!wide()) notesVisible(false);
+          resumeReading(false);
+        });
+        ri.append(resume);
+      }
       if (owner) { const x = el("button", { class: "linkbtn", type: "button" }, "지우기"); x.addEventListener("click", () => setRead(null)); ri.append(x); }
     }
   }
@@ -1689,13 +1749,20 @@ body.linking .photo-tools .write { display:none; }
     if ($("notes").hidden) notesVisible(paneWanted() && (wide() || (!T && store.get("watch.notesOpenNoT", true))));
   }
   $("overall").addEventListener("input", () => { if (!owner) return; overall = $("overall").value; touch(null); });
-  function addItem(anchor, text, open, color) {
+  function makeItem(anchor, text, color) {
     const n = { id: newId(), text: text || "", anchor, createdAt: new Date().toISOString() };
     if (color && color !== "g") n.c = color;
-    notes.push(n); activeId = n.id;
+    return n;
+  }
+  function advanceTo(anchor) {
     if (advancing && readUntil != null && anchor && sents[anchor.ib]) {
       readUntil = Math.max(readUntil, sentEnd(anchor.ib));
     }
+  }
+  function addItem(anchor, text, open, color) {
+    const n = makeItem(anchor, text, color);
+    notes.push(n); activeId = n.id;
+    advanceTo(anchor);
     if (open) openIds.add(n.id);
     markDirty(); renderNotes();
     if (open) openMemo(n, true);
@@ -1716,7 +1783,7 @@ body.linking .photo-tools .write { display:none; }
   $("read-now").addEventListener("click", () => setRead(sents.length && nowIdx >= 0 ? sentEnd(nowIdx) : nowTime()));
   // N 키: 지금 시점(대본이 있으면 지금 문장)에 메모
   document.addEventListener("keydown", e => {
-    if (!owner || ART || e.key.toLowerCase() !== "n" || e.metaKey || e.ctrlKey || e.altKey || /TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
+    if (!owner || ART || $("note-picker").open || e.key.toLowerCase() !== "n" || e.metaKey || e.ctrlKey || e.altKey || /TEXTAREA|INPUT|SELECT/.test(e.target.tagName)) return;
     e.preventDefault(); addItem(nowAnchor(), "", true);
   });
 
@@ -1746,7 +1813,8 @@ body.linking .photo-tools .write { display:none; }
     m.classList.toggle("dock", DOCK.matches);
     if (DOCK.matches) { m.style.top = m.style.left = ""; m.scrollLeft = 0; document.body.classList.add("menu-docked"); return; }
     const w = m.offsetWidth;
-    m.style.top = Math.round(bottom + scrollY + 8) + "px";
+    const y = bottom + 8 + m.offsetHeight > innerHeight ? bottom - m.offsetHeight - 36 : bottom + 8;
+    m.style.top = Math.round(Math.max(stickOffset() + 4, y) + scrollY) + "px";
     m.style.left = Math.round(Math.min(Math.max(8, left + scrollX), scrollX + document.documentElement.clientWidth - w - 8)) + "px";
   }
   function menuItem(m, label, fn) {
@@ -1767,20 +1835,137 @@ body.linking .photo-tools .write { display:none; }
     m.append(w);
   }
   function setColor(n, c) { if (c === "g") delete n.c; else n.c = c; touch(n); paintInline(); }
+  function sameHighlight(s) {
+    return notes.find(n => { if (isLink(n) || n.kind === "flow") return false; const r = anchorRange(n.anchor); return r && r[0] === s.a && r[1] === s.b; });
+  }
   // 고른 문장에 하이라이트. 똑같은 범위가 이미 칠해져 있으면 색만 바꾼다
   function highlight(s, c) {
-    const same = notes.find(n => { if (isLink(n) || n.kind === "flow") return false; const r = anchorRange(n.anchor); return r && r[0] === s.a && r[1] === s.b; });
+    const same = sameHighlight(s);
     if (same) { setColor(same, c); return same; }
     return addItem(makeAnchor(s.a, s.b), "", false, c);
+  }
+  // 노트 찾기 · 기존 노트에 추가 · 한 노트에 이은 대목 보기
+  const passageText = n => n.anchor.image ? photoOf(n.anchor)?.p.alt || "" : quoteText(n);
+  const picker = $("note-picker"), query = $("pick-query"), results = $("pick-results");
+  $("pick-close").addEventListener("click", () => picker.close());
+  picker.addEventListener("click", e => { if (e.target === picker) picker.close(); });
+  picker.addEventListener("close", () => {
+    lastUser = Date.now();
+    $("pick-source").textContent = "";
+    query.value = ""; query.oninput = null; results.replaceChildren();
+  });
+  function showPicker(title, rows, picks = []) {
+    hideMenu();
+    $("pick-title").textContent = title;
+    const source = $("pick-source");
+    source.hidden = !picks.length;
+    const excerpt = picks.length === 1 && clip(passageText(picks[0]), 100);
+    source.textContent = picks.length === 1 ? photoLabel(picks[0].anchor) + (excerpt ? "  “" + excerpt + "”" : "")
+      : picks.length ? "선택한 대목 " + picks.length + "개 · " + picks.map(x => photoLabel(x.anchor)).join(", ") : "";
+    const buttons = rows.map(row => {
+      const b = el("button", { type: "button", class: "pick-result" });
+      b.append(el("span", { class: "where" }, row.where), el("span", { class: "preview" }, clip(row.preview, 180)), el("b", {}, row.action));
+      b.disabled = !!row.disabled;
+      b.addEventListener("click", () => { picker.close(); row.choose(); });
+      return { b, search: [row.where, row.preview, row.keywords].join(" ").replace(/\s+/g, " ").toLowerCase() };
+    });
+    const empty = el("p", { role: "status" }, "검색 결과가 없어요. 다른 단어로 찾아보세요.");
+    results.replaceChildren(...buttons.map(x => x.b), empty);
+    query.oninput = () => {
+      const words = query.value.trim().toLowerCase().split(/\s+/);
+      buttons.forEach(x => { x.b.hidden = !words.every(w => x.search.includes(w)); });
+      empty.hidden = buttons.some(x => !x.b.hidden);
+      results.scrollTop = 0;
+    };
+    query.oninput();
+    picker.showModal();
+    if (!DOCK.matches) query.focus({ preventScroll: true });
+  }
+  function visitNote(n) {
+    if (!owner || !notes.includes(n)) return;
+    if (!wide() && placed(n)) notesVisible(false);
+    lastUser = Date.now();
+    openMemo(n, true);
+    const box = $("memo-" + n.id);
+    if (!box) return;
+    const ta = box.querySelector("textarea");
+    if (ta) ta.setSelectionRange(ta.value.length, ta.value.length);
+    if (box.getBoundingClientRect().top < stickOffset() + 8) scrollToEl(box, false);
+  }
+  function browsePassages(L) {
+    showPicker("이은 대목", linkRefs(L).map(n => ({
+      where: [photoLabel(n.anchor), n.anchor.topic].filter(Boolean).join(" · "),
+      preview: passageText(n) || n.fact || n.text || photoLabel(n.anchor), keywords: n.text, action: "보기",
+      choose() {
+        // 대본만 둘러볼 때는 재생 위치를 바꾸지 않는다.
+        jumpToAnchor(n, false);
+        toast(photoLabel(n.anchor), [["노트로 돌아가기", () => visitNote(L)], ["닫기"]]);
+      }
+    })));
+  }
+  // 대목 메모는 원래 자리에 남기고 별도 연결을 만든다. 연결 노트에는 대목 ID만 더한다.
+  const addLabel = () => notes.some(isLink) ? "기존 노트에 추가" : "이전 메모와 연결";
+  function chooseNote(candidates, picks = []) {
+    const adding = picks.length > 0;
+    const recent = n => n.updatedAt || n.createdAt || "";
+    candidates.sort((a, b) => Number(isLink(b)) - Number(isLink(a)) || recent(b).localeCompare(recent(a)));
+    const rows = candidates.map(n => {
+      const refs = isLink(n) ? linkRefs(n) : [n];
+      const times = refs.map(x => photoLabel(x.anchor));
+      const quotes = refs.map(passageText);
+      const extra = picks.filter(x => !refs.includes(x));
+      const where = [isLink(n) ? "연결 노트 · 대목 " + refs.length + "개" : "대목 메모", times.join(" ↔ ")];
+      if (n.skip) where.unshift("위키 제외");
+      return {
+        where: where.join(" · "), preview: (n.text || "").trim() || quotes.filter(Boolean).join(" … ") || "내용 없는 연결 노트",
+        keywords: refs.map((x, i) => [x.anchor.topic, x.text, x.fact, quotes[i]].join(" ")).join(" "),
+        action: !adding ? "열기" : !extra.length ? "이미 연결됨" : isLink(n) ? "추가" : "새 연결",
+        disabled: adding && !extra.length,
+        choose: () => adding ? addToNote(n, extra) : visitNote(n)
+      };
+    });
+    showPicker(adding ? addLabel() : "노트 찾기", rows, picks);
+  }
+  $("find-notes").addEventListener("click", () => chooseNote(noteTargets()));
+  function addToNote(n, picks) {
+    if (!owner || !notes.includes(n) || !picks.length) return;
+    // 드래그한 새 대목은 목적지를 정한 뒤에만 만든다. 취소하면 표시와 임시 보관본 모두 그대로다.
+    const fresh = picks.filter(x => !notes.includes(x));
+    const before = readUntil;
+    fresh.forEach(x => advanceTo(x.anchor));
+    const advanced = readUntil;
+    notes.push(...fresh);
+    linking = null; drawLinking();
+    if (!isLink(n)) { writeLink([n.id, ...picks.map(x => x.id)]); return; }
+    const previous = n.refs || [];
+    const refs = [...new Set([...previous, ...picks.map(x => x.id)])];
+    // 노트가 새 문단 아래로 옮겨져도 읽고 있던 문장은 같은 높이에 둔다.
+    const r = anchorRange(picks[picks.length - 1].anchor);
+    const here = r ? sents[r[0]].el : anchorRow(picks[picks.length - 1].anchor);
+    function update(ids) {
+      const y = here && here.getBoundingClientRect().top;
+      n.refs = ids; touch(n); renderNotes();
+      if (here) window.scrollBy(0, here.getBoundingClientRect().top - y);
+    }
+    update(refs);
+    toast("대목 " + picks.length + "개를 추가했어요.", [["노트 열기", () => visitNote(n)], ["되돌리기", () => {
+      if (!owner || !notes.includes(n) || n.refs !== refs) return;
+      // 추가 후 메모를 썼거나 다른 노트에도 연결한 하이라이트는 남긴다.
+      notes = notes.filter(x => !fresh.includes(x) || x.updatedAt || linksOf(x).length > 1);
+      if (readUntil === advanced && !fresh.some(x => notes.includes(x))) readUntil = before;
+      update(previous);
+    }]], 6000);
   }
   // 칠한 문장을 눌렀을 때: 색 · 메모 · 연결 · 지우기
   function showNoteMenu(n, x, y) {
     const m = $("selmenu"); m.replaceChildren(); lastSel = null; pinned = true;
     swatches(m, n.c || "g", c => setColor(n, c));
     menuItem(m, (n.text || "").trim() ? "메모 열기" : "메모", () => openMemo(n, true));
+    const targets = noteTargets([n]);
+    if (targets.length) menuItem(m, addLabel(), () => chooseNote(targets, [n]));
     menuItem(m, "연결", () => startLink([n.id]));
     const ls = linksOf(n);
-    if (ls.length) menuItem(m, "연결 노트" + (ls.length > 1 ? " " + ls.length : ""), () => { ls.forEach(L => lightLink(L, true)); setTimeout(() => ls.forEach(L => lightLink(L, false)), 1600); openMemo(ls[0], true); });
+    if (ls.length) menuItem(m, "연결 노트" + (ls.length > 1 ? " " + ls.length : ""), () => ls.length > 1 ? chooseNote(ls) : visitNote(ls[0]));
     menuItem(m, "지우기", () => removeItems([n]));
     placeMenu(x, y);
   }
@@ -1808,31 +1993,44 @@ body.linking .photo-tools .write { display:none; }
     go.disabled = k < 2; go.addEventListener("click", finishLink);
     const no = el("button", { type: "button" }, "취소");
     no.addEventListener("click", () => { linking = null; drawLinking(); });
-    bar.replaceChildren(el("span", {}, (k < 2 ? (photos.length ? "사진이나 문장을 선택하세요" : "이을 하이라이트를 누르거나 새로 칠하세요") : "이을 대목") + " · " + k + "개"), go, no);
+    const hint = photos.length ? "사진이나 문장을 선택하세요" : "이을 하이라이트를 누르거나 새로 칠하세요";
+    const count = el("span", {}, (k < 2 && !DOCK.matches ? hint + " · " : "") + k + "개");
+    bar.replaceChildren(count);
+    const picks = pickedPassages();
+    const targets = noteTargets(picks);
+    if (!linking.editId && k && targets.length) {
+      const add = el("button", { type: "button" }, addLabel());
+      add.addEventListener("click", () => chooseNote(targets, picks));
+      bar.append(add);
+    }
+    bar.append(go, no);
     bar.hidden = false;
   }
   function toggleLinkPick(n) { if (linking.ids.has(n.id)) linking.ids.delete(n.id); else linking.ids.add(n.id); drawLinking(); }
-  function finishLink() {
-    const ids = [...linking.ids].map(key => {
+  function pickedPassages() {
+    return [...linking.ids].map(key => {
       const f = photos.find(photo => photo.row.id === key);
-      if (!f) return key;
-      const n = { id: newId(), text: "", createdAt: new Date().toISOString(), anchor: f.anchor };
-      notes.push(n);
-      return n.id;
-    }).filter(noteById), editId = linking.editId;
+      return f ? makeItem(f.anchor, "") : noteById(key);
+    }).filter(Boolean);
+  }
+  function finishLink() {
+    const picks = pickedPassages(), editId = linking.editId;
     linking = null; drawLinking();
+    if (picks.length < 2) return;
+    notes.push(...picks.filter(x => !notes.includes(x)));
+    writeLink(picks.map(x => x.id), editId && noteById(editId));
+  }
+  function writeLink(ids, L) {
     if (ids.length < 2) return;
-    let L = editId && noteById(editId);
     if (L) { L.refs = ids; touch(L); }
     else { L = { id: newId(), kind: "link", refs: ids, text: "", createdAt: new Date().toISOString() }; notes.push(L); activeId = L.id; markDirty(); }
-    renderNotes(); openMemo(L, true); lightLink(L, true);
+    renderNotes(); visitNote(L);
   }
   // ---- 단어장 ----
   // 짧게 고른 것(단어·표현)이면 메뉴 맨 앞에 "단어장 +". 고른 글자 그대로와 그 문장, 영상·시점을 vocab.json에 남긴다.
   // 손가락 화면에서는 이 메뉴가 화면 맨 아래에 붙고, iOS 번역·찾아보기는 고른 글자 바로 옆에 떠서 서로 겹치지 않는다.
   const V_MAX_WORDS = 6, V_MAX_CHARS = 60;
   const isShort = t => t && t.length <= V_MAX_CHARS && t.split(" ").length <= V_MAX_WORDS && /\p{L}/u.test(t);
-  let vToast = 0;
   function vocabItem(m, r) {
     if (!isShort(r.text)) return;
     const have = Vocab.find(r.text);
@@ -1845,9 +2043,7 @@ body.linking .photo-tools .write { display:none; }
       const sentence = sents.slice(s.a, s.b + 1).map(x => x.el.textContent).join(" ");
       const x = Vocab.add(s.text, sentence, { kind: ART ? "article" : "video", id, title: V().title, t: Math.floor(sents[s.a].t || 0), si: s.a });
       if (!x) return;
-      toast("단어장에 저장: " + x.text, [["되돌리기", () => Vocab.remove(x.id)], ["단어장 보기", "vocab.html"]]);
-      const mine = ++vToast;
-      setTimeout(() => { if (mine === vToast) $("toast").hidden = true; }, 4000);
+      toast("단어장에 저장: " + x.text, [["되돌리기", () => Vocab.remove(x.id)], ["단어장 보기", "vocab.html"]], 4000);
     });
     m.append(b);
   }
@@ -1868,6 +2064,7 @@ body.linking .photo-tools .write { display:none; }
   Vocab.onChange(st => { if (st === "local") paintVocab(); else if (st === "error") toast("단어장을 저장소에 올리지 못했어요. 이 브라우저에는 보관돼 있어요.", [["닫기"]]); });
 
   function showMenu() {
+    if (picker.open) return;
     const r = owner ? selRange() : null;
     if (!r) { if (!pinned) hideMenu(); return; }
     pinned = false;
@@ -1881,10 +2078,13 @@ body.linking .photo-tools .write { display:none; }
     }
     vocabItem(m, r);
     swatches(m, hlColor, (c, s) => highlight(s, c));
-    item("메모", s => addItem(makeAnchor(s.a, s.b), "", true, hlColor));
+    const same = sameHighlight(r);
+    const targets = noteTargets([same]);
+    if (targets.length) item(addLabel(), s => chooseNote(targets, [same || makeItem(makeAnchor(s.a, s.b), "", hlColor)]));
+    item(same && (same.text || "").trim() ? "메모 열기" : "메모", s => same ? openMemo(same, true) : addItem(makeAnchor(s.a, s.b), "", true, hlColor));
     if (!ART) item("화자 바꾸기", s => speakerMenu({ a: s.a, b: s.b }, s.rect.left, s.rect.bottom));
     const act = activeId && noteById(activeId);
-    if (act && !act.anchor?.image && !anchorRange(act.anchor) && act.kind !== "flow") item("고른 메모의 대목으로", s => setAnchor(act, makeAnchor(s.a, s.b)));
+    if (act && !isLink(act) && !act.anchor?.image && !anchorRange(act.anchor) && act.kind !== "flow") item("고른 메모의 대목으로", s => setAnchor(act, makeAnchor(s.a, s.b)));
     const hit = notesIn(r.a, r.b);
     if (hit.length) item(hit.length > 1 ? "하이라이트 지우기 (" + hit.length + ")" : "하이라이트 지우기", () => removeItems(hit));
     item("여기까지 읽음", s => setRead(sentEnd(s.b)));
@@ -1903,7 +2103,11 @@ body.linking .photo-tools .write { display:none; }
   // 메뉴 밖을 누르거나 Esc를 누르면 닫는다
   // (메뉴 안 단추가 다음 메뉴로 바뀌며 화면에서 빠진 경우는 바깥 클릭으로 보지 않는다: 화자 바꾸기 → 화자 고르기)
   document.addEventListener("click", e => { if (pinned && e.target.isConnected && !e.target.closest("#selmenu, .s.anch")) hideMenu(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && pinned) hideMenu(); else if (e.key === "Escape" && linking) { linking = null; drawLinking(); } });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape" || picker.open) return;
+    if (pinned) hideMenu();
+    else if (linking) { linking = null; hideMenu(); drawLinking(); }
+  });
 
   // ---- 저장 (subscription-feed/notes/ID.json, 공개) ----
   function setStatus(text, cls) { const s = $("status"); s.textContent = text; s.className = "status" + (cls ? " " + cls : ""); }
@@ -1947,7 +2151,7 @@ body.linking .photo-tools .write { display:none; }
     const kept = keepDraft();
     scheduleSave();
     setStatus(!kept ? "임시 보관 실패 · 지금 저장하세요" : auto.checked && !tDirty ? "임시 보관됨 · 공개 저장 대기 중" : "이 브라우저에 임시 보관됨 · 저장을 눌러 주세요", kept ? "dirty" : "err");
-    $("notes-meta").textContent = countText();
+    updateNoteMeta();
   }
   function busyButtons() {
     $("save").disabled = saving || sending;
@@ -2405,6 +2609,7 @@ body.linking .photo-tools .write { display:none; }
     canLock: () => !dirty || confirm("저장 안 한 노트가 있습니다. 잠그면 저장소에는 올라가지 않고 이 브라우저의 임시 보관본으로만 남습니다. 그래도 잠글까요?"),
     // 인증·잠금으로 상태가 바뀌면 페이지를 새로 열지 않고 대본·노트만 다시 그린다. 영상은 보던 자리에서 계속 나온다.
     onChange(why) {
+      picker.close(); hideMenu(); linking = null; drawLinking();
       inTurn(async () => {
         token = Auth.token();
         const y = scrollY;
