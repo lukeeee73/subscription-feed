@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T13:40:50.208Z",
+ "updatedAt": "2026-12-20T13:43:18.442Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -425,6 +425,23 @@
    },
    "createdAt": "2026-12-20T13:40:48.766Z",
    "updatedAt": "2026-12-20T13:40:48.766Z"
+  },
+  {
+   "id": "wmxvwc819jqvo",
+   "text": "tenable",
+   "key": "tenable",
+   "sentence": "In 2027, I expect to see security professionals deploy active defense countermeasures built on deception, such as decoys, traps and challenges designed for agents, that drive up the cost of agentic hacking and restore a tenable equilibrium.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 77,
+    "si": 77
+   },
+   "createdAt": "2026-12-20T13:43:16.653Z",
+   "updatedAt": "2026-12-20T13:43:16.653Z"
   }
  ]
 }
