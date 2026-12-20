@@ -1,0 +1,436 @@
+{
+ "articleId": "art-6b3932f72a",
+ "url": "https://a16zfrontier.com/posts/article/big-ideas-2027/",
+ "title": "A few of the things we’re excited about at the frontier (2027)",
+ "channel": "a16z Frontier",
+ "published": "2026-12-16",
+ "updatedAt": "2026-12-20T13:57:12.176Z",
+ "readUntil": 118,
+ "notes": [
+  {
+   "id": "mxvv53cl278",
+   "text": "",
+   "anchor": {
+    "ia": 11,
+    "ib": 12,
+    "start": 11,
+    "end": 13,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Just as people specialize inside organizations, agents will increasingly specialize by domain and by role, including the job of communicating with other agents. That makes agents more useful to each other."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:09:44.373Z",
+   "c": "b"
+  },
+  {
+   "id": "mxvv5eiiyia",
+   "text": "",
+   "anchor": {
+    "ia": 15,
+    "ib": 15,
+    "start": 15,
+    "end": 16,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "While agents may mimic the way how human labor is organized, it’s possible that they organize in novel ways unlike humans have ever done."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:09:58.842Z",
+   "c": "b"
+  },
+  {
+   "id": "mxvv5wiapol",
+   "text": "",
+   "anchor": {
+    "ia": 16,
+    "ib": 16,
+    "start": 16,
+    "end": 17,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "But in 2027, we expect new technical approaches to collaboration among different kinds of agents, and between agents and humans — as well as the first real marketplaces that match tasks with the agents best suited to complete them, across models, contexts, and agent abilities."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:10:22.162Z",
+   "c": "b"
+  },
+  {
+   "id": "mxvv6whuw9j",
+   "text": "",
+   "anchor": {
+    "ia": 17,
+    "ib": 18,
+    "start": 17,
+    "end": 19,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "These markets will need much of the infrastructure that human labor markets took decades to build: standard ways to post and price tasks, identity and reputation for the agents doing the work, instant payments between machines, and ways to verify quality and settle disputes. This leaves room for new tools to address these gaps, as well as other opportunities that will inevitably emerge from these agentic markets."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:11:08.802Z",
+   "c": "b"
+  },
+  {
+   "id": "mxvvh2w408m",
+   "text": "",
+   "anchor": {
+    "ia": 33,
+    "ib": 33,
+    "start": 33,
+    "end": 34,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "But it’s an open question what the right mechanisms for agents will be."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:19:03.652Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvvh5y4adq",
+   "text": "",
+   "anchor": {
+    "ia": 34,
+    "ib": 34,
+    "start": 34,
+    "end": 35,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Agents can manage far more context than people and also disclose information selectively, so platforms that give them a richer interface for dealing with other agents will run better markets."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:19:07.612Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvvh7pwtw7",
+   "text": "",
+   "anchor": {
+    "ia": 35,
+    "ib": 35,
+    "start": 35,
+    "end": 36,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "But agents will need better ways to communicate (something like global message boards where they can see each other’s offers)."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:19:09.908Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvvgtaswps",
+   "text": "",
+   "anchor": {
+    "ia": 37,
+    "ib": 37,
+    "start": 37,
+    "end": 38,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "The marketplaces that figure out agentic mechanism design first will be the winners."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:18:51.220Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvvrn29hao",
+   "text": "",
+   "anchor": {
+    "ia": 39,
+    "ib": 40,
+    "start": 39,
+    "end": 41,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Swarms — teams of agents coordinating on a single task – are a hot topic. But individual agents often beat swarms on quality, at lower cost and latency per task."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:27:16.353Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvvrx5koyv",
+   "text": "",
+   "anchor": {
+    "ia": 41,
+    "ib": 44,
+    "start": 41,
+    "end": 45,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "On a benchmark I built, fixing 96 planted bugs in a 92,000-line SQL library and then shipping three releases in order, a single Opus 5. 5 agent finished in about half the time of eight Opus 4. 8 agents. For most tasks today, a single agent is the better choice."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:27:29.432Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvvs6ow6mr",
+   "text": "",
+   "anchor": {
+    "ia": 50,
+    "ib": 53,
+    "start": 50,
+    "end": 54,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "In 2027, we can expect the just-right number of agents for any given task to fall with each model generation. So what about swarms? They’ll move to the problems the current model finds hardest, like formal proofs and open research questions. A swarm will always be most useful at the frontier."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:27:41.792Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvw60kcxgg",
+   "text": "",
+   "anchor": {
+    "ia": 65,
+    "ib": 65,
+    "start": 65,
+    "end": 66,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "All of these require a consistent way to verify agent permissions and validity."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:38:27.036Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvw6a5o1mv",
+   "text": "",
+   "anchor": {
+    "ia": 66,
+    "ib": 66,
+    "start": 66,
+    "end": 67,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "This is where the crypto industry has years of experience, with signing and delegated authority; blockchains also give independent organizations a shared record of permissions that no single company controls."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:38:39.468Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvwcg7pb4q",
+   "text": "흐름을 쭉 보다보면 뭐가 중요한지 보이기 시작하는 것 같다. 피지컬 ai, 보안(책임소재) 등등이 중요할 것 같다. 이 두 분야에 대해 더 살펴볼 필요가 있다. ",
+   "anchor": {
+    "ia": 77,
+    "ib": 77,
+    "start": 77,
+    "end": 78,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "In 2027, I expect to see security professionals deploy active defense countermeasures built on deception, such as decoys, traps and challenges designed for agents, that drive up the cost of agentic hacking and restore a tenable equilibrium."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:43:27.253Z",
+   "c": "y",
+   "updatedAt": "2026-12-20T13:44:57.023Z"
+  },
+  {
+   "id": "mxvwgz453wv",
+   "text": "",
+   "anchor": {
+    "ia": 86,
+    "ib": 86,
+    "start": 86,
+    "end": 87,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "A firm that can evaluate token spend better than its competitors will have a compounding advantage."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:46:58.373Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvwh4lh17e",
+   "text": "",
+   "anchor": {
+    "ia": 87,
+    "ib": 87,
+    "start": 87,
+    "end": 88,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Regardless of how exactly it plays out, we should expect to see new forms of organizations emerge as AI and agents proliferate."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:47:05.477Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvwksapiqz",
+   "text": "",
+   "anchor": {
+    "ia": 99,
+    "ib": 99,
+    "start": 99,
+    "end": 100,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "As producing an answer gets cheaper, knowing where to intervene — and what questions to interrogate — becomes more valuable."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:49:56.161Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvwqcp1jj6",
+   "text": "",
+   "anchor": {
+    "ia": 113,
+    "ib": 115,
+    "start": 113,
+    "end": 116,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "And as more purchases begin with an agent’s recommendation, brands may finally have that long-awaited incentive to build bespoke, made-to-order products matched to these personalized vs. general signals. Products that fit what agents look for could become not just a new form of SEO, but design."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T13:54:15.877Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvv75zepov",
+   "kind": "link",
+   "refs": [
+    "mxvv5eiiyia",
+    "mxvv5wiapol",
+    "mxvv6whuw9j"
+   ],
+   "text": "에이전트 마켓에서 우위를 갖는 것이 더 컨텍스트 length가 크고 추론을 잘하는 모델의 여부일 수도 있을 것이다. 하지만 에이전트의 시장에서도 이런 차이를 극복하기 위한 어쩌면 인간보다 더 심한 제약을 걸 수도 있지 않을까? 예를 들어 파라미터가 같은 모델끼리만 거래하는 것도 재밌을 것 같다. 사용자는 자신을 더 잘 대변한다고 생각하는 여러 같은 크기의 모델 중에서 하나를 골라서 자신을 대변해서 선택을 하게 한다. ",
+   "createdAt": "2026-12-20T13:11:21.098Z",
+   "updatedAt": "2026-12-20T13:13:37.636Z"
+  },
+  {
+   "id": "mxvvh9z0xv3",
+   "kind": "link",
+   "refs": [
+    "mxvvh5y4adq",
+    "mxvvh7pwtw7",
+    "mxvvgtaswps"
+   ],
+   "text": "현재 에이전트의 춘추전국시대를 보는 것 같다. 뮤즈는 메타와 인스타에 대한 권한을, 그록은 x에 대한 권한을, 버드는 네이버에 대한 권한을 가지고 있다. 즉 플랫폼을 가지고 있고 플랫폼 자체가 해자가 된다. 앞으로 피클의 행보가 기대가 되면서 걱정이 되는 이유다. 피클은 자체 플랫폼을 갖고 있지 않기 때문이다. 내가 보지 못한 무언가를 알토스벤처가 보았기를 기대한다.  반대로 카카오는 무엇을 하는지 모르겠으나, 가장 잘할 수 있을 것이라고 생각한다. 신기한 것은 구글은 자신의 플랫폼인 드라이브, 스프레드시트, 지메일 등을 독점적으로 갖고 있지 않는다. 그런 관점에서 구글의 역할은 다른 모델 공급사들과 다른 것 같다. 구글 계정으로 모든 플랫폼에 연동되어 있으니, 구글이 각 플랫폼에 대한 접근을 가질 수 있게 된다면 구글이 에이전트 시장을 다 먹을 수도 있겠다는 생각이 든다. ",
+   "createdAt": "2026-12-20T13:19:12.828Z",
+   "updatedAt": "2026-12-20T13:24:52.993Z"
+  },
+  {
+   "id": "mxvw73xom74",
+   "kind": "link",
+   "refs": [
+    "mxvw60kcxgg",
+    "mxvw6a5o1mv"
+   ],
+   "text": "그렇다고 한다. ",
+   "createdAt": "2026-12-20T13:39:18.060Z",
+   "updatedAt": "2026-12-20T13:39:23.529Z"
+  },
+  {
+   "id": "mxvwh6udq4g",
+   "kind": "link",
+   "refs": [
+    "mxvwgz453wv",
+    "mxvwh4lh17e"
+   ],
+   "text": "에이전트의 결과물을 모니터링 할 수 있는 능력과 감을 키우는 것이 정말 중요해보인다. ",
+   "createdAt": "2026-12-20T13:47:08.389Z",
+   "updatedAt": "2026-12-20T13:47:23.969Z"
+  }
+ ]
+}
