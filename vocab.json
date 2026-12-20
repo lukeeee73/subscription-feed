@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T13:37:59.316Z",
+ "updatedAt": "2026-12-20T13:40:50.208Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -408,6 +408,23 @@
    },
    "createdAt": "2026-12-20T13:37:57.986Z",
    "updatedAt": "2026-12-20T13:37:57.986Z"
+  },
+  {
+   "id": "wmxvw91xa3uca",
+   "text": "reconnaissance",
+   "key": "reconnaissance",
+   "sentence": "Agentic hacking tools can run an intrusion at machine speed, from reconnaissance through data exfiltration, and the cost of attacking is approaching zero.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 70,
+    "si": 70
+   },
+   "createdAt": "2026-12-20T13:40:48.766Z",
+   "updatedAt": "2026-12-20T13:40:48.766Z"
   }
  ]
 }
