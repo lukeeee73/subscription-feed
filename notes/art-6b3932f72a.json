@@ -11,8 +11,8 @@
   "sentAt": "2026-12-20T13:57:19.838Z",
   "hash": "2834169806"
  },
- "updatedAt": "2026-12-20T13:57:19.839Z",
- "readUntil": 118,
+ "updatedAt": "2026-12-20T14:35:44.053Z",
+ "readUntil": 194,
  "notes": [
   {
    "id": "mxvv53cl278",
@@ -394,6 +394,312 @@
    "c": "y"
   },
   {
+   "id": "mxvxhazpyjs",
+   "text": "",
+   "anchor": {
+    "ia": 133,
+    "ib": 134,
+    "start": 133,
+    "end": 135,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "The result is an asset whose value moves in two directions at once: The hardware still wears out as actuators degrade and batteries lose capacity, while the capabilities keep improving. Lenders know how to finance assets that go up and assets that go down — but they have no established model for assets that do both, and most financing products today are designed for classical machines."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:15:13.381Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvxhiusbms",
+   "text": "",
+   "anchor": {
+    "ia": 137,
+    "ib": 137,
+    "start": 137,
+    "end": 138,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "If new skills come from a single manufacturer and improvements roll out across the whole fleet at once, then most of the value accrues to the platform, and the owner is left financing hardware that only depreciates."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:15:23.572Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvxhkpwfds",
+   "text": "",
+   "anchor": {
+    "ia": 138,
+    "ib": 139,
+    "start": 138,
+    "end": 140,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "But if an open ecosystem of developers builds skills that owners can buy and keep, then more of the value stays with the machine, and lenders have something to underwrite. Either way, equipment finance will need to be rebuilt for machines that learn, and so will the insurance and rental markets that sit on top of it."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:15:25.988Z",
+   "c": "y"
+  },
+  {
+   "id": "mxvxriukxgr",
+   "text": "",
+   "anchor": {
+    "ia": 149,
+    "ib": 149,
+    "start": 149,
+    "end": 150,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "When rigor becomes a commodity, you will be able to test the logical soundness of anything you can dream up — and build from there."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:23:10.124Z",
+   "c": "b"
+  },
+  {
+   "id": "mxvxtj1g554",
+   "text": "",
+   "anchor": {
+    "ia": 152,
+    "ib": 152,
+    "start": 152,
+    "end": 153,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "We’ll also be able to carry formalization into software and markets, checking the soundness of smart contracts and market mechanisms new levels of granularity and automaticity."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:24:43.684Z",
+   "c": "b"
+  },
+  {
+   "id": "mxvxu6431vk",
+   "text": "",
+   "anchor": {
+    "ia": 153,
+    "ib": 153,
+    "start": 153,
+    "end": 154,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "And formal methods are starting to reach other knowledge domains, too, from tax codes to regulatory rules — anywhere rules can be stated precisely enough to make formal."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:25:13.587Z",
+   "c": "b"
+  },
+  {
+   "id": "mxvxzvm6l9c",
+   "text": "",
+   "anchor": {
+    "ia": 167,
+    "ib": 167,
+    "start": 167,
+    "end": 168,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "We expect this to be the start of a gradual revolution, in which we come to know, with proof, which problems have no efficient algorithms."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:29:39.918Z"
+  },
+  {
+   "id": "mxvy06rqljo",
+   "text": "",
+   "anchor": {
+    "ia": 169,
+    "ib": 169,
+    "start": 169,
+    "end": 170,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "But it would also, eventually, give us cryptography whose security is a proven fact and not just a belief."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:29:54.374Z"
+  },
+  {
+   "id": "mxvy099a8cd",
+   "text": "",
+   "anchor": {
+    "ia": 170,
+    "ib": 170,
+    "start": 170,
+    "end": 171,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "That will in turn lead to brand new kinds of cryptography, based on those facts."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:29:57.598Z"
+  },
+  {
+   "id": "mxvy13xzd1i",
+   "text": "",
+   "anchor": {
+    "ia": 171,
+    "ib": 171,
+    "start": 171,
+    "end": 172,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "The different cryptography assumptions and designs used in practice used to be chosen once, through years-long processes, and left alone for decades."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:30:37.367Z"
+  },
+  {
+   "id": "mxvy1213yah",
+   "text": "",
+   "anchor": {
+    "ia": 172,
+    "ib": 172,
+    "start": 172,
+    "end": 173,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "But soon it will have to look more like the rest of software, updated in ongoing release cycles."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:30:34.887Z"
+  },
+  {
+   "id": "mxvy1632buy",
+   "text": "",
+   "anchor": {
+    "ia": 173,
+    "ib": 173,
+    "start": 173,
+    "end": 174,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "The reason is that every cryptographic system relies on assumptions that may turn out to be wrong."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:30:40.143Z"
+  },
+  {
+   "id": "mxvy318v10y",
+   "text": "",
+   "anchor": {
+    "ia": 177,
+    "ib": 177,
+    "start": 177,
+    "end": 178,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "In 2027, we expect cryptographic systems to start treating uncertainty about their assumptions as a default, ordinary design constraint — not a hypothetical exception."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:32:07.183Z"
+  },
+  {
+   "id": "mxvy3q465jw",
+   "text": "",
+   "anchor": {
+    "ia": 179,
+    "ib": 179,
+    "start": 179,
+    "end": 180,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "The catch is hardware: Keys often live in secure chips and hardware security modules built around a fixed set of algorithms, and those can’t be patched the way software can."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:32:39.414Z"
+  },
+  {
+   "id": "mxvy42wmng3",
+   "text": "",
+   "anchor": {
+    "ia": 180,
+    "ib": 180,
+    "start": 180,
+    "end": 181,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "So a second-order effect of this shift will be a new generation of more flexible cryptographic hardware."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-20T14:32:55.990Z"
+  },
+  {
    "id": "mxvv75zepov",
    "kind": "link",
    "refs": [
@@ -438,6 +744,48 @@
    "text": "에이전트의 결과물을 모니터링 할 수 있는 능력과 감을 키우는 것이 정말 중요해보인다. ",
    "createdAt": "2026-12-20T13:47:08.389Z",
    "updatedAt": "2026-12-20T13:47:23.969Z"
+  },
+  {
+   "id": "mxvxhpbxfhl",
+   "kind": "link",
+   "refs": [
+    "mxvxhazpyjs",
+    "mxvxhiusbms",
+    "mxvxhkpwfds"
+   ],
+   "text": "로봇의 가치를 어떻게 평가할지에 대한 대목이다. 현재 로봇의 성장 속도를 가만한다면 이런 계획을 구상하는 것이 당연해 보인다. 로봇계의 OpenAI나 앤트로픽 같은 프런티어 모델이 나올지가 궁금하다. 그렇게 된다면 pi 또는 중국의 로봇 회사일 것 같다.",
+   "createdAt": "2026-12-20T14:15:31.965Z",
+   "updatedAt": "2026-12-20T14:18:08.672Z"
+  },
+  {
+   "id": "mxvxvry3r4e",
+   "kind": "link",
+   "refs": [
+    "mxvxriukxgr",
+    "mxvxtj1g554",
+    "mxvxu6431vk"
+   ],
+   "text": "논리가 상품이 된다면, 논리로 해결돼야 하는 부분들은 대체로 기계가 담당하고, 논리가 개입하지 못하는 인간의 불완전성 부분에서 인간의 역할이 존재하지 않을까?",
+   "createdAt": "2026-12-20T14:26:28.539Z",
+   "updatedAt": "2026-12-20T14:27:35.653Z"
+  },
+  {
+   "id": "mxvy4rqo0r8",
+   "kind": "link",
+   "refs": [
+    "mxvxzvm6l9c",
+    "mxvy06rqljo",
+    "mxvy099a8cd",
+    "mxvy13xzd1i",
+    "mxvy1213yah",
+    "mxvy1632buy",
+    "mxvy318v10y",
+    "mxvy3q465jw",
+    "mxvy42wmng3"
+   ],
+   "text": "크립토 코인에 관해서도 다양한 변화가 존재할 것이고, 알고리즘에 기반한 가상화폐들이 계속 위협을 받게 된다면 이 코인들을 가지고 있는게 맞을까 라는 생각이 든다. ",
+   "createdAt": "2026-12-20T14:33:28.176Z",
+   "updatedAt": "2026-12-20T14:34:14.885Z"
   }
  ]
 }
