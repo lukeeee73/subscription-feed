@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T13:43:18.442Z",
+ "updatedAt": "2026-12-20T14:14:30.636Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -442,6 +442,23 @@
    },
    "createdAt": "2026-12-20T13:43:16.653Z",
    "updatedAt": "2026-12-20T13:43:16.653Z"
+  },
+  {
+   "id": "wmxvxgcitjyhf",
+   "text": "wears out",
+   "key": "wears out",
+   "sentence": "The result is an asset whose value moves in two directions at once: The hardware still wears out as actuators degrade and batteries lose capacity, while the capabilities keep improving.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 133,
+    "si": 133
+   },
+   "createdAt": "2026-12-20T14:14:28.709Z",
+   "updatedAt": "2026-12-20T14:14:28.709Z"
   }
  ]
 }
