@@ -412,9 +412,11 @@ body.linking .photo-tools .write { display:none; }
           <label class="readinfo"><input id="autosave" type="checkbox">5초 후 피드에 자동 저장 (공개)</label>
           <span class="status" role="status" id="status"></span>
           <span class="status" id="wstate"></span>
+          <span class="status" role="status" id="wiki-event"></span>
           <div class="acts">
             <button class="btn ghost" type="button" id="save">저장</button>
             <button class="btn" type="button" id="wiki">위키로 보내기</button>
+            <button class="btn ghost" type="button" id="wiki-retry" hidden>정리 요청만 다시 보내기</button>
           </div>
         </div>
       </div>
@@ -516,17 +518,17 @@ body.linking .photo-tools .write { display:none; }
   const b64encode = s => { const b = new TextEncoder().encode(s); let out = ""; for (let i = 0; i < b.length; i += 0x8000) out += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(out); };
   const b64decode = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
 
-  async function getFile(repo, path, ref) {
-    const r = await gh("/repos/" + OWNER + "/" + repo + "/contents/" + path + (ref ? "?ref=" + encodeURIComponent(ref) : ""), { okStatus: [404] });
+  async function getFile(repo, path, ref, signal) {
+    const r = await gh("/repos/" + OWNER + "/" + repo + "/contents/" + path + (ref ? "?ref=" + encodeURIComponent(ref) : ""), { okStatus: [404], signal });
     if (r.status === 404) return null;
     const j = await r.json();
     return { sha: j.sha, text: b64decode(j.content || "") };
   }
-  async function putFile(repo, path, text, message, sha, branch) {
+  async function putFile(repo, path, text, message, sha, branch, signal) {
     const body = { message, content: b64encode(text) };
     if (sha) body.sha = sha;
     if (branch) body.branch = branch;
-    const r = await gh("/repos/" + OWNER + "/" + repo + "/contents/" + path, { method: "PUT", body: JSON.stringify(body) });
+    const r = await gh("/repos/" + OWNER + "/" + repo + "/contents/" + path, { method: "PUT", body: JSON.stringify(body), signal });
     return (await r.json()).content.sha;
   }
 
@@ -2243,6 +2245,7 @@ body.linking .photo-tools .write { display:none; }
   function busyButtons() {
     $("save").disabled = saving || sending;
     $("wiki").disabled = saving || sending || (ART && !T);
+    $("wiki-retry").disabled = saving || sending;
   }
   async function saveNotes() {
     if (!owner || sending || saving) return false;
@@ -2605,6 +2608,56 @@ body.linking .photo-tools .write { display:none; }
     }
     throw new Error("다른 변경과 겹쳐 3번 실패했습니다. 잠시 뒤 다시 보내 주세요.");
   }
+  // PR #2는 열어 둔다. 공개 피드의 wikiDoc에는 비공개 커밋 번호를 넣지 않는다.
+  const eventKey = "feed.wikiPending." + id;
+  let pendingEvent = store.get(eventKey, null);
+  const validCommit = sha => typeof sha === "string" && /^[0-9a-f]{40}$/.test(sha);
+  async function signalWiki(commit) {
+    const branch = "wiki-feed-events", path = ".github/feed-event.json";
+    if (!validCommit(commit)) throw new Error("저장 커밋 확인 실패");
+    const payload = JSON.stringify({ version: 1, kind: "feed", commit }) + "\n";
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      for (let i = 0; i < 3; i++) {
+        const current = await getFile(WIKI_REPO, path, branch, controller.signal);
+        if (!current?.sha) throw new Error("알림 브랜치 확인 필요");
+        if (current.text === payload) return;
+        try {
+          await putFile(WIKI_REPO, path, payload, "피드 위키 정리 요청", current.sha, branch, controller.signal);
+          return;
+        } catch (e) {
+          if (i === 2 || ![409, 422].includes(e.status)) throw e;
+        }
+      }
+    } finally { clearTimeout(timer); }
+  }
+  function showWikiRetry() {
+    $("wiki-event").textContent = "위키 저장 완료 · 정리 요청 전송 미확인";
+    $("wiki-retry").hidden = false;
+  }
+  async function requestWikiIndex(commit) {
+    pendingEvent = commit;
+    store.set(eventKey, commit);
+    $("wiki-retry").hidden = true;
+    $("wiki-event").textContent = "위키 정리 요청 중…";
+    try {
+      await signalWiki(commit);
+      if (store.get(eventKey, null) === commit) store.del(eventKey);
+      pendingEvent = null;
+      $("wiki-event").textContent = "위키 정리 요청 전송됨";
+    } catch (e) {
+      showWikiRetry();
+      if (e.status) $("wiki-event").textContent += " (GitHub " + e.status + ")";
+    }
+  }
+  if (validCommit(pendingEvent)) showWikiRetry();
+  $("wiki-retry").addEventListener("click", async () => {
+    if (!owner || saving || sending || !validCommit(pendingEvent)) return;
+    sending = true; busyButtons();
+    try { await requestWikiIndex(pendingEvent); }
+    finally { sending = false; busyButtons(); if (dirty) scheduleSave(); }
+  });
   let wikiBranch = null;
   async function sendWiki() {
     if (!hasWikiContent()) { setStatus("위키에 보낼 것이 없습니다. 대목을 하이라이트하거나 생각을 적으세요.", "err"); return; }
@@ -2632,7 +2685,7 @@ body.linking .photo-tools .write { display:none; }
       const rawName = (ART ? "articles/" : "youtube/") + base + suffix + (T ? "" : "-info") + ".md", rawPath = "raw/" + rawName, srcPath = "sources/" + base + ".md";
       const block = docBlock(base), sentHash = hashStr(block);
       let path = sentDoc() ? sentDoc().path : "notes/" + base + "-note.md";
-      await commitFiles(WIKI_REPO, wikiBranch, async head => {
+      const commit = await commitFiles(WIKI_REPO, wikiBranch, async head => {
         const files = [];
         // 1) 원본: 없을 때만 넣고 raw.sha256에 지문을 더한다 (원본은 고치지 않는 규칙). 대본이 없으면 영상 정보 카드가 원본.
         if (!await getFile(WIKI_REPO, rawPath, head)) {
@@ -2667,7 +2720,9 @@ body.linking .photo-tools .write { display:none; }
         images: photos.length ? Object.fromEntries(imageFiles) : undefined, missing: missing || undefined };
       dirty = true; keepDraft();
       drawWikiState();
-      if (revision !== version || !await persistNotes()) {
+      // main 저장이 끝난 뒤 두 작업을 독립적으로 실행한다. 하나가 실패해도 다른 쪽은 보존한다.
+      const [, persisted] = await Promise.all([requestWikiIndex(commit), revision === version && persistNotes()]);
+      if (!persisted) {
         setStatus("위키 전송 완료 · 피드에 저장되지 않은 변경이 있어요. 저장을 다시 눌러 주세요.", "err");
         return;
       }
