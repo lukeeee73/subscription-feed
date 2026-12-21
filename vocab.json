@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T13:38:26.951Z",
+ "updatedAt": "2026-12-21T13:39:35.096Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -595,6 +595,23 @@
    },
    "createdAt": "2026-12-21T13:38:21.209Z",
    "updatedAt": "2026-12-21T13:38:21.209Z"
+  },
+  {
+   "id": "wmxxbnaienu6r",
+   "text": "apparatus",
+   "key": "apparatus",
+   "sentence": "The second, which snuck up on us in the mid-20th century with the spread of radio, television, and the telephone, was speech that felt spontaneous but rested on the whole apparatus and history of print.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 285,
+    "si": 285
+   },
+   "createdAt": "2026-12-21T13:39:33.494Z",
+   "updatedAt": "2026-12-21T13:39:33.494Z"
   }
  ]
 }
