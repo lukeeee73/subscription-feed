@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T13:30:28.410Z",
+ "updatedAt": "2026-12-21T13:31:02.342Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -476,6 +476,23 @@
    },
    "createdAt": "2026-12-21T13:30:27.030Z",
    "updatedAt": "2026-12-21T13:30:27.030Z"
+  },
+  {
+   "id": "wmxxbcb3nyzmb",
+   "text": "volition",
+   "key": "volition",
+   "sentence": "On the morning of November 21, my OpenAI virtual assistant Mira Dot shared a paper it had written end to end entirely of its own volition: becoming inspired, picking the question, finding the approach, and writing up the result, all without an instruction or even inquiry from me.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 248,
+    "si": 248
+   },
+   "createdAt": "2026-12-21T13:31:01.044Z",
+   "updatedAt": "2026-12-21T13:31:01.044Z"
   }
  ]
 }
