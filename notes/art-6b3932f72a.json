@@ -11,8 +11,8 @@
   "sentAt": "2026-12-20T14:35:50.911Z",
   "hash": "3383273623"
  },
- "updatedAt": "2026-12-20T14:35:50.912Z",
- "readUntil": 194,
+ "updatedAt": "2026-12-21T13:52:36.657Z",
+ "overall": "27년이 끝나갈 때쯤 여기 있는 사람들이 얼마나 많이 맞췄을지 확인해보는 것도 재밌을 것 같다. ",
  "notes": [
   {
    "id": "mxvv53cl278",
@@ -700,6 +700,216 @@
    "createdAt": "2026-12-20T14:32:55.990Z"
   },
   {
+   "id": "mxxb16sjfkt",
+   "text": "현재 앤트로픽에서 rattle라는 새로운 툴을 만들었다. 이처럼 더 많은 툴들이 만들어질 것 같다. 인간이 직접 코드를 짜는 세상은 이제 곧 사라질 것 같다. ",
+   "anchor": {
+    "ia": 206,
+    "ib": 209,
+    "start": 206,
+    "end": 210,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Compilers, first developed in the 1950s, let programmers move from assembly to higher-level languages. Some at the time thought this would surely reduce the number of humans programming. They were wrong. The same may happen with AI native programming: more human programmers, just doing different jobs."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:22:22.243Z",
+   "updatedAt": "2026-12-21T13:23:40.300Z"
+  },
+  {
+   "id": "mxxb5sjvgt7",
+   "text": "",
+   "anchor": {
+    "ia": 223,
+    "ib": 223,
+    "start": 223,
+    "end": 224,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "AI models now embed enough of the world’s structure in their weights that they’re starting to develop that same kind of intuition."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:25:57.067Z",
+   "c": "y"
+  },
+  {
+   "id": "mxxb5utgbte",
+   "text": "",
+   "anchor": {
+    "ia": 224,
+    "ib": 224,
+    "start": 224,
+    "end": 225,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "That means we can begin to treat them as world models: systems that can tell us how things will turn out without our having to try them — the opposite of simulation."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:26:00.004Z",
+   "c": "y"
+  },
+  {
+   "id": "mxxb7hzdsbk",
+   "text": "",
+   "anchor": {
+    "ia": 229,
+    "ib": 229,
+    "start": 229,
+    "end": 230,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Economics researchers like myself already use LLMs as high-throughput simulators of preferences, beliefs, and decision-making — even simulating the survey responses of specific real people — to explore questions that would be costly or otherwise infeasible to test with human subjects."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:27:16.681Z",
+   "c": "y"
+  },
+  {
+   "id": "mxxbdbqz5l9",
+   "text": "",
+   "anchor": {
+    "ia": 250,
+    "ib": 250,
+    "start": 250,
+    "end": 251,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Just as AI has started taking us past the furthest boundaries of the math questions humans have developed, they’ve also started to learn how to ask research questions of their own."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:31:48.539Z",
+   "c": "b"
+  },
+  {
+   "id": "mxxbz1al4f8",
+   "text": "",
+   "anchor": {
+    "ia": 306,
+    "ib": 307,
+    "start": 306,
+    "end": 308,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "We’ve seen a similar pattern before: Modern bodybuilding took off in the 1890s, just as industrialization was making strength less central to how people earned a living. Getting fit has been a pursuit of its own ever since — fitness cultivated as status as much physical work became increasingly unnecessary."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:48:41.421Z",
+   "c": "b"
+  },
+  {
+   "id": "mxxbw2uqnhm",
+   "text": "",
+   "anchor": {
+    "ia": 308,
+    "ib": 310,
+    "start": 308,
+    "end": 311,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "What stays scarce when intelligence is abundant? Increasingly, the answer is appearance, and technology is turning it into something people can engineer. Looksmaxxing has gone mainstream on the back of AI apps that score faces and prescribe fixes, and the uptake of peptides and GLP-1s shows how much science people will embrace to look and feel better."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:46:23.474Z",
+   "c": "b"
+  },
+  {
+   "id": "mxxbxbwkicj",
+   "text": "",
+   "anchor": {
+    "ia": 311,
+    "ib": 313,
+    "start": 311,
+    "end": 314,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "What’s next? The broader adoption of cosmetic and makeup products for men. Just as Starbucks rebranded the idea of a milkshake for breakfast as the Frappuccino, peptides will make it more socially acceptable for men to embrace cosmetics alongside performance- and health-enhancing products."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:47:21.860Z",
+   "c": "b"
+  },
+  {
+   "id": "mxxbxmdo74f",
+   "text": "",
+   "anchor": {
+    "ia": 315,
+    "ib": 315,
+    "start": 315,
+    "end": 316,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Being sharp, focused, and quick will matter more as a sport and a social currency, valued for its own sake."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:47:35.436Z",
+   "c": "b"
+  },
+  {
+   "id": "mxxbxyacbyq",
+   "text": "",
+   "anchor": {
+    "ia": 317,
+    "ib": 317,
+    "start": 317,
+    "end": 318,
+    "topic": "",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Non-invasive BCI could do the same for the mind, showing whether a guided meditation lowered stress or a course of therapy reduced anxiety."
+     }
+    ],
+    "tv": "2026-12-18T23:58:30+00:00"
+   },
+   "createdAt": "2026-12-21T13:47:50.868Z",
+   "c": "b"
+  },
+  {
    "id": "mxvv75zepov",
    "kind": "link",
    "refs": [
@@ -786,6 +996,32 @@
    "text": "크립토 코인에 관해서도 다양한 변화가 존재할 것이고, 알고리즘에 기반한 가상화폐들이 계속 위협을 받게 된다면 이 코인들을 가지고 있는게 맞을까 라는 생각이 든다. ",
    "createdAt": "2026-12-20T14:33:28.176Z",
    "updatedAt": "2026-12-20T14:34:14.885Z"
+  },
+  {
+   "id": "mxxb90nldjw",
+   "kind": "link",
+   "refs": [
+    "mxxb5sjvgt7",
+    "mxxb5utgbte",
+    "mxxb7hzdsbk"
+   ],
+   "text": "월드 모델에 대해서도 흥미로운 주장이다. 싸게 실험하고 실험을 통해 월드 모델과 현실 사이의 거리를 좁혀나가며 ai가 더 나은 추측을 할 수 있을 것이란 생각이 든다. ",
+   "createdAt": "2026-12-21T13:28:27.537Z",
+   "updatedAt": "2026-12-21T13:29:22.640Z"
+  },
+  {
+   "id": "mxxbyh91r6m",
+   "kind": "link",
+   "refs": [
+    "mxxbw2uqnhm",
+    "mxxbxbwkicj",
+    "mxxbxmdo74f",
+    "mxxbxyacbyq",
+    "mxxbz1al4f8"
+   ],
+   "text": "앞으로 화장품 산업과 뇌건강 분야가 뜰거라는 주장이 참신하다. 건강한 외모와 신체가 중요해질 것이라는 주장에 대해서는 익히 들어봤다. 원래 수치화할 수 없는 것들을 수치화할 수 있어지면서 노력의 가치와 방향이 어떻게 변할지 잘 모르겠다. 외모도 선천적인 영향이 매우 크고 뇌의 역량도 선천적인 부분이 클 것 같은데 모든 걸 다 알게 되는 사회가 과연 행복한 사회인가에 대해서는 우리가 고민을 해야 한다. ",
+   "createdAt": "2026-12-21T13:48:15.445Z",
+   "updatedAt": "2026-12-21T13:52:05.730Z"
   }
  ]
 }
