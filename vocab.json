@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T13:33:19.092Z",
+ "updatedAt": "2026-12-21T13:35:53.581Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -510,6 +510,23 @@
    },
    "createdAt": "2026-12-21T13:33:17.786Z",
    "updatedAt": "2026-12-21T13:33:17.786Z"
+  },
+  {
+   "id": "wmxxbijjrmh3n",
+   "text": "uncanny",
+   "key": "uncanny",
+   "sentence": "It takes determination to push a model out of its default register, the averaged-out voice that sands off the edges and gives everything an uncanny, roboticized sheen.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 278,
+    "si": 278
+   },
+   "createdAt": "2026-12-21T13:35:51.927Z",
+   "updatedAt": "2026-12-21T13:35:51.927Z"
   }
  ]
 }
