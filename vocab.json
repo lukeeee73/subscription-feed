@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T13:37:15.828Z",
+ "updatedAt": "2026-12-21T13:38:26.951Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -578,6 +578,23 @@
    },
    "createdAt": "2026-12-21T13:37:14.260Z",
    "updatedAt": "2026-12-21T13:37:14.260Z"
+  },
+  {
+   "id": "wmxxblqqhemxm",
+   "text": "lapidary",
+   "key": "lapidary",
+   "sentence": "More people will learn how to get past that aesthetic sameness and produce intricate, irreplicable gemstones, carving and faceting them until they achieve lapidary perfection.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 279,
+    "si": 279
+   },
+   "createdAt": "2026-12-21T13:38:21.209Z",
+   "updatedAt": "2026-12-21T13:38:21.209Z"
   }
  ]
 }
