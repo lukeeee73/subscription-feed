@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T13:31:02.342Z",
+ "updatedAt": "2026-12-21T13:33:19.092Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -493,6 +493,23 @@
    },
    "createdAt": "2026-12-21T13:31:01.044Z",
    "updatedAt": "2026-12-21T13:31:01.044Z"
+  },
+  {
+   "id": "wmxxbf8m25h78",
+   "text": "embryos",
+   "key": "embryos",
+   "sentence": "Our ability to safely harvest cells from embryos and sequence them has also improved.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-6b3932f72a",
+    "title": "A few of the things we’re excited about at the frontier (2027)",
+    "t": 261,
+    "si": 261
+   },
+   "createdAt": "2026-12-21T13:33:17.786Z",
+   "updatedAt": "2026-12-21T13:33:17.786Z"
   }
  ]
 }
