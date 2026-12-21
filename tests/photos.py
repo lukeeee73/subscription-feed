@@ -13,7 +13,7 @@ aid = "art-ac92bb3d5c"
 article = json.loads((root / f"articles/{aid}.json").read_text())
 photos = [p for t in article["topics"] for p in t["paragraphs"] if p.get("kind") == "img"]
 files = [{"name": hashlib.sha256(p["src"].encode()).hexdigest() + ".webp"} for p in photos]
-writes = {}
+writes = {".github/feed-event.json": "{}"}
 dispatches = []
 errors = []
 
@@ -52,7 +52,7 @@ def serve(route):
     if path.endswith("/git/trees"):
         for f in req.post_data_json["tree"]:
             writes[f["path"]] = f["content"]
-    route.fulfill(json={"default_branch": "main", "object": {"sha": "head"}, "tree": {"sha": "tree"}, "sha": "ok"})
+    route.fulfill(json={"default_branch": "main", "object": {"sha": "head"}, "tree": {"sha": "tree"}, "sha": "a" * 40})
 
 
 with sync_playwright() as pw:
@@ -87,6 +87,8 @@ with sync_playwright() as pw:
     page.click("#wiki")
     page.wait_for_selector("#status.ok:has-text('보냈습니다')")
     saved = json.loads(writes[f"notes/{aid}.json"])
+    assert json.loads(writes[".github/feed-event.json"]) == {"version": 1, "kind": "feed", "commit": "a" * 40}
+    assert "a" * 40 not in writes[f"notes/{aid}.json"]
     note = writes[saved["wikiDoc"]["path"]]
     raw = next(v for k, v in writes.items() if k.startswith("raw/articles/"))
     assert raw.count("../assets/") == len(photos) == 7

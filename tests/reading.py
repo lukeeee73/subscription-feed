@@ -27,9 +27,12 @@ hooks = """
     return key;
   };
   wikiBranch = "main";
+  if (!sessionStorage[".github/feed-event.json"])
+    sessionStorage[".github/feed-event.json"] = JSON.stringify({sha:"base", text:"{}"});
   commitFiles = async (repo, branch, build) => {
     for (const f of await build("head")) sessionStorage.setItem(f.path, JSON.stringify({text:f.content}));
     if (window.failAfterWiki) window.fail = true;
+    return crypto.randomUUID().replaceAll("-", "") + "12345678";
   };
   loadTranscript = async () => loadJSON("transcripts/" + id + ".json");
   player = () => {};
@@ -74,6 +77,7 @@ with sync_playwright() as pw:
     page.reload()
     page.wait_for_selector("#continue")
     js("sendWiki()")
+    assert json.loads(read(".github/feed-event.json"))["kind"] == "feed"
     path = feed()["wikiDoc"]["path"]
     assert "first note" in read(path)
     js("p => sessionStorage.setItem(p, JSON.stringify({text:JSON.parse(sessionStorage[p]).text+'outside'}))", path)
@@ -96,6 +100,8 @@ with sync_playwright() as pw:
     assert "피드에 저장되지" in page.inner_text("#status")
     assert "fourth" in read(path)
     js("window.fail=false; saveNotes()")
+    page.click("#wiki-retry")
+    page.wait_for_selector("#wiki-event:has-text('정리 요청 전송됨')")
     js("p => sessionStorage[p]=sessionStorage[p].replace('first note','external')", path)
     js("sendWiki()")
     assert "전송을 멈췄" in page.inner_text("#status") and "external" in read(path)
