@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T03:17:18.594Z",
+ "updatedAt": "2026-12-22T03:30:20.739Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -629,6 +629,23 @@
    },
    "createdAt": "2026-12-22T03:17:17.282Z",
    "updatedAt": "2026-12-22T03:17:17.282Z"
+  },
+  {
+   "id": "wmxy5bnnmk63d",
+   "text": "payroll",
+   "key": "payroll",
+   "sentence": "And even though we had a weak payrolls number last week, the economy is robust.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "lEKlw3C6aBE",
+    "title": "Graham Capital on Macro Investing, AI, and Market Volatility",
+    "t": 563,
+    "si": 95
+   },
+   "createdAt": "2026-12-22T03:30:19.138Z",
+   "updatedAt": "2026-12-22T03:30:19.138Z"
   }
  ]
 }
