@@ -9,11 +9,10 @@ on:
         description: "유튜브 영상 ID (11자리)"
         required: true
         type: string
-      models:
-        description: "비교할 모델 (쉼표로 구분)"
-        required: false
-        default: "gpt-6-luna,gpt-6.2-sol"
-        type: string
+      judge_only:
+        description: "기존 비교 대본 두 편을 Astra로 다시 평가 (생성 생략)"
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -21,10 +20,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   captions:
+    if: ${{ !inputs.judge_only }}
     runs-on: [self-hosted, macOS, home]
     timeout-minutes: 10
-    outputs:
-      models: ${{ steps.models.outputs.json }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -38,12 +36,6 @@ jobs:
           [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
           "$VENV/bin/pip" install -q --disable-pip-version-check youtube-transcript-api==1.2.5
           "$VENV/bin/python" fetch_captions.py "$VIDEO_ID" captions.json
-      - name: 모델 목록
-        id: models
-        env:
-          MODELS: ${{ inputs.models }}
-        run: |
-          python3 -c 'import json,os,re; m=[x.strip() for x in os.environ["MODELS"].split(",") if x.strip() in ("gpt-6-luna","gpt-6.2-sol")]; assert len(m)==2 and len(set(m))==2; print("json=" + json.dumps(m))' >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v4
         with:
           name: captions
@@ -57,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ${{ fromJSON(needs.captions.outputs.models) }}
+        model: [gpt-6-luna, gpt-6.2-sol]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -83,21 +75,42 @@ jobs:
 
   save:
     needs: make
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && (inputs.judge_only || needs.make.result == 'success') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.judge_only }}
         with:
           pattern: result-*
           merge-multiple: true
           path: results
       - uses: actions/download-artifact@v4
+        if: ${{ !inputs.judge_only }}
         with:
           name: captions
           path: results
+      - name: 이전 비교 결과 읽기
+        if: inputs.judge_only
+        env:
+          VIDEO_ID: ${{ inputs.video_id }}
+        run: |
+          [[ "$VIDEO_ID" =~ ^[a-zA-Z0-9_-]{11}$ ]]
+          git fetch -q origin transcript-compare
+          mkdir results
+          for file in captions gpt-6-luna gpt-6.2-sol; do
+            git show "FETCH_HEAD:compare/$VIDEO_ID/$file.json" > "results/$file.json"
+          done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install 'openai>=2,<4'
+      - name: Astra 교차 평가
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 judge_transcripts.py results
       - name: transcript-compare 브랜치에 커밋
         env:
           VIDEO_ID: ${{ inputs.video_id }}
