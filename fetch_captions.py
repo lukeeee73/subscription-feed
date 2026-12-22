@@ -5,7 +5,7 @@
       자막이 없거나 받지 못하면 종료 코드 1 (워크플로가 Gemini 방식으로 넘어간다)
 
 유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 막지만, 집 인터넷에서는 막지 않는다.
-API 키는 쓰지 않는다. 번역은 GitHub 서버에서 Claude가 한다.
+API 키는 쓰지 않는다. 번역은 GitHub 서버에서 OpenAI가 한다.
 macOS 기본 python3(3.9)에서도 돌게 쓴다.
 """
 import json

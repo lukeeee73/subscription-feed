@@ -23,7 +23,7 @@ A에서 자막이 영어면 번역하지 않고 영어 그대로 다듬는다 (�
 
 환경 변수
   OPENAI_API_KEY   A에 필수
-  OPENAI_TRANSCRIPT_MODEL  자막 처리 모델 (기본 gpt-6-luna)
+  OPENAI_TRANSCRIPT_MODEL  자막 처리 모델 (기본 gpt-6.2-sol)
   SEGMENT_EFFORT      A의 주제 나누기 effort, 기본 medium
   TRANSLATE_EFFORT    A의 번역 effort, 기본 medium
   GEMINI_API_KEY      B에 필수 (Google AI Studio 키)
@@ -35,6 +35,7 @@ import concurrent.futures
 import datetime
 import json
 import os
+import openai_text
 import re
 import sys
 import time
@@ -304,7 +305,6 @@ def segment(meta, paras):
 
 # ========== A. 집 노트북이 받은 자막 → OpenAI ==========
 
-import openai_text
 
 TEXT_MODEL = openai_text.MODEL
 SEGMENT_EFFORT = os.environ.get("SEGMENT_EFFORT") or "medium"

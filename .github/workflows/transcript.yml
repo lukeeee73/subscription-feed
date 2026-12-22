@@ -8,7 +8,7 @@ on:
         required: true
         type: string
       source:
-        description: "home = 집 맥북이 자막을 받고 Claude가 번역 / gemini = Gemini가 영상을 직접 듣기 (맥북이 꺼져 있을 때)"
+        description: "home = 집 맥북이 자막을 받고 OpenAI가 번역 / gemini = Gemini가 영상을 직접 듣기 (맥북이 꺼져 있을 때)"
         required: false
         default: home
         type: choice
@@ -54,7 +54,7 @@ jobs:
           path: captions.json
           retention-days: 1
 
-  # 2) GitHub 서버에서 번역. 자막이 있으면 Claude, 없으면 Gemini가 영상을 직접 듣는다.
+  # 2) GitHub 서버에서 번역. 자막이 있으면 OpenAI, 없으면 Gemini가 영상을 직접 듣는다.
   make:
     needs: captions
     if: ${{ !cancelled() }}
@@ -70,13 +70,13 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: captions
-      - name: 패키지 설치 (Gemini 길에서도 카테고리는 Claude가 붙인다)
-        run: pip install anthropic==2.16.0
-      - name: 자막 → Claude로 주제 나누기 · 한국어 전문 (자막이 없으면 Gemini가 영상을 듣기)
+      - name: 패키지 설치 (Gemini 길에서도 카테고리는 OpenAI가 붙인다)
+        run: pip install openai==3.74.1
+      - name: 자막 → OpenAI로 주제 나누기 · 한국어 전문 (자막이 없으면 Gemini가 영상을 듣기)
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          TRANSCRIPT_MODEL: ${{ vars.TRANSCRIPT_MODEL }}
+          OPENAI_TRANSCRIPT_MODEL: ${{ vars.OPENAI_TRANSCRIPT_MODEL }}
           VIDEO_ID: ${{ inputs.video_id }}
         run: |
           if [ -f captions.json ]; then

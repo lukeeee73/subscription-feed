@@ -354,7 +354,7 @@ a { color: inherit; text-decoration: none; }
     const b = el("button", { type: "button", id: "w-" + v.id }, seen ? (art ? "안 읽은 것으로" : "안 본 것으로") : (art ? "읽었음" : "봤음"));
     b.addEventListener("click", () => mark(v.id, !watched.has(v.id)));
     pop.append(yt, b);
-    // 대본은 내용이 궁금한 영상만 따로 만든다 (Claude·Gemini 비용은 이때만 든다). 글 본문은 저장할 때 바로 가져온다
+    // 대본은 내용이 궁금한 영상만 따로 만든다 (OpenAI·Gemini 비용은 이때만 든다). 글 본문은 저장할 때 바로 가져온다
     if (TOKEN && art && !HAS_A.has(v.id)) pop.append(articleButton(v));
     if (TOKEN && !art && !HAS_T.has(v.id)) pop.append(genButton(v));
     if (TOKEN) {

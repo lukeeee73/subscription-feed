@@ -55,7 +55,7 @@ javascript:void(window.open('https://lukeeee73.github.io/subscription-feed/?add=
 
 ```mermaid
 flowchart TB
-  A["1 대본 만들기 (make_transcript.py)<br/>또는 본문 가져오기 (fetch_article.py)"] --> B["2 classify.py<br/>소제목과 각 소제목 앞부분을 Claude에 보냄 (한 편에 1센트 안팎)"]
+  A["1 대본 만들기 (make_transcript.py)<br/>또는 본문 가져오기 (fetch_article.py)"] --> B["2 classify.py<br/>소제목과 각 소제목 앞부분을 OpenAI에 보냄"]
   B --> C["3 핵심 주제 1~5개 (자유, 중요한 순)<br/>예: 진로 선택 › AI › 박사 과정"]
   C --> D["4 1순위 주제 → 고정 카테고리 하나<br/>AI · 경제·투자 · 비즈니스·창업 · 과학·수학 · 커리어·교육 · 사회·철학 · 기타"]
   D --> E["5 transcripts/ID.json · articles/ID.json에 keyTopics · category"]
@@ -74,7 +74,7 @@ flowchart TB
 ```mermaid
 flowchart TB
   A["1 ＋에 글 주소 붙여 넣기<br/>(즐겨찾기 버튼 ?add=도 됨)"] --> B["2 브라우저: saved.json에 글 항목 커밋<br/>{kind: article, id: art-주소지문, url}"]
-  B --> C["3 브라우저가 article.yml을 부름<br/>(GitHub 서버, 카테고리 분류에만 1센트 안팎)"]
+  B --> C["3 브라우저가 article.yml을 부름<br/>(GitHub 서버, 카테고리 분류에만 API 사용)"]
   C --> D{"4 fetch_article.py<br/>원문 HTML을 받아 본문만 고르기 (trafilatura), 카테고리 붙이기"}
   D -->|"4-A 글을 찾음"| E["5 articles/ID.json 커밋<br/>제목·사이트·글쓴이·날짜 + 소제목·문단·목록·인용·코드·그림"]
   D -->|"4-B 막힘 · 로그인 글 · 너무 짧음"| F["4-B 글 화면에서 '직접 붙여 넣기'<br/>원문을 복사해 넣으면 브라우저가 같은 모양으로 커밋"]
@@ -126,7 +126,7 @@ sequenceDiagram
   participant P as watch.html
   participant A as GitHub Actions<br/>transcript.yml
   participant M as 집 맥북<br/>self-hosted runner
-  participant C as Claude API<br/>claude-opus-5-5
+  participant C as OpenAI API<br/>gpt-6.2-sol
   participant W as luke-brain
   L->>P: 대본 만들기 클릭 (피드의 ⋯ 또는 영상 화면)
   P->>A: workflow_dispatch (video_id, source=home)
@@ -214,7 +214,7 @@ flowchart TB
 
 ### 화자 고치기
 
-자막에는 화자 표시가 없어서 Claude가 문맥으로 정합니다. 틀린 곳은 주인이 대본 화면에서 고칩니다. 세 방법은 서로 대안이고, 고친 것은 **저장**을 눌러야 `transcripts/ID.json`에 올라갑니다(그전에는 이 브라우저에 임시 보관).
+자막에는 화자 표시가 없어서 OpenAI가 문맥으로 정합니다. 틀린 곳은 주인이 대본 화면에서 고칩니다. 세 방법은 서로 대안이고, 고친 것은 **저장**을 눌러야 `transcripts/ID.json`에 올라갑니다(그전에는 이 브라우저에 임시 보관).
 
 ```mermaid
 flowchart TB
@@ -295,7 +295,7 @@ flowchart TB
 
 | 무엇 | 어디에 | 이름 | 권한 |
 |---|---|---|---|
-| Claude API 키 ([Claude Console](https://platform.claude.com/settings/keys)) | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `CLAUDE_API_KEY` | — |
+| OpenAI API 키 ([OpenAI Platform](https://platform.openai.com/api-keys)) | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `OPENAI_API_KEY` | — |
 | Gemini API 키 ([Google AI Studio](https://aistudio.google.com/apikey)) | 이 레포 Settings → Secrets and variables → Actions → New repository secret | `GEMINI_API_KEY` | — |
 | GitHub fine-grained 토큰 | 처음 뜨는 "주인 인증" 창 (이 브라우저에만 저장) | — | 저장소: `subscription-feed`, `luke-brain` / Contents: 읽기·쓰기 / Actions: 읽기·쓰기 |
 
@@ -334,16 +334,16 @@ flowchart LR
   T -->|"탭 닫기 · 자동 잠금 · 🔒 잠그기"| X["4. 토큰 사라짐"]
 ```
 
-## 대본 만드는 길: 집 맥북 + Claude (기본), Gemini (대체)
+## 대본 만드는 길: 집 맥북 + OpenAI (기본), Gemini (대체)
 
-유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 막습니다. 그래서 **자막 받기만 집 맥북에서** 하고, 번역은 GitHub 서버에서 Claude가 합니다. 맥북은 GitHub Actions의 **self-hosted runner**로 등록해 둡니다.
+유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 막습니다. 그래서 **자막 받기만 집 맥북에서** 하고, 번역은 GitHub 서버에서 OpenAI가 합니다. 맥북은 GitHub Actions의 **self-hosted runner**로 등록해 둡니다.
 
 ```mermaid
 flowchart TD
   A["1 대본 만들기 클릭<br/>source = home"] --> B{"2 집 맥북 runner가 켜져 있나"}
   B -->|"켜져 있음"| C["3 맥북이 일을 가져가<br/>집 인터넷으로 유튜브 자막 받기"]
   B -->|"꺼져 있음: 대기에서 멈춤"| G0["2-A 영상 화면에서 Gemini로 다시 만들기<br/>(맥북 작업 취소 → source = gemini)"]
-  C -->|"자막 있음"| D["4 GitHub 서버: Claude가<br/>화자·주제 나누기 → 주제별 한국어 전문"]
+  C -->|"자막 있음"| D["4 GitHub 서버: OpenAI가<br/>화자·주제 나누기 → 주제별 한국어 전문"]
   C -->|"자막 없음"| G["3-A GitHub 서버: Gemini가<br/>영상을 직접 듣고 한국어 전문"]
   G0 --> G
   D --> E["5 transcripts/ID.json 커밋"]
@@ -356,25 +356,31 @@ flowchart TD
 
 ### 모델과 비용
 
-| 길 | 모델 (100만 토큰당 입력 · 출력) | 46분 영상 (실측) |
+| 작업 | 모델 | 100만 토큰당 입력 / 캐시 입력 / 출력 (USD) |
 |---|---|---|
-| 집 맥북 + Claude (기본) | `claude-opus-5-5` ($4 · $20) | $0.99 |
-| 같은 길, 모델만 Sonnet | `claude-sonnet-5-5` ($2 · $10) | $0.41 |
-| 같은 길, 모델만 Haiku | `claude-haiku-5-5` ($0.1 · $0.5) | $0.054 |
-| Gemini가 영상을 직접 듣기 (대체) | `gemini-4-neon` ($3 · $15) | 59분에 $1.52, 79분에 $1.73 |
+| 저비용 대본 | `gpt-6-luna` | 0.10 / 0.01 / 0.50 |
+| 기본 대본 | `gpt-6.2-sol` | 2 / 0.10 / 10 |
+| 비교 평가 | `gpt-6.3-astra` | 8 / 0.40 / 40 |
 
-- 모델 바꾸기: 레포 Settings → Secrets and variables → Actions → **Variables** 탭 → `TRANSCRIPT_MODEL` = `claude-sonnet-5-5`. 비워 두면 `claude-opus-5-5`.
-- Claude 길은 자막 전체를 한 번 보내 화자와 주제를 정하고(`SEGMENT_EFFORT=high`), 주제마다 12분 분량씩 4개를 동시에 한국어로 옮깁니다(`TRANSLATE_EFFORT=medium`). 영어 자막이면 번역하지 않고 영어 그대로 다듬습니다(화자 구분, 군말·깨진 단어 정리). 모르는 대목은 아이폰에서 꾹 눌러 나오는 번역·찾아보기로 봅니다. 주제 제목과 화자 이름은 한국어로 둡니다. 같은 분량에서 한국어 번역보다 비용은 약 30% 적고 시간은 절반입니다(exp2). 거절되면 서버가 다른 모델로 다시 돌립니다.
+- Actions 변수 `OPENAI_TRANSCRIPT_MODEL`로 기본 모델을 바꿉니다. 이전 `TRANSCRIPT_MODEL`은 사용하지 않습니다. 대본과 글의 분류에도 같은 모델을 씁니다.
+- 화자·주제 구분, 본문 정리, 분류 모두 medium입니다. 영어 자막은 영어로 다듬고 다른 언어는 한국어로 옮깁니다. 화자와 주제 제목은 한국어입니다.
+- 비용은 응답 토큰 수와 [표준 단가 자료](https://github.com/BerriAI/litellm/blob/eaafd6ea48965addd51a8a953174dc2f5357adf1/model_prices_and_context_window.json)로 추정합니다. 장문 할증, 캐시 쓰기 등 별도 요금과 조직별 할인은 반영하지 않습니다.
 - Gemini 길은 영상을 20분씩 4개 구간까지 동시에 보내 듣고 바로 옮긴 뒤, 전문 전체로 화자와 주제를 정합니다.
-- 실제 사용량과 금액은 Actions 로그 마지막 줄과 `transcripts/ID.json`의 `usage`에 남습니다. 어느 길로 만들었는지는 `source.via`(`captions` / `video`)와 `model`에 남습니다.
+- 대본 사용량과 추정 비용은 `usage`, 분류는 `classificationUsage`에 기록합니다. 어느 길로 만들었는지는 `source.via`(`captions` / `video`)와 `model`에 남습니다.
 - 이미 만든 대본은 그대로 둡니다. 다시 만들려면 영상 화면의 **대본 다시 만들기**를 누르세요. 메모는 시간으로 다시 찾아 붙습니다.
 
 ### 어느 모델이 값어치를 하는지 재 보기
 
-- **번역 모델 실험** 워크플로(Actions 탭 → Run workflow)는 여러 영상에서 약 4분짜리 구간을 무작위로 뽑아, 조건(모델 · 추론 수준)마다 한국어로 옮깁니다. 조건 이름은 `haiku-low`, `sonnet-high`처럼 씁니다. 뒤에 `-old`를 붙이면 화자 바뀜 표시(`>>`)를 알려 주지 않는 지금 지시문 그대로, `-r2`를 붙이면 같은 조건을 한 번 더 돌립니다.
+- **번역 모델 실험** 워크플로(Actions 탭 → Run workflow)는 여러 영상에서 약 4분짜리 구간을 무작위로 뽑아, 조건(모델 · 추론 수준)마다 한국어로 옮깁니다. 조건 이름은 `luna-low`, `sol-high`처럼 씁니다. 뒤에 `-old`를 붙이면 화자 바뀜 표시(`>>`)를 알려 주지 않는 지금 지시문 그대로, `-r2`를 붙이면 같은 조건을 한 번 더 돌립니다.
 - 화자 이름과 주제는 한 번만 정해 모든 조건에 똑같이 주므로, 차이는 번역 단계에서만 납니다. 코드는 `experiment.py`입니다.
 - 결과는 `transcript-compare` 브랜치의 `experiment/<이름>/`에 남습니다: 뽑힌 구간(`passages.json`), 영상별 자막(`captions/`), 조건별 번역과 구간마다 쓴 토큰 · 비용 · 시간(`out/<조건>.json`). `main`과 `transcripts/`는 건드리지 않습니다.
-- 한 영상을 모델만 바꿔 통째로 견주려면 **대본 모델 비교** 워크플로를 씁니다(`compare/<영상 ID>/`).
+- 한 영상을 모델만 바꿔 통째로 견주려면 **대본 모델 비교** 워크플로를 씁니다(`compare/<영상 ID>/`). 같은 자막으로 두 대본을 만들고 Astra가 모델명과 가격을 가린 채 순서를 바꿔 두 번 평가합니다. `evaluation.json`에 항목별 점수, 근거, 분류 포함 생성비와 별도 평가비를 저장합니다. `judge_only`로 기존 결과를 재평가할 수 있습니다.
+
+#### 골드만삭스 영상 비교
+
+[원자막과 두 대본, 평가 결과](https://github.com/lukeeee73/subscription-feed/tree/dc032bc2a73aafd5ba9117ecc91dcfeca9a35cc3/compare/lEKlw3C6aBE)를 함께 보관했습니다. 영어 자막 한 편에서 Luna는 $0.01347에 88.75점, Sol은 $0.13827에 94.40점이었습니다. Astra 평가 두 번의 합계는 별도로 $0.35926입니다. 원문 충실도 40%, 내용 보존 25%, 화자 15%, 시각 10%, 가독성 10%로 계산했습니다.
+
+Luna는 1분 48초부터 3분 7초 사이의 매크로 투자 문답을 누락했고, 후반에 진행자 질문을 게스트 발언으로 표기했습니다. 전문 기본값은 Sol로 정했습니다. 두 모델 모두 문장별 시각이 실제 자막과 차이가 납니다. 음성 대조나 다른 언어의 번역 평가는 하지 않았습니다.
 
 ### 집 맥북을 runner로 등록하기 (처음 한 번)
 

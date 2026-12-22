@@ -15,11 +15,11 @@ make_transcript.py(대본을 만든 뒤)와 fetch_article.py(본문을 가져온
 import glob
 import json
 import os
+import openai_text
 import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CATEGORIES = ["AI", "경제·투자", "비즈니스·창업", "과학·수학", "커리어·교육", "사회·철학", "기타"]
-import openai_text
 MODEL = openai_text.MODEL
 MAX_CHARS = 12000   # 보내는 본문 분량. 소제목마다 앞부분만 골라 이 안에 맞춘다
 

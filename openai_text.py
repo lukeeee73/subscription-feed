@@ -1,12 +1,13 @@
 """Structured text calls shared by transcript generation and blind evaluation."""
 import os
+import json
 import threading
 from functools import lru_cache
 
 LUNA = "gpt-6-luna"
 SOL = "gpt-6.2-sol"
 ASTRA = "gpt-6.3-astra"
-MODEL = os.getenv("OPENAI_TRANSCRIPT_MODEL") or LUNA
+MODEL = os.getenv("OPENAI_TRANSCRIPT_MODEL") or SOL
 # USD per million standard text tokens (input, cached input, output incl. reasoning).
 PRICES = {LUNA: (0.10, 0.01, 0.50), SOL: (2, 0.10, 10), ASTRA: (8, 0.40, 40)}
 _lock = threading.Lock()
@@ -47,5 +48,4 @@ def structured(model, system, user, schema, effort, limit, totals, hook=None):
         return None
     if response.status != "completed" or not response.output_text:
         raise RuntimeError(f"{model}: no structured answer ({response.status}, {response.id})")
-    import json
     return json.loads(response.output_text)

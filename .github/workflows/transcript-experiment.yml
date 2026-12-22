@@ -9,7 +9,7 @@ on:
       name:
         description: "실험 이름 (결과 폴더 이름, 영문 소문자·숫자·-)"
         required: false
-        default: "exp1"
+        default: "openai-exp1"
         type: string
       video_ids:
         description: "영상 ID (쉼표로 구분). 영어 자막이 없는 영상은 빠진다"
@@ -19,7 +19,7 @@ on:
       conditions:
         description: "조건 (쉼표로 구분): 모델-추론수준[-old][-r2]"
         required: false
-        default: "haiku-low,haiku-medium,haiku-high,haiku-max,sonnet-low,sonnet-medium,sonnet-high,haiku-medium-r2,haiku-medium-old,sonnet-medium-old"
+        default: "luna-medium,sol-medium"
         type: string
       passages:
         description: "영상마다 뽑는 구간 수"
@@ -85,7 +85,7 @@ jobs:
         env:
           CONDITIONS: ${{ inputs.conditions }}
         run: |
-          python3 -c 'import json,os,re; c=list(dict.fromkeys(x.strip() for x in os.environ["CONDITIONS"].split(",") if re.fullmatch(r"(haiku|sonnet|opus)-(low|medium|high|xhigh|max)(-old)?(-r\d)?", x.strip()))); assert c, "조건이 없습니다"; print("json=" + json.dumps(c))' >> "$GITHUB_OUTPUT"
+          python3 -c 'import json,os,re; c=list(dict.fromkeys(x.strip() for x in os.environ["CONDITIONS"].split(",") if re.fullmatch(r"(luna|sol)-(low|medium|high|xhigh|max)(-old)?(-r\d)?", x.strip()))); assert c, "조건이 없습니다"; print("json=" + json.dumps(c))' >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -94,10 +94,10 @@ jobs:
         with:
           name: captions
           path: caps
-      - run: pip install anthropic==2.16.0
+      - run: pip install openai==3.74.1
       - name: 화자·주제 정하고 구간 뽑기
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           EXP_PASSAGES: ${{ inputs.passages }}
           EXP_MINUTES: ${{ inputs.minutes }}
         run: python3 experiment.py prepare caps prep
@@ -125,10 +125,10 @@ jobs:
         with:
           name: prepared
           path: prep
-      - run: pip install anthropic==2.16.0
+      - run: pip install openai==3.74.1
       - name: ${{ matrix.condition }}
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.CLAUDE_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           CONDITION: ${{ matrix.condition }}
         run: python3 experiment.py run prep "$CONDITION" "out/$CONDITION.json"
       - uses: actions/upload-artifact@v4

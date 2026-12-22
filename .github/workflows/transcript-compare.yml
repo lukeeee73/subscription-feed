@@ -58,7 +58,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: captions
-      - run: pip install 'openai>=2,<4'
+      - run: pip install openai==3.74.1
       - name: ${{ matrix.model }}로 옮기기
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -106,7 +106,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install 'openai>=2,<4'
+      - run: pip install openai==3.74.1
       - name: Astra 교차 평가
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}

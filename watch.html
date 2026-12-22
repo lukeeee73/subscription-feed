@@ -1118,7 +1118,7 @@ body.linking .photo-tools .write { display:none; }
   }
 
   // ---- 화자 고치기 (영상 대본) ----
-  // 자막에는 화자 표시가 없어 Claude가 문맥으로 정한다. 틀린 곳은 여기서 고친다:
+  // 자막에는 화자 표시가 없어 OpenAI가 문맥으로 정한다. 틀린 곳은 여기서 고친다:
   //   · 위쪽 화자 이름을 누르면: 그 이름을 대본 전체에서 바꾼다 (다른 화자 이름으로 바꾸면 둘이 합쳐진다)
   //   · 문단 왼쪽 이름을 누르면: 그 문단의 화자를 고른다
   //   · 문장을 드래그해 '화자 바꾸기': 고른 문장만 떼어 내 다른 화자로 (한 문단에 두 사람 말이 섞였을 때)
@@ -1255,7 +1255,7 @@ body.linking .photo-tools .write { display:none; }
       const row = el("div", { class: "row-inline" });
       const go = el("button", { class: "btn", type: "button", id: "make" }, "대본 만들기");
       go.addEventListener("click", dispatch);
-      row.append(go, el("span", { class: "muted" }, "자막이 있으면 집 맥북 + Claude, 1시간 영상 약 $0.5~1"));
+      row.append(go, el("span", { class: "muted" }, "자막이 있으면 집 맥북 + OpenAI"));
       box.append(row);
     }
     box.classList.toggle("compact", !(state && state.run));
@@ -1336,7 +1336,7 @@ body.linking .photo-tools .write { display:none; }
     }
     dispatch("gemini");
   }
-  // source: "home" = 집 맥북이 자막을 받고 Claude가 번역 (기본) / "gemini" = Gemini가 영상을 직접 듣기
+  // source: "home" = 집 맥북이 자막을 받고 OpenAI가 번역 (기본) / "gemini" = Gemini가 영상을 직접 듣기
   async function dispatch(source) {
     source = source === "gemini" ? "gemini" : "home";   // 클릭 이벤트로 불리면 기본값
     const b = $("make"); if (b) { b.disabled = true; b.textContent = "요청 중…"; }
@@ -2325,7 +2325,7 @@ body.linking .photo-tools .write { display:none; }
   // 대본 본문 언어: 영어 자막이면 영어 그대로 다듬은 대본(textLanguage "en"), 아니면 한국어로 옮긴 대본
   function TEXT_EN() { return !ART && !!T && T.textLanguage === "en"; }
   function fullName() { return ART ? "글 본문" : TEXT_EN() ? "영어 전문" : "한국어 전문"; }
-  function fullHow() { return TEXT_EN() ? "자막을 Claude가 영어 그대로 다듬음" : "자막을 Claude가 옮김"; }
+  function fullHow() { return TEXT_EN() ? "자막을 영어 그대로 다듬음" : "자막을 옮김"; }
   // 저장된 파일명은 URL의 SHA-256과 실제 그림 형식으로 정한다.
   let imageFiles = new Map();
   async function prepareImages() {
@@ -2399,7 +2399,7 @@ body.linking .photo-tools .write { display:none; }
         ? ["- 원어: " + (T.source.languageName || T.source.language),
            "- 한국어 전문: " + T.model + " — 영상을 직접 듣고 군말만 걷어 옮긴 뒤 주제별로 나눔 (요약 없음, " + kstDate(T.createdAt) + ")"]
         : ["- 원어 자막: " + (T.source.languageName || T.source.language) + (T.source.generated ? " (자동)" : ""),
-           "- " + fullName() + ": " + (T.model || "Claude") + (TEXT_EN() ? "가 주제별로 나누고 군말만 걷어 영어 그대로 다듬음 (요약 없음, " : "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, ") + kstDate(T.createdAt) + ")"]),
+           "- " + fullName() + ": " + (T.model || "AI") + (TEXT_EN() ? "가 주제별로 나누고 군말만 걷어 영어 그대로 다듬음 (요약 없음, " : "가 주제별로 나누고 군말만 걷어 옮김 (요약 없음, ") + kstDate(T.createdAt) + ")"]),
       "- 화자 표시는 문맥으로 추정", ""];
     const names = {}; (T.speakers || []).forEach(x => names[x.id] = x.name);
     T.topics.forEach((tp, i) => {
