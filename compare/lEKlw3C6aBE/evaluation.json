@@ -1,0 +1,106 @@
+{
+  "videoId": "lEKlw3C6aBE",
+  "judge": "gpt-6.3-astra",
+  "weights": {
+    "fidelity": 40,
+    "coverage": 25,
+    "speakers": 15,
+    "timing": 10,
+    "readability": 10
+  },
+  "reviews": [
+    {
+      "usage": {
+        "calls": 1,
+        "input_tokens": 19511,
+        "cached_tokens": 0,
+        "output_tokens": 668,
+        "thinking_tokens": 0,
+        "usd": 0.182808,
+        "resolved_model": "gpt-6.3-astra"
+      },
+      "order": [
+        "gpt-6-luna",
+        "gpt-6.2-sol"
+      ],
+      "scores": {
+        "gpt-6-luna": {
+          "fidelity": 97,
+          "coverage": 94,
+          "speakers": 78,
+          "timing": 72,
+          "readability": 85,
+          "evidence": "영어 원문과 주요 수치·금융 용어·판단의 뉘앙스는 대체로 정확하다. 다만 108~187초 사이의 추가 질문과 답변이 통째로 누락되어 'Rates are moving.', 중앙은행의 금리 인상 가능성, 에너지 변동성, 주식·채권과의 비상관성 및 위험관리 조건, AI 주제 전환이 빠졌다. 325초 'I think we've seen in credit broadly'는 켄의 답변인데 토니로, 626초 'That brings us to fiscal policy.'와 696초 'How do you answer that question?'은 토니의 질문인데 켄으로 표기했다. 1119~1359초의 속사포 질문도 반복적으로 켄에게 잘못 배정했다. 376초 'Every day?'를 359초로, 472초 주식 운용 질문을 442초로, 1403초 'Tony, it's an honor and a privilege.'를 1387초로 표시하는 등 문장별 시각이 자주 앞당겨진다. 한국어 주제 구분은 세밀하지만 1119초 'it and to give with your heart and soul.'이 이전 문장과 분리되고, 승계 관련 질문도 답변과 다른 주제에 들어갔다."
+        },
+        "gpt-6.2-sol": {
+          "fidelity": 98,
+          "coverage": 100,
+          "speakers": 98,
+          "timing": 74,
+          "readability": 90,
+          "evidence": "108~187초의 매크로 투자 기회와 AI 전환을 포함해 처음부터 끝까지 주요 질문·사례·단서가 모두 보존됐다. 318초 '4.5%', 647초 '60 basis points', 1261초 '$500,000' 등 핵심 수치도 정확하다. 422초 'We're not $80 billion.'은 원문의 'We're not $80.'에 문맥상 단위를 보완한 것이며, 828초 'sort of' 삭제 등 일부 완곡 표현은 다소 약해졌다. 325초 신용시장 관련 답변, 626초 재정정책 질문, 1119~1359초 속사포 질문의 화자 구분이 적절하다. 다만 683초 'Inflation, again, has proven to be sticky.'부터 진행자 발언인지 여부는 제공 자막만으로 확정하기 어렵다. 173초 'So let's turn to tech.'를 162초로, 376초 'Every day?'를 359초로, 774초 답변을 757초로 표시하는 등 동일 시각을 여러 문장에 반복 사용한다. 한국어 제목과 대화 흐름은 자연스럽지만 960초 'including… / Sovereign wealth funds'와 1119초 '…it and to give with your heart and soul.'에서 주제 경계가 문장 중간을 가른다."
+        }
+      }
+    },
+    {
+      "usage": {
+        "calls": 1,
+        "input_tokens": 19511,
+        "cached_tokens": 0,
+        "output_tokens": 509,
+        "thinking_tokens": 28,
+        "usd": 0.176448,
+        "resolved_model": "gpt-6.3-astra"
+      },
+      "order": [
+        "gpt-6.2-sol",
+        "gpt-6-luna"
+      ],
+      "scores": {
+        "gpt-6.2-sol": {
+          "fidelity": 99,
+          "coverage": 100,
+          "speakers": 98,
+          "timing": 55,
+          "readability": 87,
+          "evidence": "원문의 수치·금융 용어·조건부 표현을 충실히 보존했다. 117~174초의 금리·에너지·분산투자 설명과 325~334초의 AI 자금조달 부담도 포함하며, 주요 문답의 화자 구분이 정확하다. 422초의 ‘We're not $80 billion.’은 문맥상 단위 보완이다. 다만 376초 ‘Every day?’를 359초로, 460초 진행자의 전환 질문을 442초로 표시하는 등 여러 문장을 동일 시각에 묶었다. 960초 ‘including… / Sovereign wealth funds’와 1119초 ‘to share. / …it and to give’에서 주제 경계가 문장을 절단한다."
+        },
+        "gpt-6-luna": {
+          "fidelity": 98,
+          "coverage": 94,
+          "speakers": 76,
+          "timing": 53,
+          "readability": 84,
+          "evidence": "수록된 내용은 4.5% 무위험금리, 60bp 기간 프리미엄, 75~80% 매크로 비중 등 핵심 수치와 의미를 대체로 보존한다. 그러나 108~187초 사이의 추가 질문, 금리·중앙은행·에너지·비상관성 설명 및 AI 도입부가 통째로 누락됐다. 325초 ‘Right? I think we've seen in credit broadly’를 진행자에게, 626초 재정정책 질문과 696초 ‘How do you answer that question?’을 게스트에게 잘못 배정했다. 1119~1359초의 속사포 질문들도 모두 게스트로 표시했다. 473초 ‘And so how does Graham express views in equities?’가 442초로 표시되는 등 시각이 부정확하다. 한국어 주제명은 세분화가 좋지만 986초와 1366초에서 질문과 답변이 서로 다른 주제로 분리되고, 1119초에는 ‘it and to give’가 문장 중간부터 시작한다."
+        }
+      }
+    }
+  ],
+  "evaluation_usd": 0.359256,
+  "summary": {
+    "gpt-6-luna": {
+      "scores": {
+        "fidelity": 97.5,
+        "coverage": 94.0,
+        "speakers": 77.0,
+        "timing": 62.5,
+        "readability": 84.5
+      },
+      "weighted": 88.75,
+      "usd": 0.0134711,
+      "points_per_usd": 6588.18
+    },
+    "gpt-6.2-sol": {
+      "scores": {
+        "fidelity": 98.5,
+        "coverage": 100.0,
+        "speakers": 98.0,
+        "timing": 64.5,
+        "readability": 88.5
+      },
+      "weighted": 94.4,
+      "usd": 0.138272,
+      "points_per_usd": 682.71
+    }
+  }
+}
