@@ -3,9 +3,9 @@
 사용: python3 make_transcript.py <video_id> [자막 파일]
 결과: transcripts/<video_id>.json  (페이지가 그대로 읽는다)
 
-A. 자막 파일이 있을 때 (기본): 집 노트북이 받은 유튜브 자막 → Claude
-  1. 자막 전체를 한 번 보내 화자와 주제 경계를 정한다.            (Claude 1회)
-  2. 주제마다(긴 주제는 잘라서) 한국어 전문으로 옮긴다.            (Claude 여러 회, 동시에 4개)
+A. 자막 파일이 있을 때 (기본): 집 노트북이 받은 유튜브 자막 → OpenAI
+  1. 자막 전체를 한 번 보내 화자와 주제 경계를 정한다.            (OpenAI 1회)
+  2. 주제마다(긴 주제는 잘라서) 한국어 전문으로 옮긴다.            (OpenAI 여러 회, 동시에 4개)
   자막은 fetch_captions.py가 집 노트북(GitHub self-hosted runner)에서 받는다.
   GitHub 서버에서는 유튜브가 자막 요청을 막기 때문이다.
 
@@ -14,7 +14,7 @@ B. 자막 파일이 없을 때 (노트북이 꺼져 있거나 자막이 없는 �
   2. 옮긴 한국어 전문 전체를 한 번 더 보내 화자 이름과 주제 경계를 정한다.          (1회)
      구간을 따로 옮겼으므로, 주제는 여기서 영상 전체를 보고 정해야 구간 경계에서 끊기지 않는다.
 
-끝으로 classify.py가 핵심 주제와 카테고리를 붙인다 (피드 저장함에서만 쓴다, Claude 1회, ANTHROPIC_API_KEY가 있을 때).
+끝으로 classify.py가 핵심 주제와 카테고리를 붙인다 (피드 저장함에서만 쓴다, OpenAI 1회, OPENAI_API_KEY가 있을 때).
 
 두 길 모두 요약하지 않는다. 군말·말 더듬기·반복만 걷어 내고, 문장마다 시작 시간을 붙인다
 (재생 중인 문장을 굵게 표시하는 데 쓴다). 원래 한국어로 말한 영상은 번역하지 않고 다듬기만 한다.
@@ -22,9 +22,9 @@ A에서 자막이 영어면 번역하지 않고 영어 그대로 다듬는다 (�
 화자 이름과 주제 제목은 한국어로 둔다. 결과의 textLanguage가 본문 언어다 (en 또는 ko).
 
 환경 변수
-  ANTHROPIC_API_KEY   A에 필수
-  TRANSCRIPT_MODEL    A의 모델, 기본 claude-opus-5-5 (claude-sonnet-5-5로 바꾸면 절반 값)
-  SEGMENT_EFFORT      A의 주제 나누기 effort, 기본 high
+  OPENAI_API_KEY   A에 필수
+  OPENAI_TRANSCRIPT_MODEL  자막 처리 모델 (기본 gpt-6-luna)
+  SEGMENT_EFFORT      A의 주제 나누기 effort, 기본 medium
   TRANSLATE_EFFORT    A의 번역 effort, 기본 medium
   GEMINI_API_KEY      B에 필수 (Google AI Studio 키)
   GEMINI_MODEL        B의 모델, 기본 gemini-4-neon
@@ -302,56 +302,20 @@ def segment(meta, paras):
     return speakers, [t for t in topics if t["paragraphs"]]
 
 
-# ========== A. 집 노트북이 받은 자막 → Claude ==========
+# ========== A. 집 노트북이 받은 자막 → OpenAI ==========
 
-CLAUDE_MODEL = os.environ.get("TRANSCRIPT_MODEL") or "claude-opus-5-5"
-SEGMENT_EFFORT = os.environ.get("SEGMENT_EFFORT") or "high"
+import openai_text
+
+TEXT_MODEL = openai_text.MODEL
+SEGMENT_EFFORT = os.environ.get("SEGMENT_EFFORT") or "medium"
 TRANSLATE_EFFORT = os.environ.get("TRANSLATE_EFFORT") or "medium"
-CHUNK_WORDS = 1800        # 번역 한 번에 보내는 원문 분량 (영어 단어 기준, 대략 12분)
-# 100만 토큰당 달러 (입력, 출력). 생각 토큰은 출력으로 청구된다.
-CLAUDE_PRICES = {"claude-opus-5-5": (4.0, 20.0), "claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.1, 0.5)}
-# 거절되면 서버가 다른 모델로 다시 돌린다. Haiku에는 이 기능이 없다.
-FALLBACK_MODELS = {"claude-opus-5-5", "claude-sonnet-5-5"}
-
-_client = None
-usage_hook = None   # experiment.py가 호출마다 쓴 토큰을 구간별로 따로 셀 때 건다
-
-
-def claude_client():
-    global _client
-    if _client is None:
-        import anthropic
-        _client = anthropic.Anthropic(max_retries=5)
-    return _client
+CHUNK_WORDS = 1800
+usage_hook = None
 
 
 def ask(system, user, schema, effort, max_tokens):
-    """구조화된 JSON 한 개를 받는다. 응답이 max_tokens에 걸려 잘리면 None (호출한 쪽이 더 잘게 나눈다)."""
-    extra = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"} if CLAUDE_MODEL in FALLBACK_MODELS else {}
-    with claude_client().beta.messages.stream(
-        model=CLAUDE_MODEL,
-        max_tokens=max_tokens,
-        system=system,
-        messages=[{"role": "user", "content": user}],
-        output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
-        **extra,
-    ) as stream:
-        msg = stream.get_final_message()
-    usage_total["calls"] += 1
-    usage_total["input_tokens"] += msg.usage.input_tokens
-    usage_total["output_tokens"] += msg.usage.output_tokens
-    if usage_hook:
-        usage_hook(msg)
-    if any(getattr(e, "type", "") == "fallback_message" for e in (getattr(msg.usage, "iterations", None) or [])):
-        usage_total["fallbacks"] = usage_total.get("fallbacks", 0) + 1
-        print(f"  (거절 후 대체 모델 {msg.model}가 처리)")
-    if msg.stop_reason == "refusal":
-        cat = getattr(getattr(msg, "stop_details", None), "category", None)
-        raise RuntimeError(f"모델이 거절했습니다 (분류: {cat})")
-    if msg.stop_reason == "max_tokens":
-        return None
-    text = next(b.text for b in msg.content if b.type == "text")
-    return json.loads(text)
+    return openai_text.structured(TEXT_MODEL, system, user, schema, effort, max_tokens,
+                                  usage_total, usage_hook)
 
 
 def to_lines(snippets):
@@ -386,7 +350,7 @@ def render_lines(lines):
 
 # ---------- A-1. 화자와 주제 나누기 ----------
 
-CLAUDE_SEGMENT_SCHEMA = {
+CAPTION_SEGMENT_SCHEMA = {
     "type": "object",
     "properties": {
         "speakers": {"type": "array", "items": {
@@ -401,7 +365,7 @@ CLAUDE_SEGMENT_SCHEMA = {
     "required": ["speakers", "topics"], "additionalProperties": False,
 }
 
-CLAUDE_SEGMENT_SYSTEM = """You prepare long-form YouTube transcripts for a Korean reader who will read the full text, topic by topic, and write their own notes under each topic.
+CAPTION_SEGMENT_SYSTEM = """You prepare long-form YouTube transcripts for a Korean reader who will read the full text, topic by topic, and write their own notes under each topic.
 
 Your job in this step is only to find the speakers and the topic boundaries. You will not translate here.
 
@@ -416,12 +380,12 @@ Topics
 - Aim for sections of roughly 4–15 minutes. A 2-hour interview usually has 10–20 sections; a 15-minute video 3–6."""
 
 
-def claude_segment(meta, lines):
+def caption_segment(meta, lines):
     total = lines[-1][0] if lines else 0
     user = (f"Title: {meta['title']}\nChannel: {meta['channel']}\nLength: about {fmt(total)}\n"
             f"Description:\n{(meta.get('desc') or '(none)')[:3000]}\n\nTranscript (each line starts with [seconds]):\n"
             f"{render_lines(lines)}")
-    out = ask(CLAUDE_SEGMENT_SYSTEM, user, CLAUDE_SEGMENT_SCHEMA, SEGMENT_EFFORT, 32000)
+    out = ask(CAPTION_SEGMENT_SYSTEM, user, CAPTION_SEGMENT_SCHEMA, SEGMENT_EFFORT, 32000)
     if out is None:
         raise RuntimeError("주제 나누기 응답이 너무 길어 잘렸습니다.")
     starts = [s for s, _ in lines]
@@ -560,8 +524,8 @@ def render_from_captions(meta, captions):
         raise SystemExit("자막 파일이 비어 있습니다.")
     english = text_language(captions.get("source", {})) == "en"
     system = ENGLISH_SYSTEM if english else None
-    print(f"{CLAUDE_MODEL}로 주제 나누기 → {'영어 다듬기' if english else '한국어 전문'} (자막 {len(lines)}줄)")
-    speakers, topics = claude_segment(meta, lines)
+    print(f"{TEXT_MODEL}로 주제 나누기 → {'영어 다듬기' if english else '한국어 전문'} (자막 {len(lines)}줄)")
+    speakers, topics = caption_segment(meta, lines)
     print(f"화자 {len(speakers)}명, 주제 {len(topics)}개")
 
     bounds = [t["start"] for t in topics] + [10 ** 9]
@@ -625,8 +589,8 @@ def main():
     video_id = sys.argv[1]
     captions_path = sys.argv[2] if len(sys.argv) == 3 else ""
     use_captions = bool(captions_path) and os.path.exists(captions_path)
-    if use_captions and not os.environ.get("ANTHROPIC_API_KEY"):
-        raise SystemExit("ANTHROPIC_API_KEY가 없습니다 (Actions 시크릿 CLAUDE_API_KEY).")
+    if use_captions and not os.environ.get("OPENAI_API_KEY"):
+        raise SystemExit("OPENAI_API_KEY가 없습니다 (Actions 시크릿 OPENAI_API_KEY).")
     if not use_captions and not os.environ.get("GEMINI_API_KEY"):
         raise SystemExit("GEMINI_API_KEY가 없습니다.")
     meta = video_meta(video_id)
@@ -637,9 +601,8 @@ def main():
         source = captions["source"]
         lang = text_language(source)
         speakers, topics = render_from_captions(meta, captions)
-        model = CLAUDE_MODEL
-        price_in, price_out = CLAUDE_PRICES.get(CLAUDE_MODEL, (0.0, 0.0))
-        usage_total.pop("thinking_tokens", None)   # Claude는 생각 토큰을 출력에 합쳐서만 알려 준다
+        model = TEXT_MODEL
+        usage_total.update(segment_effort=SEGMENT_EFFORT, render_effort=TRANSLATE_EFFORT)
     else:
         if captions_path:
             print("자막 파일이 없어 Gemini가 영상을 직접 듣습니다.")
@@ -653,8 +616,10 @@ def main():
     if not topics:
         raise SystemExit("옮긴 결과가 비었습니다.")
 
-    cost = usage_total["input_tokens"] / 1e6 * price_in + usage_total["output_tokens"] / 1e6 * price_out
-    usage_total["usd"] = round(cost, 3)
+    if not use_captions:
+        cost = usage_total["input_tokens"] / 1e6 * price_in + usage_total["output_tokens"] / 1e6 * price_out
+        usage_total["usd"] = round(cost, 6)
+    cost = usage_total["usd"]
     out = {
         "videoId": video_id,
         "title": meta["title"],
@@ -669,7 +634,7 @@ def main():
         "usage": usage_total,
     }
     # 피드 저장함에서 묶어 보기 위한 핵심 주제·카테고리 (위키로는 보내지 않는다). 실패해도 대본은 저장한다
-    if not os.environ.get("TRANSCRIPT_OUT"):
+    if not os.environ.get("TRANSCRIPT_OUT") or os.getenv("COMPARE_CLASSIFY"):
         from classify import label
         label(out)
     # TRANSCRIPT_OUT: 모델 비교처럼 페이지가 읽는 대본을 덮지 않고 다른 곳에 남길 때
@@ -679,7 +644,7 @@ def main():
         json.dump(out, f, ensure_ascii=False, indent=1)
     thinking = f"(생각 {usage_total['thinking_tokens']:,} 포함)" if "thinking_tokens" in usage_total else "(생각 포함)"
     print(f"완료: {path}  호출 {usage_total['calls']}회, 입력 {usage_total['input_tokens']:,} / "
-          f"출력 {usage_total['output_tokens']:,} 토큰{thinking}, 약 ${cost:.2f} ({model} 정가 기준)")
+          f"출력 {usage_total['output_tokens']:,} 토큰{thinking}, 약 ${cost:.6f} ({model} 정가 기준)")
 
 
 if __name__ == "__main__":

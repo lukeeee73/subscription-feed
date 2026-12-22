@@ -10,7 +10,7 @@ make_transcript.py(대본을 만든 뒤)와 fetch_article.py(본문을 가져온
   python3 classify.py --all      전부 다시
   python3 classify.py <id> ...   지정한 것만
 
-환경 변수: ANTHROPIC_API_KEY (필수), TRANSCRIPT_MODEL (기본 claude-sonnet-5-5)
+환경 변수: OPENAI_API_KEY (필수), OPENAI_TRANSCRIPT_MODEL
 """
 import glob
 import json
@@ -19,7 +19,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CATEGORIES = ["AI", "경제·투자", "비즈니스·창업", "과학·수학", "커리어·교육", "사회·철학", "기타"]
-MODEL = os.environ.get("TRANSCRIPT_MODEL") or "claude-sonnet-5-5"
+import openai_text
+MODEL = openai_text.MODEL
 MAX_CHARS = 12000   # 보내는 본문 분량. 소제목마다 앞부분만 골라 이 안에 맞춘다
 
 SCHEMA = {
@@ -61,21 +62,17 @@ def outline(doc, limit=MAX_CHARS):
 
 def classify(doc):
     """대본·글 JSON → {"keyTopics": [...], "category": "..."}"""
-    import anthropic
     head = (f"Title: {doc.get('title') or '(none)'}\n"
             f"{'Site' if doc.get('articleId') else 'Channel'}: {doc.get('channel') or doc.get('site') or '(none)'}\n"
-            f"Kind: {'article' if doc.get('articleId') else 'video transcript (Korean)'}\n")
+            f"Kind: {'article' if doc.get('articleId') else 'video transcript'}\n")
     if doc.get("excerpt"):
         head += f"Description: {doc['excerpt']}\n"
-    with anthropic.Anthropic(max_retries=5).messages.stream(
-        model=MODEL, max_tokens=2000, system=SYSTEM,
-        messages=[{"role": "user", "content": head + "\nContent (section titles and the start of each section):\n" + outline(doc)}],
-        output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
-    ) as stream:
-        msg = stream.get_final_message()
-    if msg.stop_reason != "end_turn":
-        raise RuntimeError(f"분류 응답이 끝나지 않았습니다 ({msg.stop_reason})")
-    out = json.loads(next(b.text for b in msg.content if b.type == "text"))
+    usage = {}
+    out = openai_text.structured(MODEL, SYSTEM, head + "\nContent:\n" + outline(doc),
+                                  SCHEMA, "medium", 8000, usage)
+    doc["classificationUsage"] = usage
+    if out is None:
+        raise RuntimeError("분류 응답이 잘렸습니다.")
     topics = []
     for t in out["keyTopics"]:
         t = " ".join(t.split())
@@ -87,8 +84,8 @@ def classify(doc):
 
 def label(doc):
     """doc에 keyTopics·category를 붙인다. 실패하면 붙이지 않고 이유만 알린다 (대본·본문 저장을 막지 않는다)."""
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        print("카테고리: ANTHROPIC_API_KEY가 없어 건너뜁니다.")
+    if not os.environ.get("OPENAI_API_KEY"):
+        print("카테고리: OPENAI_API_KEY가 없어 건너뜁니다.")
         return doc
     try:
         doc.update(classify(doc))
