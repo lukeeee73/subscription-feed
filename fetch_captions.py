@@ -1,7 +1,7 @@
 """유튜브 자막만 받아 파일로 남긴다. 집 노트북(self-hosted runner)에서 돈다.
 
 사용: python3 fetch_captions.py <video_id> <저장할 파일>
-결과: {"source": {...}, "snippets": [[시작 초, 텍스트], ...]}
+결과: {"source": {...}, "snippets": [[시작 초, 텍스트], ...], "words": [[시작 밀리초, 단어], ...]}
       자막이 없거나 받지 못하면 종료 코드 1 (워크플로가 Gemini 방식으로 넘어간다)
 
 유튜브는 GitHub 서버(클라우드 IP)의 자막 요청을 막지만, 집 인터넷에서는 막지 않는다.
@@ -44,6 +44,43 @@ def pick(tracks, title=""):
     return human[0] if human else tracks[0]
 
 
+def timed_words(data):
+    """JSON3의 실제 시작 시각만 사용한다. 줄 전체에 시각 하나뿐이면 건너뛴다."""
+    words = []
+    for event in data.get("events", []):
+        segs = event.get("segs", [])
+        if not any(s.get("tOffsetMs", 0) > 0 for s in segs):
+            continue
+        for i, seg in enumerate(segs):
+            token = seg.get("utf8", "").strip()
+            if len(token.split()) != 1 or (i and "tOffsetMs" not in seg):
+                continue
+            start = event["tStartMs"] + seg.get("tOffsetMs", 0)
+            if start >= 0 and (not words or start > words[-1][0]):
+                words.append([start, token])
+    return words
+
+
+def fetch_words(track, tracks):
+    lang = track.language_code.split("-")[0]
+    if lang not in ("en", "ko"):
+        return []
+    # 사람이 쓴 자막은 본문에 유지하고 같은 언어의 자동 자막에서 시각만 보충한다.
+    candidates = [track] + [t for t in tracks if t is not track and t.is_generated
+                            and t.language_code.split("-")[0] == lang]
+    for t in candidates:
+        try:
+            # youtube-transcript-api 1.2.5의 fetch()는 단어별 오프셋을 버린다.
+            response = t._http_client.get(t._url, params={"fmt": "json3"}, timeout=20)
+            response.raise_for_status()
+            result = timed_words(response.json())
+            if result:
+                return result
+        except Exception as exc:
+            print(f"단어 시각 요청 실패: {type(exc).__name__}")
+    return []
+
+
 def fetch(video_id):
     tlist = YouTubeTranscriptApi().list(video_id)
     tracks = list(tlist)
@@ -59,7 +96,9 @@ def fetch(video_id):
     print(f"자막: {track.language} ({track.language_code}, {kind}) {len(snippets)}줄")
     source = {"language": track.language_code, "languageName": track.language,
               "generated": track.is_generated, "via": "captions"}
-    return {"source": source, "snippets": snippets}
+    words = fetch_words(track, tracks)
+    print(f"단어 시각 {len(words)}개")
+    return {"source": source, "snippets": snippets, "words": words}
 
 
 def main():

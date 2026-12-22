@@ -517,6 +517,58 @@ def split_parts(lines):
     return parts
 
 
+def align_words(topics, captions, lang):
+    """같은 언어의 연속 일치 구간만 연결한다. 원문과 문장 번호는 보존한다."""
+    from bisect import bisect_left
+    from difflib import SequenceMatcher
+
+    words = captions.get("words", [])
+    if not words or captions["source"]["language"].split("-")[0] != lang:
+        return 0
+
+    def norm(token):
+        return re.sub(r"[\W_]", "", token.casefold())
+
+    times = [ms / 1000 for ms, _ in words]
+    source = [norm(w) for _, w in words]
+    sentences = [s for t in topics for p in t["paragraphs"] for s in p.get("sentences", [])]
+    cursor = count = i = 0
+    while i < len(sentences):
+        # 긴 영상과 반복되는 표현을 위해 비교 범위를 시간으로 제한한다.
+        start = sentences[i]["start"]
+        j = i + 1
+        while j < len(sentences) and sentences[j]["start"] < start + 90:
+            j += 1
+        lo = max(cursor, bisect_left(times, start - 5))
+        hi = bisect_left(times, sentences[j - 1]["start"] + 40)
+        tokens, positions = [], []
+        rows = []
+        for s in sentences[i:j]:
+            parts = s["text"].split()
+            row = [None] * len(parts)
+            rows.append(row)
+            for k, token in enumerate(parts):
+                tokens.append(norm(token))
+                positions.append((s["start"], row, k))
+        matcher = SequenceMatcher(None, tokens, source[lo:hi], autojunk=False)
+        for a, b, size in matcher.get_matching_blocks():
+            if size < 2:
+                continue
+            for n in range(size):
+                anchor, row, k = positions[a + n]
+                idx = lo + b + n
+                if tokens[a + n] and -5 <= times[idx] - anchor <= 40:
+                    row[k] = times[idx]
+                    cursor = idx + 1
+        for s, row in zip(sentences[i:j], rows):
+            matched = sum(t is not None for t in row)
+            if matched and row[0] is not None and matched * 2 >= len(row):
+                s["wordStarts"] = row
+                count += matched
+        i = j
+    return count
+
+
 def render_from_captions(meta, captions):
     """자막 → (speakers, topics). topics마다 paragraphs가 채워져 있다."""
     lines = to_lines(captions["snippets"])
@@ -597,10 +649,14 @@ def main():
     print(f"영상: {meta['title'] or video_id} / {meta['channel']}")
 
     if use_captions:
-        captions = json.load(open(captions_path, encoding="utf-8"))
+        with open(captions_path, encoding="utf-8") as f:
+            captions = json.load(f)
         source = captions["source"]
         lang = text_language(source)
         speakers, topics = render_from_captions(meta, captions)
+        # 기존 대본을 다시 만들 때는 과거와 같은 문장 단위 형식을 유지한다.
+        if not os.path.exists(os.path.join(ROOT, "transcripts", f"{video_id}.json")):
+            print(f"단어 시각 {align_words(topics, captions, lang)}개 연결")
         model = TEXT_MODEL
         usage_total.update(segment_effort=SEGMENT_EFFORT, render_effort=TRANSLATE_EFFORT)
     else:

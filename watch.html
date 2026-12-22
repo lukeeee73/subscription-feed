@@ -115,6 +115,8 @@ main { display: grid; gap: 36px; min-width: 0; padding: 24px max(16px, env(safe-
 .para.cur { border-left-color: var(--k); }
 .s { transition: background-color .2s, color .2s; }
 .s.now { font-weight: 700; }
+::highlight(spoken) { color: #fff; background-color: #111; }
+[data-theme="dark"] ::highlight(spoken) { color: #111; background-color: #fff; }
 .s.anch { background: var(--h-g); cursor: pointer; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .s.anch.c-y { background: var(--h-y); }
 .s.anch.c-b { background: var(--h-b); }
@@ -634,7 +636,11 @@ body.linking .photo-tools .write { display:none; }
   }
   const articleUrl = () => (T && (T.url || T.finalUrl)) || (feedVideo && feedVideo.url) || savedMeta.url || "";
   // 유튜브 IFrame API로 재생 위치를 읽는다. 스크립트를 못 불러오면 일반 임베드로 대신한다(굵게 표시만 빠짐).
-  let ytp = null;
+  let ytp = null, tickTimer = null, wordSync = false;
+  function startTicks() {
+    clearInterval(tickTimer);
+    tickTimer = setInterval(tick, wordSync ? 80 : 300);
+  }
   function player() {
     const fallback = () => {
       if (ytp || !$("yt")) return;
@@ -648,7 +654,7 @@ body.linking .photo-tools .write { display:none; }
       ytp = new YT.Player("yt", {
         host: "https://www.youtube-nocookie.com", videoId: id,
         playerVars: { rel: 0, playsinline: 1, origin: location.origin },
-        events: { onReady: () => setInterval(tick, 300), onStateChange: e => onPlayerState(e.data) }
+        events: { onReady: startTicks, onStateChange: e => onPlayerState(e.data) }
       });
     };
     const sc = el("script", { src: "https://www.youtube.com/iframe_api" });
@@ -913,11 +919,56 @@ body.linking .photo-tools .write { display:none; }
     window.scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
   const nowTime = () => (ytp && ytp.getCurrentTime ? ytp.getCurrentTime() : 0);
+  // 대본의 문장 번호와 텍스트 노드는 메모·단어장이 공유하므로 그대로 둔다.
+  function syncWords(list) {
+    let prev = -1, floor = 0;
+    for (let i = 0; i <= list.length; i++) {
+      const x = list[i];
+      if (x && !x.words?.length) continue;
+      const ceiling = x ? x.words[0].t : Infinity;
+      // 자막이 빠진 문장의 추정 시각은 앞뒤 실제 단어 시각 사이에 둔다.
+      for (let k = prev + 1; k < i; k++) {
+        const fraction = 1 / (i - k + 1);
+        const limit = Number.isFinite(ceiling) ? floor + (ceiling - floor) * fraction : Infinity;
+        if ((k && list[k].t <= floor) || list[k].t >= ceiling) {
+          list[k].t = Number.isFinite(limit) ? limit : floor + 0.5;
+        }
+        floor = list[k].t;
+      }
+      if (x) {
+        x.t = ceiling;
+        floor = x.words[x.words.length - 1].t;
+        prev = i;
+      }
+    }
+  }
+
+  let spoken = null;
+  function paintWord(x, t) {
+    if (!window.CSS?.highlights || typeof Highlight === "undefined") return;
+    let word = null;
+    if (x?.words) {
+      for (const w of x.words) {
+        if (w.t > t) break;
+        word = w;
+      }
+      if (word && t - word.t > 1.2) word = null;
+    }
+    if (spoken === word) return;
+    spoken = word;
+    if (!word) { CSS.highlights.delete("spoken"); return; }
+    const range = new Range(), node = x.el.firstChild;
+    range.setStart(node, word.start);
+    range.setEnd(node, word.end);
+    CSS.highlights.set("spoken", new Highlight(range));
+  }
+
   function tick() {
     if (!sents.length || !ytp || !ytp.getCurrentTime) return;
-    const t = nowTime() + 0.2;
+    const t = nowTime() + (wordSync ? 0 : 0.2);
     let lo = 0, hi = sents.length - 1, i = -1;
     while (lo <= hi) { const m = (lo + hi) >> 1; if (sents[m].t <= t) { i = m; lo = m + 1; } else hi = m - 1; }
+    if (wordSync) paintWord(sents[i], t);
     if (i === nowIdx) return;
     const prev = nowIdx >= 0 ? sents[nowIdx] : null;
     if (prev) prev.el.classList.remove("now");
@@ -1067,7 +1118,13 @@ body.linking .photo-tools .write { display:none; }
           let anchor = x.start != null ? x.start : (k === 0 ? p.start : null);
           if (anchor != null && anchor === lastAnchor) anchor = null;
           if (anchor != null) lastAnchor = anchor;
-          sents.push({ anchor, len: x.text.length, el: span, row, topic: t.id, speaker: ART ? "" : p.speaker, ti: n, pi, k });
+          let words;
+          if (!ART && Array.isArray(x.wordStarts)) {
+            words = Array.from(x.text.matchAll(/\S+/g), (m, idx) => ({
+              t: x.wordStarts[idx], start: m.index, end: m.index + m[0].length
+            })).filter(w => Number.isFinite(w.t));
+          }
+          sents.push({ anchor, words, len: x.text.length, el: span, row, topic: t.id, speaker: ART ? "" : p.speaker, ti: n, pi, k });
         });
         row.append(para);
         sec.append(row);
@@ -1079,6 +1136,10 @@ body.linking .photo-tools .write { display:none; }
     else {
       if (sents.length && sents[0].anchor == null) sents[0].anchor = 0;
       timeSentences(sents);
+      paintWord(null, 0);
+      wordSync = sents.some(x => x.words?.length);
+      if (wordSync) syncWords(sents);
+      if (tickTimer !== null) startTicks();
     }
     sents.forEach((x, i) => { x.el.dataset.i = i; });
     if (owner) {
