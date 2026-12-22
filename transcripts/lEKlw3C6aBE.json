@@ -757,12 +757,19 @@
     {
      "start": 675,
      "speaker": "켄 트로핀",
-     "text": "So I think the deficit just continues to become larger and more problematic. Inflation, again, has proven to be sticky. That has been a problem for bonds. Bonds just haven't provided the same insurance that I think we became accustomed to for decades after decades.",
+     "text": "So I think the deficit just continues to become larger and more problematic.",
      "sentences": [
       {
        "start": 675,
        "text": "So I think the deficit just continues to become larger and more problematic."
-      },
+      }
+     ]
+    },
+    {
+     "start": 681,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Inflation, again, has proven to be sticky. That has been a problem for bonds. Bonds just haven't provided the same insurance that I think we became accustomed to for decades after decades.",
+     "sentences": [
       {
        "start": 675,
        "text": "Inflation, again, has proven to be sticky."
@@ -1662,5 +1669,6 @@
   "인플레이션과 금리",
   "AI 투자 부담"
  ],
- "category": "경제·투자"
+ "category": "경제·투자",
+ "edited": "2026-12-22T03:29:33.386Z"
 }
