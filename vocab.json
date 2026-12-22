@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T13:39:35.096Z",
+ "updatedAt": "2026-12-22T03:17:18.594Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -612,6 +612,23 @@
    },
    "createdAt": "2026-12-21T13:39:33.494Z",
    "updatedAt": "2026-12-21T13:39:33.494Z"
+  },
+  {
+   "id": "wmxy4uwdelu0m",
+   "text": "overhang",
+   "key": "overhang",
+   "sentence": "I think we've seen in credit broadly it get very much more expensive for companies to finance, and I think that's an overhang for AI for sure.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "video",
+    "id": "lEKlw3C6aBE",
+    "title": "Graham Capital on Macro Investing, AI, and Market Volatility",
+    "t": 325,
+    "si": 53
+   },
+   "createdAt": "2026-12-22T03:17:17.282Z",
+   "updatedAt": "2026-12-22T03:17:17.282Z"
   }
  ]
 }
