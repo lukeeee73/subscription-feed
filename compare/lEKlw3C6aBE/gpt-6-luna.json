@@ -1,0 +1,1511 @@
+{
+ "videoId": "lEKlw3C6aBE",
+ "title": "Graham Capital on Macro Investing, AI, and Market Volatility",
+ "channel": "Goldman Sachs",
+ "published": "2026-12-16T21:00:10-08:00",
+ "source": {
+  "language": "en",
+  "languageName": "English",
+  "generated": false,
+  "via": "captions"
+ },
+ "textLanguage": "en",
+ "model": "gpt-6-luna",
+ "createdAt": "2026-12-22T00:03:42+00:00",
+ "speakers": [
+  {
+   "name": "켄 트로핀",
+   "role": "게스트"
+  },
+  {
+   "name": "토니 파스콰리엘로",
+   "role": "진행자"
+  }
+ ],
+ "topics": [
+  {
+   "id": "t1",
+   "start": 0,
+   "title": "그레이엄캐피털과 켄 트로핀 소개",
+   "paragraphs": [
+    {
+     "start": 0,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Welcome to Goldman Sachs Exchanges, Great Investors. I'm Tony Pasquariello, Global Head of Hedge Fund Coverage at Goldman Sachs. Today, I'm joined by Ken Tropin, founder and chairman of Graham Capital Management. Ken launched Graham in 1994 with early backing from Paul Tudor Jones. The firm now manages about $21 billion across systematic and discretionary macro.",
+     "sentences": [
+      {
+       "start": 0,
+       "text": "Welcome to Goldman Sachs Exchanges, Great Investors."
+      },
+      {
+       "start": 0,
+       "text": "I'm Tony Pasquariello, Global Head of Hedge Fund Coverage at Goldman Sachs."
+      },
+      {
+       "start": 0,
+       "text": "Today, I'm joined by Ken Tropin, founder and chairman of Graham Capital Management."
+      },
+      {
+       "start": 0,
+       "text": "Ken launched Graham in 1994 with early backing from Paul Tudor Jones."
+      },
+      {
+       "start": 0,
+       "text": "The firm now manages about $21 billion across systematic and discretionary macro."
+      }
+     ]
+    },
+    {
+     "start": 19,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Over four decades in the markets, Ken has worked through just about every regime imaginable: the high-inflation 1980s, the dot-com bubble, the zero-rate years after the 2008 financial crisis, and today's fast-moving macro landscape. For a decade, macro investors faced low volatility, coordinated central banks, and markets that mostly moved in the same direction. That has reversed, and macro is back at the center of the conversation, so there's no better moment to discuss what Ken sees next.",
+     "sentences": [
+      {
+       "start": 19,
+       "text": "Over four decades in the markets, Ken has worked through just about every regime imaginable: the high-inflation 1980s, the dot-com bubble, the zero-rate years after the 2008 financial crisis, and today's fast-moving macro landscape."
+      },
+      {
+       "start": 36,
+       "text": "For a decade, macro investors faced low volatility, coordinated central banks, and markets that mostly moved in the same direction."
+      },
+      {
+       "start": 36,
+       "text": "That has reversed, and macro is back at the center of the conversation, so there's no better moment to discuss what Ken sees next."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "start": 55,
+   "title": "변동성 국면의 거시 투자 기회",
+   "paragraphs": [
+    {
+     "start": 55,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Ken, thank you for doing this. Welcome to Great Investors.",
+     "sentences": [
+      {
+       "start": 55,
+       "text": "Ken, thank you for doing this. Welcome to Great Investors."
+      }
+     ]
+    },
+    {
+     "start": 55,
+     "speaker": "켄 트로핀",
+     "text": "Thank you for having me.",
+     "sentences": [
+      {
+       "start": 55,
+       "text": "Thank you for having me."
+      }
+     ]
+    },
+    {
+     "start": 55,
+     "speaker": "토니 파스콰리엘로",
+     "text": "So, let's start with the big picture. You've traded through four decades of regime change, and every cycle has its own character. How are you reading the markets today?",
+     "sentences": [
+      {
+       "start": 55,
+       "text": "So, let's start with the big picture."
+      },
+      {
+       "start": 55,
+       "text": "You've traded through four decades of regime change, and every cycle has its own character."
+      },
+      {
+       "start": 67,
+       "text": "How are you reading the markets today?"
+      }
+     ]
+    },
+    {
+     "start": 67,
+     "speaker": "켄 트로핀",
+     "text": "Well, they're really interesting. There's an incredible amount of opportunity and a very significant amount of difficulty in knowing what the markets are doing, because geopolitics are as fluid as I can ever recall. We've just had a change in Congress, a blue wave. You have a president who is somewhat volatile.",
+     "sentences": [
+      {
+       "start": 67,
+       "text": "Well, they're really interesting."
+      },
+      {
+       "start": 67,
+       "text": "There's an incredible amount of opportunity and a very significant amount of difficulty in knowing what the markets are doing, because geopolitics are as fluid as I can ever recall."
+      },
+      {
+       "start": 67,
+       "text": "We've just had a change in Congress, a blue wave."
+      },
+      {
+       "start": 86,
+       "text": "You have a president who is somewhat volatile."
+      }
+     ]
+    },
+    {
+     "start": 86,
+     "speaker": "켄 트로핀",
+     "text": "He may be less volatile in the next two years, presumably, but I don't think he's going to reinvent himself as the wallpaper. So, it's a really interesting time, and it's not a time to be sleepy as a portfolio manager. You got to pay attention all the time.",
+     "sentences": [
+      {
+       "start": 86,
+       "text": "He may be less volatile in the next two years, presumably, but I don't think he's going to reinvent himself as the wallpaper."
+      },
+      {
+       "start": 86,
+       "text": "So, it's a really interesting time, and it's not a time to be sleepy as a portfolio manager."
+      },
+      {
+       "start": 108,
+       "text": "You got to pay attention all the time."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "start": 187,
+   "title": "AI 주도주와 투자수익성 전망",
+   "paragraphs": [
+    {
+     "start": 187,
+     "speaker": "토니 파스콰리엘로",
+     "text": "You've seen several tech cycles in your career. Where do you think this one is headed?",
+     "sentences": [
+      {
+       "start": 187,
+       "text": "You've seen several tech cycles in your career. Where do you think this one is headed?"
+      }
+     ]
+    },
+    {
+     "start": 187,
+     "speaker": "켄 트로핀",
+     "text": "It's really hard to know where it's headed. But I would say that it's not completely unhealthy for tech and the AI trade to not be the only thing that matters in equities, right? And we've been in that kind of a situation for the better part of 12 or 18 months, where the move in AI, which is very concentrated in some of the biggest companies, is dominating the psychology of the market and the behavior of the market. And it is not completely unexpected for there to be a correction. And I think what's really interesting, of course, is that you've had, shall we say, a blue wave in the midterms, and clearly that is less of a pro-business, pro-AI Congress than we've had up until now.",
+     "sentences": [
+      {
+       "start": 187,
+       "text": "It's really hard to know where it's headed."
+      },
+      {
+       "start": 187,
+       "text": "But I would say that it's not completely unhealthy for tech and the AI trade to not be the only thing that matters in equities, right?"
+      },
+      {
+       "start": 187,
+       "text": "And we've been in that kind of a situation for the better part of 12 or 18 months, where the move in AI, which is very concentrated in some of the biggest companies, is dominating the psychology of the market and the behavior of the market."
+      },
+      {
+       "start": 212,
+       "text": "And it is not completely unexpected for there to be a correction."
+      },
+      {
+       "start": 212,
+       "text": "And I think what's really interesting, of course, is that you've had, shall we say, a blue wave in the midterms, and clearly that is less of a pro-business, pro-AI Congress than we've had up until now."
+      }
+     ]
+    },
+    {
+     "start": 230,
+     "speaker": "켄 트로핀",
+     "text": "So, it would make some sense that politically it may be tougher for AI. And of course, on the other hand, our economy depends on it to a very large extent, which was not the case three years ago. It's a key question to try and answer, and I think it's unknowable in the short run.",
+     "sentences": [
+      {
+       "start": 230,
+       "text": "So, it would make some sense that politically it may be tougher for AI."
+      },
+      {
+       "start": 230,
+       "text": "And of course, on the other hand, our economy depends on it to a very large extent, which was not the case three years ago."
+      },
+      {
+       "start": 253,
+       "text": "It's a key question to try and answer, and I think it's unknowable in the short run."
+      }
+     ]
+    },
+    {
+     "start": 253,
+     "speaker": "토니 파스콰리엘로",
+     "text": "And do you have a strong view on who the presumed winner will be from this tech cycle?",
+     "sentences": [
+      {
+       "start": 253,
+       "text": "And do you have a strong view on who the presumed winner will be from this tech cycle?"
+      }
+     ]
+    },
+    {
+     "start": 270,
+     "speaker": "켄 트로핀",
+     "text": "I wouldn't say it's my area of expertise to understand how does Nvidia come back versus Palantir or ChatGPT or Claude or Anthropic. But I think all these companies are doing a lot of amazing things that are also very expensive to run. Look at the people costs, right? You have to worry about whether they're spending so much money that it's almost impractical for them to make the kind of returns on investment you want to see them make.",
+     "sentences": [
+      {
+       "start": 270,
+       "text": "I wouldn't say it's my area of expertise to understand how does Nvidia come back versus Palantir or ChatGPT or Claude or Anthropic."
+      },
+      {
+       "start": 270,
+       "text": "But I think all these companies are doing a lot of amazing things that are also very expensive to run."
+      },
+      {
+       "start": 270,
+       "text": "Look at the people costs, right?"
+      },
+      {
+       "start": 292,
+       "text": "You have to worry about whether they're spending so much money that it's almost impractical for them to make the kind of returns on investment you want to see them make."
+      }
+     ]
+    },
+    {
+     "start": 304,
+     "speaker": "토니 파스콰리엘로",
+     "text": "And then, working from there, how do you think about the market's ability to keep financing all of the AI CapEx that's required to sustain this buildout?",
+     "sentences": [
+      {
+       "start": 304,
+       "text": "And then, working from there, how do you think about the market's ability to keep financing all of the AI CapEx that's required to sustain this buildout?"
+      }
+     ]
+    },
+    {
+     "start": 304,
+     "speaker": "켄 트로핀",
+     "text": "I think it's shaky. And I think in an environment, say, of four years ago, where rates were really low, it's a lot easier than it is today, where risk-free rates are 4.5%.",
+     "sentences": [
+      {
+       "start": 304,
+       "text": "I think it's shaky."
+      },
+      {
+       "start": 304,
+       "text": "And I think in an environment, say, of four years ago, where rates were really low, it's a lot easier than it is today, where risk-free rates are 4.5%."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t4",
+   "start": 325,
+   "title": "그레이엄의 리스크 관리와 운용 방식",
+   "paragraphs": [
+    {
+     "start": 325,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Right? I think we've seen in credit broadly it get very much more expensive for companies to finance, and I think that's an overhang for AI for sure. I want to shift gears and talk about the hedge fund community. The rise of the multi-manager platforms has changed how risk is managed throughout the industry. How does Graham manage risk perhaps differently, just in the context of other folks with higher leverage, tighter risk control, occupying a larger share of the space?",
+     "sentences": [
+      {
+       "start": 325,
+       "text": "Right? I think we've seen in credit broadly it get very much more expensive for companies to finance, and I think that's an overhang for AI for sure."
+      },
+      {
+       "start": 325,
+       "text": "I want to shift gears and talk about the hedge fund community."
+      },
+      {
+       "start": 325,
+       "text": "The rise of the multi-manager platforms has changed how risk is managed throughout the industry."
+      },
+      {
+       "start": 344,
+       "text": "How does Graham manage risk perhaps differently, just in the context of other folks with higher leverage, tighter risk control, occupying a larger share of the space?"
+      }
+     ]
+    },
+    {
+     "start": 359,
+     "speaker": "켄 트로핀",
+     "text": "I think one of the things over Graham's 30-some-odd-year history that we did to really upgrade how we manage the firm was we began in 2007, in the early days of the financial crisis, to hold a daily risk meeting at 9:30 every morning.",
+     "sentences": [
+      {
+       "start": 359,
+       "text": "I think one of the things over Graham's 30-some-odd-year history that we did to really upgrade how we manage the firm was we began in 2007, in the early days of the financial crisis, to hold a daily risk meeting at 9:30 every morning."
+      }
+     ]
+    },
+    {
+     "start": 359,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Every day?",
+     "sentences": [
+      {
+       "start": 359,
+       "text": "Every day?"
+      }
+     ]
+    },
+    {
+     "start": 359,
+     "speaker": "켄 트로핀",
+     "text": "Every day the markets are open for the last, whatever that is, 15 years. And that gives us an opportunity every day as a senior management group to look at the positions we have on, how they've changed since yesterday, if there are moments and cycles where you have counterparty risk, a chance to look at that, a chance to look at liquidity of the markets, and is there anything that's happening that we're concerned about. So, if an SVB happens overnight, I'd like to think we're a little better prepared than we would be without having had those meetings. Our risk management is less conservative than the multi-strats.",
+     "sentences": [
+      {
+       "start": 359,
+       "text": "Every day the markets are open for the last, whatever that is, 15 years."
+      },
+      {
+       "start": 379,
+       "text": "And that gives us an opportunity every day as a senior management group to look at the positions we have on, how they've changed since yesterday, if there are moments and cycles where you have counterparty risk, a chance to look at that, a chance to look at liquidity of the markets, and is there anything that's happening that we're concerned about."
+      },
+      {
+       "start": 399,
+       "text": "So, if an SVB happens overnight, I'd like to think we're a little better prepared than we would be without having had those meetings."
+      },
+      {
+       "start": 399,
+       "text": "Our risk management is less conservative than the multi-strats."
+      }
+     ]
+    },
+    {
+     "start": 399,
+     "speaker": "켄 트로핀",
+     "text": "I would say culturally we're different than some of the multi-strats because we're smaller. We're a $21, $22 billion firm. We're not $80. So I think from a cultural perspective, that's one of our strengths, is that we really care about the well-being of our employees. We really care about them being the best version of themselves.",
+     "sentences": [
+      {
+       "start": 399,
+       "text": "I would say culturally we're different than some of the multi-strats because we're smaller."
+      },
+      {
+       "start": 399,
+       "text": "We're a $21, $22 billion firm."
+      },
+      {
+       "start": 422,
+       "text": "We're not $80."
+      },
+      {
+       "start": 422,
+       "text": "So I think from a cultural perspective, that's one of our strengths, is that we really care about the well-being of our employees."
+      },
+      {
+       "start": 422,
+       "text": "We really care about them being the best version of themselves."
+      }
+     ]
+    },
+    {
+     "start": 422,
+     "speaker": "켄 트로핀",
+     "text": "We really invest in their career development. And that's something that I think is a little hard to do if you get really large. Having said that, the large multi-strats have done an amazing job of consistently performing in almost no matter what market cycle. So, this is by no means a criticism. It's incredible what they've accomplished.",
+     "sentences": [
+      {
+       "start": 422,
+       "text": "We really invest in their career development."
+      },
+      {
+       "start": 422,
+       "text": "And that's something that I think is a little hard to do if you get really large."
+      },
+      {
+       "start": 442,
+       "text": "Having said that, the large multi-strats have done an amazing job of consistently performing in almost no matter what market cycle."
+      },
+      {
+       "start": 442,
+       "text": "So, this is by no means a criticism."
+      },
+      {
+       "start": 442,
+       "text": "It's incredible what they've accomplished."
+      }
+     ]
+    },
+    {
+     "start": 442,
+     "speaker": "켄 트로핀",
+     "text": "We just do it differently.",
+     "sentences": [
+      {
+       "start": 442,
+       "text": "We just do it differently."
+      }
+     ]
+    },
+    {
+     "start": 442,
+     "speaker": "토니 파스콰리엘로",
+     "text": "I want to talk about how your firm trades all of this. Equities have become a common tool for macro investors beyond just simple index exposure. And so how does Graham express views in equities?",
+     "sentences": [
+      {
+       "start": 442,
+       "text": "I want to talk about how your firm trades all of this."
+      },
+      {
+       "start": 442,
+       "text": "Equities have become a common tool for macro investors beyond just simple index exposure."
+      },
+      {
+       "start": 442,
+       "text": "And so how does Graham express views in equities?"
+      }
+     ]
+    },
+    {
+     "start": 465,
+     "speaker": "켄 트로핀",
+     "text": "Well, I would say that Graham, unlike the typical multi-strat, which is perhaps 10% or 15% exposed to macro, we're sort of the obverse. We're about 75% to 80% macro. But we do have a couple of very successful credit teams. We do have a quantitative equity strategy that we're pretty enthusiastic about, and we do have some long-short equity managers.",
+     "sentences": [
+      {
+       "start": 465,
+       "text": "Well, I would say that Graham, unlike the typical multi-strat, which is perhaps 10% or 15% exposed to macro, we're sort of the obverse."
+      },
+      {
+       "start": 465,
+       "text": "We're about 75% to 80% macro."
+      },
+      {
+       "start": 485,
+       "text": "But we do have a couple of very successful credit teams."
+      },
+      {
+       "start": 485,
+       "text": "We do have a quantitative equity strategy that we're pretty enthusiastic about, and we do have some long-short equity managers."
+      }
+     ]
+    },
+    {
+     "start": 485,
+     "speaker": "켄 트로핀",
+     "text": "But as a percentage of our risk on any given day, it's relatively low, perhaps 15%. So what's happening in AI? What's happening in equities, clearly we're trading that as macro traders. But if you read the Bloomberg article about investors being concerned that macro funds were too focused on AI, that would not be our situation.",
+     "sentences": [
+      {
+       "start": 485,
+       "text": "But as a percentage of our risk on any given day, it's relatively low, perhaps 15%."
+      },
+      {
+       "start": 507,
+       "text": "So what's happening in AI?"
+      },
+      {
+       "start": 507,
+       "text": "What's happening in equities, clearly we're trading that as macro traders."
+      },
+      {
+       "start": 507,
+       "text": "But if you read the Bloomberg article about investors being concerned that macro funds were too focused on AI, that would not be our situation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t5",
+   "start": 528,
+   "title": "인플레이션과 중동 에너지 변수",
+   "paragraphs": [
+    {
+     "start": 528,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Let's move to the medium term, and I want to start with inflation. The Fed has been offside on its inflation target, I think, for 68 months now. Where do you think we're headed on inflation?",
+     "sentences": [
+      {
+       "start": 528,
+       "text": "Let's move to the medium term, and I want to start with inflation."
+      },
+      {
+       "start": 528,
+       "text": "The Fed has been offside on its inflation target, I think, for 68 months now."
+      },
+      {
+       "start": 528,
+       "text": "Where do you think we're headed on inflation?"
+      }
+     ]
+    },
+    {
+     "start": 540,
+     "speaker": "켄 트로핀",
+     "text": "I think to answer that, you have to think about the Middle East. If energy prices are, say, 20% off their highs, but 20% off their lows also. So if the low for energy this year was around $70, it's around $90 today. It was $110 for Brent. That has a lot to do with inflation and inflation expectations.",
+     "sentences": [
+      {
+       "start": 540,
+       "text": "I think to answer that, you have to think about the Middle East."
+      },
+      {
+       "start": 540,
+       "text": "If energy prices are, say, 20% off their highs, but 20% off their lows also."
+      },
+      {
+       "start": 540,
+       "text": "So if the low for energy this year was around $70, it's around $90 today."
+      },
+      {
+       "start": 540,
+       "text": "It was $110 for Brent."
+      },
+      {
+       "start": 540,
+       "text": "That has a lot to do with inflation and inflation expectations."
+      }
+     ]
+    },
+    {
+     "start": 561,
+     "speaker": "켄 트로핀",
+     "text": "And the economy is strong. And even though we had a weak payrolls number last week, the economy is robust. And I think it's really hard to understand how there's a resolution in the Middle East that is really smooth. The people that are running Iran are as radical as the people that we got rid of in late February, right? And younger, and angrier.",
+     "sentences": [
+      {
+       "start": 561,
+       "text": "And the economy is strong."
+      },
+      {
+       "start": 561,
+       "text": "And even though we had a weak payrolls number last week, the economy is robust."
+      },
+      {
+       "start": 561,
+       "text": "And I think it's really hard to understand how there's a resolution in the Middle East that is really smooth."
+      },
+      {
+       "start": 561,
+       "text": "The people that are running Iran are as radical as the people that we got rid of in late February, right?"
+      },
+      {
+       "start": 586,
+       "text": "And younger, and angrier."
+      }
+     ]
+    },
+    {
+     "start": 586,
+     "speaker": "켄 트로핀",
+     "text": "Having said that, the blue wave in the midterms would cause one to think that there's going to be more pressure to find an end to the Middle East conflict that isn't ugly. So, it's hard to say. And then you look at what just happened in Israel, where maybe Netanyahu is out, right? And certainly it's hard to imagine that who succeeds him is as aggressive and as hawkish as he was. So it's quite possible that the Middle East situation de-escalates a little bit. That would be good for inflation.",
+     "sentences": [
+      {
+       "start": 586,
+       "text": "Having said that, the blue wave in the midterms would cause one to think that there's going to be more pressure to find an end to the Middle East conflict that isn't ugly."
+      },
+      {
+       "start": 586,
+       "text": "So, it's hard to say."
+      },
+      {
+       "start": 586,
+       "text": "And then you look at what just happened in Israel, where maybe Netanyahu is out, right?"
+      },
+      {
+       "start": 609,
+       "text": "And certainly it's hard to imagine that who succeeds him is as aggressive and as hawkish as he was."
+      },
+      {
+       "start": 609,
+       "text": "So it's quite possible that the Middle East situation de-escalates a little bit."
+      },
+      {
+       "start": 609,
+       "text": "That would be good for inflation."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t6",
+   "start": 626,
+   "title": "재정적자와 채권의 분산효과 약화",
+   "paragraphs": [
+    {
+     "start": 626,
+     "speaker": "켄 트로핀",
+     "text": "That brings us to fiscal policy. You've been pretty vocal lately about deficits, debt loads, and central bank independence. How do these fit together, and what does it mean for the markets?",
+     "sentences": [
+      {
+       "start": 626,
+       "text": "That brings us to fiscal policy. You've been pretty vocal lately about deficits, debt loads, and central bank independence. How do these fit together, and what does it mean for the markets?"
+      }
+     ]
+    },
+    {
+     "start": 639,
+     "speaker": "켄 트로핀",
+     "text": "Well, I think one of the things that really stands out to me is that there is no term premium for duration risk. It just feels mispriced to me. It's something like 60 basis points of term premium for taking 10-year risk versus one-year risk or two-year risk. That seems low.",
+     "sentences": [
+      {
+       "start": 639,
+       "text": "Well, I think one of the things that really stands out to me is that there is no term premium for duration risk. It just feels mispriced to me."
+      },
+      {
+       "start": 639,
+       "text": "It's something like 60 basis points of term premium for taking 10-year risk versus one-year risk or two-year risk. That seems low."
+      }
+     ]
+    },
+    {
+     "start": 658,
+     "speaker": "켄 트로핀",
+     "text": "And I think the deficits—neither political party has shown any appetite for doing anything about them. I spent some time with Jeb Bush two years ago, and I said, “Jeb, whatever happened to the fiscal conservatives in the Republican Party?” And he said, “We're dinosaurs. We've been voted out of office.”",
+     "sentences": [
+      {
+       "start": 658,
+       "text": "And I think the deficits—neither political party has shown any appetite for doing anything about them."
+      },
+      {
+       "start": 658,
+       "text": "I spent some time with Jeb Bush two years ago, and I said, “Jeb, whatever happened to the fiscal conservatives in the Republican Party?” And he said, “We're dinosaurs. We've been voted out of office.”"
+      }
+     ]
+    },
+    {
+     "start": 675,
+     "speaker": "켄 트로핀",
+     "text": "So, I think the deficit just continues to become larger and more problematic. Inflation, again, has proven to be sticky. That has been a problem for bonds. Bonds just haven't provided the same insurance that I think we became accustomed to for decades and decades.",
+     "sentences": [
+      {
+       "start": 675,
+       "text": "So, I think the deficit just continues to become larger and more problematic. Inflation, again, has proven to be sticky."
+      },
+      {
+       "start": 675,
+       "text": "That has been a problem for bonds. Bonds just haven't provided the same insurance that I think we became accustomed to for decades and decades."
+      }
+     ]
+    },
+    {
+     "start": 696,
+     "speaker": "켄 트로핀",
+     "text": "Every institutional investor seems to be asking the same question, which is, “What's my safety valve now if fixed income isn't going to provide that insurance?” How do you answer that question?",
+     "sentences": [
+      {
+       "start": 696,
+       "text": "Every institutional investor seems to be asking the same question, which is, “What's my safety valve now if fixed income isn't going to provide that insurance?” How do you answer that question?"
+      }
+     ]
+    },
+    {
+     "start": 696,
+     "speaker": "켄 트로핀",
+     "text": "It's a question I do get from our institutional clients, because they are uniquely, as you point out, concerned that bonds in a high-inflation environment are not the diversifier, and they have been pretty correlated with equities. So, there is no obvious answer. One really straightforward answer is, in the short run, go to cash if you want to take a little risk off the table. You've made a lot of money being long equities the last decade. Cash is now attractive.",
+     "sentences": [
+      {
+       "start": 696,
+       "text": "It's a question I do get from our institutional clients, because they are uniquely, as you point out, concerned that bonds in a high-inflation environment are not the diversifier, and they have been pretty correlated with equities."
+      },
+      {
+       "start": 722,
+       "text": "So, there is no obvious answer. One really straightforward answer is, in the short run, go to cash if you want to take a little risk off the table."
+      },
+      {
+       "start": 722,
+       "text": "You've made a lot of money being long equities the last decade. Cash is now attractive."
+      }
+     ]
+    },
+    {
+     "start": 722,
+     "speaker": "켄 트로핀",
+     "text": "And then people look to macro managers like Graham, as they have for a very long time, because over the long haul we're not correlated to beta and to equities. That doesn't mean at a given moment I might not be long equities, just like my investor is. But over time, if equities start going down, we go short.",
+     "sentences": [
+      {
+       "start": 722,
+       "text": "And then people look to macro managers like Graham, as they have for a very long time, because over the long haul we're not correlated to beta and to equities."
+      },
+      {
+       "start": 746,
+       "text": "That doesn't mean at a given moment I might not be long equities, just like my investor is. But over time, if equities start going down, we go short."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t7",
+   "start": 757,
+   "title": "거시 투자 기회와 그레이엄의 차별화",
+   "paragraphs": [
+    {
+     "start": 757,
+     "speaker": "토니 파스콰리엘로",
+     "text": "I want to stay on the topic of the macro funds. Over the long run, as you say, macro has been uncorrelated to equities, ideally uncorrelated to fixed income as well. With monetary policy around the world on the move, what's your sense for the broad opportunity set in front of us in the macro space?",
+     "sentences": [
+      {
+       "start": 757,
+       "text": "I want to stay on the topic of the macro funds. Over the long run, as you say, macro has been uncorrelated to equities, ideally uncorrelated to fixed income as well. With monetary policy around the world on the move, what's your sense for the broad opportunity set in front of us in the macro space?"
+      }
+     ]
+    },
+    {
+     "start": 757,
+     "speaker": "켄 트로핀",
+     "text": "I think, again, it's really complicated to get it right, but the markets are moving. The ECB, the Fed, the BOE, and now the BOJ—every meeting there's a possibility that they're going to hike, right, or eventually cut. So, there's a lot to work with, particularly for fixed income traders. I'd much rather have that than the boring years of 2010 to 2020, when nothing was happening.",
+     "sentences": [
+      {
+       "start": 757,
+       "text": "I think, again, it's really complicated to get it right, but the markets are moving."
+      },
+      {
+       "start": 781,
+       "text": "The ECB, the Fed, the BOE, and now the BOJ—every meeting there's a possibility that they're going to hike, right, or eventually cut."
+      },
+      {
+       "start": 781,
+       "text": "So, there's a lot to work with, particularly for fixed income traders."
+      },
+      {
+       "start": 781,
+       "text": "I'd much rather have that than the boring years of 2010 to 2020, when nothing was happening."
+      }
+     ]
+    },
+    {
+     "start": 803,
+     "speaker": "토니 파스콰리엘로",
+     "text": "All right. So that brings us to Graham today. Again, multi-manager platforms have dominated industry growth. What gives a $21 billion firm like Graham a competitive edge?",
+     "sentences": [
+      {
+       "start": 803,
+       "text": "All right. So that brings us to Graham today."
+      },
+      {
+       "start": 803,
+       "text": "Again, multi-manager platforms have dominated industry growth."
+      },
+      {
+       "start": 803,
+       "text": "What gives a $21 billion firm like Graham a competitive edge?"
+      }
+     ]
+    },
+    {
+     "start": 803,
+     "speaker": "켄 트로핀",
+     "text": "I think it's a little bit—not quite apples and oranges—but we are different in a number of ways. One of the things that large multi-strats have done is they have sort of adopted a philosophy of one size fits all. Here's our fund, and now it is illiquid; take it or leave it, because we have more demand than capacity, and we have a position. Our perspective is different. We work in a partnership format, hand in hand with our client, to say, \"What is it from Graham? What exposure is it that you ideally like to have?\"",
+     "sentences": [
+      {
+       "start": 803,
+       "text": "I think it's a little bit—not quite apples and oranges—but we are different in a number of ways."
+      },
+      {
+       "start": 803,
+       "text": "One of the things that large multi-strats have done is they have sort of adopted a philosophy of one size fits all."
+      },
+      {
+       "start": 828,
+       "text": "Here's our fund, and now it is illiquid; take it or leave it, because we have more demand than capacity, and we have a position."
+      },
+      {
+       "start": 828,
+       "text": "Our perspective is different."
+      },
+      {
+       "start": 828,
+       "text": "We work in a partnership format, hand in hand with our client, to say, \"What is it from Graham? What exposure is it that you ideally like to have?\""
+      }
+     ]
+    },
+    {
+     "start": 847,
+     "speaker": "켄 트로핀",
+     "text": "If you want a tail protection component to our macro fund, we can create that. So, we're more of a solutions provider as opposed to, \"This is our fund, take it or leave it.\" And then I think what's also different about Graham is our history is in quantitative trading, but we're now maybe slightly larger in discretionary trading than quant trading, so there's about $11 billion in each. And I think having the experience in quant that we do is very valuable to our discretionary traders because they can see where CTA flows are, for example, and get out of the way of that if all of a sudden the momentum community is going to be getting out of a short bond position and potentially going long bonds, as might have been the case, say, a few weeks ago.",
+     "sentences": [
+      {
+       "start": 847,
+       "text": "If you want a tail protection component to our macro fund, we can create that."
+      },
+      {
+       "start": 847,
+       "text": "So, we're more of a solutions provider as opposed to, \"This is our fund, take it or leave it.\""
+      },
+      {
+       "start": 867,
+       "text": "And then I think what's also different about Graham is our history is in quantitative trading, but we're now maybe slightly larger in discretionary trading than quant trading, so there's about $11 billion in each."
+      },
+      {
+       "start": 880,
+       "text": "And I think having the experience in quant that we do is very valuable to our discretionary traders because they can see where CTA flows are, for example, and get out of the way of that if all of a sudden the momentum community is going to be getting out of a short bond position and potentially going long bonds, as might have been the case, say, a few weeks ago."
+      }
+     ]
+    },
+    {
+     "start": 899,
+     "speaker": "켄 트로핀",
+     "text": "That is not unhelpful to traders, to be aware of those flows.",
+     "sentences": [
+      {
+       "start": 899,
+       "text": "That is not unhelpful to traders, to be aware of those flows."
+      }
+     ]
+    },
+    {
+     "start": 899,
+     "speaker": "토니 파스콰리엘로",
+     "text": "You kind of stole my next question, which is: you have systematic, you have discretionary, all under one roof. Where do the two approaches reinforce each other, and where do they kind of completely diverge?",
+     "sentences": [
+      {
+       "start": 899,
+       "text": "You kind of stole my next question, which is: you have systematic, you have discretionary, all under one roof."
+      },
+      {
+       "start": 899,
+       "text": "Where do the two approaches reinforce each other, and where do they kind of completely diverge?"
+      }
+     ]
+    },
+    {
+     "start": 920,
+     "speaker": "켄 트로핀",
+     "text": "So, where they reinforce each other very often is clients want exposure to both, and for them it's very helpful to be able to do that with one firm. And we're taking the netting risk between, say, our quant performance or discretionary performance, and vice versa. But I think also it gives us an ability to really partner with clients and say, \"Your success is our success. Tell us exactly what you're looking for in your fund.\" What are their volatility targets? What are your risk parameters? That sort of thing. And I would say a number of our largest clients, including sovereign wealth funds, very much have customized their exposure to Graham of X percent in quant, X percent in discretionary, and so on.",
+     "sentences": [
+      {
+       "start": 920,
+       "text": "So, where they reinforce each other very often is clients want exposure to both, and for them it's very helpful to be able to do that with one firm."
+      },
+      {
+       "start": 920,
+       "text": "And we're taking the netting risk between, say, our quant performance or discretionary performance, and vice versa."
+      },
+      {
+       "start": 940,
+       "text": "But I think also it gives us an ability to really partner with clients and say, \"Your success is our success. Tell us exactly what you're looking for in your fund.\""
+      },
+      {
+       "start": 940,
+       "text": "What are their volatility targets? What are your risk parameters? That sort of thing."
+      },
+      {
+       "start": 940,
+       "text": "And I would say a number of our largest clients, including sovereign wealth funds, very much have customized their exposure to Graham of X percent in quant, X percent in discretionary, and so on."
+      }
+     ]
+    },
+    {
+     "start": 960,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Last year, you brought in Jens Foehrenbach as president and co-CIO to oversee, again, both the discretionary side and the systematic side, and then he became the sole CIO this year. What's the hardest part of evolving a founder-led firm?",
+     "sentences": [
+      {
+       "start": 960,
+       "text": "Last year, you brought in Jens Foehrenbach as president and co-CIO to oversee, again, both the discretionary side and the systematic side, and then he became the sole CIO this year."
+      },
+      {
+       "start": 960,
+       "text": "What's the hardest part of evolving a founder-led firm?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t8",
+   "start": 986,
+   "title": "창업자 주도 기업의 승계 계획",
+   "paragraphs": [
+    {
+     "start": 986,
+     "speaker": "켄 트로핀",
+     "text": "Succession planning is something that most hedge funds have not shown to be great at, and I want to be the exception to that rule. I'm not retiring anytime soon, but we all age. And for me to get the next generation involved at the senior management level of the firm, so if something happens to me or I age out, the firm is really well protected and has got a real leadership team in place that makes me expendable.",
+     "sentences": [
+      {
+       "start": 986,
+       "text": "Succession planning is something that most hedge funds have not shown to be great at, and I want to be the exception to that rule."
+      },
+      {
+       "start": 986,
+       "text": "I'm not retiring anytime soon, but we all age."
+      },
+      {
+       "start": 986,
+       "text": "And for me to get the next generation involved at the senior management level of the firm, so if something happens to me or I age out, the firm is really well protected and has got a real leadership team in place that makes me expendable."
+      }
+     ]
+    },
+    {
+     "start": 1007,
+     "speaker": "켄 트로핀",
+     "text": "And I think having somebody like Jens, who's really smart, really talented, really good with our portfolio managers, and has really got a strong sense of risk management, it's just an incredible asset. And unlike some hedge funds where the founder manages a portfolio, I don't. I did design all of our original trading systems, but those responsibilities have shifted a long time ago to younger mathematicians and so on than me. And so, what I really provide is somebody who has some decades of experience to say, “This doesn't feel right. This doesn't make sense to me as an investor. Let's reevaluate X or Y.”",
+     "sentences": [
+      {
+       "start": 1007,
+       "text": "And I think having somebody like Jens, who's really smart, really talented, really good with our portfolio managers, and has really got a strong sense of risk management, it's just an incredible asset."
+      },
+      {
+       "start": 1026,
+       "text": "And unlike some hedge funds where the founder manages a portfolio, I don't."
+      },
+      {
+       "start": 1026,
+       "text": "I did design all of our original trading systems, but those responsibilities have shifted a long time ago to younger mathematicians and so on than me."
+      },
+      {
+       "start": 1047,
+       "text": "And so, what I really provide is somebody who has some decades of experience to say, “This doesn't feel right. This doesn't make sense to me as an investor. Let's reevaluate X or Y.”"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t9",
+   "start": 1060,
+   "title": "로빈후드와 부의 환원",
+   "paragraphs": [
+    {
+     "start": 1060,
+     "speaker": "토니 파스콰리엘로",
+     "text": "I want to talk about life beyond Graham. You chair the board at Robin Hood. We actually have a board meeting in a couple of hours. You succeeded my partner, Dina Powell McCormick, as chair. So how does a macro risk manager's toolkit translate to fighting poverty in New York City?",
+     "sentences": [
+      {
+       "start": 1060,
+       "text": "I want to talk about life beyond Graham."
+      },
+      {
+       "start": 1060,
+       "text": "You chair the board at Robin Hood."
+      },
+      {
+       "start": 1060,
+       "text": "We actually have a board meeting in a couple of hours."
+      },
+      {
+       "start": 1060,
+       "text": "You succeeded my partner, Dina Powell McCormick, as chair."
+      },
+      {
+       "start": 1060,
+       "text": "So how does a macro risk manager's toolkit translate to fighting poverty in New York City?"
+      }
+     ]
+    },
+    {
+     "start": 1077,
+     "speaker": "켄 트로핀",
+     "text": "I would say the most important thing—you haven't mentioned this, but I will. Paul Jones helped me start Graham 32 years ago, and Paul and I have been friends for 40-something years. I first met him when he was first looking to manage client capital, and I was running Dean Witter's hedge fund business in the 1980s. We've been friends ever since.",
+     "sentences": [
+      {
+       "start": 1077,
+       "text": "I would say the most important thing—you haven't mentioned this, but I will."
+      },
+      {
+       "start": 1077,
+       "text": "Paul Jones helped me start Graham 32 years ago, and Paul and I have been friends for 40-something years."
+      },
+      {
+       "start": 1077,
+       "text": "I first met him when he was first looking to manage client capital, and I was running Dean Witter's hedge fund business in the 1980s."
+      },
+      {
+       "start": 1095,
+       "text": "We've been friends ever since."
+      }
+     ]
+    },
+    {
+     "start": 1095,
+     "speaker": "켄 트로핀",
+     "text": "And one of the things Paul has taught me is how important it is to give back and how unhealthy it is to have the wealth disparity that can exist in the world today. And I've learned over time that the definition of success for me is to share.",
+     "sentences": [
+      {
+       "start": 1095,
+       "text": "And one of the things Paul has taught me is how important it is to give back and how unhealthy it is to have the wealth disparity that can exist in the world today."
+      },
+      {
+       "start": 1095,
+       "text": "And I've learned over time that the definition of success for me is to share."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t10",
+   "start": 1119,
+   "title": "투자자의 강점과 엄격함의 교훈",
+   "paragraphs": [
+    {
+     "start": 1119,
+     "speaker": "켄 트로핀",
+     "text": "it and to give with your heart and soul.",
+     "sentences": [
+      {
+       "start": 1119,
+       "text": "it and to give with your heart and soul."
+      }
+     ]
+    },
+    {
+     "start": 1119,
+     "speaker": "켄 트로핀",
+     "text": "We're going to wrap up, Ken, with a couple of rapid-fire questions. First one: What's your single greatest strength as an investor?",
+     "sentences": [
+      {
+       "start": 1119,
+       "text": "We're going to wrap up, Ken, with a couple of rapid-fire questions."
+      },
+      {
+       "start": 1119,
+       "text": "First one: What's your single greatest strength as an investor?"
+      }
+     ]
+    },
+    {
+     "start": 1119,
+     "speaker": "켄 트로핀",
+     "text": "Oh, I think maybe it's a mental toughness to overcome poor performance cycles or unexpected events that don't go your way, stay positive, lead by example, and provide your team with a sense of confidence when it can be hard to find confidence when markets get difficult. And I've really tried to cultivate this mindfulness philosophy with our traders and our management team that we're going to be fine. We're going to get through this. We're going to be successful.",
+     "sentences": [
+      {
+       "start": 1119,
+       "text": "Oh, I think maybe it's a mental toughness to overcome poor performance cycles or unexpected events that don't go your way, stay positive, lead by example, and provide your team with a sense of confidence when it can be hard to find confidence when markets get difficult."
+      },
+      {
+       "start": 1149,
+       "text": "And I've really tried to cultivate this mindfulness philosophy with our traders and our management team that we're going to be fine."
+      },
+      {
+       "start": 1149,
+       "text": "We're going to get through this."
+      },
+      {
+       "start": 1149,
+       "text": "We're going to be successful."
+      }
+     ]
+    },
+    {
+     "start": 1168,
+     "speaker": "켄 트로핀",
+     "text": "What's the best piece of advice you've ever received?",
+     "sentences": [
+      {
+       "start": 1168,
+       "text": "What's the best piece of advice you've ever received?"
+      }
+     ]
+    },
+    {
+     "start": 1168,
+     "speaker": "켄 트로핀",
+     "text": "Oh, gosh. There's so many, it's hard to pick one, but I'll tell you a good story. In 1986, I got a call from the then president of Dean Witter, who said, \"Ken, we're not sure we're staying in the futures business, but we know we like what you do.\" \"Go meet your new boss, a guy named Charlie Fiumefreddo, who ran asset management.\"",
+     "sentences": [
+      {
+       "start": 1168,
+       "text": "Oh, gosh."
+      },
+      {
+       "start": 1168,
+       "text": "There's so many, it's hard to pick one, but I'll tell you a good story."
+      },
+      {
+       "start": 1168,
+       "text": "In 1986, I got a call from the then president of Dean Witter, who said, \"Ken, we're not sure we're staying in the futures business, but we know we like what you do.\""
+      },
+      {
+       "start": 1168,
+       "text": "\"Go meet your new boss, a guy named Charlie Fiumefreddo, who ran asset management.\""
+      }
+     ]
+    },
+    {
+     "start": 1190,
+     "speaker": "켄 트로핀",
+     "text": "And I went in to see Charlie and introduced myself, and he said, \"Okay, I hear good things about you.\" \"I'd like you to do a five-year plan.\" And I said, \"When do you need it by?\" He said, \"Friday.\" This was Monday.",
+     "sentences": [
+      {
+       "start": 1190,
+       "text": "And I went in to see Charlie and introduced myself, and he said, \"Okay, I hear good things about you.\""
+      },
+      {
+       "start": 1190,
+       "text": "\"I'd like you to do a five-year plan.\""
+      },
+      {
+       "start": 1190,
+       "text": "And I said, \"When do you need it by?\""
+      },
+      {
+       "start": 1190,
+       "text": "He said, \"Friday.\""
+      },
+      {
+       "start": 1190,
+       "text": "This was Monday."
+      }
+     ]
+    },
+    {
+     "start": 1190,
+     "speaker": "켄 트로핀",
+     "text": "And he flipped me his five-year plan, which was 120 pages. I kind of started sweating, and I went back to my office, and we worked up a five-year plan. And I gave it to Charlie that Friday, and he read it over the weekend. On Monday, he said to me, \"Ken, I've looked through this.\" There's all these revenues and expenses, and one thing caught my eye: we make money storing precious metals for clients.",
+     "sentences": [
+      {
+       "start": 1190,
+       "text": "And he flipped me his five-year plan, which was 120 pages."
+      },
+      {
+       "start": 1211,
+       "text": "I kind of started sweating, and I went back to my office, and we worked up a five-year plan."
+      },
+      {
+       "start": 1211,
+       "text": "And I gave it to Charlie that Friday, and he read it over the weekend."
+      },
+      {
+       "start": 1211,
+       "text": "On Monday, he said to me, \"Ken, I've looked through this.\""
+      },
+      {
+       "start": 1211,
+       "text": "There's all these revenues and expenses, and one thing caught my eye: we make money storing precious metals for clients."
+      }
+     ]
+    },
+    {
+     "start": 1233,
+     "speaker": "켄 트로핀",
+     "text": "I also ran the bullion division back then. I said, \"Yeah.\" And he said, \"But I don't see an expense line for that item. What's with that?\" I said, \"I don't know. Let me look into it.\"",
+     "sentences": [
+      {
+       "start": 1233,
+       "text": "I also ran the bullion division back then."
+      },
+      {
+       "start": 1233,
+       "text": "I said, \"Yeah.\""
+      },
+      {
+       "start": 1233,
+       "text": "And he said, \"But I don't see an expense line for that item. What's with that?\""
+      },
+      {
+       "start": 1246,
+       "text": "I said, \"I don't know. Let me look into it.\""
+      }
+     ]
+    },
+    {
+     "start": 1246,
+     "speaker": "켄 트로핀",
+     "text": "So I went back to my team, and I said, \"What is this?\" This was in the Lotus Notes days, and anyway, they said, \"Oh, we dropped the line in the spreadsheet.\" So I went back to Charlie. I said, \"Charlie, we dropped a line in the spreadsheet.\" And he says, \"Oh, okay.\"",
+     "sentences": [
+      {
+       "start": 1246,
+       "text": "So I went back to my team, and I said, \"What is this?\""
+      },
+      {
+       "start": 1246,
+       "text": "This was in the Lotus Notes days, and anyway, they said, \"Oh, we dropped the line in the spreadsheet.\""
+      },
+      {
+       "start": 1257,
+       "text": "So I went back to Charlie."
+      },
+      {
+       "start": 1257,
+       "text": "I said, \"Charlie, we dropped a line in the spreadsheet.\""
+      },
+      {
+       "start": 1257,
+       "text": "And he says, \"Oh, okay.\""
+      }
+     ]
+    },
+    {
+     "start": 1257,
+     "speaker": "켄 트로핀",
+     "text": "And I said, \"Yeah, well, it costs us $500,000 to store the metals. We make a little profit on them.\" I said, \"How'd you find that one mistake in 30 pages of spreadsheets?\" And he said, \"Sonny, that is your cross to bear,\" and he said it with a smile. And it taught me to be tough, and it taught me to be demanding. And I'm okay with that because I feel like this is a competitive industry.",
+     "sentences": [
+      {
+       "start": 1257,
+       "text": "And I said, \"Yeah, well, it costs us $500,000 to store the metals. We make a little profit on them.\""
+      },
+      {
+       "start": 1257,
+       "text": "I said, \"How'd you find that one mistake in 30 pages of spreadsheets?\""
+      },
+      {
+       "start": 1257,
+       "text": "And he said, \"Sonny, that is your cross to bear,\" and he said it with a smile."
+      },
+      {
+       "start": 1257,
+       "text": "And it taught me to be tough, and it taught me to be demanding."
+      },
+      {
+       "start": 1283,
+       "text": "And I'm okay with that because I feel like this is a competitive industry."
+      }
+     ]
+    },
+    {
+     "start": 1283,
+     "speaker": "켄 트로핀",
+     "text": "Everyone is trying to be successful. You've got to be mentally tough, and you've got to get things right. We all make mistakes. We've got to learn from them.",
+     "sentences": [
+      {
+       "start": 1283,
+       "text": "Everyone is trying to be successful."
+      },
+      {
+       "start": 1283,
+       "text": "You've got to be mentally tough, and you've got to get things right."
+      },
+      {
+       "start": 1283,
+       "text": "We all make mistakes."
+      },
+      {
+       "start": 1283,
+       "text": "We've got to learn from them."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t11",
+   "start": 1301,
+   "title": "주요 시장과 존경하는 투자자",
+   "paragraphs": [
+    {
+     "start": 1301,
+     "speaker": "켄 트로핀",
+     "text": "When you wake up in the morning, what's the first asset or the first market that you check?",
+     "sentences": [
+      {
+       "start": 1301,
+       "text": "When you wake up in the morning, what's the first asset or the first market that you check?"
+      }
+     ]
+    },
+    {
+     "start": 1301,
+     "speaker": "켄 트로핀",
+     "text": "Well, I usually do that about 2:00 in the morning, unfortunately at my age. But I'm always looking at what stocks are doing. And I'm always looking at what the dollar is doing and what rates are doing. Those three things right away, and these days, commodities. You have to know what energy is doing.",
+     "sentences": [
+      {
+       "start": 1301,
+       "text": "Well, I usually do that about 2:00 in the morning, unfortunately at my age."
+      },
+      {
+       "start": 1301,
+       "text": "But I'm always looking at what stocks are doing."
+      },
+      {
+       "start": 1301,
+       "text": "And I'm always looking at what the dollar is doing and what rates are doing."
+      },
+      {
+       "start": 1301,
+       "text": "Those three things right away, and these days, commodities."
+      },
+      {
+       "start": 1301,
+       "text": "You have to know what energy is doing."
+      }
+     ]
+    },
+    {
+     "start": 1321,
+     "speaker": "켄 트로핀",
+     "text": "So I do that knowing I can't do anything about it. I'm not going to call a trader at 2:00 in the morning. But I don't know. It's intuitive after all these years.",
+     "sentences": [
+      {
+       "start": 1321,
+       "text": "So I do that knowing I can't do anything about it."
+      },
+      {
+       "start": 1321,
+       "text": "I'm not going to call a trader at 2:00 in the morning."
+      },
+      {
+       "start": 1321,
+       "text": "But I don't know."
+      },
+      {
+       "start": 1321,
+       "text": "It's intuitive after all these years."
+      }
+     ]
+    },
+    {
+     "start": 1332,
+     "speaker": "켄 트로핀",
+     "text": "Other than Paul Tudor Jones, which investor do you admire most?",
+     "sentences": [
+      {
+       "start": 1332,
+       "text": "Other than Paul Tudor Jones, which investor do you admire most?"
+      }
+     ]
+    },
+    {
+     "start": 1332,
+     "speaker": "켄 트로핀",
+     "text": "Well, I think the world of Louis Bacon. I mean, he's been a great investor for as long as Paul has. We met also in the 1980s. Stan Druckenmiller, obviously, is a fantastic investor, and there are others.",
+     "sentences": [
+      {
+       "start": 1332,
+       "text": "Well, I think the world of Louis Bacon."
+      },
+      {
+       "start": 1332,
+       "text": "I mean, he's been a great investor for as long as Paul has."
+      },
+      {
+       "start": 1332,
+       "text": "We met also in the 1980s."
+      },
+      {
+       "start": 1332,
+       "text": "Stan Druckenmiller, obviously, is a fantastic investor, and there are others."
+      }
+     ]
+    },
+    {
+     "start": 1353,
+     "speaker": "켄 트로핀",
+     "text": "But those are two of the guys that do macro, and I respect the most in macro.",
+     "sentences": [
+      {
+       "start": 1353,
+       "text": "But those are two of the guys that do macro, and I respect the most in macro."
+      }
+     ]
+    },
+    {
+     "start": 1353,
+     "speaker": "켄 트로핀",
+     "text": "Last question: What in the world or in the markets makes you the most optimistic?",
+     "sentences": [
+      {
+       "start": 1353,
+       "text": "Last question: What in the world or in the markets makes you the most optimistic?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "t12",
+   "start": 1366,
+   "title": "미국 시장에 대한 낙관론과 마무리",
+   "paragraphs": [
+    {
+     "start": 1366,
+     "speaker": "켄 트로핀",
+     "text": "I think at the end of the day, gradually, rates are going to have to go down. Inflation may be stickier than people expect. But what is it, only three or four years ago, interest rates were 3% lower than they are today. As that eventually happens, whether it's AI or something completely different that leads the market, ultimately this country is the greatest place in the world.",
+     "sentences": [
+      {
+       "start": 1366,
+       "text": "I think at the end of the day, gradually, rates are going to have to go down."
+      },
+      {
+       "start": 1366,
+       "text": "Inflation may be stickier than people expect."
+      },
+      {
+       "start": 1366,
+       "text": "But what is it, only three or four years ago, interest rates were 3% lower than they are today."
+      },
+      {
+       "start": 1366,
+       "text": "As that eventually happens, whether it's AI or something completely different that leads the market, ultimately this country is the greatest place in the world."
+      }
+     ]
+    },
+    {
+     "start": 1387,
+     "speaker": "켄 트로핀",
+     "text": "I'm very bullish on the United States.",
+     "sentences": [
+      {
+       "start": 1387,
+       "text": "I'm very bullish on the United States."
+      }
+     ]
+    },
+    {
+     "start": 1387,
+     "speaker": "토니 파스콰리엘로",
+     "text": "Okay. We're going to leave it on that optimistic note. Ken, this has been a treat for me to hear about your 40 years of wisdom. Thank you for coming down to Goldman Sachs.",
+     "sentences": [
+      {
+       "start": 1387,
+       "text": "Okay."
+      },
+      {
+       "start": 1387,
+       "text": "We're going to leave it on that optimistic note."
+      },
+      {
+       "start": 1387,
+       "text": "Ken, this has been a treat for me to hear about your 40 years of wisdom."
+      },
+      {
+       "start": 1387,
+       "text": "Thank you for coming down to Goldman Sachs."
+      }
+     ]
+    },
+    {
+     "start": 1387,
+     "speaker": "켄 트로핀",
+     "text": "Tony, it's an honor and a privilege.",
+     "sentences": [
+      {
+       "start": 1387,
+       "text": "Tony, it's an honor and a privilege."
+      }
+     ]
+    },
+    {
+     "start": 1407,
+     "speaker": "토니 파스콰리엘로",
+     "text": "This episode of Goldman Sachs Exchanges: Great Investors was recorded on Tuesday, December 8th, 2026. If you enjoyed the show, we hope you'll follow us on Apple Podcasts, Spotify, YouTube, or wherever you listen to your podcasts, and leave us a rating and a comment. I'm Tony Pasquariello. Thanks for listening.",
+     "sentences": [
+      {
+       "start": 1407,
+       "text": "This episode of Goldman Sachs Exchanges: Great Investors was recorded on Tuesday, December 8th, 2026."
+      },
+      {
+       "start": 1407,
+       "text": "If you enjoyed the show, we hope you'll follow us on Apple Podcasts, Spotify, YouTube, or wherever you listen to your podcasts, and leave us a rating and a comment."
+      },
+      {
+       "start": 1407,
+       "text": "I'm Tony Pasquariello."
+      },
+      {
+       "start": 1426,
+       "text": "Thanks for listening."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "usage": {
+  "input_tokens": 19320,
+  "output_tokens": 22294,
+  "thinking_tokens": 14780,
+  "calls": 13,
+  "cached_tokens": 0,
+  "usd": 0.013079,
+  "resolved_model": "gpt-6-luna",
+  "segment_effort": "medium",
+  "render_effort": "medium"
+ },
+ "classificationUsage": {
+  "calls": 1,
+  "input_tokens": 3041,
+  "cached_tokens": 0,
+  "output_tokens": 176,
+  "thinking_tokens": 133,
+  "usd": 0.0003921,
+  "resolved_model": "gpt-6-luna"
+ },
+ "keyTopics": [
+  "거시 투자",
+  "시장 변동성",
+  "인플레이션",
+  "재정적자",
+  "AI 투자"
+ ],
+ "category": "경제·투자"
+}
