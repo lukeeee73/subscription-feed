@@ -1,0 +1,304 @@
+{
+ "videoId": "lEKlw3C6aBE",
+ "title": "Graham Capital on Macro Investing, AI, and Market Volatility",
+ "channel": "Goldman Sachs",
+ "published": "2026-12-16T21:00:10-08:00",
+ "updatedAt": "2026-12-22T03:49:35.475Z",
+ "notes": [
+  {
+   "id": "mxy4r4bb5sx",
+   "text": "시장에서 단 하나의 서사가 시장 전체의 흐름을 좌우하는 것이 건강한 것이 아니며, 이후에 생길 수 있는 조정은 자연스러운 흐름일 것이다 라는 부분이 인상깊다. ",
+   "anchor": {
+    "ia": 36,
+    "ib": 39,
+    "start": 187,
+    "end": 212,
+    "topic": "변동성 속 매크로 기회와 AI 투자 부담",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "It's really hard to know where it's headed. But I would say that it's not completely unhealthy for tech and the AI trade to not be the only thing that matters in equities, right? And we've been in that kind of a situation for the better part of 12 or 18 months, where the move in AI, which is very concentrated in some of the biggest companies, is dominating the psychology of the market and the behavior of the market. And it is not completely unexpected for there to be a correction."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:14:20.951Z",
+   "updatedAt": "2026-12-22T03:15:05.104Z"
+  },
+  {
+   "id": "mxy4sfvs5m3",
+   "text": "",
+   "anchor": {
+    "ia": 40,
+    "ib": 40,
+    "start": 212,
+    "end": 230,
+    "topic": "변동성 속 매크로 기회와 AI 투자 부담",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "And I think what's really interesting, of course, is that you've had, shall we say, a blue wave in the midterms, and clearly that is less of a pro-business, pro-AI Congress than we've had up until now."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:15:22.600Z"
+  },
+  {
+   "id": "mxy4t4zkks8",
+   "text": "",
+   "anchor": {
+    "ia": 48,
+    "ib": 48,
+    "start": 292,
+    "end": 304,
+    "topic": "변동성 속 매크로 기회와 AI 투자 부담",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "You have to worry about: Are they spending so much money that it's almost impractical for them to make the kind of returns on investment you want to see them make?"
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:15:55.136Z"
+  },
+  {
+   "id": "mxy4t7wnfl9",
+   "text": "",
+   "anchor": {
+    "ia": 50,
+    "ib": 51,
+    "start": 304,
+    "end": 325,
+    "topic": "변동성 속 매크로 기회와 AI 투자 부담",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "I think it's shaky. And I think in an environment, say, of four years ago, where rates were really low, it's a lot easier than it is today, where risk-free rates are 4.5%."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:15:58.919Z"
+  },
+  {
+   "id": "mxy5bzsxgdr",
+   "text": "",
+   "anchor": {
+    "ia": 86,
+    "ib": 88,
+    "start": 528,
+    "end": 540,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "토니 파스콰리엘로",
+      "text": "Let's move to the medium term, and I want to start with inflation. The Fed has been offside on its inflation target, I think, for 68 months now. Where do you think we're headed on inflation?"
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:30:34.881Z",
+   "c": "y"
+  },
+  {
+   "id": "mxy5c2o19wg",
+   "text": "",
+   "anchor": {
+    "ia": 89,
+    "ib": 89,
+    "start": 540,
+    "end": 545,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "I think to answer that, you have to think about the Middle East."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:30:38.593Z",
+   "c": "y"
+  },
+  {
+   "id": "mxy5ego1b1l",
+   "text": "",
+   "anchor": {
+    "ia": 96,
+    "ib": 98,
+    "start": 569,
+    "end": 586,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "And I think it's really hard to understand how there's a resolution in the Middle East that is really smooth. The people that are running Iran are as radical as the people that we got rid of in late February, right? And younger, and angrier."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:32:30.049Z",
+   "c": "y"
+  },
+  {
+   "id": "mxy5f54gkt4",
+   "text": "",
+   "anchor": {
+    "ia": 101,
+    "ib": 104,
+    "start": 586,
+    "end": 626,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "And then you look at what just happened in Israel, where maybe Netanyahu is out, right? And certainly it's hard to imagine that whoever succeeds him is as aggressive and as hawkish as he was. So it's quite possible that the Middle East situation de-escalates a little bit. That would be good for inflation."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:33:01.744Z",
+   "c": "y"
+  },
+  {
+   "id": "mxy5nskknnq",
+   "text": "국채 발행을 줄일 계획이 없다면, 앞으로 국채가 시장이 많이 풀릴 것으로 예상됨. 그렇다면 국채의 가격은 줄고 금리는 오를텐데 현재 리스크 프리미엄이 너무 적음을 지적하고 있다. 그러나 미국 연준 입장에서도 리스크 프리미엄을 많이 준다면, 금리 상승이 될 여지가 존재한다. 즉 연준 입장에서 이자를 더 안 주기 위해서 누르고 있지만, 앞으로의 변동성을 시장이 반영해 금리가 올라갈 것이라는 예측을 할 수 있다. ",
+   "anchor": {
+    "ia": 108,
+    "ib": 111,
+    "start": 639,
+    "end": 658,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "Well, I think one of the things that really stands out to me is that there is no term premium for duration risk. It just feels mispriced to me. It's something like 60 basis points of term premium for taking 10-year risk versus one-year risk or two-year risk. That seems low, and I think the deficits, neither political party has shown any appetite for doing anything about."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:39:45.380Z",
+   "c": "b",
+   "updatedAt": "2026-12-22T03:42:23.030Z"
+  },
+  {
+   "id": "mxy5rhyuz91",
+   "text": "",
+   "anchor": {
+    "ia": 115,
+    "ib": 115,
+    "start": 675,
+    "end": 676,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "So I think the deficit just continues to become larger and more problematic."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:42:38.262Z",
+   "c": "b"
+  },
+  {
+   "id": "mxy5wrmwjfs",
+   "text": "",
+   "anchor": {
+    "ia": 118,
+    "ib": 118,
+    "start": 683,
+    "end": 696,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "토니 파스콰리엘로",
+      "text": "Bonds just haven't provided the same insurance that I think we became accustomed to for decades after decades."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:46:44.072Z",
+   "c": "b"
+  },
+  {
+   "id": "mxy5weggbqj",
+   "text": "",
+   "anchor": {
+    "ia": 121,
+    "ib": 121,
+    "start": 696,
+    "end": 722,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "It's a question I do get from our institutional clients, because they are uniquely, as you point out, concerned that bonds in a high-inflation environment are not the diversifier, and they have been pretty correlated with equities."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:46:26.992Z",
+   "c": "b"
+  },
+  {
+   "id": "mxy5wjpcpi5",
+   "text": "",
+   "anchor": {
+    "ia": 123,
+    "ib": 123,
+    "start": 722,
+    "end": 723,
+    "topic": "인플레이션과 재정적자, 채권의 분산 한계",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "켄 트로핀",
+      "text": "One really straightforward answer is, in the short run, go to cash if you want to take a little risk off the table."
+     }
+    ],
+    "tv": "2026-12-22T00:03:47+00:00"
+   },
+   "createdAt": "2026-12-22T03:46:33.792Z",
+   "c": "b"
+  },
+  {
+   "id": "mxy4tc5zb4k",
+   "kind": "link",
+   "refs": [
+    "mxy4sfvs5m3",
+    "mxy4t4zkks8",
+    "mxy4t7wnfl9"
+   ],
+   "text": "정치적인 흐름, 금리의 상황을 종합적으로 고려했을 때 ai가 너무 많은 돈을 사용하고 있는 것이 아니냐 라는 지적이다. 이 부분에 대해서는 더 자세한 데이터로 파악해볼 필요가 있을 것 같다. ",
+   "createdAt": "2026-12-22T03:16:04.439Z",
+   "updatedAt": "2026-12-22T03:16:49.400Z"
+  },
+  {
+   "id": "mxy5wwz4q8l",
+   "kind": "link",
+   "refs": [
+    "mxy5wrmwjfs",
+    "mxy5weggbqj",
+    "mxy5wjpcpi5"
+   ],
+   "text": "주식 가격이 너무 내려가면, 채권 이자의 상대적 매력도가 높아지므로 채권의 가격이 오른다. 이 공식은 이때까지 지속되었던 공식이지만 높은 인플레이션으로 인해 금리를 내리기 힘든 상황과 오히려 올려야 하는 상황에서는 현금 비중을 많이 두는 것이 좋다는 의견이다. ",
+   "createdAt": "2026-12-22T03:46:50.992Z",
+   "updatedAt": "2026-12-22T03:49:22.328Z"
+  }
+ ]
+}
