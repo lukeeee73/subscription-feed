@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T03:30:20.739Z",
+ "updatedAt": "2026-12-23T11:32:04.560Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -646,6 +646,24 @@
    },
    "createdAt": "2026-12-22T03:30:19.138Z",
    "updatedAt": "2026-12-22T03:30:19.138Z"
+  },
+  {
+   "id": "wmy01z0xfha4q",
+   "text": "reinforcement learning",
+   "key": "reinforcement learning",
+   "sentence": "He’s widely regarded as one of the world’s leading experts in reinforcement learning.",
+   "meaning": "강화학습",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 8,
+    "si": 1
+   },
+   "createdAt": "2026-12-23T11:32:03.316Z",
+   "updatedAt": "2026-12-23T11:32:03.322Z",
+   "glossOnly": true
   }
  ]
 }
