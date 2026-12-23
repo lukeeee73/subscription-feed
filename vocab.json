@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:43:09.906Z",
+ "updatedAt": "2026-12-23T13:46:17.245Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -699,6 +699,24 @@
    },
    "createdAt": "2026-12-23T13:43:08.533Z",
    "updatedAt": "2026-12-23T13:43:08.539Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy06rmdjxy8g",
+   "text": "verifier",
+   "key": "verifier",
+   "sentence": "This is sometimes referred to as RL from verifier feedback or whatever you want to call it, but it’s essentially actual RL.",
+   "meaning": "검증기",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 410,
+    "si": 54
+   },
+   "createdAt": "2026-12-23T13:46:15.943Z",
+   "updatedAt": "2026-12-23T13:46:15.949Z",
    "glossOnly": true
   }
  ]
