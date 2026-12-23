@@ -98,3 +98,79 @@ test("본문을 고치면 연결 위치를 이동하고 지운 문장의 생각�
   moveAnchor(n,next,next.slice(0,n.start));
   await assert.rejects(pageWriting({ ...page, notes:[n] },today),/연결이 끊긴/);
 });
+
+const { socialLink, picture } = require("./writing.js");
+const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=", "base64");
+const sample = () => picture(new Blob([png],{type:"image/png"}));
+
+test("출처 주소 검증과 작성자 추출", () => {
+  assert.deepEqual(socialLink("https://x.com/test/status/123/photo/1?s=20"),
+    {platform:"x",url:"https://x.com/test/status/123",author:"@test"});
+  assert.equal(socialLink("https://twitter.com/i/web/status/123").author,"");
+  for (const domain of ["www.threads.net","threads.com"])
+    assert.equal(socialLink("https://" + domain + "/@sample.name/post/abc_1?x=2").author,"@sample.name");
+  for (const invalid of ["https://x.com.example.com/a/status/1","https://x.com/user","javascript:alert(1)","https://user:pass@threads.net/t/a"])
+    assert.equal(socialLink(invalid),null);
+});
+
+test("X 원문과 메모를 분리하고 주소가 없어도 Threads를 보관한다", async () => {
+  const entry = await pageWriting({...page,platform:"x",url:"https://x.com/test/status/123?utm=x",
+    notes:[{start:0,end:3,text:"테스트 메모"}]},today);
+  const [raw,source,note] = entry.files;
+  assert.match(raw.path,/^raw\/x\//);
+  assert.ok(raw.content.endsWith(page.body));
+  assert.match(source.content,/author: "@test"/);
+  assert.match(source.content,/url: "https:\/\/x.com\/test\/status\/123"/);
+  const [facts,mine] = note.content.split("## 내 생각");
+  assert.match(facts,/> 첫 줄/);
+  assert.doesNotMatch(facts,/테스트 메모/);
+  assert.match(mine,/테스트 메모/);
+  assert.doesNotMatch(mine,/첫 줄/);
+  const thread = await pageWriting({...page,platform:"threads"},today);
+  assert.match(thread.files[1].content,/kind: threads/);
+  assert.match(thread.files[2].content,/## 내 생각\s*$/);
+  await assert.rejects(pageWriting({...page,platform:"threads",url:"https://x.com/test/status/1"},today),/주소/);
+});
+
+test("사진만 있는 게시물과 파일 형식 검증", async () => {
+  const photo = await sample();
+  const entry = await pageWriting({...page,body:"",platform:"threads",photos:[photo]},today);
+  assert.ok(entry.files[2].content.includes("../raw/" + entry.images[0].name));
+  assert.match(entry.files[2].content,/## 내 생각\s*$/);
+  await assert.rejects(picture(new Blob(["text"],{type:"image/png"})));
+  await assert.rejects(picture(new Blob(["<svg/>"],{type:"image/svg+xml"})));
+  assert.notEqual((await pageWriting({...page,platform:"x",photos:[photo]},today)).base,
+    (await pageWriting({...page,platform:"x"},today)).base);
+});
+
+test("사진 재시도와 중복 방지, 원본과 사진 체크섬을 함께 기록", async () => {
+  const photo = await sample();
+  const entry = await pageWriting({...page,platform:"x",photos:[photo]},today);
+  let uploads = 0, updates = 0, tree = [], manifest = "";
+  async function api(path,method,body) {
+    if (!path) return {default_branch:"main"};
+    if (path.startsWith("/git/ref/")) return {object:{sha:"head"}};
+    if (path.includes("?recursive")) return {sha:"base",tree:updates===2 ? tree : [{path:"raw.sha256",sha:"list"}]};
+    if (path.startsWith("/git/blobs/")) return {content:Buffer.from(manifest).toString("base64")};
+    if (path === "/git/blobs") {
+      uploads++;
+      assert.equal(body.encoding,"base64");
+      assert.deepEqual(Buffer.from(body.content,"base64"),png);
+      return {sha:"binary"};
+    }
+    if (path === "/git/trees") {
+      tree = body.tree;
+      assert.equal(tree.find(f=>f.path.endsWith(".png")).sha,"binary");
+      assert.equal(tree.length,5);
+      return {sha:"tree"};
+    }
+    if (path === "/git/commits") return {sha:"commit"};
+    if (++updates === 1) throw Object.assign(new Error(),{status:409});
+    manifest = tree.find(f=>f.path==="raw.sha256").content;
+  }
+  assert.equal(await saveWriting(entry,api),true);
+  assert.equal(await saveWriting(entry,api),false);
+  assert.equal(uploads,1);
+  assert.equal(updates,2);
+  assert.equal(manifest,entry.checksum+"  "+entry.rawName+"\n"+photo.checksum+"  "+entry.images[0].name+"\n");
+});
