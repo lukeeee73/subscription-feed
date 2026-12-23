@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:58:29.716Z",
+ "updatedAt": "2026-12-23T13:59:11.355Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -790,6 +790,24 @@
    },
    "createdAt": "2026-12-23T13:58:28.437Z",
    "updatedAt": "2026-12-23T13:58:28.443Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy0787n20ihm",
+   "text": "Freeform",
+   "key": "freeform",
+   "sentence": "Freeform writing is another example, or AI assistants.",
+   "meaning": "형식이 자유로운",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 608,
+    "si": 89
+   },
+   "createdAt": "2026-12-23T13:59:09.998Z",
+   "updatedAt": "2026-12-23T13:59:10.007Z",
    "glossOnly": true
   }
  ]
