@@ -65,22 +65,37 @@ main {padding:12px 16px 70px}
 .top {margin-bottom:14px}
 #body {min-height:65dvh}
 }
+#platform {width:auto;font-weight:700;font-size:16px;border:0;cursor:pointer}
+#add {white-space:nowrap;min-height:44px}
+#gallery {display:flex;gap:12px;flex-wrap:wrap;max-width:760px}
+#gallery>div {display:grid;gap:3px;margin-bottom:16px}
+#gallery img {width:108px;height:100px;object-fit:contain;background:#8882}
+#gallery button,#feedback {font-size:13px}
+#feedback:empty {display:none}
+.top {flex-wrap:wrap}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside class="side" id="side">
   <div class="bar"><a href="./">← 저장함</a>
-    <button id="toggle" aria-controls="panel" aria-expanded="false">책 정보 · 생각</button>
+    <button id="toggle" aria-controls="panel" aria-expanded="false">출처 · 생각</button>
     <button id="mobileSend" class="btn">위키로</button>
   </div>
   <div id="panel">
-    <section aria-label="책 정보">
-      <input id="title" placeholder="책 이름" aria-label="책 이름" autocomplete="off">
-      <input id="author" placeholder="저자" aria-label="저자" autocomplete="off">
-      <details><summary>쪽수 · 발행일 · 출처</summary>
+    <section aria-label="출처">
+      <div id="postInfo" hidden>
+        <input type="url" id="url" aria-label="게시물 주소" placeholder="게시물 주소 (선택)" autocomplete="off">
+        <input id="handle" aria-label="작성자 또는 계정" placeholder="작성자 또는 @계정" autocomplete="off">
+        <p class="meta">주소는 출처로 남습니다. 본문과 사진은 직접 붙여넣어 주세요.</p>
+      </div>
+      <div id="bookInfo">
+        <input id="title" placeholder="책 이름" aria-label="책 이름" autocomplete="off">
+        <input id="author" placeholder="저자" aria-label="저자" autocomplete="off">
+      </div>
+      <details><summary id="detailsLabel">쪽수 · 발행일 · 출처</summary>
         <input id="location" aria-label="쪽수 또는 장" placeholder="쪽수 또는 장">
-        <label>발행일<input id="published" type="date"></label>
+        <label><span id="dateLabel">발행일</span><input id="published" type="date"></label>
         <label>출처 유형<select id="origin"><option value="primary">1차 출처</option><option value="secondary">2차 해설</option></select></label>
       </details>
     </section>
@@ -99,12 +114,17 @@ main {padding:12px 16px 70px}
   </div>
 </aside>
 <main>
-  <div class="top"><span class="grow"></span><button class="fa-ic" data-theme-btn></button><span id="chip"></span></div>
+  <div class="top">
+    <select id="platform" aria-label="글 출처"><option value="">내 글 · 책</option><option value="x">X</option><option value="threads">Threads</option></select>
+    <button id="add" class="grow">＋ 사진</button>
+    <input id="files" type="file" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden><button class="fa-ic" data-theme-btn></button><span id="chip"></span></div>
+  <div id="gallery"></div>
+  <p id="feedback" role="status"></p>
   <div class="page"><div id="highlights" aria-hidden="true"></div><textarea id="body" aria-label="본문" placeholder="여기에 바로 쓰세요." autofocus></textarea></div>
   <button id="annotate" hidden>＋ 생각 붙이기</button>
 </main>
 </div>
 <script src="auth.js"></script>
-<script src="writing.js"></script>
-<script src="write.js"></script>
+<script src="writing.js?v=social1"></script>
+<script src="write.js?v=social1"></script>
 </body></html>
