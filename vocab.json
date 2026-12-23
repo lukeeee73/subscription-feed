@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:37:23.895Z",
+ "updatedAt": "2026-12-23T13:43:09.906Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -681,6 +681,24 @@
    },
    "createdAt": "2026-12-23T13:37:22.486Z",
    "updatedAt": "2026-12-23T13:37:22.491Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy06nlrp0ii7",
+   "text": "plausibly",
+   "key": "plausibly",
+   "sentence": "Obviously, if anybody’s used a coding agent, you’re able to get it to write code and even do things beyond writing code that are quite different from anything that was plausibly in the data distribution.",
+   "meaning": "그럴듯하게",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 258,
+    "si": 37
+   },
+   "createdAt": "2026-12-23T13:43:08.533Z",
+   "updatedAt": "2026-12-23T13:43:08.539Z",
    "glossOnly": true
   }
  ]
