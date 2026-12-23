@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:59:11.355Z",
+ "updatedAt": "2026-12-23T13:59:47.668Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -808,6 +808,24 @@
    },
    "createdAt": "2026-12-23T13:59:09.998Z",
    "updatedAt": "2026-12-23T13:59:10.007Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy078zmdpuqu",
+   "text": "execute",
+   "key": "execute",
+   "sentence": "In the end, you have to actually put the focus on that topic, execute on it really well, and get it to really work.",
+   "meaning": "실행하다",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 660,
+    "si": 97
+   },
+   "createdAt": "2026-12-23T13:59:46.261Z",
+   "updatedAt": "2026-12-23T13:59:46.268Z",
    "glossOnly": true
   }
  ]
