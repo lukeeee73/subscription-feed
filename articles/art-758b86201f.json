@@ -1,0 +1,49 @@
+{
+ "articleId": "art-758b86201f",
+ "url": "https://x.com/addyosmani/status/2114604912520921136?a=3ej88zKj4PI_EQSXNRs&s=46",
+ "finalUrl": "https://x.com/addyosmani/status/2114604912520921136?a=3ej88zKj4PI_EQSXNRs&s=46",
+ "title": "JavaScript is not available.",
+ "site": "x.com",
+ "author": "",
+ "published": "2026-01-01",
+ "lang": "ko",
+ "excerpt": "",
+ "createdAt": "2026-12-23T11:04:49+00:00",
+ "source": {
+  "via": "web",
+  "extractor": "trafilatura 2.4.0"
+ },
+ "speakers": [],
+ "topics": [
+  {
+   "id": "t1",
+   "title": "",
+   "start": 0,
+   "paragraphs": [
+    {
+     "text": "We’ve detected that JavaScript is disabled in this browser. Please enable JavaScript or switch to a supported browser to continue using x.com. You can see a list of supported browsers in our Help Center."
+    },
+    {
+     "text": "Help Center"
+    },
+    {
+     "text": "Terms of Service Privacy Policy Cookie Policy Imprint Ads Info © 2026 X Corp."
+    }
+   ]
+  }
+ ],
+ "classificationUsage": {
+  "calls": 1,
+  "input_tokens": 452,
+  "cached_tokens": 0,
+  "output_tokens": 32,
+  "thinking_tokens": 0,
+  "usd": 0.001224,
+  "resolved_model": "gpt-6.2-sol"
+ },
+ "keyTopics": [
+  "자바스크립트 비활성화",
+  "지원 브라우저"
+ ],
+ "category": "기타"
+}
