@@ -3,7 +3,7 @@
  "title": "Are the big labs about to eat robotics? – Sergey Levine",
  "channel": "Dwarkesh Patel",
  "published": "",
- "updatedAt": "2026-12-23T13:45:24.358Z",
+ "updatedAt": "2026-12-23T13:55:38.627Z",
  "notes": [
   {
    "id": "my06kz1ukza",
@@ -69,6 +69,195 @@
    "c": "y"
   },
   {
+   "id": "my06tha7gsi",
+   "text": "",
+   "anchor": {
+    "ia": 38,
+    "ib": 38,
+    "start": 269,
+    "end": 285,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "드와케시 파텔",
+      "text": "I think what the labs are anticipating is that now we have these agents which are really good at building simulations, building video games, building animated motion graphics that are derived from a game engine that they wrote themselves or built in Blender or something."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:47:42.655Z",
+   "c": "y"
+  },
+  {
+   "id": "my06tm08xlm",
+   "text": "",
+   "anchor": {
+    "ia": 39,
+    "ib": 40,
+    "start": 284,
+    "end": 301,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "드와케시 파텔",
+      "text": "Hypothetically, a thing you could do is, “Hey, here’s a video of the world. Rederive that video just from code, including all the contact forces and dynamics and deformation and everything, such that a judge cannot tell the difference between the real video and the simulation.”"
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:47:48.776Z",
+   "c": "y"
+  },
+  {
+   "id": "my06u487ghf",
+   "text": "",
+   "anchor": {
+    "ia": 44,
+    "ib": 44,
+    "start": 315,
+    "end": 349,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "드와케시 파텔",
+      "text": "It might still not be as good as the real world, but the generalization gap would be much smaller, such that getting really good at the task of manipulating hardware in these simulated worlds would, with slight amounts of fine-tuning, at least theoretically lead to AIs that are really good at adapting in simulated worlds to new kinds of hardware, new kinds of tasks that they’re doing in those simulated worlds, and then also the task of building simulations that really replicate the physical world and the dynamics of the physical world."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:48:12.391Z",
+   "c": "y"
+  },
+  {
+   "id": "my06ub9jvb8",
+   "text": "",
+   "anchor": {
+    "ia": 46,
+    "ib": 46,
+    "start": 355,
+    "end": 363,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "I think building simulation is very useful, and I think this is a tool that’s going to be tremendously useful for a lot of robotics problems."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:48:21.511Z",
+   "c": "y"
+  },
+  {
+   "id": "my06ulgfz66",
+   "text": "",
+   "anchor": {
+    "ia": 55,
+    "ib": 55,
+    "start": 418,
+    "end": 422,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "That works a lot better because when you train it for outcomes, it actually achieves the task."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:48:34.719Z",
+   "c": "y"
+  },
+  {
+   "id": "my06uv6f7qn",
+   "text": "",
+   "anchor": {
+    "ia": 58,
+    "ib": 58,
+    "start": 434,
+    "end": 444,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "The trouble with getting a robot to actually do something is it really needs to do that thing in the situation that it’s situated in."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:48:47.319Z",
+   "c": "y"
+  },
+  {
+   "id": "my06v1hrsxh",
+   "text": "",
+   "anchor": {
+    "ia": 60,
+    "ib": 60,
+    "start": 446,
+    "end": 451,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "If you train it in an overly contrived laboratory environment, you actually get the same problem."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:48:55.503Z",
+   "c": "y"
+  },
+  {
+   "id": "my06v5rj39i",
+   "text": "",
+   "anchor": {
+    "ia": 62,
+    "ib": 62,
+    "start": 452,
+    "end": 460,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "And the trouble is that the better your model gets, and the better your algorithm gets, the more effectively it’ll optimize its objective."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:49:01.039Z",
+   "c": "y"
+  },
+  {
+   "id": "my06vg5r3uk",
+   "text": "",
+   "anchor": {
+    "ia": 70,
+    "ib": 70,
+    "start": 480,
+    "end": 486,
+    "topic": "시뮬레이션과 현실의 격차, 검증 가능한 보상",
+    "topicId": "t2",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "But I think there’s more that’s needed, and what’s needed is to really optimize the objective that you want to accomplish."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:49:14.511Z",
+   "c": "y"
+  },
+  {
    "id": "my06l2i2qx1",
    "kind": "link",
    "refs": [
@@ -79,6 +268,24 @@
    "text": "데이터가 중요한데, 데이터가 의미가 있기 위해서는 세상을 잘 표방하는 데이터를 학습시켜야 한다. 아직 세상에는 데이터화하기 어려운 부분들이 존재한다. ",
    "createdAt": "2026-12-23T13:41:10.250Z",
    "updatedAt": "2026-12-23T13:42:33.654Z"
+  },
+  {
+   "id": "my06vpyti2e",
+   "kind": "link",
+   "refs": [
+    "my06tha7gsi",
+    "my06tm08xlm",
+    "my06u487ghf",
+    "my06ub9jvb8",
+    "my06ulgfz66",
+    "my06uv6f7qn",
+    "my06v1hrsxh",
+    "my06v5rj39i",
+    "my06vg5r3uk"
+   ],
+   "text": "llm에서 비약적인 성장이 있을 수 있었던 이유는 RLVR이었다. 객관적인 목표가 있고 그 목표를 달성하기 위해 가중치를 조절하는 것이었다. 이 과정에서도 Reward hacking 이 있어왔고 그 결과가  openai huggingface 해킹사건으로 이어지는 것 같다. 이런 verifier가 있는 알고리즘의 영향은 로봇 분야에도 미치는 것 같다. 로봇의 성공은 일반화일 것이다. 로봇 주변에 상황이 계속 바뀌어도 특정 행동을 성공해야 하기 때문이다. 제한된 상황을 가정하는 시뮬레이션 상황에서 보상 해킹이 작동한다면, 현실 상황에 적응하는 로봇을 만드는 데 시간이 더 걸릴 것이다. ",
+   "createdAt": "2026-12-23T13:49:27.221Z",
+   "updatedAt": "2026-12-23T13:55:13.059Z"
   }
  ]
 }
