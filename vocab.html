@@ -199,7 +199,7 @@ body.quiz .meaning:not(.shown) .reveal { display: inline-block; }
   function render() {
     // 뜻을 적는 중에는 다시 그리지 않는다 (입력칸이 사라지지 않게)
     if (editing) return;
-    const all = V.items();
+    const all = V.items().filter(x => !x.glossOnly);
     const n = { learning: all.filter(x => !x.known).length, known: all.filter(x => x.known).length, all: all.length };
     $("count").textContent = all.length ? String(all.length) : "";
     $("seg").replaceChildren(...FILTERS.map(([k, label]) => {

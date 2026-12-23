@@ -693,6 +693,12 @@ def main():
     if not os.environ.get("TRANSCRIPT_OUT") or os.getenv("COMPARE_CLASSIFY"):
         from classify import label
         label(out)
+        if lang == "en":
+            try:
+                from glossary import annotate
+                annotate(out)
+            except Exception as exc:
+                print("단어 풀이를 생략합니다.", type(exc).__name__)
     # TRANSCRIPT_OUT: 모델 비교처럼 페이지가 읽는 대본을 덮지 않고 다른 곳에 남길 때
     path = os.environ.get("TRANSCRIPT_OUT") or os.path.join(ROOT, "transcripts", f"{video_id}.json")
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)

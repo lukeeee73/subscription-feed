@@ -71,7 +71,14 @@
       },
       {
        "start": 0,
-       "text": "He’s widely regarded as one of the world’s leading experts in reinforcement learning."
+       "text": "He’s widely regarded as one of the world’s leading experts in reinforcement learning.",
+       "glosses": [
+        {
+         "word": "reinforcement learning",
+         "ko": "강화학습",
+         "offset": 62
+        }
+       ]
       }
      ]
     },
@@ -137,6 +144,13 @@
         26.879,
         27.159,
         27.319
+       ],
+       "glosses": [
+        {
+         "word": "descendant",
+         "ko": "파생된",
+         "offset": 165
+        }
        ]
       },
       {
@@ -206,7 +220,14 @@
       },
       {
        "start": 28,
-       "text": "And it seems like the skill which in humans allows us to rapidly learn a new video game is very linked to the skill which allows us to rapidly learn to teleoperate a new piece of robotics hardware much better than current models can teleoperate a piece of robotics hardware."
+       "text": "And it seems like the skill which in humans allows us to rapidly learn a new video game is very linked to the skill which allows us to rapidly learn to teleoperate a new piece of robotics hardware much better than current models can teleoperate a piece of robotics hardware.",
+       "glosses": [
+        {
+         "word": "teleoperate",
+         "ko": "원격 조종하다",
+         "offset": 152
+        }
+       ]
       }
      ]
     },
@@ -282,6 +303,13 @@
         78.12,
         78.519,
         78.639
+       ],
+       "glosses": [
+        {
+         "word": "a matter of",
+         "ko": "불과",
+         "offset": 127
+        }
        ]
       },
       {
@@ -306,7 +334,14 @@
      "sentences": [
       {
        "start": 79,
-       "text": "There’s a lot wrapped up in that question."
+       "text": "There’s a lot wrapped up in that question.",
+       "glosses": [
+        {
+         "word": "wrapped up in",
+         "ko": "~에 얽힌",
+         "offset": 14
+        }
+       ]
       },
       {
        "start": 79,
@@ -434,7 +469,19 @@
       },
       {
        "start": 114,
-       "text": "Insofar as your algorithm is better than random guessing, it’s because your algorithm—broadly construed, your model or whatever—knows something about the domain that it’s in."
+       "text": "Insofar as your algorithm is better than random guessing, it’s because your algorithm—broadly construed, your model or whatever—knows something about the domain that it’s in.",
+       "glosses": [
+        {
+         "word": "Insofar as",
+         "ko": "~하는 한",
+         "offset": 0
+        },
+        {
+         "word": "construed",
+         "ko": "해석된",
+         "offset": 94
+        }
+       ]
       },
       {
        "start": 124,
@@ -514,6 +561,13 @@
         143.672,
         144.032,
         144.152
+       ],
+       "glosses": [
+        {
+         "word": "slice",
+         "ko": "일부분",
+         "offset": 180
+        }
        ]
       },
       {
@@ -727,6 +781,13 @@
         198.392,
         198.552,
         null
+       ],
+       "glosses": [
+        {
+         "word": "infuriating",
+         "ko": "화나게 하는",
+         "offset": 76
+        }
        ]
       },
       {
@@ -815,6 +876,13 @@
         215.592,
         215.832,
         215.952
+       ],
+       "glosses": [
+        {
+         "word": "jagged",
+         "ko": "들쭉날쭉한",
+         "offset": 44
+        }
        ]
       }
      ]
@@ -856,6 +924,13 @@
         224.832,
         225.112,
         225.272
+       ],
+       "glosses": [
+        {
+         "word": "meta-learning",
+         "ko": "학습법을 배우는 학습",
+         "offset": 107
+        }
        ]
       },
       {
@@ -1057,6 +1132,13 @@
         266.014,
         266.094,
         266.334
+       ],
+       "glosses": [
+        {
+         "word": "plausibly",
+         "ko": "그럴듯하게",
+         "offset": 168
+        }
        ]
       },
       {
@@ -1166,6 +1248,23 @@
         297.994,
         298.314,
         298.434
+       ],
+       "glosses": [
+        {
+         "word": "Rederive",
+         "ko": "다시 도출하다",
+         "offset": 0
+        },
+        {
+         "word": "contact forces",
+         "ko": "접촉력",
+         "offset": 54
+        },
+        {
+         "word": "deformation",
+         "ko": "변형",
+         "offset": 86
+        }
        ]
       }
      ]
@@ -1349,11 +1448,25 @@
         341.174,
         341.254,
         341.654
+       ],
+       "glosses": [
+        {
+         "word": "generalization",
+         "ko": "일반화",
+         "offset": 57
+        }
        ]
       },
       {
        "start": 329,
-       "text": "Then the generalization gap seems like it’s within the bounds of what we can expect out of deep learning, especially out of the further progress in ML that might hypothetically happen as a result of RSI."
+       "text": "Then the generalization gap seems like it’s within the bounds of what we can expect out of deep learning, especially out of the further progress in ML that might hypothetically happen as a result of RSI.",
+       "glosses": [
+        {
+         "word": "bounds",
+         "ko": "한계",
+         "offset": 55
+        }
+       ]
       }
      ]
     },
@@ -1427,6 +1540,13 @@
         376.895,
         377.095,
         null
+       ],
+       "glosses": [
+        {
+         "word": "RLHF",
+         "ko": "인간 피드백 기반 강화학습",
+         "offset": 155
+        }
        ]
       }
      ]
@@ -1585,6 +1705,13 @@
         415.615,
         416.535,
         416.895
+       ],
+       "glosses": [
+        {
+         "word": "verifier",
+         "ko": "검증기",
+         "offset": 41
+        }
        ]
       },
       {
@@ -1661,6 +1788,18 @@
         433.055,
         433.255,
         433.535
+       ],
+       "glosses": [
+        {
+         "word": "objective",
+         "ko": "목표",
+         "offset": 58
+        },
+        {
+         "word": "optimize",
+         "ko": "최적화하다",
+         "offset": 77
+        }
        ]
       }
      ]
@@ -1737,6 +1876,13 @@
         449.455,
         449.535,
         449.735
+       ],
+       "glosses": [
+        {
+         "word": "contrived",
+         "ko": "인위적인",
+         "offset": 29
+        }
        ]
       },
       {
@@ -1801,6 +1947,13 @@
         459.775,
         459.895,
         460.215
+       ],
+       "glosses": [
+        {
+         "word": "arms race",
+         "ko": "군비 경쟁",
+         "offset": 20
+        }
        ]
       },
       {
@@ -1982,6 +2135,13 @@
         490.177,
         490.697,
         491.177
+       ],
+       "glosses": [
+        {
+         "word": "rabbit hole",
+         "ko": "끝없이 빠져드는 주제",
+         "offset": 26
+        }
        ]
       },
       {
@@ -2238,6 +2398,13 @@
         555.197,
         555.357,
         555.517
+       ],
+       "glosses": [
+        {
+         "word": "judgment calls",
+         "ko": "주관적 판단",
+         "offset": 35
+        }
        ]
       },
       {
@@ -2258,6 +2425,13 @@
         560.597,
         560.877,
         560.997
+       ],
+       "glosses": [
+        {
+         "word": "sim-to-real",
+         "ko": "시뮬레이션에서 현실로의",
+         "offset": 16
+        }
        ]
       }
      ]
@@ -2292,6 +2466,13 @@
         567.397,
         569.677,
         570.077
+       ],
+       "glosses": [
+        {
+         "word": "roughest",
+         "ko": "가장 미흡한",
+         "offset": 120
+        }
        ]
       },
       {
@@ -2326,6 +2507,13 @@
         579.357,
         579.517,
         579.797
+       ],
+       "glosses": [
+        {
+         "word": "tangent",
+         "ko": "곁가지 이야기",
+         "offset": 34
+        }
        ]
       },
       {
@@ -2359,6 +2547,13 @@
         588.437,
         589.277,
         589.477
+       ],
+       "glosses": [
+        {
+         "word": "intuiting",
+         "ko": "직감하는",
+         "offset": 138
+        }
        ]
       }
      ]
@@ -2456,7 +2651,14 @@
      "sentences": [
       {
        "start": 608,
-       "text": "Freeform writing is another example, or AI assistants."
+       "text": "Freeform writing is another example, or AI assistants.",
+       "glosses": [
+        {
+         "word": "Freeform",
+         "ko": "형식이 자유로운",
+         "offset": 0
+        }
+       ]
       },
       {
        "start": 608,
@@ -2519,6 +2721,13 @@
         629.938,
         630.058,
         630.538
+       ],
+       "glosses": [
+        {
+         "word": "spinning up",
+         "ko": "빠르게 꾸리는",
+         "offset": 84
+        }
        ]
       },
       {
@@ -2651,6 +2860,13 @@
         667.078,
         667.198,
         667.438
+       ],
+       "glosses": [
+        {
+         "word": "execute",
+         "ko": "실행하다",
+         "offset": 62
+        }
        ]
       }
      ]
@@ -2708,6 +2924,13 @@
         685.198,
         685.358,
         685.598
+       ],
+       "glosses": [
+        {
+         "word": "deployed",
+         "ko": "현장에 투입된",
+         "offset": 164
+        }
        ]
       },
       {
@@ -2814,6 +3037,13 @@
         709.218,
         709.498,
         710.018
+       ],
+       "glosses": [
+        {
+         "word": "deployment",
+         "ko": "보급",
+         "offset": 44
+        }
        ]
       },
       {
@@ -2897,6 +3127,18 @@
         734.179,
         734.859,
         735.459
+       ],
+       "glosses": [
+        {
+         "word": "flywheel",
+         "ko": "선순환 구조",
+         "offset": 27
+        },
+        {
+         "word": "telemetry",
+         "ko": "원격 측정 데이터",
+         "offset": 226
+        }
        ]
       },
       {
@@ -2975,6 +3217,13 @@
         751.339,
         751.819,
         751.979
+       ],
+       "glosses": [
+        {
+         "word": "sitting on",
+         "ko": "쥐고 있는",
+         "offset": 58
+        }
        ]
       },
       {
@@ -3160,6 +3409,13 @@
         813.119,
         813.279,
         813.799
+       ],
+       "glosses": [
+        {
+         "word": "homogeneous",
+         "ko": "동질적인",
+         "offset": 87
+        }
        ]
       },
       {
@@ -3240,6 +3496,13 @@
         832.319,
         832.439,
         832.519
+       ],
+       "glosses": [
+        {
+         "word": "archetype",
+         "ko": "전형",
+         "offset": 137
+        }
        ]
       }
      ]
@@ -3286,6 +3549,13 @@
         844.159,
         844.279,
         844.679
+       ],
+       "glosses": [
+        {
+         "word": "ubiquitous",
+         "ko": "어디에나 있는",
+         "offset": 49
+        }
        ]
       },
       {
@@ -3424,6 +3694,13 @@
         882.661,
         882.741,
         882.901
+       ],
+       "glosses": [
+        {
+         "word": "throughput",
+         "ko": "단위 시간당 처리량",
+         "offset": 35
+        }
        ]
       }
      ]
@@ -3482,6 +3759,13 @@
         895.101,
         895.181,
         895.341
+       ],
+       "glosses": [
+        {
+         "word": "capital equipment",
+         "ko": "생산 설비",
+         "offset": 68
+        }
        ]
       },
       {
@@ -3552,6 +3836,13 @@
         923.561,
         924.081,
         924.401
+       ],
+       "glosses": [
+        {
+         "word": "consortium",
+         "ko": "기업 연합체",
+         "offset": 44
+        }
        ]
       }
      ]
@@ -3622,7 +3913,14 @@
      "sentences": [
       {
        "start": 945,
-       "text": "One reason that it’s hard to catch all the bugs in your software is that even simple programs have this combinatorial explosion of things that can go wrong."
+       "text": "One reason that it’s hard to catch all the bugs in your software is that even simple programs have this combinatorial explosion of things that can go wrong.",
+       "glosses": [
+        {
+         "word": "combinatorial",
+         "ko": "조합에 따른",
+         "offset": 104
+        }
+       ]
       },
       {
        "start": 945,
@@ -3653,6 +3951,13 @@
         958.801,
         959.081,
         959.481
+       ],
+       "glosses": [
+        {
+         "word": "rollouts",
+         "ko": "시뮬레이션 실행",
+         "offset": 120
+        }
        ]
       },
       {
@@ -3675,6 +3980,13 @@
         964.161,
         964.441,
         964.881
+       ],
+       "glosses": [
+        {
+         "word": "tractable",
+         "ko": "다루기 쉬운",
+         "offset": 81
+        }
        ]
       },
       {
@@ -3703,6 +4015,13 @@
         972.441,
         973.201,
         973.721
+       ],
+       "glosses": [
+        {
+         "word": "deterministic",
+         "ko": "결정론적인",
+         "offset": 63
+        }
        ]
       }
      ]
@@ -3754,6 +4073,13 @@
         986.102,
         986.502,
         987.062
+       ],
+       "glosses": [
+        {
+         "word": "heuristics",
+         "ko": "경험적 규칙",
+         "offset": 37
+        }
        ]
       },
       {
@@ -3842,6 +4168,18 @@
         1008.902,
         1009.182,
         1009.342
+       ],
+       "glosses": [
+        {
+         "word": "underexplored",
+         "ko": "연구가 부족한",
+         "offset": 57
+        },
+        {
+         "word": "state space",
+         "ko": "상태 공간",
+         "offset": 93
+        }
        ]
       },
       {
@@ -3875,6 +4213,13 @@
         1018.062,
         1018.462,
         1018.742
+       ],
+       "glosses": [
+        {
+         "word": "forks",
+         "ko": "분기시킨다",
+         "offset": 76
+        }
        ]
       }
      ]
@@ -4092,6 +4437,13 @@
         1080.342,
         1081.662,
         1082.302
+       ],
+       "glosses": [
+        {
+         "word": "on the heels of",
+         "ko": "~의 직후에",
+         "offset": 16
+        }
        ]
       },
       {
@@ -4262,6 +4614,13 @@
         1115.223,
         1117.383,
         1117.663
+       ],
+       "glosses": [
+        {
+         "word": "prior",
+         "ko": "사전의",
+         "offset": 24
+        }
        ]
       },
       {
@@ -4308,6 +4667,13 @@
         1124.623,
         1124.903,
         1124.983
+       ],
+       "glosses": [
+        {
+         "word": "motor",
+         "ko": "운동의",
+         "offset": 92
+        }
        ]
       },
       {
@@ -4420,6 +4786,13 @@
         1158.863,
         1159.143,
         1159.503
+       ],
+       "glosses": [
+        {
+         "word": "semantic",
+         "ko": "의미에 관한",
+         "offset": 86
+        }
        ]
       }
      ]
@@ -4637,6 +5010,13 @@
         1217.743,
         1217.863,
         1218.103
+       ],
+       "glosses": [
+        {
+         "word": "patched",
+         "ko": "보완했다",
+         "offset": 80
+        }
        ]
       },
       {
@@ -4691,6 +5071,18 @@
         1233.285,
         1233.445,
         null
+       ],
+       "glosses": [
+        {
+         "word": "bring to bear",
+         "ko": "활용하다",
+         "offset": 9
+        },
+        {
+         "word": "robustness",
+         "ko": "강건성",
+         "offset": 251
+        }
        ]
       }
      ]
@@ -4753,6 +5145,13 @@
         1245.805,
         1246.005,
         null
+       ],
+       "glosses": [
+        {
+         "word": "breaks down",
+         "ko": "나뉜다",
+         "offset": 15
+        }
        ]
       },
       {
@@ -5149,6 +5548,13 @@
         1340.245,
         1340.325,
         1340.445
+       ],
+       "glosses": [
+        {
+         "word": "inflection",
+         "ko": "변곡점",
+         "offset": 54
+        }
        ]
       },
       {
@@ -5178,6 +5584,13 @@
         1352.706,
         1352.986,
         1353.186
+       ],
+       "glosses": [
+        {
+         "word": "bridge",
+         "ko": "간극을 메우다",
+         "offset": 81
+        }
        ]
       },
       {
@@ -5214,6 +5627,13 @@
         1361.946,
         1362.066,
         1362.266
+       ],
+       "glosses": [
+        {
+         "word": "takes off",
+         "ko": "급성장하다",
+         "offset": 152
+        }
        ]
       }
      ]
@@ -5247,6 +5667,13 @@
         1371.426,
         1371.626,
         1371.746
+       ],
+       "glosses": [
+        {
+         "word": "non-answer",
+         "ko": "회피성 답변",
+         "offset": 78
+        }
        ]
       },
       {
@@ -5322,6 +5749,13 @@
         1383.166,
         1383.286,
         1383.446
+       ],
+       "glosses": [
+        {
+         "word": "if anything",
+         "ko": "오히려",
+         "offset": 9
+        }
        ]
       },
       {
@@ -5374,6 +5808,13 @@
         1395.326,
         1395.886,
         1396.326
+       ],
+       "glosses": [
+        {
+         "word": "bootstrapping",
+         "ko": "자력으로 기반을 다지는",
+         "offset": 11
+        }
        ]
       },
       {
@@ -5541,6 +5982,13 @@
         1432.526,
         1432.726,
         null
+       ],
+       "glosses": [
+        {
+         "word": "whimsical",
+         "ko": "엉뚱하고 기발한",
+         "offset": 21
+        }
        ]
       },
       {
@@ -5568,6 +6016,13 @@
         1439.806,
         1439.966,
         1440.086
+       ],
+       "glosses": [
+        {
+         "word": "embodiments",
+         "ko": "로봇 몸체의 형태들",
+         "offset": 37
+        }
        ]
       },
       {
@@ -5632,6 +6087,23 @@
         1456.046,
         1456.166,
         1456.286
+       ],
+       "glosses": [
+        {
+         "word": "squared away",
+         "ko": "말끔히 처리된",
+         "offset": 81
+        },
+        {
+         "word": "in distribution",
+         "ko": "훈련 분포 안의",
+         "offset": 176
+        },
+        {
+         "word": "repertoire",
+         "ko": "구사 가능한 범위",
+         "offset": 223
+        }
        ]
       }
      ]
@@ -5713,6 +6185,13 @@
         1478.307,
         1478.387,
         1478.627
+       ],
+       "glosses": [
+        {
+         "word": "turn over",
+         "ko": "다음 손님용으로 정비하다",
+         "offset": 169
+        }
        ]
       },
       {
@@ -5793,7 +6272,14 @@
      "sentences": [
       {
        "start": 1497,
-       "text": "I’m going to slightly evade your question for the reason that I honestly don’t know the answer, but I do think I could say a few things about those examples, and maybe something a little bit more satisfying to make it up to you."
+       "text": "I’m going to slightly evade your question for the reason that I honestly don’t know the answer, but I do think I could say a few things about those examples, and maybe something a little bit more satisfying to make it up to you.",
+       "glosses": [
+        {
+         "word": "make it up to",
+         "ko": "~에게 보상하다",
+         "offset": 210
+        }
+       ]
       },
       {
        "start": 1497,
@@ -5923,6 +6409,13 @@
         1542.667,
         1542.787,
         1543.427
+       ],
+       "glosses": [
+        {
+         "word": "human-in-the-loop",
+         "ko": "사람이 개입하는",
+         "offset": 133
+        }
        ]
       },
       {
@@ -5977,6 +6470,13 @@
         1555.487,
         1555.807,
         1556.167
+       ],
+       "glosses": [
+        {
+         "word": "supplanted",
+         "ko": "대체했다",
+         "offset": 49
+        }
        ]
       },
       {
@@ -6016,6 +6516,13 @@
         1564.487,
         1564.767,
         1564.887
+       ],
+       "glosses": [
+        {
+         "word": "defeats",
+         "ko": "무색하게 한다",
+         "offset": 152
+        }
        ]
       }
      ]
@@ -6105,6 +6612,13 @@
         1585.447,
         1585.487,
         1585.687
+       ],
+       "glosses": [
+        {
+         "word": "asterisks",
+         "ko": "단서 조항들",
+         "offset": 30
+        }
        ]
       },
       {
@@ -6252,6 +6766,13 @@
         1622.069,
         1622.189,
         1622.309
+       ],
+       "glosses": [
+        {
+         "word": "double-click",
+         "ko": "더 깊이 살펴보다",
+         "offset": 13
+        }
        ]
       },
       {
@@ -6417,6 +6938,13 @@
         1654.909,
         1655.029,
         1655.189
+       ],
+       "glosses": [
+        {
+         "word": "perturbed",
+         "ko": "당황한",
+         "offset": 29
+        }
        ]
       }
      ]
@@ -6451,6 +6979,13 @@
         1661.429,
         1661.549,
         1661.629
+       ],
+       "glosses": [
+        {
+         "word": "branching",
+         "ko": "갈라지는",
+         "offset": 51
+        }
        ]
       },
       {
@@ -6637,6 +7172,13 @@
         1701.009,
         1701.209,
         1701.409
+       ],
+       "glosses": [
+        {
+         "word": "horizon",
+         "ko": "계획 범위",
+         "offset": 115
+        }
        ]
       },
       {
@@ -6709,6 +7251,13 @@
         1716.87,
         1717.19,
         1717.35
+       ],
+       "glosses": [
+        {
+         "word": "overdetermined",
+         "ko": "여러 원인으로 이미 결정된",
+         "offset": 59
+        }
        ]
       },
       {
@@ -6798,6 +7347,13 @@
         1742.11,
         1742.35,
         1742.47
+       ],
+       "glosses": [
+        {
+         "word": "policy",
+         "ko": "행동 전략",
+         "offset": 61
+        }
        ]
       },
       {
@@ -6909,6 +7465,13 @@
         1765.09,
         1765.37,
         1765.69
+       ],
+       "glosses": [
+        {
+         "word": "abstractions",
+         "ko": "추상화",
+         "offset": 57
+        }
        ]
       }
      ]
@@ -7102,6 +7665,18 @@
         1804.13,
         1804.25,
         1804.33
+       ],
+       "glosses": [
+        {
+         "word": "tab",
+         "ko": "당김 손잡이",
+         "offset": 46
+        },
+        {
+         "word": "fumble",
+         "ko": "서투르게 만지다",
+         "offset": 90
+        }
        ]
       },
       {
@@ -7506,6 +8081,13 @@
         1883.231,
         1883.351,
         null
+       ],
+       "glosses": [
+        {
+         "word": "hit a wall",
+         "ko": "한계에 부딪히다",
+         "offset": 71
+        }
        ]
       },
       {
@@ -7599,6 +8181,13 @@
         1901.432,
         1901.511,
         1901.671
+       ],
+       "glosses": [
+        {
+         "word": "eat",
+         "ko": "잠식하다",
+         "offset": 93
+        }
        ]
       },
       {
@@ -7720,6 +8309,13 @@
         1925.911,
         1926.911,
         1927.151
+       ],
+       "glosses": [
+        {
+         "word": "hertz",
+         "ko": "초당 반복 횟수",
+         "offset": 73
+        }
        ]
       },
       {
@@ -7787,6 +8383,13 @@
         1947.511,
         1947.631,
         1947.791
+       ],
+       "glosses": [
+        {
+         "word": "interleaves",
+         "ko": "번갈아 배치한다",
+         "offset": 69
+        }
        ]
       },
       {
@@ -8071,6 +8674,13 @@
         2021.513,
         2021.873,
         2021.993
+       ],
+       "glosses": [
+        {
+         "word": "acuity",
+         "ko": "예리함",
+         "offset": 69
+        }
        ]
       },
       {
@@ -8093,6 +8703,13 @@
         2030.793,
         2031.513,
         2031.793
+       ],
+       "glosses": [
+        {
+         "word": "contraption",
+         "ko": "묘한 장치",
+         "offset": 57
+        }
        ]
       },
       {
@@ -8211,6 +8828,13 @@
         2055.193,
         2055.553,
         2055.673
+       ],
+       "glosses": [
+        {
+         "word": "critical period",
+         "ko": "결정적 시기",
+         "offset": 47
+        }
        ]
       },
       {
@@ -8450,6 +9074,13 @@
         2115.874,
         2116.274,
         2116.674
+       ],
+       "glosses": [
+        {
+         "word": "distills",
+         "ko": "핵심을 추출한다",
+         "offset": 9
+        }
        ]
       },
       {
@@ -8466,6 +9097,13 @@
         2118.274,
         2118.354,
         2118.474
+       ],
+       "glosses": [
+        {
+         "word": "the tip of the iceberg",
+         "ko": "빙산의 일각",
+         "offset": 22
+        }
        ]
       },
       {
@@ -8541,7 +9179,14 @@
      "sentences": [
       {
        "start": 2131,
-       "text": "So there’s a bunch of reasons why you might want to vibe-code some internal tools at work."
+       "text": "So there’s a bunch of reasons why you might want to vibe-code some internal tools at work.",
+       "glosses": [
+        {
+         "word": "vibe-code",
+         "ko": "말로 AI에 코딩을 시키다",
+         "offset": 52
+        }
+       ]
       },
       {
        "start": 2131,
@@ -8669,6 +9314,13 @@
         2163.714,
         2163.834,
         2164.154
+       ],
+       "glosses": [
+        {
+         "word": "wire",
+         "ko": "연결하다",
+         "offset": 42
+        }
        ]
       },
       {
@@ -8939,6 +9591,13 @@
         2217.576,
         2218.056,
         2218.456
+       ],
+       "glosses": [
+        {
+         "word": "cruxes",
+         "ko": "핵심 쟁점들",
+         "offset": 21
+        }
        ]
       },
       {
@@ -8980,6 +9639,13 @@
         2229.216,
         2229.536,
         2229.656
+       ],
+       "glosses": [
+        {
+         "word": "diffusion",
+         "ko": "확산",
+         "offset": 172
+        }
        ]
       },
       {
@@ -9034,6 +9700,23 @@
         2241.895,
         2242.216,
         2242.736
+       ],
+       "glosses": [
+        {
+         "word": "derpy",
+         "ko": "어설픈",
+         "offset": 147
+        },
+        {
+         "word": "short-horizon",
+         "ko": "단기적인",
+         "offset": 169
+        },
+        {
+         "word": "fledgling",
+         "ko": "걸음마 단계의",
+         "offset": 245
+        }
        ]
       },
       {
@@ -9104,6 +9787,18 @@
         2266.196,
         2266.316,
         2266.756
+       ],
+       "glosses": [
+        {
+         "word": "anticipate",
+         "ko": "예상하다",
+         "offset": 128
+        },
+        {
+         "word": "ex ante",
+         "ko": "사전에",
+         "offset": 139
+        }
        ]
       },
       {
@@ -9129,6 +9824,13 @@
         2272.236,
         2272.355,
         2272.556
+       ],
+       "glosses": [
+        {
+         "word": "end to end",
+         "ko": "처음부터 끝까지",
+         "offset": 84
+        }
        ]
       },
       {
@@ -9162,7 +9864,14 @@
       },
       {
        "start": 2267,
-       "text": "The face-value promise of this kind of benchmark is that if you can master this benchmark, then you can do all the jobs."
+       "text": "The face-value promise of this kind of benchmark is that if you can master this benchmark, then you can do all the jobs.",
+       "glosses": [
+        {
+         "word": "face-value",
+         "ko": "표면적인",
+         "offset": 4
+        }
+       ]
       }
      ]
     },
@@ -9432,6 +10141,13 @@
         2349.697,
         2350.097,
         2350.297
+       ],
+       "glosses": [
+        {
+         "word": "delineate",
+         "ko": "명확히 규정하다",
+         "offset": 252
+        }
        ]
       }
      ]
@@ -9674,6 +10390,13 @@
         2419.097,
         2419.257,
         2419.457
+       ],
+       "glosses": [
+        {
+         "word": "embodied",
+         "ko": "신체를 통해 얻은",
+         "offset": 125
+        }
        ]
       },
       {
@@ -9812,6 +10535,13 @@
         2460.758,
         2460.838,
         2460.958
+       ],
+       "glosses": [
+        {
+         "word": "oversight",
+         "ko": "감독",
+         "offset": 36
+        }
        ]
       }
      ]
@@ -9914,6 +10644,13 @@
         2484.718,
         2484.838,
         2484.998
+       ],
+       "glosses": [
+        {
+         "word": "panned out",
+         "ko": "결과가 났다",
+         "offset": 89
+        }
        ]
       }
      ]
@@ -10029,6 +10766,13 @@
         2513.758,
         2514.078,
         2514.198
+       ],
+       "glosses": [
+        {
+         "word": "mom-and-pop",
+         "ko": "가족이 운영하는 소규모의",
+         "offset": 46
+        }
        ]
       }
      ]
@@ -10062,6 +10806,13 @@
         2523.798,
         2523.998,
         2524.158
+       ],
+       "glosses": [
+        {
+         "word": "intensification",
+         "ko": "투입 강도 증가",
+         "offset": 5
+        }
        ]
       },
       {
@@ -10256,6 +11007,13 @@
         2569.178,
         2569.498,
         2569.578
+       ],
+       "glosses": [
+        {
+         "word": "crunch",
+         "ko": "대량으로 계산하다",
+         "offset": 26
+        }
        ]
       },
       {
@@ -10420,6 +11178,13 @@
         2607.64,
         2608.08,
         2608.36
+       ],
+       "glosses": [
+        {
+         "word": "heterogeneous",
+         "ko": "이질적인",
+         "offset": 57
+        }
        ]
       }
      ]
@@ -10598,6 +11363,13 @@
         2658.64,
         2658.92,
         2659.12
+       ],
+       "glosses": [
+        {
+         "word": "bottlenecked",
+         "ko": "제약을 받는",
+         "offset": 64
+        }
        ]
       },
       {
@@ -10634,6 +11406,13 @@
         2672.16,
         2672.64,
         2672.96
+       ],
+       "glosses": [
+        {
+         "word": "productive",
+         "ko": "생산의",
+         "offset": 108
+        }
        ]
       },
       {
@@ -10871,6 +11650,13 @@
         2731.441,
         2731.561,
         2731.921
+       ],
+       "glosses": [
+        {
+         "word": "swarm",
+         "ko": "무리",
+         "offset": 45
+        }
        ]
       },
       {
@@ -10899,6 +11685,13 @@
         2736.121,
         2736.721,
         null
+       ],
+       "glosses": [
+        {
+         "word": "McMansion",
+         "ko": "과시용 대형 주택",
+         "offset": 95
+        }
        ]
       }
      ]
@@ -11014,6 +11807,13 @@
         2764.281,
         2764.441,
         2764.561
+       ],
+       "glosses": [
+        {
+         "word": "one-to-one",
+         "ko": "일대일의",
+         "offset": 44
+        }
        ]
       },
       {
@@ -11140,6 +11940,13 @@
         2797.881,
         2798.321,
         2798.761
+       ],
+       "glosses": [
+        {
+         "word": "for their own sake",
+         "ko": "그 자체를 위해",
+         "offset": 97
+        }
        ]
       },
       {
@@ -11171,6 +11978,13 @@
         2809.521,
         2810.001,
         2810.441
+       ],
+       "glosses": [
+        {
+         "word": "redistribution",
+         "ko": "재분배",
+         "offset": 42
+        }
        ]
       }
      ]
@@ -11274,6 +12088,13 @@
         2832.642,
         2832.802,
         2832.922
+       ],
+       "glosses": [
+        {
+         "word": "what have you",
+         "ko": "기타 등등",
+         "offset": 96
+        }
        ]
       },
       {
@@ -11454,6 +12275,18 @@
         2883.402,
         2883.762,
         2883.922
+       ],
+       "glosses": [
+        {
+         "word": "flip side",
+         "ko": "반대 측면",
+         "offset": 11
+        },
+        {
+         "word": "net",
+         "ko": "득실을 따진 최종적인",
+         "offset": 175
+        }
        ]
       }
      ]
@@ -11465,7 +12298,14 @@
      "sentences": [
       {
        "start": 2870,
-       "text": "Stepping back, I think it is an intellectually coherent position, and one that I myself hold, which is that automating physical production is good, but it will still result in most people losing their jobs, because unlike previous technology, this is not just taking a part of what humans do."
+       "text": "Stepping back, I think it is an intellectually coherent position, and one that I myself hold, which is that automating physical production is good, but it will still result in most people losing their jobs, because unlike previous technology, this is not just taking a part of what humans do.",
+       "glosses": [
+        {
+         "word": "coherent",
+         "ko": "논리적으로 일관된",
+         "offset": 47
+        }
+       ]
       },
       {
        "start": 2902,
@@ -11646,6 +12486,13 @@
         2940.884,
         2941.004,
         2941.284
+       ],
+       "glosses": [
+        {
+         "word": "end state",
+         "ko": "최종 상태",
+         "offset": 54
+        }
        ]
       },
       {
@@ -11729,7 +12576,14 @@
       },
       {
        "start": 2965,
-       "text": "But as you pointed out before, we haven’t seen a world where all software engineers suddenly find themselves out of a job."
+       "text": "But as you pointed out before, we haven’t seen a world where all software engineers suddenly find themselves out of a job.",
+       "glosses": [
+        {
+         "word": "out of a job",
+         "ko": "일자리를 잃은",
+         "offset": 109
+        }
+       ]
       },
       {
        "start": 2965,
@@ -11937,6 +12791,13 @@
         3038.024,
         3038.144,
         3038.344
+       ],
+       "glosses": [
+        {
+         "word": "frontier",
+         "ko": "최전선",
+         "offset": 181
+        }
        ]
       },
       {
@@ -12011,6 +12872,13 @@
         3052.064,
         3052.744,
         3053.184
+       ],
+       "glosses": [
+        {
+         "word": "hung up on",
+         "ko": "~에 집착하는",
+         "offset": 20
+        }
        ]
       },
       {
@@ -12049,11 +12917,25 @@
         3060.864,
         3061.024,
         3061.624
+       ],
+       "glosses": [
+        {
+         "word": "straight up",
+         "ko": "솔직한",
+         "offset": 113
+        }
        ]
       },
       {
        "start": 3053,
-       "text": "It is that capital will substitute for labor."
+       "text": "It is that capital will substitute for labor.",
+       "glosses": [
+        {
+         "word": "substitute for",
+         "ko": "~을 대신하다",
+         "offset": 24
+        }
+       ]
       },
       {
        "start": 3053,
@@ -12112,6 +12994,13 @@
         3078.445,
         3078.725,
         3078.885
+       ],
+       "glosses": [
+        {
+         "word": "hide the ball",
+         "ko": "핵심을 숨기다",
+         "offset": 29
+        }
        ]
       },
       {
@@ -12227,6 +13116,13 @@
         3104.245,
         3104.405,
         3104.765
+       ],
+       "glosses": [
+        {
+         "word": "displace",
+         "ko": "밀어내다",
+         "offset": 75
+        }
        ]
       },
       {
@@ -12375,6 +13271,18 @@
         3136.725,
         3137.085,
         3137.325
+       ],
+       "glosses": [
+        {
+         "word": "gung-ho",
+         "ko": "열성적인",
+         "offset": 48
+        },
+        {
+         "word": "stamp out",
+         "ko": "대량으로 찍어내다",
+         "offset": 92
+        }
        ]
       },
       {
@@ -12833,6 +13741,13 @@
         3248.147,
         3248.307,
         null
+       ],
+       "glosses": [
+        {
+         "word": "generality",
+         "ko": "범용성",
+         "offset": 142
+        }
        ]
       }
      ]
@@ -12927,6 +13842,13 @@
         3278.927,
         3279.087,
         3279.247
+       ],
+       "glosses": [
+        {
+         "word": "scaling laws",
+         "ko": "규모에 따른 성능 법칙",
+         "offset": 148
+        }
        ]
       }
      ]
@@ -12970,6 +13892,18 @@
         3287.847,
         3288.047,
         null
+       ],
+       "glosses": [
+        {
+         "word": "hold",
+         "ko": "성립하다",
+         "offset": 134
+        },
+        {
+         "word": "weighting",
+         "ko": "가중치 부여",
+         "offset": 148
+        }
        ]
       },
       {
@@ -13088,7 +14022,14 @@
      "sentences": [
       {
        "start": 3304,
-       "text": "What does the hardware quality and quantity look like right now, if we do have models in a year or two which will be comparable to a human teleoperating a robot?"
+       "text": "What does the hardware quality and quantity look like right now, if we do have models in a year or two which will be comparable to a human teleoperating a robot?",
+       "glosses": [
+        {
+         "word": "teleoperating",
+         "ko": "원격 조종하는",
+         "offset": 139
+        }
+       ]
       },
       {
        "start": 3325,
@@ -13131,6 +14072,13 @@
         3332.488,
         3332.608,
         3332.888
+       ],
+       "glosses": [
+        {
+         "word": "median",
+         "ko": "중앙값에 해당하는",
+         "offset": 85
+        }
        ]
       }
      ]
@@ -13421,6 +14369,13 @@
         null,
         3406.668,
         3407.188
+       ],
+       "glosses": [
+        {
+         "word": "elicit",
+         "ko": "이끌어 내다",
+         "offset": 54
+        }
        ]
       },
       {
@@ -13472,6 +14427,13 @@
         3418.868,
         3419.188,
         3419.348
+       ],
+       "glosses": [
+        {
+         "word": "bottleneck",
+         "ko": "병목 요인",
+         "offset": 82
+        }
        ]
       }
      ]
@@ -13585,6 +14547,13 @@
         3454.649,
         3454.849,
         3455.009
+       ],
+       "glosses": [
+        {
+         "word": "end effectors",
+         "ko": "로봇 팔 끝의 작업 도구",
+         "offset": 84
+        }
        ]
       },
       {
@@ -13665,6 +14634,18 @@
         3478.229,
         3478.309,
         null
+       ],
+       "glosses": [
+        {
+         "word": "epistemic",
+         "ko": "지식과 관련된",
+         "offset": 101
+        },
+        {
+         "word": "humility",
+         "ko": "겸손",
+         "offset": 111
+        }
        ]
       },
       {
@@ -13702,6 +14683,13 @@
         3489.909,
         3489.949,
         3490.189
+       ],
+       "glosses": [
+        {
+         "word": "perplexity",
+         "ko": "언어 모델의 예측 불확실성",
+         "offset": 165
+        }
        ]
       },
       {
@@ -13976,6 +14964,13 @@
         3547.409,
         3547.649,
         3547.809
+       ],
+       "glosses": [
+        {
+         "word": "proxy",
+         "ko": "대리 지표",
+         "offset": 66
+        }
        ]
       }
      ]
@@ -14018,6 +15013,13 @@
         3554.051,
         3554.171,
         3554.411
+       ],
+       "glosses": [
+        {
+         "word": "arbitrarily",
+         "ko": "임의로",
+         "offset": 20
+        }
        ]
       },
       {
@@ -14306,6 +15308,13 @@
         3618.371,
         3618.611,
         3618.891
+       ],
+       "glosses": [
+        {
+         "word": "dexterity",
+         "ko": "손재주",
+         "offset": 33
+        }
        ]
       },
       {
@@ -14345,6 +15354,18 @@
         3633.451,
         3633.531,
         null
+       ],
+       "glosses": [
+        {
+         "word": "representations",
+         "ko": "내부 표상",
+         "offset": 85
+        },
+        {
+         "word": "ground",
+         "ko": "실제 경험에 연결하다",
+         "offset": 180
+        }
        ]
       }
      ]
@@ -14608,6 +15629,13 @@
         3692.732,
         3692.892,
         3693.412
+       ],
+       "glosses": [
+        {
+         "word": "treads",
+         "ko": "무한궤도",
+         "offset": 46
+        }
        ]
       }
      ]
@@ -14639,6 +15667,13 @@
         3704.012,
         3704.612,
         3705.252
+       ],
+       "glosses": [
+        {
+         "word": "task horizon",
+         "ko": "작업 수행 시간 범위",
+         "offset": 46
+        }
        ]
       },
       {
@@ -14745,6 +15780,13 @@
         3729.752,
         3730.192,
         3730.512
+       ],
+       "glosses": [
+        {
+         "word": "coverage",
+         "ko": "포괄 범위",
+         "offset": 88
+        }
        ]
       }
      ]
@@ -14993,7 +16035,14 @@
       },
       {
        "start": 3776,
-       "text": "For some, like mathematics, it’s maybe a century of human-equivalent time, and then for some tasks like being your personal assistant, it might be on the order of five minutes."
+       "text": "For some, like mathematics, it’s maybe a century of human-equivalent time, and then for some tasks like being your personal assistant, it might be on the order of five minutes.",
+       "glosses": [
+        {
+         "word": "on the order of",
+         "ko": "대략",
+         "offset": 147
+        }
+       ]
       },
       {
        "start": 3788,
@@ -15094,6 +16143,13 @@
         3816.733,
         3816.813,
         3816.973
+       ],
+       "glosses": [
+        {
+         "word": "exercise",
+         "ko": "시도",
+         "offset": 95
+        }
        ]
       }
      ]
@@ -15315,6 +16371,13 @@
         null,
         3872.533,
         3872.693
+       ],
+       "glosses": [
+        {
+         "word": "amortized",
+         "ko": "여럿에 나눠 활용되는",
+         "offset": 37
+        }
        ]
       }
      ]
@@ -15461,11 +16524,25 @@
         3914.693,
         3914.813,
         null
+       ],
+       "glosses": [
+        {
+         "word": "iterate",
+         "ko": "반복해 개선하다",
+         "offset": 121
+        }
        ]
       },
       {
        "start": 3916,
-       "text": "At the level of algorithms, I wonder if you think you see another step change in AI capabilities from this problem being solved, or does it feel like that’s actually the wrong way to think about it because it’s already solved?"
+       "text": "At the level of algorithms, I wonder if you think you see another step change in AI capabilities from this problem being solved, or does it feel like that’s actually the wrong way to think about it because it’s already solved?",
+       "glosses": [
+        {
+         "word": "step change",
+         "ko": "비약적 변화",
+         "offset": 66
+        }
+       ]
       }
      ]
     },
@@ -15656,6 +16733,18 @@
         3986.535,
         3986.695,
         3986.895
+       ],
+       "glosses": [
+        {
+         "word": "ruminating",
+         "ko": "곰곰이 되새기는",
+         "offset": 4
+        },
+        {
+         "word": "reconceptualizing",
+         "ko": "새 틀로 재해석하는",
+         "offset": 38
+        }
        ]
       },
       {
@@ -15840,6 +16929,13 @@
         4027.835,
         4027.995,
         4028.195
+       ],
+       "glosses": [
+        {
+         "word": "set in stone",
+         "ko": "고정불변인",
+         "offset": 63
+        }
        ]
       },
       {
@@ -16047,7 +17143,14 @@
       },
       {
        "start": 4070,
-       "text": "What is your sense on how things have shaken out?"
+       "text": "What is your sense on how things have shaken out?",
+       "glosses": [
+        {
+         "word": "shaken out",
+         "ko": "결국 전개된",
+         "offset": 38
+        }
+       ]
       }
      ]
     },
@@ -16109,6 +17212,13 @@
         4102.536,
         4102.816,
         4103.175
+       ],
+       "glosses": [
+        {
+         "word": "instantiate",
+         "ko": "구체적으로 구현하다",
+         "offset": 152
+        }
        ]
       }
      ]
@@ -16238,6 +17348,13 @@
         4139.376,
         4139.655,
         null
+       ],
+       "glosses": [
+        {
+         "word": "gradient ascent",
+         "ko": "경사 상승법",
+         "offset": 86
+        }
        ]
       }
      ]
@@ -16483,6 +17600,13 @@
         4205.737,
         4205.817,
         4205.897
+       ],
+       "glosses": [
+        {
+         "word": "smoke test",
+         "ko": "기본 작동 검사",
+         "offset": 244
+        }
        ]
       },
       {
@@ -16532,6 +17656,13 @@
         4219.837,
         null,
         4222.958
+       ],
+       "glosses": [
+        {
+         "word": "spoon-feed",
+         "ko": "하나하나 떠먹여 주다",
+         "offset": 216
+        }
        ]
       },
       {

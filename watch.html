@@ -370,6 +370,14 @@ body.linking .photo-tools .write { display:none; }
 /* 밝은 글자는 어두운 바탕에서 실제보다 굵어 보인다: 가장 굵은 900을 700으로 한 단 낮춘다 */
 [data-theme="dark"] .topic h2 { font-weight: 700; }
 @media (max-width: 1079px) { [data-theme="dark"] .side { box-shadow: inset 0 -1px 0 #2a2a2a; } }
+
+.g-en { text-decoration: underline; text-underline-offset: .16em; text-decoration-color: #428d80; cursor:pointer }
+.g-ko::after { content: attr(data-ko); font: .78em/1.5 "Noto Sans KR",sans-serif; color:#08695b; word-break:keep-all; cursor:pointer }
+[data-theme="dark"] .g-ko::after { color:#8adacb }
+.g-en:hover,.g-ko:hover { background:#55998826 }
+.g-known .g-ko,.no-gloss .g-ko { display:none }
+.g-known .g-en,.no-gloss .g-en { text-decoration:none; cursor:inherit; background:none }
+#restore-gloss { font:inherit; color:inherit; background:transparent; max-width:100% }
 </style>
 </head>
 <body class="loading">
@@ -957,9 +965,8 @@ body.linking .photo-tools .write { display:none; }
     if (spoken === word) return;
     spoken = word;
     if (!word) { CSS.highlights.delete("spoken"); return; }
-    const range = new Range(), node = x.el.firstChild;
-    range.setStart(node, word.start);
-    range.setEnd(node, word.end);
+    const range = textRange(x.el, word.start, word.end);
+    if (!range) return;
     CSS.highlights.set("spoken", new Highlight(range));
   }
 
@@ -1044,6 +1051,97 @@ body.linking .photo-tools .write { display:none; }
     return row;
   }
 
+  // 뜻은 CSS 생성 콘텐츠로만 표시한다. 인용·복사·문장 번호는 영어 원문 그대로다.
+  function glossControls() {
+    const box = el("div", { class: "speakers", id: "gloss-controls" });
+    const toggle = el("input", { type: "checkbox" });
+    const label = el("label", { class: "chk" });
+    toggle.checked = store.get("showGlosses", true);
+    const apply = () => main.classList.toggle("no-gloss", !toggle.checked);
+    apply();
+    toggle.onchange = () => { apply(); refreshGlosses(); store.set("showGlosses", toggle.checked); };
+    label.append(toggle, " 뜻 보기");
+    box.append(label, "영어를 누르면 단어장에 추가 · 괄호를 누르면 이미 알아요");
+    const restore = el("select", { id: "restore-gloss", "aria-label": "숨긴 풀이 복원" });
+    restore.onchange = () => {
+      const x = Vocab.items().find(v => v.id === restore.value);
+      if (x?.glossOnly) Vocab.remove(x.id);
+      else if (x) Vocab.update(x.id, { known: false });
+    };
+    box.append(restore);
+    main.append(box);
+  }
+
+  function glossFeedback(word, ko, span, known) {
+    const old = Vocab.find(word), i = Number(span.dataset.i);
+    if (old && old.known === known) {
+      toast(known ? "이미 아는 표현이에요." : "이미 단어장에 있어요.", [["단어장 보기", "vocab.html"]], 3000);
+      return;
+    }
+    const src = { kind: "video", id, title: V().title, t: Math.floor(sents[i].t || 0), si: i };
+    const undo = old && { known: old.known, glossOnly: !!old.glossOnly, meaning: old.meaning, sentence: old.sentence, src: old.src };
+    const x = old || Vocab.add(word, span.textContent, src);
+    if (!x) return;
+    const patch = { known, glossOnly: known && !old };
+    if (!old || old.glossOnly) Object.assign(patch, { meaning: ko, sentence: span.textContent, src });
+    Vocab.update(x.id, patch);
+    toast(word + (known ? " · 이미 알아요" : " · 단어장에 추가했어요") + (owner ? "" : " (이 브라우저)"),
+      [["되돌리기", () => undo ? Vocab.update(x.id, undo) : Vocab.remove(x.id)], ["단어장 보기", "vocab.html"]], 5000);
+  }
+
+  function decorate(span, row) {
+    const marks = row.glosses.map(g => ({ ...g, at: g.offset ?? row.text.indexOf(g.word) }))
+      .sort((a,b) => a.at - b.at || b.word.length - a.word.length);
+    let end = 0;
+    span.replaceChildren();
+    for (const { word, ko, at } of marks) {
+      if (at < end || !word || !ko || !row.text.startsWith(word, at)) continue;
+      const term = el("span", { class: "g-term" });
+      const target = el("span", { class: "g-en", role: "button", tabindex: 0, title: word + " · 단어장 추가" }, word);
+      const hint = el("span", { class: "g-ko", lang: "ko", role: "button", tabindex: 0,
+        "data-ko": "(" + ko + ")", "aria-label": word + " · " + ko + " · 이미 알아요", title: word + " · 이미 알아요" });
+      for (const b of [target, hint]) {
+        b.onclick = e => {
+          if (linking || main.classList.contains("no-gloss") || term.classList.contains("g-known")) return;
+          e.stopPropagation();
+          if (getSelection().isCollapsed) glossFeedback(word, ko, span, b === hint);
+        };
+        b.onkeydown = e => { if (["Enter", " "].includes(e.key)) { e.preventDefault(); b.click(); } };
+      }
+      term.append(target, hint);
+      span.append(row.text.slice(end, at), term);
+      end = at + word.length;
+    }
+    span.append(row.text.slice(end));
+  }
+
+  function refreshGlosses() {
+    const restore = $("restore-gloss");
+    if (!restore) return;
+    restore.replaceChildren(el("option", { value: "" }, "숨긴 풀이 복원"));
+    for (const term of main.querySelectorAll(".g-term")) {
+      const word = term.firstChild.textContent, x = Vocab.find(word);
+      term.classList.toggle("g-known", !!x?.known);
+      term.firstChild.tabIndex = x?.known || main.classList.contains("no-gloss") ? -1 : 0;
+      if (x?.known) restore.append(el("option", { value: x.id }, word));
+    }
+    restore.hidden = restore.options.length === 1;
+  }
+
+  // 영문 기준 글자 위치를 실제 텍스트 노드의 위치로 변환한다.
+  function textRange(span, start, end) {
+    const walker = document.createTreeWalker(span, NodeFilter.SHOW_TEXT);
+    const r = new Range();
+    let pos = 0, node;
+    while ((node = walker.nextNode())) {
+      const next = pos + node.length;
+      if (start >= pos && start < next) r.setStart(node, start - pos);
+      if (end <= next) { r.setEnd(node, end - pos); return r; }
+      pos = next;
+    }
+    return null;
+  }
+
   function renderTranscript() {
     document.body.classList.remove("no-t");
     main.replaceChildren();
@@ -1057,6 +1155,7 @@ body.linking .photo-tools .write { display:none; }
       });
       if (owner) sp.append(el("span", { class: "muted" }, "화자가 틀리면 이름이나 문단의 화자를 눌러 고치세요"));
       main.append(sp);
+      if (TEXT_EN() && T.topics.some(t => t.paragraphs.some(p => p.sentences?.some(s => s.glosses?.length)))) glossControls();
     }
 
     const jump = $("jump"); jump.replaceChildren();
@@ -1111,6 +1210,7 @@ body.linking .photo-tools .write { display:none; }
         let lastAnchor = null;
         list.forEach((x, k) => {
           const span = el("span", { class: "s" }, x.text);
+          if (TEXT_EN() && x.glosses?.length) decorate(span, x);
           if (ART) span.id = "sentence-" + sents.length;
           if (k) para.append(" ");
           para.append(span);
@@ -1866,8 +1966,14 @@ body.linking .photo-tools .write { display:none; }
     }
     if (a < 0) return null;
     // 문장 끝/시작에 살짝 걸친 것은 빼기
-    if (a < b && sents[a].el.contains(r.startContainer) && r.startOffset >= (r.startContainer.textContent || "").length) a++;
-    if (b > a && sents[b].el.contains(r.endContainer) && r.endOffset === 0) b--;
+    if (a < b && sents[a].el.contains(r.startContainer)) {
+      const tail = r.cloneRange(); tail.setEndAfter(sents[a].el);
+      if (!tail.toString()) a++;
+    }
+    if (b > a && sents[b].el.contains(r.endContainer)) {
+      const head = r.cloneRange(); head.setStartBefore(sents[b].el);
+      if (!head.toString()) b--;
+    }
     return { a, b, rect: r.getBoundingClientRect(), text: sel.toString().replace(/\s+/g, " ").trim() };
   }
   let selTimer = null, lastSel = null;
@@ -2183,12 +2289,16 @@ body.linking .photo-tools .write { display:none; }
   const isShort = t => t && t.length <= V_MAX_CHARS && t.split(" ").length <= V_MAX_WORDS && /\p{L}/u.test(t);
   function vocabItem(m, r) {
     if (!isShort(r.text)) return;
-    const have = Vocab.find(r.text);
+    const have = Vocab.find(r.text) && !Vocab.find(r.text).known;
     const b = el("button", { type: "button", role: "menuitem", class: "vadd" + (have ? " have" : "") }, have ? "단어장 ✓" : "단어장 +");
     b.addEventListener("pointerdown", e => e.preventDefault());
     b.addEventListener("click", () => {
       const s = lastSel; hideMenu(); getSelection().removeAllRanges();
       if (!s) return;
+      if (!ART && Vocab.find(s.text)?.known) {
+        glossFeedback(s.text, "", sents[s.a].el, false);
+        return;
+      }
       if (Vocab.find(s.text)) { toast("‘" + s.text + "’ 는 이미 단어장에 있어요.", [["단어장 보기", "vocab.html"], ["닫기"]]); return; }
       const sentence = sents.slice(s.a, s.b + 1).map(x => x.el.textContent).join(" ");
       const x = Vocab.add(s.text, sentence, { kind: ART ? "article" : "video", id, title: V().title, t: Math.floor(sents[s.a].t || 0), si: s.a });
@@ -2199,15 +2309,18 @@ body.linking .photo-tools .write { display:none; }
   }
   // 저장한 단어가 대본에 나오면 점선 밑줄 (CSS Highlight API: 글자를 쪼개지 않고 위에만 그린다)
   function paintVocab() {
+    refreshGlosses();
     if (!window.CSS || !CSS.highlights || typeof Highlight === "undefined") return;
-    const keys = Vocab.items().map(x => x.text).filter(Boolean);
+    const keys = Vocab.items().filter(x => !x.glossOnly).map(x => x.text).filter(Boolean);
     if (!keys.length || !sents.length) { CSS.highlights.delete("vocab"); return; }
     const esc = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]").replace(/ /g, "\\s+");
     const re = new RegExp("(?<![\\p{L}\\p{N}])(?:" + keys.sort((a, b) => b.length - a.length).map(esc).join("|") + ")(?![\\p{L}\\p{N}])", "giu");
     const hl = new Highlight();
     sents.forEach(x => {
-      const node = x.el.firstChild; if (!node || node.nodeType !== 3) return;
-      for (const mt of node.data.matchAll(re)) { const rg = new Range(); rg.setStart(node, mt.index); rg.setEnd(node, mt.index + mt[0].length); hl.add(rg); }
+      for (const mt of x.el.textContent.matchAll(re)) {
+        const rg = textRange(x.el, mt.index, mt.index + mt[0].length);
+        if (rg) hl.add(rg);
+      }
     });
     CSS.highlights.set("vocab", hl);
   }

@@ -12,7 +12,7 @@ url = "https://reader.test/watch.html?v=" + video
 # Keep the fake server across reloads. Expose sentence selection without mouse coordinates.
 hooks = """
   Object.assign(window, {
-    mark: (i, text) => { addItem(makeAnchor(i, i), text, false); },
+    textRange, mark: (i, text) => { addItem(makeAnchor(i, i), text, false); },
     stopAt: i => setRead(sentEnd(i)),
     nextLit: i => sents[i].el.classList.contains("vflash"),
     sendWiki, saveNotes
@@ -123,4 +123,26 @@ with sync_playwright() as pw:
     assert len(feed()["notes"]) == 4
     assert not errors, errors
     print("PASS: draft, resume, autosave, cumulative wiki, concurrent edits, failure and conflict")
+    page.goto(url.replace(video, "ZEheHVY89Iw"))
+    page.wait_for_selector(".g-term")
+    assert page.locator(".g-term").count()==167
+    word=page.locator(".g-en",has_text="epistemic")
+    hint=page.locator(".g-ko[aria-label^=humility]")
+    word.click()
+    assert js("Vocab.find('epistemic').meaning")=="지식과 관련된"
+    hint.click()
+    assert not hint.is_visible()
+    assert js("Vocab.find('humility').known")
+    assert "epistemic humility" in js("Vocab.find('epistemic').sentence")
+    assert js("Vocab.find('epistemic').sentence").isascii() or "지식" not in js("Vocab.find('epistemic').sentence")
+    assert js("""()=>Array.from(document.querySelectorAll('.s')).every(s=>Array.from(s.textContent.matchAll(/[^ ]+/g)).every(m=>textRange(s,m.index,m.index+m[0].length).toString()===m[0]))""")
+    page.reload()
+    word.wait_for()
+    assert not hint.is_visible()
+    page.locator("#restore-gloss").select_option(label="humility")
+    assert hint.is_visible()
+    page.locator("#gloss-controls input").uncheck()
+    assert not hint.is_visible()
+    assert not errors,errors
+    print("PASS: glosses, word offsets, feedback, reload and restore")
     browser.close()
