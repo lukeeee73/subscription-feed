@@ -4,71 +4,106 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>직접 쓰기 · 롱폼 피드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <script src="theme.js"></script>
 <style>
-* { box-sizing:border-box }
-[hidden] { display:none!important }
-:root { --paper:#fff; --ink:#0a0a0a; --muted:#616161; --rule:#ccc; --accent:#111; --chip-fg:var(--ink); --chip-bg:var(--paper) }
-[data-theme=dark] { --paper:#101010; --ink:#fafafa; --muted:#bbb; --rule:#555; --accent:#eee; color-scheme:dark }
-body { margin:0 auto; max-width:730px; padding:16px 22px 60px; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif; word-break:keep-all }
-header, .actions, .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
-header { border-bottom:1px solid var(--rule); padding-bottom:14px }
-a { color:inherit; font-weight:700 }
-header a { text-decoration:none; margin-right:auto }
-h1 { margin:30px 0 16px; font-size:32px; letter-spacing:-1.5px }
-fieldset { border:none; margin:0; padding:0; min-width:0 }
-nav { display:flex; gap:24px; border-bottom:1px solid var(--rule) }
-button, input, textarea, select { font:inherit; color:inherit; background:transparent; border:1px solid var(--rule); border-radius:0; padding:9px 12px }
-button,summary { cursor:pointer; font-weight:700 }
-nav button { border:0; border-radius:0; padding:10px 0; color:var(--muted) }
-nav [aria-pressed=true] { color:var(--accent); box-shadow:inset 0 -3px }
-label,summary { display:block; font-weight:650; font-size:15px; margin-top:20px }
-input,textarea,select { display:block; margin-top:6px; width:100%; min-width:0; font-size:16px; font-weight:400 }
-.row label { flex:1 1 180px; min-width:0 }
-textarea { line-height:1.8; resize:vertical }
-#quote { font-family:serif; font-size:18px; border-left:3px solid var(--accent) }
-small, p,summary { color:var(--muted); font-size:14px; font-weight:400 }
-p { margin:10px 0 0 }
-.actions { margin-top:22px; justify-content:space-between }
-#send { background:var(--accent); color:var(--paper); padding:11px 20px }
-button:disabled { opacity:.6; cursor:wait }
-#status { color:var(--accent); font-weight:650; overflow-wrap:anywhere }
-:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+:root {--paper:#fff;--ink:#0a0a0a;--hint:#777;--mark:#efe5c8;--chip-fg:var(--ink);--chip-bg:var(--paper)}
+[data-theme=dark] {color-scheme:dark;--paper:#121212;--ink:#eee;--hint:#999;--mark:#564d35}
+body {margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+a,button,input,textarea,select {font:inherit;color:inherit;background:transparent;border:0;border-radius:0;padding:0}
+a,button,summary {cursor:pointer;font-size:14px;font-weight:700}
+a {text-decoration:none}
+button:hover,a:hover {text-decoration:underline}
+:focus-visible {outline:2px solid #888;outline-offset:2px}
+.layout {display:grid;grid-template-columns:388px minmax(0,1fr);align-items:start}
+.side {background:#0a0a0a;color:#fff;position:sticky;top:0;height:100dvh;padding:16px 24px 24px;overflow:auto;display:flex;flex-direction:column;gap:22px;scrollbar-width:thin;color-scheme:dark}
+.bar,.actions,.top {display:flex;align-items:center;gap:10px;min-height:44px}
+.bar a,.grow {margin-right:auto}
+.bar a {font-size:16px}
+#panel {display:flex;flex-direction:column;gap:24px;flex:1}
+.caption,summary,.meta,.actions button {font-size:13px}
+.caption {font-weight:700;display:block;margin-bottom:7px}
+.meta {color:#b8b8b8;overflow-wrap:anywhere;line-height:1.6;margin:6px 0 0}
+input,select {width:100%;min-width:0;display:block;border-bottom:1px solid #505050;padding:7px 0}
+#title {font-size:21px;font-weight:700}
+.side ::placeholder {color:#999}
+details {margin-top:12px}
+summary {color:#bbb}
+details label {display:block;margin-top:10px;font-size:13px}
+details input,select {font-size:16px}
+.side textarea {width:100%;display:block;resize:vertical;min-height:88px;padding:10px 12px;border:2px solid #fff;font-size:16px;line-height:1.7}
+#thought {min-height:140px}
+.linked {margin:16px 0}
+.linked button:first-child {text-align:left;color:#efe5c8;overflow-wrap:anywhere;white-space:pre-wrap;max-height:5em;overflow:auto;display:block}
+.linked button:last-child {font-size:12px;color:#bbb}
+footer {margin-top:auto}
+.actions {flex-wrap:wrap;margin-top:12px}
+.btn {background:white;color:#0a0a0a;border:2px solid white;min-height:44px;padding:0 16px}
+.btn:hover {color:white;background:#0a0a0a;text-decoration:none}
+#result {text-decoration:underline}
+main {min-width:0;padding:32px 56px 100px 48px}
+.top,.page {max-width:760px}
+.top {margin-bottom:24px}
+#annotate {background:var(--ink);color:var(--paper);padding:8px 14px;position:fixed;z-index:4;bottom:24px;left:calc(50% + 194px);transform:translateX(-50%);white-space:nowrap}
+.page {position:relative;cursor:text}
+#body,#highlights {padding:0;margin:0;width:100%;font:inherit;font-size:18px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;tab-size:4;overflow:hidden}
+#body {display:block;resize:none;outline:none;min-height:calc(100dvh - 145px);position:relative;caret-color:var(--ink)}
+#body::placeholder {color:var(--hint)}
+#highlights {position:absolute;inset:0;color:transparent;pointer-events:none;user-select:none}
+mark {background:var(--mark);color:transparent}
+#toggle,#mobileSend {display:none}
+@media(max-width:1079px){
+.layout {display:block}
+.side {height:auto;position:static;padding:8px 16px;gap:8px}
+#panel {display:none;padding:8px 0 16px}
+.side.open #panel {display:flex}
+#toggle,#mobileSend {display:block}
+#annotate {left:50%}
+main {padding:12px 16px 70px}
+.top {margin-bottom:14px}
+#body {min-height:65dvh}
+}
 </style>
 </head>
 <body>
-<header><a href="./">← 롱폼 피드</a><button class="fa-ic" data-theme-btn></button><span id="chip"></span></header>
+<div class="layout">
+<aside class="side" id="side">
+  <div class="bar"><a href="./">← 저장함</a>
+    <button id="toggle" aria-controls="panel" aria-expanded="false">책 정보 · 생각</button>
+    <button id="mobileSend" class="btn">위키로</button>
+  </div>
+  <div id="panel">
+    <section aria-label="책 정보">
+      <input id="title" placeholder="책 이름" aria-label="책 이름" autocomplete="off">
+      <input id="author" placeholder="저자" aria-label="저자" autocomplete="off">
+      <details><summary>쪽수 · 발행일 · 출처</summary>
+        <input id="location" aria-label="쪽수 또는 장" placeholder="쪽수 또는 장">
+        <label>발행일<input id="published" type="date"></label>
+        <label>출처 유형<select id="origin"><option value="primary">1차 출처</option><option value="secondary">2차 해설</option></select></label>
+      </details>
+    </section>
+    <section>
+      <label class="caption" for="thought">생각</label>
+      <textarea id="thought" placeholder="글 전체에 대한 생각"></textarea>
+      <p class="meta">본문에서 문장을 선택하면 생각을 붙일 수 있어요.</p>
+      <div id="notes"></div>
+    </section>
+    <footer>
+      <p class="meta" id="hint"></p>
+      <p class="meta" id="status" role="status"></p>
+      <a id="result" hidden target="_blank" rel="noopener">저장한 노트 열기 ↗</a>
+      <div class="actions"><button class="btn" id="send">위키로 보내기</button><button id="new">새 글</button></div>
+    </footer>
+  </div>
+</aside>
 <main>
-<h1>직접 쓰기</h1>
-<form id="editor" autocomplete="off">
-<fieldset id="fields">
-<nav aria-label="기록 종류">
-<button type="button" id="book" aria-pressed="true">책 문장</button>
-<button type="button" id="own" aria-pressed="false">내 글</button>
-</nav>
-<fieldset id="source">
-<div class="row">
-<label>책 제목<input id="title" required placeholder="읽고 있는 책"></label>
-<label>저자 <small>선택</small><input id="author"></label>
-</div>
-<label>문장 위치<input id="location" required placeholder="예) 87쪽, 3장 또는 전자책 위치 1250"></label>
-<label>책에서 옮긴 문장<textarea id="quote" required rows="4" placeholder="기억하고 싶은 문장을 그대로 옮겨 보세요."></textarea></label>
-<details><summary>발행일과 출처 유형</summary>
-<div class="row">
-<label>발행일 <small>모르면 오늘 날짜로 분류</small><input type="date" id="published"></label>
-<label>출처 유형<select id="origin"><option value="primary">1차 출처</option><option value="secondary">2차 해설</option></select></label>
-</div></details>
-</fieldset>
-<label id="subject" hidden>글 제목<input id="heading" required disabled></label>
-<label><span id="label">내 생각</span> <small id="optional">선택</small>
-<textarea id="thought" rows="5" placeholder="이 문장이 왜 마음에 남았나요?"></textarea></label>
-<p id="hint">문장과 위치는 ‘사실’에, 직접 쓴 생각은 ‘내 생각’에 따로 저장합니다.</p>
-<div class="actions"><small>저장 위치 · luke-brain</small><button id="send">위키로 보내기</button></div>
-</fieldset>
-</form>
-<p id="status" role="status"></p>
-<a id="result" hidden target="_blank" rel="noopener">저장한 노트 열기 ↗</a>
+  <div class="top"><span class="grow"></span><button class="fa-ic" data-theme-btn></button><span id="chip"></span></div>
+  <div class="page"><div id="highlights" aria-hidden="true"></div><textarea id="body" aria-label="본문" placeholder="여기에 바로 쓰세요." autofocus></textarea></div>
+  <button id="annotate" hidden>＋ 생각 붙이기</button>
 </main>
+</div>
 <script src="auth.js"></script>
 <script src="writing.js"></script>
 <script src="write.js"></script>
