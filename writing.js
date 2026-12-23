@@ -1,6 +1,6 @@
 // 직접 쓰기에서 입력한 한 건이 원본 하나다. 책 전체를 보관한 것으로 표시하지 않는다.
 async function digest(text) {
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  const bytes = await crypto.subtle.digest("SHA-256", typeof text === "string" ? new TextEncoder().encode(text) : text);
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -21,31 +21,83 @@ function moveAnchor(note, before, after) {
   }
 }
 
-async function pageWriting({body,title,author,location,published,origin,thought,notes}, today) {
-  if (!body.trim()) throw new Error("본문에 글을 써 주세요.");
-  const book = Boolean(title.trim());
-  if (!book && (author.trim() || location.trim() || published || origin === "secondary"))
+function socialLink(value) {
+  if (!value.trim()) return null;
+  let url;
+  try { url = new URL(value.trim()); } catch { return null; }
+  if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
+  const host = url.hostname.replace(/^(www|mobile|m)\./, "");
+  const x = ["x.com","twitter.com"].includes(host);
+  if (!x && !["threads.net","threads.com"].includes(host)) return null;
+  const match = url.pathname.match(x
+    ? /^\/(?:([a-z0-9_]+)|i\/web)\/status\/(\d+)(?:\/|$)/i
+    : /^\/(?:@([a-z0-9_.]+)\/post|t)\/([a-z0-9_-]+)(?:\/|$)/i);
+  if (!match) return null;
+  return { platform:x ? "x" : "threads", url:url.origin + match[0].replace(/\/$/,""),
+    author:match[1] && match[1] !== "i" ? "@" + match[1] : "" };
+}
+
+const platformNames = { x:"X", threads:"Threads" };
+const imageTypes = { "image/png":"png", "image/jpeg":"jpg", "image/webp":"webp", "image/gif":"gif" };
+
+async function picture(file) {
+  const ext = imageTypes[file.type];
+  if (!ext) throw new Error("PNG, JPG, WebP, GIF 사진을 선택해 주세요.");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const header = String.fromCharCode(...bytes.subarray(0,12));
+  const valid = { png:header.startsWith("\x89PNG\r\n\x1a\n"), jpg:header.startsWith("\xff\xd8\xff"),
+    gif:/^GIF8[79]a/.test(header), webp:header.startsWith("RIFF") && header.slice(8) === "WEBP" };
+  if (!valid[ext]) throw new Error("사진 형식을 확인해 주세요.");
+  return { bytes, ext, checksum:await digest(bytes) };
+}
+
+function encodeImage(bytes) {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 16384)
+    binary += String.fromCharCode(...bytes.subarray(i,i+16384));
+  return btoa(binary);
+}
+
+async function pageWriting({body,title,author,location,published,origin,thought,notes,
+  platform = "", url = "", photos = []}, today) {
+  const social = platform === "x" || platform === "threads";
+  if (!body.trim() && !(social && photos.length)) throw new Error("본문에 글을 써 주세요.");
+  const book = !social && Boolean(title.trim());
+  const external = book || social;
+  if (social) {
+    const link = socialLink(url);
+    if (url.trim() && link?.platform !== platform)
+      throw new Error(platformNames[platform] + " 게시물 주소를 확인하거나 주소 칸을 비워 주세요.");
+    url = link?.url || "";
+    author = author.trim() || link?.author || "";
+    title = title.trim() || [platformNames[platform], author, Array.from(body.trim().split("\n")[0]).slice(0,48).join("") || "사진"].filter(Boolean).join(" · ");
+    location = url || (body.trim() ? "붙여넣은 게시물 원본 6행부터" : "첨부 사진");
+  }
+  if (!external && (author.trim() || location.trim() || published || origin === "secondary"))
     throw new Error("책 정보를 함께 보내려면 책 이름을 적어 주세요.");
   const comments = notes.filter(n => n.text.trim()).map((n,i) => {
     const selected = body.slice(n.start,n.end);
     if (!selected.trim()) throw new Error("연결이 끊긴 생각이 있어요. 문장을 다시 선택해 연결하거나 메모를 지워 주세요.");
     const line = body.slice(0,n.start).split("\n").length;
     return "### 문장 " + (i+1) + " · 본문 " + line + "행\n\n" +
-      (book ? "" : selected.split("\n").map(line => "> " + line).join("\n") + "\n\n") + n.text;
+      (external ? "" : selected.split("\n").map(line => "> " + line).join("\n") + "\n\n") + n.text;
   });
   return makeWriting({
-    book, title:book ? title : Array.from(body.trim().split("\n")[0]).slice(0,50).join(""),
+    book, platform, url, photos, title:external ? title : Array.from(body.trim().split("\n")[0]).slice(0,50).join(""),
     author, published, origin, location:location.trim() || "직접 옮긴 발췌문 원본 6행부터",
-    quote:body, thought:[...(book ? [] : [body]),thought,...comments].filter(s => s.trim()).join("\n\n"),
+    quote:body, thought:[...(external ? [] : [body]),thought,...comments].filter(s => s.trim()).join("\n\n"),
     comments:notes.filter(n => n.text.trim()), original:body
   },today);
 }
 
-async function makeWriting({ book, title, author, published, origin, location, quote, thought, comments = [], original }, today) {
+async function makeWriting({ book, title, author, published, origin, location, quote, thought, comments = [], original,
+  platform = "", url = "", photos = [] }, today) {
+  const social = platform === "x" || platform === "threads";
+  const external = book || social;
   title = title.trim();
-  if (!title || (book ? !location.trim() || !quote.trim() : !thought.trim()))
+  if (!title || (external ? !location.trim() || (!quote.trim() && !photos.length) : !thought.trim()))
     throw new Error("빈칸을 채워 주세요. 공백만 있는 글은 보낼 수 없습니다.");
-  if (!book) {
+  if (!external) {
     author = "Luke";
     published = location = quote = "";
     origin = "primary";
@@ -54,24 +106,26 @@ async function makeWriting({ book, title, author, published, origin, location, q
     throw new Error("발행일을 확인해 주세요.");
   if (!thought.trim()) thought = "";
   const date = published || today;
-  const kind = book ? "book" : "writing";
-  const id = await digest(JSON.stringify([kind, title, author, published, origin, location, quote, thought, ...comments, ...(!book && original && original !== thought ? [original] : [])]));
+  const kind = social ? platform : book ? "book" : "writing";
+  const id = await digest(JSON.stringify([kind, title, author, published, origin, location, quote, thought, ...comments, ...photos.map(p => p.checksum), ...(!external && original && original !== thought ? [original] : [])]));
   const slug = Array.from(title.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-"))
     .slice(0, 36).join("").replace(/^-|-$/g, "") || kind;
   const base = date + "-" + slug + "-" + id.slice(0, 16);
   const rawName = kind + "/" + base + ".txt";
-  const raw = book ? [title, author, published, location, "", quote].join("\n") : (original ?? thought);
+  const raw = external ? [title, author, published, location, "", quote].join("\n") : (original ?? thought);
+  const images = photos.map((p,i) => ({ ...p, name:kind + "/" + base + "-" + (i+1) + "." + p.ext }));
+  const links = images.map((p,i) => "![사진 " + (i+1) + "](../raw/" + p.name + ")");
   const source = [
     "---", "title: " + JSON.stringify(title), "kind: " + kind, "author: " + JSON.stringify(author),
-    'url: ""', "published: " + JSON.stringify(published), "collected: " + today, "origin: " + origin,
+    "url: " + JSON.stringify(social ? url : ""), "published: " + JSON.stringify(published), "collected: " + today, "origin: " + origin,
     "raw: raw/" + rawName, "tags: []", "---", "", "# " + title, "",
-    book ? "직접 옮긴 발췌문 · " + location : "Luke가 직접 작성한 글", "",
-    "- 원본: [보기](../raw/" + rawName + ")", "- 분석 노트: [[" + base + "-note]]", ""
+    social ? platformNames[platform] + " 게시물 · " + location : book ? "직접 옮긴 발췌문 · " + location : "Luke가 직접 작성한 글", "",
+    ...links, "- 원본: [보기](../raw/" + rawName + ")", "- 분석 노트: [[" + base + "-note]]", ""
   ].join("\n");
   const excerpts = comments.map((n,i) =>
     "### 문장 " + (i+1) + " · 본문 " + quote.slice(0,n.start).split("\n").length + "행\n\n" +
     quote.slice(n.start,n.end).split("\n").map(line => "> " + line).join("\n"));
-  const facts = book ? [location,quote.split("\n").map(line => "> " + line).join("\n"),...excerpts].join("\n\n") : "";
+  const facts = external ? [location, quote && quote.split("\n").map(line => "> " + line).join("\n"), ...excerpts, ...links].filter(Boolean).join("\n\n") : links.join("\n\n");
   // 본문에 입력한 2단계 제목이 노트의 구역을 나누지 않게 한다.
   const note = [
     "---", 'source: "[[' + base + ']]"', "date: " + date, "written: " + today,
@@ -79,7 +133,7 @@ async function makeWriting({ book, title, author, published, origin, location, q
     "## 사실", "", facts, "", "## 내 생각", "", thought.replace(/^## /gm, "### "), ""
   ].join("\n");
   return {
-    base, rawName, checksum: await digest(raw),
+    base, rawName, images, checksum: await digest(raw),
     files: [
       { path: "raw/" + rawName, content: raw },
       { path: "sources/" + base + ".md", content: source },
@@ -92,6 +146,8 @@ async function saveWriting(entry, request) {
   const { default_branch } = await request("");
   const ref = "/heads/" + default_branch.split("/").map(encodeURIComponent).join("/");
   const { files, rawName, checksum, base } = entry;
+  const images = entry.images || [];
+  const binaries = [];
   for (let attempt = 0; attempt < 3; attempt++) {
     const head = (await request("/git/ref" + ref)).object.sha;
     const snapshot = await request("/git/trees/" + head + "?recursive=1");
@@ -105,9 +161,12 @@ async function saveWriting(entry, request) {
     if (!paths.has("raw.sha256")) throw new Error("원본 목록을 찾지 못했습니다.");
     const blob = await request("/git/blobs/" + paths.get("raw.sha256"));
     const manifest = new TextDecoder("utf-8", { fatal:true }).decode(Uint8Array.from(atob(blob.content), c => c.charCodeAt(0)));
-    const line = checksum + "  " + rawName;
-    if (files.every(f => paths.has(f.path)) && manifest.split("\n").includes(line)) return false;
-    if (files.some(f => paths.has(f.path)) || manifest.includes(rawName) || stems.has(base) || stems.has(base + "-note"))
+    const originals = [{name:rawName,checksum}, ...images];
+    const lines = originals.map(p => p.checksum + "  " + p.name);
+    const allPaths = [...files.map(f => f.path), ...images.map(p => "raw/" + p.name)];
+    const checks = new Set(manifest.split("\n"));
+    if (allPaths.every(path => paths.has(path)) && lines.every(line => checks.has(line))) return false;
+    if (allPaths.some(path => paths.has(path)) || originals.some(p => manifest.includes(p.name)) || stems.has(base) || stems.has(base + "-note"))
       throw new Error("기존 기록과 이름이 겹칩니다. 제목을 바꿔 주세요.");
     stems.add(base);
     stems.add(base + "-note");
@@ -117,10 +176,18 @@ async function saveWriting(entry, request) {
         if (target && !stems.has(target)) throw new Error("연결할 문서를 찾지 못했습니다. " + match[0]);
       }
     }
-    const content = manifest + (manifest && !manifest.endsWith("\n") ? "\n" : "") + line + "\n";
+    // 사진은 별도 Git blob으로 올리고 원본과 노트를 한 번에 연결한다. 재시도 시 blob을 재사용한다.
+    if (!binaries.length) {
+      for (const image of images) {
+        const blob = await request("/git/blobs", "POST", { encoding:"base64", content:encodeImage(image.bytes) });
+        if (!blob.sha) throw new Error("사진을 저장하지 못했습니다.");
+        binaries.push({ path:"raw/" + image.name, sha:blob.sha });
+      }
+    }
+    const content = manifest + (manifest && !manifest.endsWith("\n") ? "\n" : "") + lines.join("\n") + "\n";
     const tree = await request("/git/trees", "POST", {
       base_tree: snapshot.sha,
-      tree: [...files, { path:"raw.sha256", content }].map(f => ({ ...f, type:"blob", mode:"100644" }))
+      tree: [...files, ...binaries, { path:"raw.sha256", content }].map(f => ({ ...f, type:"blob", mode:"100644" }))
     });
     const commit = await request("/git/commits", "POST", {
       message:"직접 작성 · " + base, parents:[head], tree:tree.sha
@@ -135,4 +202,4 @@ async function saveWriting(entry, request) {
   throw new Error("다른 변경과 겹쳤습니다. 잠시 후 다시 보내 주세요.");
 }
 
-if (typeof module !== "undefined") module.exports = { makeWriting, saveWriting, moveAnchor, pageWriting };
+if (typeof module !== "undefined") module.exports = { makeWriting, saveWriting, moveAnchor, pageWriting, socialLink, picture };

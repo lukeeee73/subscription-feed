@@ -7,14 +7,172 @@
   let busy = false, dirty = false, previous = "", selection = null;
   const notes = [];
 
+  const platform = el("platform"), url = el("url"), photos = [];
+  const isSocial = () => Boolean(platform.value);
+  const filePicker = el("files"), feedback = el("feedback");
+  function sourceMode() {
+    const social = isSocial();
+    el("bookInfo").hidden = el("location").hidden = social;
+    el("postInfo").hidden = !social;
+    el("detailsLabel").textContent = social ? "게시일 · 출처" : "쪽수 · 발행일 · 출처";
+    el("dateLabel").textContent = social ? "게시일" : "발행일";
+    body.placeholder = social ? platform.selectedOptions[0].text + " 글을 붙여넣으세요. 사진도 붙여넣을 수 있어요." : "여기에 바로 쓰세요.";
+    el("toggle").textContent = el("side").classList.contains("open") ? "닫기" : "출처 · 생각";
+    hint();
+  }
+  platform.onchange = () => {
+    sourceMode();
+    if (isSocial() && !small.matches) panel(true);
+    changed();
+  };
+  url.oninput = () => {
+    const link = socialLink(url.value);
+    if (link) {
+      platform.value = link.platform;
+      sourceMode();
+    }
+    el("handle").placeholder = link?.author || "작성자 또는 @계정";
+  };
+  let loading = false;
+  const queue = [];
+  const limit = 25 * 1024 * 1024;
+  function renderPhotos() {
+    const gallery = el("gallery");
+    gallery.replaceChildren();
+    photos.forEach((photo,i) => {
+      const item = document.createElement("div");
+      const img = document.createElement("img");
+      img.src = photo.preview;
+      img.alt = "첨부 사진 " + (i+1);
+      const remove = document.createElement("button");
+      remove.textContent = "사진 " + (i+1) + " 삭제";
+      remove.onclick = () => {
+        if (busy || loading) return;
+        URL.revokeObjectURL(photo.preview);
+        photos.splice(i,1);
+        renderPhotos();
+        changed();
+        feedback.textContent = "";
+      };
+      item.append(img,remove);
+      gallery.append(item);
+    });
+    el("add").textContent = "＋ 사진" + (photos.length ? " " + photos.length : "");
+  }
+  async function attach(files, warning = "") {
+    if (busy) return;
+    queue.push({files,warning});
+    if (loading) return;
+    loading = true;
+    feedback.textContent = "사진 확인 중…";
+    const messages = new Set();
+    try {
+      while (queue.length) {
+        const batch = queue.shift();
+        if (batch.warning) messages.add(batch.warning);
+        for (const file of batch.files) {
+          if (photos.reduce((size,p) => size + p.bytes.length,0) + file.size > limit) {
+            messages.add("사진은 합계 25MB까지 추가할 수 있어요.");
+            continue;
+          }
+          let preview;
+          try {
+            const photo = await picture(file);
+            if (photos.some(p => p.checksum === photo.checksum)) {
+              messages.add("이미 추가한 사진은 한 번만 넣었어요.");
+              continue;
+            }
+            preview = URL.createObjectURL(file);
+            const img = new Image();
+            img.src = preview;
+            await img.decode();
+            photos.push({...photo,preview});
+            changed();
+          } catch (e) {
+            if (preview) URL.revokeObjectURL(preview);
+            messages.add("읽을 수 없는 사진입니다. PNG, JPG, GIF, WebP로 추가해 주세요.");
+          }
+        }
+      }
+    } finally {
+      loading = false;
+      renderPhotos();
+      feedback.textContent = [...messages].join(" ");
+    }
+  }
+  el("add").onclick = () => { if (!busy && !loading) filePicker.click(); };
+  filePicker.onchange = () => {
+    const files = Array.from(filePicker.files);
+    filePicker.value = "";
+    attach(files);
+  };
+  body.ondragover = e => { if (e.dataTransfer.types.includes("Files")) e.preventDefault(); };
+  body.ondrop = e => {
+    if (!e.dataTransfer.files.length) return;
+    e.preventDefault();
+    attach([...e.dataTransfer.files]);
+  };
+  document.addEventListener("paste", e => {
+    if (busy || e.defaultPrevented || !e.target.closest?.(".layout") || !e.clipboardData) return;
+    const clip = e.clipboardData;
+    const files = Array.from(clip.files);
+    const inBody = e.target === body;
+    let text = clip.getData("text/plain");
+    let warning = "";
+    // template의 내용은 페이지에 넣지 않는다. 외부 이미지 URL을 호출하지 않는다.
+    const html = inBody && clip.getData("text/html");
+    if (html) {
+      const template = document.createElement("template");
+      template.innerHTML = html;
+      const fragment = template.content;
+      if (!text) {
+        fragment.querySelectorAll("script,style").forEach(n => n.remove());
+        fragment.querySelectorAll("br,p,div,li").forEach(n => n.after("\n"));
+        text = fragment.textContent.trim();
+      }
+      for (const img of fragment.querySelectorAll("img")) {
+        const src = img.getAttribute("src") || "";
+        const data = src.match(/^data:(image\/(?:png|jpeg|gif|webp));base64,(.+)$/is);
+        if (!data || data[2].length > limit * 1.4) {
+          warning = "빠진 사진이 있다면 캡처를 붙여넣거나 ＋ 사진으로 추가하세요.";
+          continue;
+        }
+        try {
+          files.push(new Blob([Uint8Array.from(atob(data[2]),c => c.charCodeAt(0))],{type:data[1].toLowerCase()}));
+        } catch { warning = "사진을 다시 붙여넣어 주세요."; }
+      }
+    }
+    if (inBody) {
+      const link = socialLink(text);
+      if (link && !url.value && (isSocial() || (!body.value.trim() && !el("title").value)) && !/\s/.test(text.trim())) {
+        url.value = link.url;
+        url.oninput();
+        changed();
+        if (!small.matches) panel(true);
+        text = "";
+        e.preventDefault();
+      }
+      if (warning) feedback.textContent = warning;
+      if (files.length || (text && !clip.getData("text/plain"))) {
+        e.preventDefault();
+        if (text) {
+          body.setRangeText(text,body.selectionStart,body.selectionEnd,"end");
+          body.dispatchEvent(new Event("input",{bubbles:true}));
+        }
+      }
+    } else if (!text && files.length) e.preventDefault();
+    if (!files.length) return;
+    attach(files,warning);
+  });
+
   function panel(open) {
     el("side").classList.toggle("open", open);
     el("toggle").setAttribute("aria-expanded", String(open));
-    el("toggle").textContent = open ? "닫기" : "책 정보 · 생각";
+    el("toggle").textContent = open ? "닫기" : "출처 · 생각";
   }
   el("toggle").onclick = () => panel(!el("side").classList.contains("open"));
   function hint() {
-    el("hint").textContent = el("title").value.trim()
+    el("hint").textContent = isSocial() ? "게시물과 사진은 사실에, 직접 쓴 메모는 내 생각에 저장합니다." : el("title").value.trim()
       ? "본문은 책에서 옮긴 문장으로, 메모는 내 생각으로 저장합니다."
       : "책 이름을 비워 두면 본문을 내 글로 저장합니다.";
   }
@@ -137,7 +295,8 @@
   async function send() {
     if (busy) return;
     panel(true);
-    if (!body.value.trim()) {
+    if (loading) { status.textContent = "사진 확인이 끝나면 다시 보내 주세요."; return; }
+    if (!body.value.trim() && !(isSocial() && photos.length)) {
       status.textContent = "본문에 글을 써 주세요.";
       body.focus();
       return;
@@ -146,7 +305,7 @@
       status.textContent = "인증한 뒤 다시 보내 주세요.";
       return auth.openDialog();
     }
-    const controls = document.querySelectorAll("#panel input,#panel textarea,#panel button,#panel select,#body,#mobileSend");
+    const controls = document.querySelectorAll("#panel input,#panel textarea,#panel button,#panel select,#body,#mobileSend,#add,#platform,#gallery button");
     busy = true;
     controls.forEach(c => c.disabled = true);
     el("annotate").hidden = result.hidden = true;
@@ -154,7 +313,9 @@
     try {
       const today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0,10);
       const entry = await pageWriting({
-        body:body.value, title:el("title").value, author:el("author").value,
+        body:body.value, title:isSocial() ? "" : el("title").value,
+        author:el(isSocial() ? "handle" : "author").value,
+        platform:platform.value, url:url.value, photos,
         location:el("location").value, thought:el("thought").value,
         published:el("published").value, origin:el("origin").value,
         notes:notes.map(n => ({start:n.start,end:n.end,text:n.input.value}))
@@ -173,9 +334,17 @@
   }
   el("send").onclick = el("mobileSend").onclick = send;
   el("new").onclick = () => {
+    if (loading || busy) return;
     if (dirty && !confirm("저장하지 않은 글을 지우고 새로 쓸까요?")) return;
     for (const field of document.querySelectorAll(".layout input,.layout textarea")) field.value = "";
     el("origin").selectedIndex = 0;
+    platform.value = "";
+    url.oninput();
+    sourceMode();
+    photos.forEach(p => URL.revokeObjectURL(p.preview));
+    photos.length = 0;
+    renderPhotos();
+    feedback.textContent = "";
     notes.length = 0;
     previous = status.textContent = "";
     dirty = false;
