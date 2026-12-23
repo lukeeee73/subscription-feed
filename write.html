@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>직접 쓰기 · 롱폼 피드</title>
+<script src="theme.js"></script>
+<style>
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root { --paper:#fff; --ink:#0a0a0a; --muted:#616161; --rule:#ccc; --accent:#111; --chip-fg:var(--ink); --chip-bg:var(--paper) }
+[data-theme=dark] { --paper:#101010; --ink:#fafafa; --muted:#bbb; --rule:#555; --accent:#eee; color-scheme:dark }
+body { margin:0 auto; max-width:730px; padding:16px 22px 60px; background:var(--paper); color:var(--ink); font:16px/1.6 system-ui,sans-serif; word-break:keep-all }
+header, .actions, .row { display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+header { border-bottom:1px solid var(--rule); padding-bottom:14px }
+a { color:inherit; font-weight:700 }
+header a { text-decoration:none; margin-right:auto }
+h1 { margin:30px 0 16px; font-size:32px; letter-spacing:-1.5px }
+fieldset { border:none; margin:0; padding:0; min-width:0 }
+nav { display:flex; gap:24px; border-bottom:1px solid var(--rule) }
+button, input, textarea, select { font:inherit; color:inherit; background:transparent; border:1px solid var(--rule); border-radius:0; padding:9px 12px }
+button,summary { cursor:pointer; font-weight:700 }
+nav button { border:0; border-radius:0; padding:10px 0; color:var(--muted) }
+nav [aria-pressed=true] { color:var(--accent); box-shadow:inset 0 -3px }
+label,summary { display:block; font-weight:650; font-size:15px; margin-top:20px }
+input,textarea,select { display:block; margin-top:6px; width:100%; min-width:0; font-size:16px; font-weight:400 }
+.row label { flex:1 1 180px; min-width:0 }
+textarea { line-height:1.8; resize:vertical }
+#quote { font-family:serif; font-size:18px; border-left:3px solid var(--accent) }
+small, p,summary { color:var(--muted); font-size:14px; font-weight:400 }
+p { margin:10px 0 0 }
+.actions { margin-top:22px; justify-content:space-between }
+#send { background:var(--accent); color:var(--paper); padding:11px 20px }
+button:disabled { opacity:.6; cursor:wait }
+#status { color:var(--accent); font-weight:650; overflow-wrap:anywhere }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+</style>
+</head>
+<body>
+<header><a href="./">← 롱폼 피드</a><button class="fa-ic" data-theme-btn></button><span id="chip"></span></header>
+<main>
+<h1>직접 쓰기</h1>
+<form id="editor" autocomplete="off">
+<fieldset id="fields">
+<nav aria-label="기록 종류">
+<button type="button" id="book" aria-pressed="true">책 문장</button>
+<button type="button" id="own" aria-pressed="false">내 글</button>
+</nav>
+<fieldset id="source">
+<div class="row">
+<label>책 제목<input id="title" required placeholder="읽고 있는 책"></label>
+<label>저자 <small>선택</small><input id="author"></label>
+</div>
+<label>문장 위치<input id="location" required placeholder="예) 87쪽, 3장 또는 전자책 위치 1250"></label>
+<label>책에서 옮긴 문장<textarea id="quote" required rows="4" placeholder="기억하고 싶은 문장을 그대로 옮겨 보세요."></textarea></label>
+<details><summary>발행일과 출처 유형</summary>
+<div class="row">
+<label>발행일 <small>모르면 오늘 날짜로 분류</small><input type="date" id="published"></label>
+<label>출처 유형<select id="origin"><option value="primary">1차 출처</option><option value="secondary">2차 해설</option></select></label>
+</div></details>
+</fieldset>
+<label id="subject" hidden>글 제목<input id="heading" required disabled></label>
+<label><span id="label">내 생각</span> <small id="optional">선택</small>
+<textarea id="thought" rows="5" placeholder="이 문장이 왜 마음에 남았나요?"></textarea></label>
+<p id="hint">문장과 위치는 ‘사실’에, 직접 쓴 생각은 ‘내 생각’에 따로 저장합니다.</p>
+<div class="actions"><small>저장 위치 · luke-brain</small><button id="send">위키로 보내기</button></div>
+</fieldset>
+</form>
+<p id="status" role="status"></p>
+<a id="result" hidden target="_blank" rel="noopener">저장한 노트 열기 ↗</a>
+</main>
+<script src="auth.js"></script>
+<script src="writing.js"></script>
+<script src="write.js"></script>
+</body></html>
