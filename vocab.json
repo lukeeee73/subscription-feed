@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T11:32:04.560Z",
+ "updatedAt": "2026-12-23T13:37:23.895Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -663,6 +663,24 @@
    },
    "createdAt": "2026-12-23T11:32:03.316Z",
    "updatedAt": "2026-12-23T11:32:03.322Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy06g6raekh8",
+   "text": "a matter of",
+   "key": "a matter of",
+   "sentence": "When that happens, you’ll have AIs that can learn to operate robots about as well as humans can learn to operate robots within a matter of hours to days.",
+   "meaning": "불과",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 69,
+    "si": 7
+   },
+   "createdAt": "2026-12-23T13:37:22.486Z",
+   "updatedAt": "2026-12-23T13:37:22.491Z",
    "glossOnly": true
   }
  ]
