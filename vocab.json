@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:46:26.867Z",
+ "updatedAt": "2026-12-23T13:58:06.477Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -753,6 +753,24 @@
    },
    "createdAt": "2026-12-23T13:46:25.583Z",
    "updatedAt": "2026-12-23T13:46:25.588Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy076tl27lfi",
+   "text": "roughest",
+   "key": "roughest",
+   "sentence": "I think that example actually illustrates the point, because it is actually the user interactions that are probably the roughest edge.",
+   "meaning": "가장 미흡한",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 561,
+    "si": 82
+   },
+   "createdAt": "2026-12-23T13:58:05.126Z",
+   "updatedAt": "2026-12-23T13:58:05.132Z",
    "glossOnly": true
   }
  ]
