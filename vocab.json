@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:46:17.245Z",
+ "updatedAt": "2026-12-23T13:46:26.867Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -717,6 +717,42 @@
    },
    "createdAt": "2026-12-23T13:46:15.943Z",
    "updatedAt": "2026-12-23T13:46:15.949Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy06rtbjluet",
+   "text": "objective",
+   "key": "objective",
+   "sentence": "I think that’s a very important lesson, which is that the objective that you optimize for really matters.",
+   "meaning": "목표",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 429,
+    "si": 57
+   },
+   "createdAt": "2026-12-23T13:46:24.943Z",
+   "updatedAt": "2026-12-23T13:46:24.949Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy06rttbhgv3",
+   "text": "optimize",
+   "key": "optimize",
+   "sentence": "I think that’s a very important lesson, which is that the objective that you optimize for really matters.",
+   "meaning": "최적화하다",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 429,
+    "si": 57
+   },
+   "createdAt": "2026-12-23T13:46:25.583Z",
+   "updatedAt": "2026-12-23T13:46:25.588Z",
    "glossOnly": true
   }
  ]
