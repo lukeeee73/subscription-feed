@@ -4,7 +4,44 @@ async function digest(text) {
   return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function makeWriting({ book, title, author, published, origin, location, quote, thought }, today) {
+// 편집 전후 공통 부분을 제외하고 변경된 구간만큼 연결 위치를 이동한다.
+function moveAnchor(note, before, after) {
+  let left = 0, right = before.length, end = after.length;
+  while (left < right && left < end && before[left] === after[left]) left++;
+  while (right > left && end > left && before[right-1] === after[end-1]) { right--; end--; }
+  if (note.start === note.end || note.end <= left) return;
+  if (note.start >= right) {
+    note.start += end - right;
+    note.end += end - right;
+  } else if (left <= note.start && right >= note.end && (left < note.start || right > note.end)) {
+    note.start = note.end = left;
+  } else {
+    note.start = Math.min(note.start,left);
+    note.end = Math.max(end,note.end + end - right);
+  }
+}
+
+async function pageWriting({body,title,author,location,published,origin,thought,notes}, today) {
+  if (!body.trim()) throw new Error("본문에 글을 써 주세요.");
+  const book = Boolean(title.trim());
+  if (!book && (author.trim() || location.trim() || published || origin === "secondary"))
+    throw new Error("책 정보를 함께 보내려면 책 이름을 적어 주세요.");
+  const comments = notes.filter(n => n.text.trim()).map((n,i) => {
+    const selected = body.slice(n.start,n.end);
+    if (!selected.trim()) throw new Error("연결이 끊긴 생각이 있어요. 문장을 다시 선택해 연결하거나 메모를 지워 주세요.");
+    const line = body.slice(0,n.start).split("\n").length;
+    return "### 문장 " + (i+1) + " · 본문 " + line + "행\n\n" +
+      (book ? "" : selected.split("\n").map(line => "> " + line).join("\n") + "\n\n") + n.text;
+  });
+  return makeWriting({
+    book, title:book ? title : Array.from(body.trim().split("\n")[0]).slice(0,50).join(""),
+    author, published, origin, location:location.trim() || "직접 옮긴 발췌문 원본 6행부터",
+    quote:body, thought:[...(book ? [] : [body]),thought,...comments].filter(s => s.trim()).join("\n\n"),
+    comments:notes.filter(n => n.text.trim()), original:body
+  },today);
+}
+
+async function makeWriting({ book, title, author, published, origin, location, quote, thought, comments = [], original }, today) {
   title = title.trim();
   if (!title || (book ? !location.trim() || !quote.trim() : !thought.trim()))
     throw new Error("빈칸을 채워 주세요. 공백만 있는 글은 보낼 수 없습니다.");
@@ -18,12 +55,12 @@ async function makeWriting({ book, title, author, published, origin, location, q
   if (!thought.trim()) thought = "";
   const date = published || today;
   const kind = book ? "book" : "writing";
-  const id = await digest(JSON.stringify([kind, title, author, published, origin, location, quote, thought]));
+  const id = await digest(JSON.stringify([kind, title, author, published, origin, location, quote, thought, ...comments, ...(!book && original && original !== thought ? [original] : [])]));
   const slug = Array.from(title.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-"))
     .slice(0, 36).join("").replace(/^-|-$/g, "") || kind;
   const base = date + "-" + slug + "-" + id.slice(0, 16);
   const rawName = kind + "/" + base + ".txt";
-  const raw = book ? [title, author, published, location, "", quote].join("\n") : thought;
+  const raw = book ? [title, author, published, location, "", quote].join("\n") : (original ?? thought);
   const source = [
     "---", "title: " + JSON.stringify(title), "kind: " + kind, "author: " + JSON.stringify(author),
     'url: ""', "published: " + JSON.stringify(published), "collected: " + today, "origin: " + origin,
@@ -31,7 +68,10 @@ async function makeWriting({ book, title, author, published, origin, location, q
     book ? "직접 옮긴 발췌문 · " + location : "Luke가 직접 작성한 글", "",
     "- 원본: [보기](../raw/" + rawName + ")", "- 분석 노트: [[" + base + "-note]]", ""
   ].join("\n");
-  const facts = book ? location + "\n\n" + quote.split("\n").map(line => "> " + line).join("\n") : "";
+  const excerpts = comments.map((n,i) =>
+    "### 문장 " + (i+1) + " · 본문 " + quote.slice(0,n.start).split("\n").length + "행\n\n" +
+    quote.slice(n.start,n.end).split("\n").map(line => "> " + line).join("\n"));
+  const facts = book ? [location,quote.split("\n").map(line => "> " + line).join("\n"),...excerpts].join("\n\n") : "";
   // 본문에 입력한 2단계 제목이 노트의 구역을 나누지 않게 한다.
   const note = [
     "---", 'source: "[[' + base + ']]"', "date: " + date, "written: " + today,
@@ -95,4 +135,4 @@ async function saveWriting(entry, request) {
   throw new Error("다른 변경과 겹쳤습니다. 잠시 후 다시 보내 주세요.");
 }
 
-if (typeof module !== "undefined") module.exports = { makeWriting, saveWriting };
+if (typeof module !== "undefined") module.exports = { makeWriting, saveWriting, moveAnchor, pageWriting };
