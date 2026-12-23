@@ -1,0 +1,84 @@
+{
+ "videoId": "ZEheHVY89Iw",
+ "title": "Are the big labs about to eat robotics? – Sergey Levine",
+ "channel": "Dwarkesh Patel",
+ "published": "",
+ "updatedAt": "2026-12-23T13:45:24.358Z",
+ "notes": [
+  {
+   "id": "my06kz1ukza",
+   "text": "",
+   "anchor": {
+    "ia": 12,
+    "ib": 12,
+    "start": 99,
+    "end": 110,
+    "topic": "로봇 학습의 병목: 데이터인가 알고리즘인가",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "If we look at the progress in the field, there’s definitely progress on algorithms, but on the whole, a lot of the capabilities are driven more by data than they are by algorithms."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:41:05.778Z",
+   "c": "y"
+  },
+  {
+   "id": "my06i88blll",
+   "text": "",
+   "anchor": {
+    "ia": 17,
+    "ib": 18,
+    "start": 146,
+    "end": 160,
+    "topic": "로봇 학습의 병목: 데이터인가 알고리즘인가",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "Then the game that we can play is: How do we pick that slice so that when we use only that slice, we get good results on the thing we really want? That’s basically the problem of data."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:38:57.707Z",
+   "c": "y"
+  },
+  {
+   "id": "my06kpsqedy",
+   "text": "",
+   "anchor": {
+    "ia": 32,
+    "ib": 33,
+    "start": 228,
+    "end": 242,
+    "topic": "로봇 학습의 병목: 데이터인가 알고리즘인가",
+    "topicId": "t1",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "I think the key is that system needs to really understand the universe that it’s in. Ironically enough, getting lots of data to really understand a particular universe is what enables you to then master other skills with less data."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-23T13:40:53.786Z",
+   "c": "y"
+  },
+  {
+   "id": "my06l2i2qx1",
+   "kind": "link",
+   "refs": [
+    "my06kz1ukza",
+    "my06i88blll",
+    "my06kpsqedy"
+   ],
+   "text": "데이터가 중요한데, 데이터가 의미가 있기 위해서는 세상을 잘 표방하는 데이터를 학습시켜야 한다. 아직 세상에는 데이터화하기 어려운 부분들이 존재한다. ",
+   "createdAt": "2026-12-23T13:41:10.250Z",
+   "updatedAt": "2026-12-23T13:42:33.654Z"
+  }
+ ]
+}
