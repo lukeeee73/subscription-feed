@@ -114,7 +114,8 @@ main { display: grid; gap: 36px; min-width: 0; padding: 24px max(16px, env(safe-
 .para.same .who .name { visibility: hidden; }
 .para.cur { border-left-color: var(--k); }
 .s { transition: background-color .2s, color .2s; }
-.s .spoken { font-weight: 700; }
+/* 재생 중 글자 폭과 줄바꿈을 고정하고 획만 굵게 그린다. */
+.s .spoken { -webkit-text-stroke: 0.055em currentColor; }
 .s.anch { background: var(--h-g); cursor: pointer; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .s.anch.c-y { background: var(--h-y); }
 .s.anch.c-b { background: var(--h-b); }
