@@ -375,7 +375,7 @@
       document.head.append(h("style", {}, CSS));
       if (cfg.chip) { chips.push(cfg.chip); drawChips(); }
       Auth.watch(why => changed(why || "autolock"));
-      if (!Auth.token() && !ss.get(VIEWER)) Auth.openDialog();
+      if (!cfg.deferLogin && !Auth.token() && !ss.get(VIEWER)) Auth.openDialog();
     },
     async openDialog() {
       ensure();

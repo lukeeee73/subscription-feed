@@ -62,3 +62,39 @@ test("동시 변경 시 최신 목록에서 재시도하고 같은 기록은 재
   await assert.rejects(saveWriting(entry, api), /겹칩니다/);
   await assert.rejects(saveWriting(await makeWriting({ ...input, thought:"[[없는 문서]]" }, today), api), /연결할/);
 });
+
+const { pageWriting, moveAnchor } = require("./writing.js");
+const page = { title:"", author:"", location:"", published:"", origin:"primary",
+  body:"첫 줄\n두 번째 문장", thought:"", notes:[] };
+
+test("제목 없이 긴 글을 쓰고 별도로 메모를 남긴다", async () => {
+  const body = page.body.repeat(1000);
+  const result = await pageWriting({ ...page, body, thought:"메모" },today);
+  assert.equal(result.files[0].content,body);
+  assert.match(result.files[1].content,/title: "첫 줄"/);
+  assert.ok(result.files[2].content.endsWith(body + "\n\n메모\n"));
+  await assert.rejects(pageWriting({ ...page, body:"  " },today));
+});
+
+test("두 문장에 붙인 메모를 각각 해당 발췌문과 연결한다", async () => {
+  const notes = [{start:0,end:3,text:"메모 A"},{start:4,end:11,text:"메모 B"}];
+  const entry = await pageWriting({ ...page, title:"책", notes },today);
+  const [facts,thought] = entry.files[2].content.split("## 내 생각");
+  assert.match(facts,/문장 2 · 본문 2행\n\n> 두 번째 문장/);
+  assert.doesNotMatch(facts,/메모/);
+  assert.match(thought,/문장 1 · 본문 1행\n\n메모 A/);
+  assert.match(thought,/문장 2 · 본문 2행\n\n메모 B/);
+  assert.doesNotMatch(thought,/두 번째 문장/);
+});
+
+test("본문을 고치면 연결 위치를 이동하고 지운 문장의 생각을 보호한다", async () => {
+  const n = {start:4,end:11,text:"메모"};
+  const edited = "앞에 추가 " + page.body;
+  moveAnchor(n,page.body,edited);
+  assert.equal(edited.slice(n.start,n.end),"두 번째 문장");
+  const next = edited.replace("두 번째","세 번째");
+  moveAnchor(n,edited,next);
+  assert.equal(next.slice(n.start,n.end),"세 번째 문장");
+  moveAnchor(n,next,next.slice(0,n.start));
+  await assert.rejects(pageWriting({ ...page, notes:[n] },today),/연결이 끊긴/);
+});
