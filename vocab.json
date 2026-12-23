@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:58:06.477Z",
+ "updatedAt": "2026-12-23T13:58:08.746Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -770,8 +770,9 @@
     "si": 82
    },
    "createdAt": "2026-12-23T13:58:05.126Z",
-   "updatedAt": "2026-12-23T13:58:05.132Z",
-   "glossOnly": true
+   "updatedAt": "2026-12-23T13:58:07.117Z",
+   "glossOnly": true,
+   "del": true
   }
  ]
 }
