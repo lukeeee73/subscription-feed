@@ -114,9 +114,7 @@ main { display: grid; gap: 36px; min-width: 0; padding: 24px max(16px, env(safe-
 .para.same .who .name { visibility: hidden; }
 .para.cur { border-left-color: var(--k); }
 .s { transition: background-color .2s, color .2s; }
-.s.now { font-weight: 700; }
-::highlight(spoken) { color: #fff; background-color: #111; }
-[data-theme="dark"] ::highlight(spoken) { color: #111; background-color: #fff; }
+.s .spoken { font-weight: 700; }
 .s.anch { background: var(--h-g); cursor: pointer; padding: 2px 0; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .s.anch.c-y { background: var(--h-y); }
 .s.anch.c-b { background: var(--h-b); }
@@ -647,7 +645,7 @@ body.linking .photo-tools .write { display:none; }
   let ytp = null, tickTimer = null, wordSync = false;
   function startTicks() {
     clearInterval(tickTimer);
-    tickTimer = setInterval(tick, wordSync ? 80 : 300);
+    tickTimer = setInterval(tick, wordSync ? 80 : 100);
   }
   function player() {
     const fallback = () => {
@@ -662,7 +660,7 @@ body.linking .photo-tools .write { display:none; }
       ytp = new YT.Player("yt", {
         host: "https://www.youtube-nocookie.com", videoId: id,
         playerVars: { rel: 0, playsinline: 1, origin: location.origin },
-        events: { onReady: startTicks, onStateChange: e => onPlayerState(e.data) }
+        events: { onReady: startTicks, onStateChange: e => onPlayerState(e.data), onError: clearSpoken }
       });
     };
     const sc = el("script", { src: "https://www.youtube.com/iframe_api" });
@@ -673,7 +671,7 @@ body.linking .photo-tools .write { display:none; }
   function seek(sec) {
     // 글에는 재생할 것이 없다: 위치(문장 순서)로 화면만 옮긴다
     if (ART) { const x = sents[Math.max(0, Math.min(sents.length - 1, Math.round(sec)))]; if (x) { lastUser = Date.now(); scrollToEl(x.el, true); } return; }
-    if (ytp && ytp.seekTo) { ytp.seekTo(sec, true); ytp.playVideo(); lastUser = 0; }
+    if (ytp && ytp.seekTo) { lastSample = null; ytp.seekTo(sec, true); ytp.playVideo(); lastUser = 0; }
   }
   // 위치 표시: 영상은 재생 시각, 글은 본문에서 몇 % 지점인지
   const at = sec => ART ? (sents.length ? Math.min(100, Math.round(100 * sec / sents.length)) + "% 지점" : "") : fmt(sec);
@@ -903,6 +901,8 @@ body.linking .photo-tools .write { display:none; }
 
   // 영상을 틀었는데 타이머가 꺼져 있으면 한 번 권한다 (이 탭에서 영상마다 한 번)
   function onPlayerState(state) {
+    if (state !== 1) lastSample = null;
+    if (state === 0 || state === -1 || state === 5) clearSpoken();
     if (state !== 1 || timer) return;
     const k = "focus.asked." + id;
     try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1"); } catch (e) {}
@@ -913,7 +913,7 @@ body.linking .photo-tools .write { display:none; }
     toast("집중 타이머를 켤까요? 0부터 목표까지 늘어나고, 끝나면 집중 기록에 남아요.", acts);
   }
 
-  // ---- 재생 위치 따라 문장 굵게 + 화면 따라가기 ----
+  // ---- 재생한 단어만 굵게 + 화면 따라가기 ----
   // sents: [{ t: 시작 초, el: 문장 span, row: 문단, topic }]
   let photos = [], sents = [], nowIdx = -1, lastUser = 0, hashDone = false;
   ["wheel", "touchmove"].forEach(ev => addEventListener(ev, () => { lastUser = Date.now(); }, { passive: true }));
@@ -927,7 +927,7 @@ body.linking .photo-tools .write { display:none; }
     window.scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
   const nowTime = () => (ytp && ytp.getCurrentTime ? ytp.getCurrentTime() : 0);
-  // 대본의 문장 번호와 텍스트 노드는 메모·단어장이 공유하므로 그대로 둔다.
+  // 자막에 단어 시각이 있는 문장을 먼저 맞춘다.
   function syncWords(list) {
     let prev = -1, floor = 0;
     for (let i = 0; i <= list.length; i++) {
@@ -951,47 +951,91 @@ body.linking .photo-tools .write { display:none; }
     }
   }
 
-  let spoken = null;
-  function paintWord(x, t) {
-    if (!window.CSS?.highlights || typeof Highlight === "undefined") return;
-    let word = null;
-    if (x?.words) {
-      for (const w of x.words) {
-        if (w.t > t) break;
-        word = w;
+  // 풀이 버튼을 유지하면서 한 단어가 여러 텍스트 노드에 걸쳐도 같은 시각을 붙인다.
+  function splitWords(sent) {
+    const anchors = sent.words || [];
+    const walker = document.createTreeWalker(sent.el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    sent.words = [];
+    let offset = 0, i = 0;
+    for (const node of nodes) {
+      const frag = document.createDocumentFragment();
+      for (const m of node.data.matchAll(/\s+|\S+/g)) {
+        if (/^\s/.test(m[0])) { frag.append(m[0]); continue; }
+        const pos = offset + m.index;
+        while (i < anchors.length && anchors[i].end <= pos) i++;
+        const left = anchors[i - 1], right = anchors[i];
+        const span = el("span", {}, m[0]);
+        const fraction = pos / sent.len;
+        let t;
+        if (right && right.start <= pos) t = right.t;
+        else if (left && right) t = left.t + (right.t - left.t) * (pos - left.start) / (right.start - left.start);
+        sent.words.push({ span, fraction, t });
+        frag.append(span);
       }
-      if (word && t - word.t > 1.2) word = null;
+      offset += node.length;
+      node.replaceWith(frag);
     }
-    if (spoken === word) return;
-    spoken = word;
-    if (!word) { CSS.highlights.delete("spoken"); return; }
-    const range = textRange(x.el, word.start, word.end);
-    if (!range) return;
-    CSS.highlights.set("spoken", new Highlight(range));
+  }
+
+  const spoken = new Set();
+  let lastSample = null;
+  function clearSpoken() {
+    if (nowIdx >= 0) sents[nowIdx]?.row.classList.remove("cur");
+    lastSample = null;
+    for (const span of spoken) span.classList.remove("spoken");
+    spoken.clear();
+  }
+  addEventListener("pagehide", clearSpoken);
+  document.addEventListener("visibilitychange", () => { lastSample = null; });
+
+  function markPlayed(t, i) {
+    if (!playing() || document.hidden || i < 0) { lastSample = null; return; }
+    const prev = lastSample, ms = performance.now();
+    lastSample = { t, i, ms };
+    // 탐색·버퍼링 뒤에는 현재 단어부터 다시 시작한다.
+    const rate = ytp.getPlaybackRate?.() || 1;
+    const continuous = prev && t >= prev.t && ms - prev.ms < 500 &&
+      t - prev.t <= (ms - prev.ms) * rate / 1000 + 0.15;
+    for (let j = continuous ? prev.i : i; j <= i; j++) {
+      const { words, t: start } = sents[j];
+      const end = j + 1 < sents.length ? sents[j + 1].t :
+        (ytp.getDuration?.() || start + sents[j].len * 0.12);
+      const from = continuous ? prev.t : t;
+      for (let k = 0; k < words.length; k++) {
+        const { span, fraction, t: exact } = words[k];
+        if ((exact ?? start + (end - start) * fraction) > t) break;
+        const next = words[k + 1];
+        if ((next?.t ?? start + (end - start) * (next?.fraction ?? 1)) <= from) continue;
+        if (!spoken.has(span)) { span.classList.add("spoken"); spoken.add(span); }
+      }
+    }
   }
 
   function tick() {
     if (!sents.length || !ytp || !ytp.getCurrentTime) return;
-    const t = nowTime() + (wordSync ? 0 : 0.2);
+    const t = nowTime();
     let lo = 0, hi = sents.length - 1, i = -1;
     while (lo <= hi) { const m = (lo + hi) >> 1; if (sents[m].t <= t) { i = m; lo = m + 1; } else hi = m - 1; }
-    if (wordSync) paintWord(sents[i], t);
-    if (i === nowIdx) return;
+    markPlayed(t, i);
+    if (i === nowIdx) {
+      if (i >= 0 && playing() && !sents[i].row.classList.contains("cur")) sents[i].row.classList.add("cur");
+      return;
+    }
     const prev = nowIdx >= 0 ? sents[nowIdx] : null;
-    if (prev) prev.el.classList.remove("now");
     nowIdx = i;
     const cur = i >= 0 ? sents[i] : null;
     if (prev && (!cur || prev.row !== cur.row)) prev.row.classList.remove("cur");
     if (!cur) return;
-    cur.el.classList.add("now"); cur.row.classList.add("cur");
+    if (playing()) cur.row.classList.add("cur");
     $("jump").value = cur.topic;
-    const playing = ytp.getPlayerState && ytp.getPlayerState() === 1;
     const typing = document.activeElement && document.activeElement.tagName === "TEXTAREA";
-    // 문단이 바뀔 때, 또는 굵은 문장이 화면 밖으로 나갔을 때만 스크롤
+    // 문단이 바뀔 때, 또는 현재 문장이 화면 밖으로 나갔을 때만 스크롤
     const r = cur.el.getBoundingClientRect();
     const bottom = !wide() && !$("notes").hidden ? $("notes").getBoundingClientRect().top : innerHeight;
     const out = r.top < stickOffset() + 8 || r.bottom > bottom - 24;
-    if ($("follow").checked && playing && !typing && !linking && !$("note-picker").open && Date.now() - lastUser > 5000 && (out || !prev || prev.row !== cur.row)) scrollToEl(cur.el, true);
+    if ($("follow").checked && playing() && !typing && !linking && !$("note-picker").open && Date.now() - lastUser > 5000 && (out || !prev || prev.row !== cur.row)) scrollToEl(cur.el, true);
   }
 
   // 문장 나누기와 시간 붙이기. 문장마다 start가 있으면 그것을 기준점으로 쓰고,
@@ -1236,9 +1280,10 @@ body.linking .photo-tools .write { display:none; }
     else {
       if (sents.length && sents[0].anchor == null) sents[0].anchor = 0;
       timeSentences(sents);
-      paintWord(null, 0);
+      clearSpoken();
       wordSync = sents.some(x => x.words?.length);
       if (wordSync) syncWords(sents);
+      sents.forEach(splitWords);
       if (tickTimer !== null) startTicks();
     }
     sents.forEach((x, i) => { x.el.dataset.i = i; });
