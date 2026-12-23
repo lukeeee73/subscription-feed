@@ -1,0 +1,98 @@
+// 직접 쓰기에서 입력한 한 건이 원본 하나다. 책 전체를 보관한 것으로 표시하지 않는다.
+async function digest(text) {
+  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function makeWriting({ book, title, author, published, origin, location, quote, thought }, today) {
+  title = title.trim();
+  if (!title || (book ? !location.trim() || !quote.trim() : !thought.trim()))
+    throw new Error("빈칸을 채워 주세요. 공백만 있는 글은 보낼 수 없습니다.");
+  if (!book) {
+    author = "Luke";
+    published = location = quote = "";
+    origin = "primary";
+  }
+  if (published && (!/^\d{4}-\d\d-\d\d$/.test(published) || published > today))
+    throw new Error("발행일을 확인해 주세요.");
+  if (!thought.trim()) thought = "";
+  const date = published || today;
+  const kind = book ? "book" : "writing";
+  const id = await digest(JSON.stringify([kind, title, author, published, origin, location, quote, thought]));
+  const slug = Array.from(title.normalize("NFC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-"))
+    .slice(0, 36).join("").replace(/^-|-$/g, "") || kind;
+  const base = date + "-" + slug + "-" + id.slice(0, 16);
+  const rawName = kind + "/" + base + ".txt";
+  const raw = book ? [title, author, published, location, "", quote].join("\n") : thought;
+  const source = [
+    "---", "title: " + JSON.stringify(title), "kind: " + kind, "author: " + JSON.stringify(author),
+    'url: ""', "published: " + JSON.stringify(published), "collected: " + today, "origin: " + origin,
+    "raw: raw/" + rawName, "tags: []", "---", "", "# " + title, "",
+    book ? "직접 옮긴 발췌문 · " + location : "Luke가 직접 작성한 글", "",
+    "- 원본: [보기](../raw/" + rawName + ")", "- 분석 노트: [[" + base + "-note]]", ""
+  ].join("\n");
+  const facts = book ? location + "\n\n" + quote.split("\n").map(line => "> " + line).join("\n") : "";
+  // 본문에 입력한 2단계 제목이 노트의 구역을 나누지 않게 한다.
+  const note = [
+    "---", 'source: "[[' + base + ']]"', "date: " + date, "written: " + today,
+    'expires: ""', 'intake: ""', "about: []", "---", "", "# " + title, "",
+    "## 사실", "", facts, "", "## 내 생각", "", thought.replace(/^## /gm, "### "), ""
+  ].join("\n");
+  return {
+    base, rawName, checksum: await digest(raw),
+    files: [
+      { path: "raw/" + rawName, content: raw },
+      { path: "sources/" + base + ".md", content: source },
+      { path: "notes/" + base + "-note.md", content: note }
+    ]
+  };
+}
+
+async function saveWriting(entry, request) {
+  const { default_branch } = await request("");
+  const ref = "/heads/" + default_branch.split("/").map(encodeURIComponent).join("/");
+  const { files, rawName, checksum, base } = entry;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const head = (await request("/git/ref" + ref)).object.sha;
+    const snapshot = await request("/git/trees/" + head + "?recursive=1");
+    if (snapshot.truncated) throw new Error("저장소의 파일 목록을 모두 확인할 수 없습니다.");
+    const paths = new Map(snapshot.tree.map(item => [item.path, item.sha]));
+    const stems = new Set();
+    for (const path of paths.keys()) {
+      if (/^(notes|sources|judgments|wiki)\/.*\.md$/.test(path))
+        stems.add(path.split("/").pop().slice(0, -3));
+    }
+    if (!paths.has("raw.sha256")) throw new Error("원본 목록을 찾지 못했습니다.");
+    const blob = await request("/git/blobs/" + paths.get("raw.sha256"));
+    const manifest = new TextDecoder("utf-8", { fatal:true }).decode(Uint8Array.from(atob(blob.content), c => c.charCodeAt(0)));
+    const line = checksum + "  " + rawName;
+    if (files.every(f => paths.has(f.path)) && manifest.split("\n").includes(line)) return false;
+    if (files.some(f => paths.has(f.path)) || manifest.includes(rawName) || stems.has(base) || stems.has(base + "-note"))
+      throw new Error("기존 기록과 이름이 겹칩니다. 제목을 바꿔 주세요.");
+    stems.add(base);
+    stems.add(base + "-note");
+    for (const file of files.slice(1)) {
+      for (const match of file.content.matchAll(/\[\[([^\]|#]*)(?:[#|][^\]]*)?\]\]/g)) {
+        const target = match[1].trim().split("/").pop();
+        if (target && !stems.has(target)) throw new Error("연결할 문서를 찾지 못했습니다. " + match[0]);
+      }
+    }
+    const content = manifest + (manifest && !manifest.endsWith("\n") ? "\n" : "") + line + "\n";
+    const tree = await request("/git/trees", "POST", {
+      base_tree: snapshot.sha,
+      tree: [...files, { path:"raw.sha256", content }].map(f => ({ ...f, type:"blob", mode:"100644" }))
+    });
+    const commit = await request("/git/commits", "POST", {
+      message:"직접 작성 · " + base, parents:[head], tree:tree.sha
+    });
+    try {
+      await request("/git/refs" + ref, "PATCH", { sha:commit.sha, force:false });
+      return true;
+    } catch (error) {
+      if (![409, 422].includes(error.status)) throw error;
+    }
+  }
+  throw new Error("다른 변경과 겹쳤습니다. 잠시 후 다시 보내 주세요.");
+}
+
+if (typeof module !== "undefined") module.exports = { makeWriting, saveWriting };
