@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:58:08.746Z",
+ "updatedAt": "2026-12-23T13:58:29.716Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -773,6 +773,24 @@
    "updatedAt": "2026-12-23T13:58:07.117Z",
    "glossOnly": true,
    "del": true
+  },
+  {
+   "id": "wmy077bklaoan",
+   "text": "intuiting",
+   "key": "intuiting",
+   "sentence": "So you would think that of all the things that an LLM would be excellent at, it’s intuitive psychology, understanding how users think and intuiting their intent.",
+   "meaning": "직감하는",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 580,
+    "si": 84
+   },
+   "createdAt": "2026-12-23T13:58:28.437Z",
+   "updatedAt": "2026-12-23T13:58:28.443Z",
+   "glossOnly": true
   }
  ]
 }
