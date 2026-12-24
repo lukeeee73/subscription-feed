@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T08:10:30.776Z",
+ "updatedAt": "2026-12-24T08:59:26.831Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -880,6 +880,24 @@
    },
    "createdAt": "2026-12-24T08:10:29.444Z",
    "updatedAt": "2026-12-24T08:10:29.449Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy1byldizsub",
+   "text": "exercise",
+   "key": "exercise",
+   "sentence": "I think that maybe the useful and constructive way to think about this is: The purpose of that exercise at this stage is not actually to show that we have the best possible model in the world.",
+   "meaning": "시도",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 3803,
+    "si": 579
+   },
+   "createdAt": "2026-12-24T08:59:25.495Z",
+   "updatedAt": "2026-12-24T08:59:25.506Z",
    "glossOnly": true
   }
  ]
