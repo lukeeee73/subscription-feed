@@ -34,7 +34,7 @@ hooks = """
     if (window.failAfterWiki) window.fail = true;
     return crypto.randomUUID().replaceAll("-", "") + "12345678";
   };
-  loadTranscript = async () => loadJSON("transcripts/" + id + ".json");
+  loadTranscript = async () => loadJSON(DOC_DIR + id + ".json");
   player = () => {};
   Vocab.sync = () => {};
 """
@@ -145,4 +145,80 @@ with sync_playwright() as pw:
     assert not hint.is_visible()
     assert not errors,errors
     print("PASS: glosses, word offsets, feedback, reload and restore")
+    # Exercise article feedback with the real saved article and an offline model response.
+    article = "art-f8f3724658"
+    doc = json.loads((ROOT / "articles" / (article + ".json")).read_text())
+    first = doc["topics"][0]["paragraphs"][0]
+    first["sentences"] = [{"text": first["text"], "glosses": [{"word": "paper trail", "ko": "문서 기록"}]}]
+    doc.update(textLanguage="en", glossaryUsage={"usd": .091})
+    page.route("**/articles/" + article + ".json", lambda r: r.fulfill(json=doc))
+    page.goto("https://reader.test/watch.html?a=" + article)
+    api = "https://api.github.com/repos/lukeeee73/subscription-feed"
+    workflow = api + "/actions/workflows/glossary.yml"
+    requests = []
+
+    def dispatch(route):
+        data = route.request.post_data_json
+        assert data["ref"] == "main" and data["inputs"]["document_id"] == article
+        requests.append(data["inputs"]["request_id"])
+        route.fulfill(status=204, body="")
+
+    def runs(route):
+        route.fulfill(json={"workflow_runs": [{"display_title": "어휘 풀이 " + article + " · " + requests[-1],
+                      "status": "completed", "conclusion": "success"}]})
+
+    def fresh(route):
+        doc["glossaryRequest"] = requests[-1]
+        first["sentences"][0]["glosses"][0]["detail"] = "착공 전에 남는 각종 인허가 기록을 말합니다."
+        route.fulfill(json=doc)
+
+    page.route(workflow + "/dispatches", dispatch)
+    page.route(workflow + "/runs?*", runs)
+    page.route(api + "/contents/articles/" + article + ".json?ref=main", fresh)
+    page.locator("#explain-words").click()
+    page.get_by_text("착공 전에 남는", exact=False).first.wait_for()
+    assert len(requests) == 1 and page.locator(".word-details").get_attribute("open") is not None
+    assert page.locator("#gloss-controls input").is_checked()
+    page.route(workflow + "/dispatches", lambda r: r.fulfill(status=403, json={"message":"denied"}))
+    page.locator("#explain-words").click()
+    page.get_by_text("요청 실패 · Actions", exact=False).wait_for()
+    assert page.locator("#explain-words").is_enabled()
+    assert not errors, errors
+    print("PASS: dispatch, completion, inline explanations and failure")
+    page.locator(".g-en").first.click()
+    saved = js("Vocab.find('paper trail')")
+    assert saved["src"]["kind"] == "article" and saved["src"]["id"] == article
+    assert saved["meaning"] == "문서 기록" and saved["sentence"] == first["text"]
+    assert "$0.0910" in page.locator("body").inner_text()
+    page.goto("https://reader.test/vocab.html")
+    page.get_by_role("button", name="빈칸 복습").click()
+    assert not page.locator("#list").is_visible()
+    page.get_by_label("빈칸 정답").fill("paper trail")
+    page.get_by_text("채점", exact=True).click()
+    assert "정답 · paper trail" in page.locator("#recall").inner_text()
+    page.reload()
+    assert "누적 정답 1/1" in page.locator("#recall").inner_text()
+    assert not errors, errors
+    print("PASS: article, source, price, recall and persistence")
+    # Load real feedback only into the isolated browser. All writes stay offline.
+    entries = json.loads((ROOT / "vocab.json").read_text())["items"]
+    js("v => localStorage.setItem('feed.vocab', JSON.stringify(v))", entries)
+    page.goto(url.replace(video, "ZEheHVY89Iw"))
+    page.locator("#gloss-controls input").check()
+    hidden = [x for x in entries if x.get("glossOnly") and not x.get("del")
+              and x["src"]["id"] == "ZEheHVY89Iw"]
+    assert page.locator(".g-known").count() == len(hidden)
+    print("robotics hidden", len(hidden))
+    page.goto("https://reader.test/vocab.html")
+    learning = sum(not x.get("known") and not x.get("del") for x in entries)
+    assert f"빈칸 복습 {learning}" in page.locator("#recall").inner_text()
+    print(page.locator("#recall").inner_text())
+    page.get_by_role("button", name="아는 표현 확인").click()
+    page.get_by_label("빈칸 정답").fill("wrong answer")
+    page.get_by_text("채점", exact=True).click()
+    assert "10분" in page.locator("#recall").inner_text()
+    page.get_by_text("외우는 중으로 옮기기").click()
+    assert js("Vocab.items().filter(x=>!x.known).length") == sum(not x.get("known") and not x.get("del") for x in entries) + 1
+    assert not errors, errors
+    print("PASS: actual feedback and missed recall")
     browser.close()

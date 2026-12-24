@@ -53,6 +53,10 @@ h1 .n { font: 500 15px var(--num); color: var(--g2); margin-left: 8px; }
 .content { flex: 999 1 560px; min-width: 0; padding: 32px 40px 80px; display: grid; gap: 16px; align-content: start; max-width: 960px; }
 .search { width: 100%; min-height: 44px; border: 2px solid var(--k); background: var(--w); padding: 0 12px; font-size: 15px; border-radius: 0; }
 .empty { border: 2px solid var(--k); padding: 18px 20px; display: grid; gap: 8px; }
+#recall input { min-width: 0; flex: 1; }
+#recall button:disabled { opacity: .5; }
+#recall p { overflow-wrap: anywhere; }
+#list[hidden], #q[hidden] { display: none; }
 .empty p { margin: 0; }
 .empty ol { margin: 0; padding-left: 20px; }
 
@@ -109,13 +113,14 @@ body.quiz .meaning:not(.shown) .reveal { display: inline-block; }
     <h1>단어장<span class="n mono" id="count"></span></h1>
     <div class="seg" role="group" aria-label="고르기" id="seg"></div>
     <label class="toggle" for="quiz"><input type="checkbox" id="quiz"> 뜻 가리기</label>
-    <p class="railnote">대본에서 단어를 꾹 눌러 고르면 화면 아래 막대에 ‘단어장 +’가 뜹니다. 뜻은 iOS 번역·찾아보기로 보고 한 줄로 적어 두세요.</p>
+    <p class="railnote">글과 대본에서 밑줄 친 영어를 누르면 뜻과 함께 저장됩니다. 빈칸 복습은 원문과 대조하며 기록은 이 브라우저에만 남습니다.</p>
     <div class="railfoot">
       <span class="sync" id="sync"></span>
       <div class="tools"><a class="fa-ic" href="./" aria-label="피드로" title="피드로"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a><button type="button" class="fa-ic" data-theme-btn></button><span id="auth-chip"></span></div>
     </div>
   </aside>
   <main class="content" id="main">
+    <section class="empty" id="recall" aria-live="polite" aria-label="원문 빈칸 복습"></section>
     <input class="search" id="q" type="search" placeholder="단어·뜻·문장에서 찾기" aria-label="단어장에서 찾기" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div id="list" aria-live="polite"></div>
   </main>
@@ -195,10 +200,85 @@ body.quiz .meaning:not(.shown) .reveal { display: inline-block; }
     li.append(sentence(x.sentence, x.text), source(x));
     return li;
   }
+  // 각 기기의 퀴즈 기록은 공개 단어장 파일로 보내지 않는다.
+  const historyKey = "vocab.recall.v1";
+  const records = store.get(historyKey, {});
+  const panel = $("recall");
+  let active = false;
+  function blank(x) {
+    const pattern = x.text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['’]/g, "['’]").replace(/ /g, "\\s+");
+    const masked = (x.sentence || "").replace(new RegExp("(?<![a-z0-9])" + pattern + "(?=(?:s|es)?(?![a-z0-9]))", "gi"), "_____");
+    return masked !== x.sentence && masked ? masked : "";
+  }
+  let reviewTimer;
+  function practice() {
+    if (active) return;
+    clearTimeout(reviewTimer);
+    const items = V.items().filter(x => x.text && blank(x));
+    const due = items.filter(x => (records[x.id]?.next || 0) <= Date.now())
+      .sort((a,b) => (records[a.id]?.next || 0) - (records[b.id]?.next || 0));
+    const upcoming = items.map(x => records[x.id]?.next).filter(t => t > Date.now());
+    if (upcoming.length) reviewTimer = setTimeout(practice, Math.min(86400000, Math.min(...upcoming) - Date.now() + 100));
+    const tried = items.map(x => records[x.id]).filter(Boolean);
+    const total = tried.reduce((n,r) => n + r.count, 0);
+    const hits = tried.reduce((n,r) => n + r.hits, 0);
+    const repeated = tried.filter(r => r.count > 1);
+    const summary = el("p", {}, "이 기기에서 푼 표현 " + tried.length + "개 · 누적 정답 " + hits + "/" + total +
+      " · 두 번 이상 푼 표현 중 최근 정답 " + repeated.filter(r => r.correct).length + "/" + repeated.length);
+    const actions = el("div", { class: "acts" });
+    for (const known of [false, true]) {
+      const pool = due.filter(x => !!x.known === known);
+      const b = el("button", { type: "button" }, (known ? "아는 표현 확인 " : "빈칸 복습 ") + pool.length);
+      b.disabled = !pool.length;
+      b.onclick = () => ask(pool[0]);
+      actions.append(b);
+    }
+    panel.replaceChildren(summary, actions);
+  }
+  function ask(x) {
+    active = true;
+    for (const id of ["list", "q"]) $(id).hidden = true;
+    const field = el("input", { class: "search", placeholder: "원문에 쓰인 영어 표현", "aria-label": "빈칸 정답",
+      autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
+    const form = el("form", { class: "acts" }, field, el("button", { type: "submit" }, "채점"));
+    const end = el("button", { type: "button" }, "닫기");
+    end.onclick = () => {
+      active = false;
+      for (const id of ["list", "q"]) $(id).hidden = false;
+      render();
+    };
+    form.append(end);
+    panel.replaceChildren(el("p", { lang: "en" }, blank(x)), form);
+    field.focus();
+    form.onsubmit = e => {
+      e.preventDefault();
+      const correct = V.keyOf(field.value.trim()) === V.keyOf(x.text);
+      const r = records[x.id] || { count: 0, hits: 0, streak: 0 };
+      r.count++;
+      r.hits += Number(correct);
+      r.correct = correct;
+      r.streak = correct ? r.streak + 1 : 0;
+      const days = [0, 1, 3, 7, 14, 30][Math.min(r.streak, 5)];
+      r.next = Date.now() + (days ? days * 86400000 : 600000);
+      records[x.id] = r;
+      store.set(historyKey, records);
+      form.replaceChildren(end);
+      const result = (correct ? "정답" : "오답") + " · " + x.text + (x.meaning ? " (" + x.meaning + ")" : "") +
+        " · " + (days ? days + "일" : "10분") + " 뒤 복습";
+      panel.insertBefore(el("p", {}, result), form);
+      if (!correct && x.known && owner) {
+        const learn = el("button", { type: "button" }, "외우는 중으로 옮기기");
+        learn.onclick = () => { V.update(x.id, { known: false, glossOnly: false }); end.click(); };
+        form.prepend(learn);
+      }
+      end.focus();
+    };
+  }
   let editing = false;
   function render() {
     // 뜻을 적는 중에는 다시 그리지 않는다 (입력칸이 사라지지 않게)
     if (editing) return;
+    practice();
     const all = V.items().filter(x => !x.glossOnly);
     const n = { learning: all.filter(x => !x.known).length, known: all.filter(x => x.known).length, all: all.length };
     $("count").textContent = all.length ? String(all.length) : "";

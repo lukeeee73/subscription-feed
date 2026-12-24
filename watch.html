@@ -370,6 +370,12 @@ body.linking .photo-tools .write { display:none; }
 [data-theme="dark"] .topic h2 { font-weight: 700; }
 @media (max-width: 1079px) { [data-theme="dark"] .side { box-shadow: inset 0 -1px 0 #2a2a2a; } }
 
+.explain-box { align-items:center; margin:14px 0; gap:8px 14px }
+#explain-words { background:var(--k); color:var(--w); padding:10px 16px; min-height:44px; font:inherit; font-weight:700; border:1px solid var(--k); cursor:pointer }
+#explain-words:disabled { opacity:.6; cursor:wait }
+.word-details { font-size:15px; line-height:1.65; margin:12px 0; overflow-wrap:anywhere }
+.word-details[open] { max-height:40vh; overflow:auto; border-bottom:1px solid var(--soft) }
+.word-details summary { cursor:pointer; font-weight:700; padding:8px 0 }
 .g-en { text-decoration: underline; text-underline-offset: .16em; text-decoration-color: #428d80; cursor:pointer }
 .g-ko::after { content: attr(data-ko); font: .78em/1.5 "Noto Sans KR",sans-serif; color:#08695b; word-break:keep-all; cursor:pointer }
 [data-theme="dark"] .g-ko::after { color:#8adacb }
@@ -1097,6 +1103,98 @@ body.linking .photo-tools .write { display:none; }
   }
 
   // 뜻은 CSS 생성 콘텐츠로만 표시한다. 인용·복사·문장 번호는 영어 원문 그대로다.
+  function explainButton() {
+    const box = el("div", { class: "speakers explain-box" });
+    const button = el("button", { type: "button", id: "explain-words" }, "AI 어휘 풀이");
+    const status = el("span", { role: "status" });
+    box.append(button, status);
+    main.append(box);
+    const details = T.topics.flatMap(t => t.paragraphs.flatMap(p =>
+      (p.sentences || []).flatMap(s => (s.glosses || []).filter(g => g.detail))));
+    if (details.length) {
+      const list = el("details", { class: "word-details" });
+      list.append(el("summary", {}, "문맥 설명 " + details.length + "개 보기"));
+      for (const g of details) {
+        const line = el("p");
+        line.append(el("strong", {}, g.word + " · " + g.ko), el("br"), g.detail);
+        list.append(line);
+      }
+      main.append(list);
+    }
+    if (!owner) {
+      status.textContent = "주인 인증 후 사용할 수 있어요.";
+      button.onclick = () => Auth.openDialog();
+      return;
+    }
+    const pendingKey = "feed.glossary." + id;
+    const base = "/repos/" + OWNER + "/" + REPO;
+    const workflow = base + "/actions/workflows/glossary.yml";
+    const label = details.length ? "AI 어휘 다시 풀이" : "AI 어휘 풀이";
+    button.textContent = label;
+    status.textContent = "단어장을 참고해 어려운 표현을 골라요. 누를 때마다 API 비용이 듭니다.";
+    const stop = (msg, retryCheck = false) => {
+      if (!retryCheck) store.del(pendingKey);
+      button.disabled = false;
+      button.textContent = retryCheck ? "진행 상태 확인" : label;
+      status.textContent = msg;
+    };
+    async function check(job) {
+      if (!button.isConnected || !owner) return;
+      button.disabled = true;
+      try {
+        const result = await gh(workflow + "/runs?event=workflow_dispatch&per_page=50");
+        const run = (await result.json()).workflow_runs.find(r => r.display_title?.endsWith(" · " + job.key));
+        if (run?.status === "completed") {
+          if (run.conclusion !== "success") {
+            stop("풀이 실패 · 기존 본문과 풀이는 유지됩니다. ");
+            status.append(el("a", { href: run.html_url, target: "_blank", rel: "noopener" }, "실행 기록"));
+            return;
+          }
+          if (tDirty) return stop("풀이 완료 · 화자 변경 사항을 먼저 확인한 뒤 다시 열어 주세요.");
+          const res = await gh(base + "/contents/" + DOC_DIR + id + ".json?ref=main",
+            { headers: { Accept: "application/vnd.github.raw+json" } });
+          const fresh = await res.json();
+          if (!button.isConnected || !owner) return;
+          if (fresh.glossaryRequest !== job.key) return stop("다른 변경이 있습니다. 본문을 다시 열어 주세요.");
+          store.del(pendingKey);
+          store.set("showGlosses", true);
+          T = fresh;
+          renderTranscript();
+          renderNotes();
+          const list = main.querySelector(".word-details");
+          if (list) list.open = true;
+          toast(list ? "문맥 설명을 추가했어요." : "새로 추천할 표현이 없어요.", [["닫기"]]);
+          return;
+        }
+        if (Date.now() - job.start > 35 * 60000) return stop("대기 시간이 지났습니다. Actions 실행 기록을 확인하세요.");
+        status.textContent = run?.status === "in_progress" ? "원문에서 표현을 골라 설명하는 중…" : "풀이 요청을 기다리는 중…";
+        setTimeout(() => check(job), 8000);
+      } catch (err) {
+        stop("상태 확인 실패 · " + err.message, true);
+      }
+    }
+    button.onclick = async () => {
+      const pending = store.get(pendingKey, null);
+      if (pending) return check(pending);
+      if (tDirty) { status.textContent = "화자 변경을 먼저 저장해 주세요."; return; }
+      const job = { key: crypto.randomUUID(), start: Date.now() };
+      button.disabled = true;
+      status.textContent = "풀이 요청 중…";
+      store.set(pendingKey, job);
+      try {
+        await gh(workflow + "/dispatches", { method: "POST", body: JSON.stringify({
+          ref: "main", inputs: { document_id: id, request_id: job.key }
+        }) });
+        check(job);
+      } catch (err) {
+        stop("요청 실패 · Actions 읽기·쓰기 권한을 확인하세요. " + err.message);
+      }
+    };
+    const job = store.get(pendingKey, null);
+    if (job?.key === T.glossaryRequest && job) store.del(pendingKey);
+    else if (job) check(job);
+  }
+
   function glossControls() {
     const box = el("div", { class: "speakers", id: "gloss-controls" });
     const toggle = el("input", { type: "checkbox" });
@@ -1119,15 +1217,16 @@ body.linking .photo-tools .write { display:none; }
 
   function glossFeedback(word, ko, span, known) {
     const old = Vocab.find(word), i = Number(span.dataset.i);
-    if (old && old.known === known) {
+    if (old && old.known === known && (known || old.meaning || !ko)) {
       toast(known ? "이미 아는 표현이에요." : "이미 단어장에 있어요.", [["단어장 보기", "vocab.html"]], 3000);
       return;
     }
-    const src = { kind: "video", id, title: V().title, t: Math.floor(sents[i].t || 0), si: i };
+    const src = { kind: ART ? "article" : "video", id, title: V().title, t: Math.floor(sents[i].t || 0), si: i };
     const undo = old && { known: old.known, glossOnly: !!old.glossOnly, meaning: old.meaning, sentence: old.sentence, src: old.src };
     const x = old || Vocab.add(word, span.textContent, src);
     if (!x) return;
     const patch = { known, glossOnly: known && !old };
+    if (ko && !old?.meaning) patch.meaning = ko;
     if (!old || old.glossOnly) Object.assign(patch, { meaning: ko, sentence: span.textContent, src });
     Vocab.update(x.id, patch);
     toast(word + (known ? " · 이미 알아요" : " · 단어장에 추가했어요") + (owner ? "" : " (이 브라우저)"),
@@ -1200,9 +1299,18 @@ body.linking .photo-tools .write { display:none; }
       });
       if (owner) sp.append(el("span", { class: "muted" }, "화자가 틀리면 이름이나 문단의 화자를 눌러 고치세요"));
       main.append(sp);
-      if (TEXT_EN() && T.topics.some(t => t.paragraphs.some(p => p.sentences?.some(s => s.glosses?.length)))) glossControls();
+    }
+    if (TEXT_EN()) {
+      if (T.topics.some(t => t.paragraphs.some(p => p.sentences?.some(s => s.glosses?.length)))) glossControls();
+      const u = T.glossaryUsage;
+      if (u) main.append(el("div", { class: "muted" },
+        [u.usd != null ? "어휘 풀이 추정 비용 $" + u.usd.toFixed(4) : "",
+         u.failed_groups ? "풀이 실패 " + u.failed_groups + "구간" : ""].filter(Boolean).join(" · ")));
     }
 
+    if (TEXT_EN() || (ART && (/^en([-_]|$)/i.test(T.lang || "") ||
+        ((!T.lang || T.lang === "und") && T.topics.some(t =>
+          t.paragraphs.some(p => /\b(the|of|to|and|for|with)\b/i.test(p.text || ""))))))) explainButton();
     const jump = $("jump"); jump.replaceChildren();
     photos = []; sents = []; nowIdx = -1;
     let shown = 0;
@@ -2543,7 +2651,7 @@ body.linking .photo-tools .write { display:none; }
     return text.slice(0, text.indexOf(a)) + block + text.slice(text.indexOf(b) + b.length);
   }
   // 대본 본문 언어: 영어 자막이면 영어 그대로 다듬은 대본(textLanguage "en"), 아니면 한국어로 옮긴 대본
-  function TEXT_EN() { return !ART && !!T && T.textLanguage === "en"; }
+  function TEXT_EN() { return !!T && T.textLanguage === "en"; }
   function fullName() { return ART ? "글 본문" : TEXT_EN() ? "영어 전문" : "한국어 전문"; }
   function fullHow() { return TEXT_EN() ? "자막을 영어 그대로 다듬음" : "자막을 옮김"; }
   // 저장된 파일명은 URL의 SHA-256과 실제 그림 형식으로 정한다.

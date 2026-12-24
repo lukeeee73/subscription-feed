@@ -1,0 +1,49 @@
+name: 맞춤 어휘 풀이
+run-name: 어휘 풀이 ${{ inputs.document_id }} · ${{ inputs.request_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      document_id:
+        description: 글 또는 영상 ID
+        type: string
+        required: true
+      request_id:
+        description: 요청 식별자
+        type: string
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: glossary-${{ inputs.document_id }}
+  cancel-in-progress: false
+jobs:
+  explain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install openai==3.74.1
+      - name: 저장된 원문에서 표현 추출
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          DOCUMENT_ID: ${{ inputs.document_id }}
+          REQUEST_ID: ${{ inputs.request_id }}
+        run: python3 glossary.py
+      - name: 원문에 풀이 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- articles/ transcripts/
+          git diff --cached --quiet && exit 0
+          git commit -m "맞춤 어휘 풀이"
+          for i in 1 2 3; do
+            git pull --rebase origin main || exit 1
+            git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
