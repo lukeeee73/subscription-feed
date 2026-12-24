@@ -3,7 +3,14 @@
  "title": "Are the big labs about to eat robotics? – Sergey Levine",
  "channel": "Dwarkesh Patel",
  "published": "",
- "updatedAt": "2026-12-24T09:16:34.500Z",
+ "wikiBase": "2026-12-24-are-the-big-labs-about-to-eat-robotics-sergey-levi",
+ "wikiDoc": {
+  "repo": "luke-brain",
+  "path": "notes/2026-12-24-are-the-big-labs-about-to-eat-robotics-sergey-levi-note.md",
+  "sentAt": "2026-12-24T09:16:43.987Z",
+  "hash": "3480259192"
+ },
+ "updatedAt": "2026-12-24T09:16:43.990Z",
  "overall": "모델의 학습에 있어서 중요한 것은 데이터이며, 어떻게 물리적 세상을 데이터로 표상할 것인가가 중요한다. 마찬가지로 데이터를 학습하는 알고리즘 여기서는 강화학습이 중요하다. 코딩 에이전트를 강화학습하는 것과 로봇을 강화학습 하는 것은 다르다. 왜냐하면 물리적 세계는 다양한 변수가 존재하기 때문에 verifier로 정확히 나누어 떨어지는 알고리즘으로 학습된 로봇은 실험실 환경에서는 잘 작동할지 몰라도 실제 환경에서 잘 작동할지 모르기 때문이다. ",
  "readUntil": 1892.592,
  "notes": [
