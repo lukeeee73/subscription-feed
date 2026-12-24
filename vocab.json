@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T07:22:53.662Z",
+ "updatedAt": "2026-12-24T07:23:49.829Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -844,6 +844,24 @@
    },
    "createdAt": "2026-12-24T07:22:52.348Z",
    "updatedAt": "2026-12-24T07:22:52.363Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy18jmpgcqqo",
+   "text": "patched",
+   "key": "patched",
+   "sentence": "But it turned out to work really well, and the reason it worked well is that it patched that hole in traditional robotic learning, which was the hole of prior knowledge.",
+   "meaning": "보완했다",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 1209,
+    "si": 174
+   },
+   "createdAt": "2026-12-24T07:23:48.532Z",
+   "updatedAt": "2026-12-24T07:23:48.539Z",
    "glossOnly": true
   }
  ]
