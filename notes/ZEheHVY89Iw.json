@@ -3,7 +3,9 @@
  "title": "Are the big labs about to eat robotics? – Sergey Levine",
  "channel": "Dwarkesh Patel",
  "published": "",
- "updatedAt": "2026-12-23T14:01:35.660Z",
+ "updatedAt": "2026-12-24T09:16:34.500Z",
+ "overall": "모델의 학습에 있어서 중요한 것은 데이터이며, 어떻게 물리적 세상을 데이터로 표상할 것인가가 중요한다. 마찬가지로 데이터를 학습하는 알고리즘 여기서는 강화학습이 중요하다. 코딩 에이전트를 강화학습하는 것과 로봇을 강화학습 하는 것은 다르다. 왜냐하면 물리적 세계는 다양한 변수가 존재하기 때문에 verifier로 정확히 나누어 떨어지는 알고리즘으로 학습된 로봇은 실험실 환경에서는 잘 작동할지 몰라도 실제 환경에서 잘 작동할지 모르기 때문이다. ",
+ "readUntil": 1892.592,
  "notes": [
   {
    "id": "my06kz1ukza",
@@ -258,6 +260,763 @@
    "c": "y"
   },
   {
+   "id": "my17dkcb7mv",
+   "text": "",
+   "anchor": {
+    "ia": 104,
+    "ib": 104,
+    "start": 715,
+    "end": 738,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "드와케시 파텔",
+      "text": "In that world, if the data flywheel is what matters, it seems like the company which is able to manufacture the most robots—or at least make it so that if a robot is manufactured, it is their models which are deployed and the telemetry is shared with them—would be in a position to win."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:05.915Z",
+   "c": "y"
+  },
+  {
+   "id": "my17dr0fb9r",
+   "text": "",
+   "anchor": {
+    "ia": 109,
+    "ib": 109,
+    "start": 759,
+    "end": 767,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "드와케시 파텔",
+      "text": "But if it just becomes an industrial question of who can make the car factories but for robots, it does seem like it will be this industrial kind of process that either China or these really big companies would be in a position to absorb."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:14.559Z",
+   "c": "y"
+  },
+  {
+   "id": "my17dzbrnwz",
+   "text": "",
+   "anchor": {
+    "ia": 112,
+    "ib": 112,
+    "start": 777,
+    "end": 783,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "It’s just an industrial problem that is very deeply tied to the underlying tech."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:25.335Z",
+   "c": "y"
+  },
+  {
+   "id": "my17e2347uq",
+   "text": "",
+   "anchor": {
+    "ia": 114,
+    "ib": 114,
+    "start": 786,
+    "end": 798,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "But it’s not always the case that whoever has the most money ends up with a better solution."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:28.912Z",
+   "c": "y"
+  },
+  {
+   "id": "my17e3hiv50",
+   "text": "",
+   "anchor": {
+    "ia": 115,
+    "ib": 115,
+    "start": 797,
+    "end": 802,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "It used to be that Anthropic had a lot less money than OpenAI, for example, and yet they managed pretty well."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:30.726Z",
+   "c": "y"
+  },
+  {
+   "id": "my17e53b3bl",
+   "text": "",
+   "anchor": {
+    "ia": 116,
+    "ib": 116,
+    "start": 801,
+    "end": 805,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "And it used to be that OpenAI had less money than Google."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:32.807Z",
+   "c": "y"
+  },
+  {
+   "id": "my17e6s6nto",
+   "text": "",
+   "anchor": {
+    "ia": 117,
+    "ib": 117,
+    "start": 804,
+    "end": 807,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "So the tech matters."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:34.998Z",
+   "c": "y"
+  },
+  {
+   "id": "my17eejpobs",
+   "text": "",
+   "anchor": {
+    "ia": 118,
+    "ib": 118,
+    "start": 806,
+    "end": 814,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "The other thing is, I think it’s very tempting for people to think of robots in a very homogeneous way."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:45.061Z",
+   "c": "y"
+  },
+  {
+   "id": "my17efp15z9",
+   "text": "",
+   "anchor": {
+    "ia": 120,
+    "ib": 120,
+    "start": 819,
+    "end": 822,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "But I don’t think that’s the future that we’re going to get."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:46.549Z",
+   "c": "y"
+  },
+  {
+   "id": "my17ekjhqph",
+   "text": "",
+   "anchor": {
+    "ia": 121,
+    "ib": 121,
+    "start": 821,
+    "end": 826,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "I think the future we’re going to get is like what we saw with computers."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:52.829Z",
+   "c": "y"
+  },
+  {
+   "id": "my17els5yvd",
+   "text": "",
+   "anchor": {
+    "ia": 122,
+    "ib": 122,
+    "start": 825,
+    "end": 834,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "You could have a computer that sits on your desk, you could have a laptop, you could have a computer in your pocket, and there isn’t one archetype of a computer."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:51:54.437Z",
+   "c": "y"
+  },
+  {
+   "id": "my17fox2g2m",
+   "text": "",
+   "anchor": {
+    "ia": 123,
+    "ib": 123,
+    "start": 833,
+    "end": 845,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "What really made computing explode and become so ubiquitous was a nice way to decompose it into a hardware problem and a software problem, and the operating system, incidentally, is what enables that."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:52:45.158Z",
+   "c": "y"
+  },
+  {
+   "id": "my17fmpyxcx",
+   "text": "",
+   "anchor": {
+    "ia": 125,
+    "ib": 125,
+    "start": 855,
+    "end": 860,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "I think that interface for a robot would be this intelligence layer."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:52:42.310Z",
+   "c": "y"
+  },
+  {
+   "id": "my17i06mj3r",
+   "text": "",
+   "anchor": {
+    "ia": 136,
+    "ib": 137,
+    "start": 926,
+    "end": 945,
+    "topic": "빅랩과의 경쟁과 로봇 배치 데이터",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "There are many ways to imagine that kind of stuff playing out. But what I’m fairly convinced of is that a future where robotics really works is going to be heterogeneous, in the sense that we’ll want many different kinds of robots, and where data from robots will be important for making models better."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T06:54:33.070Z",
+   "c": "y"
+  },
+  {
+   "id": "my18na6b4r4",
+   "text": "",
+   "anchor": {
+    "ia": 186,
+    "ib": 187,
+    "start": 1284,
+    "end": 1299,
+    "topic": "로봇 상용화 전망: 가구 조립과 숙소 청소",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "드와케시 파텔",
+      "text": "Okay, so I want to hear your perspective on what maybe the next two to five years will look like in robotics, or maybe in AI generally. What kinds of landmarks can we expect?"
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T07:26:38.915Z",
+   "c": "y"
+  },
+  {
+   "id": "my18nflfgh4",
+   "text": "",
+   "anchor": {
+    "ia": 192,
+    "ib": 193,
+    "start": 1332,
+    "end": 1348,
+    "topic": "로봇 상용화 전망: 가구 조립과 숙소 청소",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "I think that a major milestone that’ll probably be an inflection is when there are a lot of robots out in the world. Insofar as AI is a data problem, robotics has a very tough version of that problem."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T07:26:45.939Z",
+   "c": "y"
+  },
+  {
+   "id": "my18pzod7ts",
+   "text": "",
+   "anchor": {
+    "ia": 202,
+    "ib": 202,
+    "start": 1388,
+    "end": 1398,
+    "topic": "로봇 상용화 전망: 가구 조립과 숙소 청소",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "There is a bootstrapping stage where the problem is, how do you get something to be useful enough, and then there is the continual improvement stage."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T07:28:45.277Z",
+   "c": "y"
+  },
+  {
+   "id": "my18q372f6m",
+   "text": "",
+   "anchor": {
+    "ia": 203,
+    "ib": 203,
+    "start": 1397,
+    "end": 1410,
+    "topic": "로봇 상용화 전망: 가구 조립과 숙소 청소",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "To me, the continual improvement stage is by far the most interesting because that’s what I would call real AI: AI that actually improves continually through its experience, explores the world, learns more things about it."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T07:28:49.838Z",
+   "c": "y"
+  },
+  {
+   "id": "my18qiiyqwc",
+   "text": "",
+   "anchor": {
+    "ia": 206,
+    "ib": 206,
+    "start": 1423,
+    "end": 1434,
+    "topic": "로봇 상용화 전망: 가구 조립과 숙소 청소",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "While that’s maybe a whimsical example, I think it illustrates a point: it’s actually the continual improvement phase that is the most powerful, because that’s when you can have machines that figure out how to do things that people could never figure out."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T07:29:09.706Z",
+   "c": "y"
+  },
+  {
+   "id": "my18qs9unn5",
+   "text": "",
+   "anchor": {
+    "ia": 209,
+    "ib": 209,
+    "start": 1443,
+    "end": 1458,
+    "topic": "로봇 상용화 전망: 가구 조립과 숙소 청소",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "And then to bootstrap that, we need to get that robustness problem really nicely squared away, get machines that are really good at doing the thing that they’re supposed to do in distribution, and have the common sense and repertoire of skills to recover from the unexpected."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T07:29:22.338Z",
+   "c": "y"
+  },
+  {
+   "id": "my192jl5k34",
+   "text": "로봇 산업이 지금 가장 주목 받고 있는 이유인 것 같다. 우리가 하는 업무 또는 특정 동작은 수많은 과정이 있으며, 그 과정 속에서 우리는 다양한 선택을 할 수 있다. 이때 특정 업무를 다 완수하기 위해서는 각 과정 속에서 적절한 선택을 하는 것이 중요하며, 이런 선택을 하는 능력을 LLM이 배웠기 때문에 LLM의 세상에 대한 이해는 필연적으로 로봇의 가능성을 확장한다. ",
+   "anchor": {
+    "ia": 245,
+    "ib": 247,
+    "start": 1655,
+    "end": 1675,
+    "topic": "로봇 상용화 전망: 가구 조립과 숙소 청소",
+    "topicId": "t5",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "But the point is that each of the stages has these branching points with a million possibilities that need to happen. That’s why general-purpose models are so important. If you have a general-purpose model that has a broad repertoire of motor skills, then it can correct all those mistakes and do tasks that take a really long time."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T07:38:30.953Z",
+   "c": "y",
+   "updatedAt": "2026-12-24T07:41:25.468Z"
+  },
+  {
+   "id": "my19qry1kgg",
+   "text": "문득 로봇을 위한 요리 도구 시장이 생기지 않을까? 라는 생각이 들기 시작했다. ",
+   "anchor": {
+    "ia": 268,
+    "ib": 269,
+    "start": 1790,
+    "end": 1806,
+    "topic": "π1의 장시간 작업: 계획과 운동 제어",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "We have this cooking task, and one of the ingredients that we have in our evaluation set is this plastic container with mushrooms with a plastic piece of film on top, and you have to peel it back. I really hate these things because the little tab always breaks off, and then you have to fumble with it for a while."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T07:57:21.529Z",
+   "c": "y",
+   "updatedAt": "2026-12-24T07:57:45.465Z"
+  },
+  {
+   "id": "my19utg90ju",
+   "text": "",
+   "anchor": {
+    "ia": 275,
+    "ib": 279,
+    "start": 1821,
+    "end": 1843,
+    "topic": "π1의 장시간 작업: 계획과 운동 제어",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "Sometimes the little tab breaks off, and you have to do something different. Sometimes it’s not there to begin with, and you have to fumble with some other piece. And sometimes you have to decide, “Hey, this isn’t working. Let me get a knife and slice it open.” The problem is that those decisions are very intimately tied to the low-level behaviors. If I was doing this, I can’t just look at the thing and say, “Oh, I’m going to have to get the knife.”"
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:00:30.105Z",
+   "c": "y"
+  },
+  {
+   "id": "my19v141mla",
+   "text": "",
+   "anchor": {
+    "ia": 281,
+    "ib": 282,
+    "start": 1844,
+    "end": 1853,
+    "topic": "π1의 장시간 작업: 계획과 운동 제어",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "And the other thing is I hardly have to think about it. The physical representations just come to mind."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:00:40.033Z",
+   "c": "y"
+  },
+  {
+   "id": "my19v4g1u52",
+   "text": "",
+   "anchor": {
+    "ia": 283,
+    "ib": 284,
+    "start": 1852,
+    "end": 1869,
+    "topic": "π1의 장시간 작업: 계획과 운동 제어",
+    "topicId": "t6",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "It’s always very hard to describe these things for exactly the same reason why it’s hard to implement them, which is we represent the world in these very physical ways because it’s so intuitive to us. Because they’re so intuitive, we can’t explain it in words."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:00:44.353Z",
+   "c": "y"
+  },
+  {
+   "id": "my1a02cbgs1",
+   "text": "",
+   "anchor": {
+    "ia": 305,
+    "ib": 305,
+    "start": 2006,
+    "end": 2016,
+    "topic": "컴퓨터 조작 에이전트와 행동을 통한 학습",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "The really important lesson is that if you train for interaction, for actions, then that really drives a lot of this deeper understanding."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:04:34.907Z",
+   "c": "b"
+  },
+  {
+   "id": "my1a3nsfe0y",
+   "text": "",
+   "anchor": {
+    "ia": 314,
+    "ib": 315,
+    "start": 2062,
+    "end": 2072,
+    "topic": "컴퓨터 조작 에이전트와 행동을 통한 학습",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "They’re both seeing the same thing, but one of them is controlling the motions. What they found is that the cat that was passive develops much worse visual acuity than the one that was controlling the movements."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:07:22.671Z",
+   "c": "b"
+  },
+  {
+   "id": "my1a33x4h7x",
+   "text": "",
+   "anchor": {
+    "ia": 317,
+    "ib": 317,
+    "start": 2086,
+    "end": 2104,
+    "topic": "컴퓨터 조작 에이전트와 행동을 통한 학습",
+    "topicId": "t7",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "Even though the total amount of data might seem like it’s not as large, the quality of the experience is very high because you’re controlling what you do in the world, observing its consequences, and it’s coming at you with the full richness of the physical experience."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:06:56.920Z",
+   "c": "b"
+  },
+  {
+   "id": "my1adr1k3w2",
+   "text": "",
+   "anchor": {
+    "ia": 365,
+    "ib": 366,
+    "start": 2401,
+    "end": 2421,
+    "topic": "과제 자동화와 직업 자동화의 차이",
+    "topicId": "t8",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "I’ll start with the big picture, and then I’ll talk about the smaller picture. In terms of the big picture, I am very optimistic, perhaps a little bit irrationally so, that AI systems that are trained on embodied physical experience, the kind of experience that we ourselves use to learn, will see the world more like how we see it."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:15:13.448Z"
+  },
+  {
+   "id": "my1b6dvir5q",
+   "text": "",
+   "anchor": {
+    "ia": 397,
+    "ib": 400,
+    "start": 2610,
+    "end": 2639,
+    "topic": "과제 자동화와 직업 자동화의 차이",
+    "topicId": "t8",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "It’s probably as hard for us to imagine it now as it would’ve been to imagine personal computers in the ’60s and ’70s. But if we look back on that, perhaps the lesson we should take away is that it won’t pan out in the science fiction way of mechanical people replacing normal people. It’ll pan out in this way where it becomes— …ubiquitous all around us, and we’ll be sitting around in 2050 asking, “Where are all the robots?” when we’re surrounded by robots on all sides."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:37:29.406Z",
+   "c": "y"
+  },
+  {
+   "id": "my1bzijle2v",
+   "text": "",
+   "anchor": {
+    "ia": 530,
+    "ib": 534,
+    "start": 3515,
+    "end": 3549,
+    "topic": "작업 시간으로 측정하는 로봇의 일반화",
+    "topicId": "t11",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "But if you want to quantify capability, that’s tough. After we thought about it for a while, we decided: Let’s try to quantify capability in terms of the duration of a task that the robot can do. There’s a subtle reason why that’s a good metric, because what we really want to quantify is flexibility and generality. Can it do lots of things, and can it intelligently decide what to do in the moment? The reason that task duration, if done correctly, is a reasonable proxy for this is that the longer your task is, the more things go wrong."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T09:00:08.481Z",
+   "c": "y"
+  },
+  {
+   "id": "my1bzb8pllh",
+   "text": "",
+   "anchor": {
+    "ia": 539,
+    "ib": 539,
+    "start": 3558,
+    "end": 3569,
+    "topic": "작업 시간으로 측정하는 로봇의 일반화",
+    "topicId": "t11",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "But if you pick a task that is realistic and that has many steps, then the reason that measures generality is each of those steps has some probability of something unexpected happening."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T08:59:59.017Z",
+   "c": "y"
+  },
+  {
+   "id": "my1c4v64qxd",
+   "text": "",
+   "anchor": {
+    "ia": 594,
+    "ib": 594,
+    "start": 3928,
+    "end": 3941,
+    "topic": "지속 학습: 문맥 적응과 가중치 업데이트",
+    "topicId": "t12",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "I think in the long run, weight updates are actually really important if you want continual learning to really work, because what you would like to do via continual learning is learn new things, gain new knowledge."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T09:04:18.124Z",
+   "c": "b"
+  },
+  {
+   "id": "my1c6mgb5qp",
+   "text": "",
+   "anchor": {
+    "ia": 595,
+    "ib": 596,
+    "start": 3940,
+    "end": 3950,
+    "topic": "지속 학습: 문맥 적응과 가중치 업데이트",
+    "topicId": "t12",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "And when you gain new knowledge, you should also be connecting it to all the things you’ve learned before. You might learn something that allows you to see something from the past in a new way."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T09:05:40.139Z",
+   "c": "b"
+  },
+  {
+   "id": "my1c6sh7l0p",
+   "text": "",
+   "anchor": {
+    "ia": 600,
+    "ib": 600,
+    "start": 3978,
+    "end": 3989,
+    "topic": "지속 학습: 문맥 적응과 가중치 업데이트",
+    "topicId": "t12",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "But ruminating on that experience and reconceptualizing in a way that connects to everything else you’ve learned so far should come from weight updates."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T09:05:47.947Z",
+   "c": "b"
+  },
+  {
+   "id": "my1c6ow30sb",
+   "text": "",
+   "anchor": {
+    "ia": 601,
+    "ib": 601,
+    "start": 3988,
+    "end": 3991,
+    "topic": "지속 학습: 문맥 적응과 가중치 업데이트",
+    "topicId": "t12",
+    "quote": [
+     {
+      "speaker": "세르게이 레빈",
+      "text": "I think you actually do need both of those things."
+     }
+    ],
+    "tv": "2026-12-23T11:28:13+00:00"
+   },
+   "createdAt": "2026-12-24T09:05:43.299Z",
+   "c": "b"
+  },
+  {
    "id": "my06l2i2qx1",
    "kind": "link",
    "refs": [
@@ -286,6 +1045,90 @@
    "text": "llm에서 비약적인 성장이 있을 수 있었던 이유는 RLVR이었다. 객관적인 목표가 있고 그 목표를 달성하기 위해 가중치를 조절하는 것이었다. 이 과정에서도 Reward hacking 이 있어왔고 그 결과가  openai huggingface 해킹사건으로 이어지는 것 같다. 이런 verifier가 있는 알고리즘의 영향은 로봇 분야에도 미치는 것 같다. 로봇의 성공은 일반화일 것이다. 로봇 주변에 상황이 계속 바뀌어도 특정 행동을 성공해야 하기 때문이다. 제한된 상황을 가정하는 시뮬레이션 상황에서 보상 해킹이 작동한다면, 현실 상황에 적응하는 로봇을 만드는 데 시간이 더 걸릴 것이다. ",
    "createdAt": "2026-12-23T13:49:27.221Z",
    "updatedAt": "2026-12-23T13:55:13.059Z"
+  },
+  {
+   "id": "my17ifoknhr",
+   "kind": "link",
+   "refs": [
+    "my17dkcb7mv",
+    "my17dr0fb9r",
+    "my17dzbrnwz",
+    "my17e2347uq",
+    "my17e3hiv50",
+    "my17e53b3bl",
+    "my17eejpobs",
+    "my17efp15z9",
+    "my17els5yvd",
+    "my17ekjhqph",
+    "my17fox2g2m",
+    "my17fmpyxcx",
+    "my17i06mj3r"
+   ],
+   "text": "중요한 것은 돈이 아니라, 데이터 문제를 해결하는 것이며 앞으로 로봇이 나타날 형상은 현재 다양한 형태의 컴퓨터(데스크탑, 노트북, 스마트폰, 패드 등)이다. 그런 관점에서 소프트웨어의 OS의 역할을 하는 인터페이스가 로봇 하드웨어에도 존재해야 함을 설명했다. ",
+   "createdAt": "2026-12-24T06:54:53.156Z",
+   "updatedAt": "2026-12-24T06:56:59.542Z"
+  },
+  {
+   "id": "my18r5yj9xh",
+   "kind": "link",
+   "refs": [
+    "my18na6b4r4",
+    "my18nflfgh4",
+    "my18pzod7ts",
+    "my18q372f6m",
+    "my18qiiyqwc",
+    "my18qs9unn5"
+   ],
+   "text": "훈련 분포상의 데이터에 한해서 굉장히 잘 수행해야 하며, LLM의 지식 기반을 토대로 예측되지 않는(데이터로 학습되지 않는 )상황에 유연하게 대비해야 로봇들이 현실 세계에 투입될 것이다. 그 다음 가장 중요한 것은 로봇 그 자체가 현실 상황에서 상호작용하면서 인간이 탐색하지 못한 방법들을 탐색하게 되는 것이다. 이 부분이 가장 중요하며 획기적인 발견을 할 수 있는 공간이라고 세르게이 레빈은 이야기 하고 있다. 테슬라의 자율주행 자동차를 생각해보면 자동차가 로봇보다 자율화가 먼저 된 이유를 알 수 있을 것 같다. 그 이유는 자동차는 원래 사회에 잘 분포되어있기 때문이다. 로봇 회사에서는 어떻게 로봇을 필요한 공간에, 적절한 형태로 배치할 것인지를 정하는 게 중요할 것이라 생각이 든다. 그런 관점에서 식당 홀을 돌아다니는 서빙 로봇의 회사와 그들이 가지고 있는 데이터가 굉장히 가치있을 것이라 생각이 든다. ",
+   "createdAt": "2026-12-24T07:29:40.075Z",
+   "updatedAt": "2026-12-24T07:33:30.401Z"
+  },
+  {
+   "id": "my19vuflrbr",
+   "kind": "link",
+   "refs": [
+    "my19utg90ju",
+    "my19v141mla",
+    "my19v4g1u52"
+   ],
+   "text": "앞으로 로봇의 문제는 우리에게 너무 직관적인 물리세계에 대한 감을 로봇에서 데이터화해서 넘겨주는 것일거다. ",
+   "createdAt": "2026-12-24T08:01:18.033Z",
+   "updatedAt": "2026-12-24T08:02:18.891Z"
+  },
+  {
+   "id": "my1a49rxzmz",
+   "kind": "link",
+   "refs": [
+    "my1a02cbgs1",
+    "my1a3nsfe0y",
+    "my1a33x4h7x"
+   ],
+   "text": "OpenAI의 스카이다이브 기능은 에이전트의 컴퓨터 유즈 기능을 극대화하면 당연히 생겼을 되게 당연한 일로 생각한다. 그렇다면 물리세계의 상호작용을 기반으로 학습된 로봇이 실제 물리 세계에 잘 적응하는 것도 스카이다이브의 출현만큼이나 당연한 기능이 될 것이다. ",
+   "createdAt": "2026-12-24T08:07:51.165Z",
+   "updatedAt": "2026-12-24T08:10:22.420Z"
+  },
+  {
+   "id": "my1bzqbujvu",
+   "kind": "link",
+   "refs": [
+    "my1bzijle2v",
+    "my1bzb8pllh"
+   ],
+   "text": "pi1 모델의 업무 지속 가능 시간이 늘어나고 있다. ",
+   "createdAt": "2026-12-24T09:00:18.570Z",
+   "updatedAt": "2026-12-24T09:00:34.930Z"
+  },
+  {
+   "id": "my1c73jy2ti",
+   "kind": "link",
+   "refs": [
+    "my1c4v64qxd",
+    "my1c6mgb5qp",
+    "my1c6sh7l0p",
+    "my1c6ow30sb"
+   ],
+   "text": "",
+   "createdAt": "2026-12-24T09:06:02.302Z"
   }
  ]
 }
