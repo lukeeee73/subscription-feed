@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T08:59:26.831Z",
+ "updatedAt": "2026-12-24T09:04:08.147Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -898,6 +898,24 @@
    },
    "createdAt": "2026-12-24T08:59:25.495Z",
    "updatedAt": "2026-12-24T08:59:25.506Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy1c4mh0gifl",
+   "text": "reconceptualizing",
+   "key": "reconceptualizing",
+   "sentence": "But ruminating on that experience and reconceptualizing in a way that connects to everything else you’ve learned so far should come from weight updates.",
+   "meaning": "새 틀로 재해석하는",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 3978,
+    "si": 600
+   },
+   "createdAt": "2026-12-24T09:04:06.852Z",
+   "updatedAt": "2026-12-24T09:04:06.858Z",
    "glossOnly": true
   }
  ]
