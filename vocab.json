@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T13:59:47.668Z",
+ "updatedAt": "2026-12-24T07:22:53.662Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -826,6 +826,24 @@
    },
    "createdAt": "2026-12-23T13:59:46.261Z",
    "updatedAt": "2026-12-23T13:59:46.268Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy18ifcst2s8",
+   "text": "semantic",
+   "key": "semantic",
+   "sentence": "The idea at the time was, okay, there were LLMs, and LLMs were really good at getting semantic knowledge.",
+   "meaning": "의미에 관한",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 1152,
+    "si": 167
+   },
+   "createdAt": "2026-12-24T07:22:52.348Z",
+   "updatedAt": "2026-12-24T07:22:52.363Z",
    "glossOnly": true
   }
  ]
