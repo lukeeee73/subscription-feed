@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T07:23:49.829Z",
+ "updatedAt": "2026-12-24T08:10:30.776Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -862,6 +862,24 @@
    },
    "createdAt": "2026-12-24T07:23:48.532Z",
    "updatedAt": "2026-12-24T07:23:48.539Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy1a7nwktnnj",
+   "text": "vibe-code",
+   "key": "vibe-code",
+   "sentence": "So there’s a bunch of reasons why you might want to vibe-code some internal tools at work.",
+   "meaning": "말로 AI에 코딩을 시키다",
+   "known": true,
+   "src": {
+    "kind": "video",
+    "id": "ZEheHVY89Iw",
+    "title": "Are the big labs about to eat robotics? – Sergey Levine",
+    "t": 2131,
+    "si": 323
+   },
+   "createdAt": "2026-12-24T08:10:29.444Z",
+   "updatedAt": "2026-12-24T08:10:29.449Z",
    "glossOnly": true
   }
  ]
