@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T09:04:08.147Z",
+ "updatedAt": "2026-12-25T05:07:17.361Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -917,6 +917,23 @@
    "createdAt": "2026-12-24T09:04:06.852Z",
    "updatedAt": "2026-12-24T09:04:06.858Z",
    "glossOnly": true
+  },
+  {
+   "id": "wmy2j3w516lsu",
+   "text": "anomaly",
+   "key": "anomaly",
+   "sentence": "We flagged this anomaly to our Energy Model and ChipBook institutional clients in October.",
+   "meaning": "",
+   "known": false,
+   "src": {
+    "kind": "article",
+    "id": "art-f8f3724658",
+    "title": "Ingot We Trust: Musk’s Moves Towards U.S. Solar Supremacy",
+    "t": 12,
+    "si": 12
+   },
+   "createdAt": "2026-12-25T05:07:16.213Z",
+   "updatedAt": "2026-12-25T05:07:16.213Z"
   }
  ]
 }
