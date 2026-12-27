@@ -152,6 +152,13 @@
       "url": "https://x.com/search?q=from%3Aaddyosmani%20%22Testing%20for%20coding%20agents%22",
       "title": "Testing for coding agents",
       "addedAt": "2026-12-27T10:46:00Z"
+    },
+    {
+      "id": "art-1403aae8ef",
+      "kind": "article",
+      "url": "https://x.com/search?q=from%3Aaddyosmani%20%22How%20to%20hand%20Claude%20Code%20bigger%20work%22",
+      "title": "How to hand Claude Code bigger work",
+      "addedAt": "2026-12-27T11:21:20.514Z"
     }
   ]
 }
