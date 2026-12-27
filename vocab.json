@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-25T05:07:17.361Z",
+ "updatedAt": "2026-12-27T11:07:28.729Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -934,6 +934,24 @@
    },
    "createdAt": "2026-12-25T05:07:16.213Z",
    "updatedAt": "2026-12-25T05:07:16.213Z"
+  },
+  {
+   "id": "wmy5qustkl5j3",
+   "text": "deterministic",
+   "key": "deterministic",
+   "sentence": "• The validation must be deterministic (the agent shouldn’t be able to get away with flaky tests by just re-running)",
+   "meaning": "결과가 일정한",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-9f586c4744",
+    "title": "Testing for coding agents",
+    "t": 15,
+    "si": 15
+   },
+   "createdAt": "2026-12-27T11:07:27.464Z",
+   "updatedAt": "2026-12-27T11:07:27.467Z",
+   "glossOnly": true
   }
  ]
 }
