@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T11:52:10.837Z",
+ "updatedAt": "2026-12-27T11:58:52.781Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1005,6 +1005,24 @@
    },
    "createdAt": "2026-12-27T11:52:09.488Z",
    "updatedAt": "2026-12-27T11:52:09.500Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy5soweshoom",
+   "text": "hook",
+   "key": "hook",
+   "sentence": "md – then write a hook that stops the agent from changing tests without asking, and another that makes sure the test command gets run",
+   "meaning": "자동 실행 스크립트",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-9f586c4744",
+    "title": "Testing for coding agents",
+    "t": 120,
+    "si": 120
+   },
+   "createdAt": "2026-12-27T11:58:51.412Z",
+   "updatedAt": "2026-12-27T11:58:51.416Z",
    "glossOnly": true
   }
  ]
