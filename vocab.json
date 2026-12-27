@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T11:07:28.729Z",
+ "updatedAt": "2026-12-27T11:14:33.543Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -951,6 +951,24 @@
    },
    "createdAt": "2026-12-27T11:07:27.464Z",
    "updatedAt": "2026-12-27T11:07:27.467Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy5r3wk6hi1k",
+   "text": "End-to-end tests",
+   "key": "end-to-end tests",
+   "sentence": "End-to-end tests go through your app like a user would.",
+   "meaning": "전체 흐름 테스트",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-9f586c4744",
+    "title": "Testing for coding agents",
+    "t": 38,
+    "si": 38
+   },
+   "createdAt": "2026-12-27T11:14:32.214Z",
+   "updatedAt": "2026-12-27T11:14:32.217Z",
    "glossOnly": true
   }
  ]
