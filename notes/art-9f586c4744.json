@@ -1,0 +1,84 @@
+{
+ "articleId": "art-9f586c4744",
+ "url": "https://x.com/search?q=from%3Aaddyosmani%20%22Testing%20for%20coding%20agents%22",
+ "title": "Testing for coding agents",
+ "channel": "X",
+ "published": "",
+ "updatedAt": "2026-12-27T11:16:37.892Z",
+ "notes": [
+  {
+   "id": "my5qwjn1lid",
+   "text": "",
+   "anchor": {
+    "ia": 21,
+    "ib": 21,
+    "start": 21,
+    "end": 22,
+    "topic": "Unit and integration tests",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "If the agent is writing both the code and the test, it can easily get both wrong in the same direction."
+     }
+    ],
+    "tv": "2026-12-27T10:46:00Z"
+   },
+   "createdAt": "2026-12-27T11:08:48.877Z",
+   "c": "b"
+  },
+  {
+   "id": "my5qyd5zah0",
+   "text": "",
+   "anchor": {
+    "ia": 25,
+    "ib": 25,
+    "start": 25,
+    "end": 26,
+    "topic": "Unit and integration tests",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "Unit tests written by agents can be improved by giving them the inputs and outputs."
+     }
+    ],
+    "tv": "2026-12-27T10:46:00Z"
+   },
+   "createdAt": "2026-12-27T11:10:13.799Z",
+   "c": "b"
+  },
+  {
+   "id": "my5r157gvwa",
+   "text": "",
+   "anchor": {
+    "ia": 30,
+    "ib": 31,
+    "start": 30,
+    "end": 32,
+    "topic": "Unit and integration tests",
+    "topicId": "t3",
+    "quote": [
+     {
+      "speaker": "",
+      "text": "For bug fixes, ask for a reproduction test before the fix. That way you know the fix caused the test to pass."
+     }
+    ],
+    "tv": "2026-12-27T10:46:00Z"
+   },
+   "createdAt": "2026-12-27T11:12:23.452Z",
+   "c": "b"
+  },
+  {
+   "id": "my5r1azoxhm",
+   "kind": "link",
+   "refs": [
+    "my5qyd5zah0",
+    "my5r157gvwa"
+   ],
+   "text": "유닛 테스트는 이렇게 하는구나, 문제가 있기 전과 후를 비교해서 문제의 정확한 원인을 잡고, 문제를 해결한다. ",
+   "createdAt": "2026-12-27T11:12:30.948Z",
+   "updatedAt": "2026-12-27T11:13:04.788Z"
+  }
+ ]
+}
