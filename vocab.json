@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T11:14:42.190Z",
+ "updatedAt": "2026-12-27T11:52:10.837Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -987,6 +987,24 @@
    },
    "createdAt": "2026-12-27T11:14:40.925Z",
    "updatedAt": "2026-12-27T11:14:40.927Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy5sgaa8x4l9",
+   "text": "specs",
+   "key": "specs",
+   "sentence": "TLA+ specs are used to design concurrent, queueing, and distributed protocols.",
+   "meaning": "명세서",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-9f586c4744",
+    "title": "Testing for coding agents",
+    "t": 80,
+    "si": 80
+   },
+   "createdAt": "2026-12-27T11:52:09.488Z",
+   "updatedAt": "2026-12-27T11:52:09.500Z",
    "glossOnly": true
   }
  ]
