@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T11:14:33.543Z",
+ "updatedAt": "2026-12-27T11:14:42.190Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -969,6 +969,24 @@
    },
    "createdAt": "2026-12-27T11:14:32.214Z",
    "updatedAt": "2026-12-27T11:14:32.217Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy5r43a5wbjr",
+   "text": "user journey",
+   "key": "user journey",
+   "sentence": "If you sell things, one user journey is finding a product, adding it to the cart and paying for it.",
+   "meaning": "사용자 이용 흐름",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-9f586c4744",
+    "title": "Testing for coding agents",
+    "t": 39,
+    "si": 39
+   },
+   "createdAt": "2026-12-27T11:14:40.925Z",
+   "updatedAt": "2026-12-27T11:14:40.927Z",
    "glossOnly": true
   }
  ]
