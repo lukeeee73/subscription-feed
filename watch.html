@@ -2699,7 +2699,10 @@ body.linking .photo-tools .write { display:none; }
   function imageMarkdown(src, alt, raw = false) {
     const file = imageFiles.get(src);
     const label = (alt || "사진").replace(/[\[\]\\\r\n]/g, " ");
-    if (!file) return "[" + label + " · 원본 링크](<" + src.replace(/>/g, "%3E") + ">)";
+    if (!file) {
+      const link = src.startsWith("articles/" + id + "/") ? PAGE_URL + src : src;
+      return "[" + label + " · 원본 링크](<" + link.replace(/>/g, "%3E") + ">)";
+    }
     return "![" + label + "](" + (raw ? "../" : "../raw/") + "assets/" + id + "/" + file + ")";
   }
   function photoLines(f) {
