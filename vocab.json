@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T09:50:06.974Z",
+ "updatedAt": "2026-12-30T09:55:30.716Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1131,6 +1131,42 @@
    },
    "createdAt": "2026-12-30T09:50:05.065Z",
    "updatedAt": "2026-12-30T09:50:05.079Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy9ylss6mymt",
+   "text": "contending for",
+   "key": "contending for",
+   "sentence": "If a bug is race condition related, such as two workers contending for the same job, then take it further and ask Claude to simulate it in TLA+, find a sequence of events that causes it, and try to reproduce it in the real code before attempting a fix.",
+   "meaning": "서로 차지하려는",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-1403aae8ef",
+    "title": "How to hand Claude Code bigger work",
+    "t": 104,
+    "si": 104
+   },
+   "createdAt": "2026-12-30T09:55:29.142Z",
+   "updatedAt": "2026-12-30T09:55:29.156Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy9yltz84ju4",
+   "text": "race condition",
+   "key": "race condition",
+   "sentence": "If a bug is race condition related, such as two workers contending for the same job, then take it further and ask Claude to simulate it in TLA+, find a sequence of events that causes it, and try to reproduce it in the real code before attempting a fix.",
+   "meaning": "경쟁 상태",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-1403aae8ef",
+    "title": "How to hand Claude Code bigger work",
+    "t": 104,
+    "si": 104
+   },
+   "createdAt": "2026-12-30T09:55:30.692Z",
+   "updatedAt": "2026-12-30T09:55:30.702Z",
    "glossOnly": true
   }
  ]
