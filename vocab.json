@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T09:37:37.011Z",
+ "updatedAt": "2026-12-30T09:38:54.334Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1060,6 +1060,24 @@
    "createdAt": "2026-12-30T09:37:35.549Z",
    "updatedAt": "2026-12-30T09:37:35.562Z",
    "glossOnly": false
+  },
+  {
+   "id": "wmy9y0g21gyuk",
+   "text": "click through",
+   "key": "click through",
+   "sentence": "In the desktop app, Claude can also open your app in the Browser pane and click through it, and you can watch it doing so.",
+   "meaning": "클릭하며 살펴보다",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-1403aae8ef",
+    "title": "How to hand Claude Code bigger work",
+    "t": 23,
+    "si": 23
+   },
+   "createdAt": "2026-12-30T09:38:52.873Z",
+   "updatedAt": "2026-12-30T09:38:52.882Z",
+   "glossOnly": true
   }
  ]
 }
