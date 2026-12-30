@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T09:41:28.342Z",
+ "updatedAt": "2026-12-30T09:41:30.779Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1049,7 +1049,7 @@
    "key": "property tests",
    "sentence": "This is where e2e tests, feature maps, property tests, TLA+, Lean and multi-agent adversarial reviews come in.",
    "meaning": "속성 기반 테스트",
-   "known": false,
+   "known": true,
    "src": {
     "kind": "article",
     "id": "art-1403aae8ef",
@@ -1058,7 +1058,7 @@
     "si": 27
    },
    "createdAt": "2026-12-30T09:37:35.549Z",
-   "updatedAt": "2026-12-30T09:37:35.562Z",
+   "updatedAt": "2026-12-30T09:41:28.547Z",
    "glossOnly": false
   },
   {
