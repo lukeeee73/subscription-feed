@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T11:58:52.781Z",
+ "updatedAt": "2026-12-30T09:32:49.091Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1023,6 +1023,24 @@
    },
    "createdAt": "2026-12-27T11:58:51.412Z",
    "updatedAt": "2026-12-27T11:58:51.416Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy9xslujozk3",
+   "text": "iterations",
+   "key": "iterations",
+   "sentence": "This might take a few iterations if your project is more complex (e.",
+   "meaning": "반복 시도",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-1403aae8ef",
+    "title": "How to hand Claude Code bigger work",
+    "t": 11,
+    "si": 11
+   },
+   "createdAt": "2026-12-30T09:32:47.131Z",
+   "updatedAt": "2026-12-30T09:32:47.150Z",
    "glossOnly": true
   }
  ]
