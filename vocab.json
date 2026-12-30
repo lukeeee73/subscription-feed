@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T09:55:34.383Z",
+ "updatedAt": "2026-12-30T11:00:34.249Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1167,6 +1167,24 @@
    },
    "createdAt": "2026-12-30T09:55:30.692Z",
    "updatedAt": "2026-12-30T09:55:30.702Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmya0xgkfj3y2",
+   "text": "subsequent",
+   "key": "subsequent",
+   "sentence": "If you integrate the resource once, subsequent tasks in this project can benefit from it.",
+   "meaning": "이후의",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-1403aae8ef",
+    "title": "How to hand Claude Code bigger work",
+    "t": 139,
+    "si": 139
+   },
+   "createdAt": "2026-12-30T11:00:32.416Z",
+   "updatedAt": "2026-12-30T11:00:32.436Z",
    "glossOnly": true
   }
  ]
