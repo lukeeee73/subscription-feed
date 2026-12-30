@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T09:38:54.334Z",
+ "updatedAt": "2026-12-30T09:41:28.342Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1077,6 +1077,24 @@
    },
    "createdAt": "2026-12-30T09:38:52.873Z",
    "updatedAt": "2026-12-30T09:38:52.882Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy9y3qxmmjz1",
+   "text": "a good deal of",
+   "key": "a good deal of",
+   "sentence": "Verification is a big topic on its own and is where I recommend teams invest a good deal of time.",
+   "meaning": "상당한 양의",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-1403aae8ef",
+    "title": "How to hand Claude Code bigger work",
+    "t": 26,
+    "si": 26
+   },
+   "createdAt": "2026-12-30T09:41:26.939Z",
+   "updatedAt": "2026-12-30T09:41:26.960Z",
    "glossOnly": true
   }
  ]
