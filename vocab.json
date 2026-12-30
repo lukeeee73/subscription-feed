@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T09:41:32.736Z",
+ "updatedAt": "2026-12-30T09:50:06.974Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1113,6 +1113,24 @@
    },
    "createdAt": "2026-12-30T09:41:30.864Z",
    "updatedAt": "2026-12-30T09:41:30.873Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy9yeuq152mz",
+   "text": "best guess",
+   "key": "best guess",
+   "sentence": "Ask one question at a time, start with the ones where my answer would change the design, and give me your best guess with each.",
+   "meaning": "가장 그럴듯한 추정",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-1403aae8ef",
+    "title": "How to hand Claude Code bigger work",
+    "t": 78,
+    "si": 78
+   },
+   "createdAt": "2026-12-30T09:50:05.065Z",
+   "updatedAt": "2026-12-30T09:50:05.079Z",
    "glossOnly": true
   }
  ]
