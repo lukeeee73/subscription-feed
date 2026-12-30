@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T09:41:30.779Z",
+ "updatedAt": "2026-12-30T09:41:32.736Z",
  "items": [
   {
    "id": "wmxlvc4c6hdvo",
@@ -1095,6 +1095,24 @@
    },
    "createdAt": "2026-12-30T09:41:26.939Z",
    "updatedAt": "2026-12-30T09:41:26.960Z",
+   "glossOnly": true
+  },
+  {
+   "id": "wmy9y3tyogmgb",
+   "text": "adversarial",
+   "key": "adversarial",
+   "sentence": "This is where e2e tests, feature maps, property tests, TLA+, Lean and multi-agent adversarial reviews come in.",
+   "meaning": "반박을 시도하는",
+   "known": true,
+   "src": {
+    "kind": "article",
+    "id": "art-1403aae8ef",
+    "title": "How to hand Claude Code bigger work",
+    "t": 27,
+    "si": 27
+   },
+   "createdAt": "2026-12-30T09:41:30.864Z",
+   "updatedAt": "2026-12-30T09:41:30.873Z",
    "glossOnly": true
   }
  ]
