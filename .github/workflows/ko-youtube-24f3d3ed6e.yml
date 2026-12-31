@@ -1,0 +1,85 @@
+name: 유튜브 채널 성장 9편 한국어 합본
+on:
+  push:
+    branches: [batch/ko-youtube-24f3d3ed6e]
+    paths: ['.github/workflows/ko-youtube-24f3d3ed6e.yml', 'ko_batch_24f3d3ed6e.py']
+permissions:
+  contents: read
+jobs:
+  captions:
+    if: github.repository == 'lukeeee73/subscription-feed'
+    runs-on: [self-hosted, macOS, home]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: fetch_captions.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: 집 맥북에서 9편 자막 받기
+        shell: bash
+        run: |
+          set -euo pipefail
+          VENV="$HOME/.subscription-feed-venv"
+          [ -x "$VENV/bin/python" ] || python3 -m venv "$VENV"
+          "$VENV/bin/pip" install -q --disable-pip-version-check youtube-transcript-api==1.2.5
+          mkdir -p captions
+          for id in sKejab-4Rmw QXfugR3ZIAs v_poyKo4prk bmv14L4GNpY fEeZhVkvywI iYPcnhNNjW0 gmsakb5dnU0 fbTZ6a1TbUQ L44JczNwjnY; do
+            echo "$id"
+            "$VENV/bin/python" fetch_captions.py "$id" "captions/$id.json" || {
+              sleep 30
+              "$VENV/bin/python" fetch_captions.py "$id" "captions/$id.json"
+            }
+            sleep 4
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: home-captions
+          path: captions/*.json
+          if-no-files-found: error
+          retention-days: 1
+  translate:
+    needs: captions
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: home-captions
+          path: captions
+      - run: python -m pip install openai==3.74.1
+      - name: OpenAI 한국어 전문 번역 및 주제별 정리
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_TRANSCRIPT_MODEL: ${{ vars.OPENAI_TRANSCRIPT_MODEL }}
+        run: python -u ko_batch_24f3d3ed6e.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ko-article
+          path: articles/art-24f3d3ed6e.json
+          if-no-files-found: error
+          retention-days: 1
+  stage:
+    needs: translate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: ko-article
+          path: articles
+      - name: 합본 한 건만 작업 브랜치에 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add articles/art-24f3d3ed6e.json
+          git commit -m "유튜브 성장 9편 한국어 합본 검토본"
+          git push origin HEAD:refs/heads/batch/ko-youtube-24f3d3ed6e
